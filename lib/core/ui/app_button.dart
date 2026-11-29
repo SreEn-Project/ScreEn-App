@@ -16,6 +16,9 @@ enum AppButtonVariant {
   /// 연한 회녹색 면 + 회색 글자. 확인창의 취소처럼 가벼운 동작.
   tonal,
 
+  /// 연한 위험 면 + 위험 글자. "아직 몰라요"처럼 부정이지만 되돌릴 수 있는 선택.
+  dangerTonal,
+
   /// 배경 없는 글자 버튼.
   text,
 }
@@ -63,6 +66,16 @@ class AppButton extends StatelessWidget {
     this.height = AppTokens.largeButtonHeight,
   }) : variant = AppButtonVariant.tonal;
 
+  const AppButton.dangerTonal({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.leading,
+    this.trailingIcon,
+    this.expand = true,
+    this.height = AppTokens.largeButtonHeight,
+  }) : variant = AppButtonVariant.dangerTonal;
+
   const AppButton.text({
     super.key,
     required this.label,
@@ -106,6 +119,10 @@ class AppButton extends StatelessWidget {
       AppButtonVariant.tonal => (
         colors.surfaceContainerHigh,
         enabled ? colors.onSurfaceVariant : tokens.mute,
+      ),
+      AppButtonVariant.dangerTonal => (
+        colors.errorContainer,
+        enabled ? colors.onErrorContainer : tokens.mute,
       ),
       AppButtonVariant.text => (null, enabled ? colors.primary : tokens.mute),
     };

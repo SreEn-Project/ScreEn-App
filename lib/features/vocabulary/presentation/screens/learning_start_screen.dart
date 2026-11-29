@@ -12,7 +12,7 @@ import '../view_models/wordbooks_view_model.dart';
 import '../widgets/vocabulary_sheets.dart';
 import '../widgets/wordbook_selector.dart';
 
-/// 학습 시작 (L-01, AD-07): 학습할 단어장을 고르고 학습 유형을 고른다.
+/// 학습 시작 (L-01, AD-07, 새 시안): 학습할 단어장을 고르고, 학습 방식 타일을 골라 아래 버튼으로 시작한다.
 /// 암기 테스트(AD-09) · 카드 학습(AD-08)이 열려 있고 선 잇기(AD-11) · 하강형 타이핑(AD-12) · 단어 조립(AD-13)이 열려 있다.
 class LearningStartScreen extends ConsumerStatefulWidget {
   const LearningStartScreen({super.key, this.initialWordbookId});
@@ -27,6 +27,9 @@ class LearningStartScreen extends ConsumerStatefulWidget {
 
 class _LearningStartScreenState extends ConsumerState<LearningStartScreen> {
   Set<int> _selectedIds = {};
+
+  /// 고른 학습 방식 (새 시안: 타일을 골라 두고 아래 버튼으로 시작).
+  int _mode = 0;
 
   @override
   void initState() {
@@ -64,6 +67,43 @@ class _LearningStartScreenState extends ConsumerState<LearningStartScreen> {
     final books = ref.watch(wordbooksViewModelProvider).value;
     final selection = books == null ? null : _selection(books);
     final selected = books == null ? null : selection!.summarize(books);
+    final modes = [
+      _Mode(
+        icon: Symbols.style_rounded,
+        pastel: AppPastel.mint,
+        title: l10n.learnCards,
+        hint: l10n.learnCardsHint,
+        path: AppRoutes.flashcardsPath,
+      ),
+      _Mode(
+        icon: Symbols.checklist_rounded,
+        pastel: AppPastel.peach,
+        title: l10n.learnTest,
+        hint: l10n.learnTestHint,
+        path: AppRoutes.wordTestPath,
+      ),
+      _Mode(
+        icon: Symbols.link_rounded,
+        pastel: AppPastel.sky,
+        title: l10n.learnMatch,
+        hint: l10n.learnMatchHint,
+        path: AppRoutes.lineMatchPath,
+      ),
+      _Mode(
+        icon: Symbols.arrow_downward_rounded,
+        pastel: AppPastel.lilac,
+        title: l10n.learnFall,
+        hint: l10n.learnFallHint,
+        path: AppRoutes.fallingPath,
+      ),
+      _Mode(
+        icon: Symbols.extension_rounded,
+        pastel: AppPastel.butter,
+        title: l10n.learnAssemble,
+        hint: l10n.learnAssembleHint,
+        path: AppRoutes.assemblyPath,
+      ),
+    ];
 
     Widget body;
     if (books == null) {
@@ -116,98 +156,70 @@ class _LearningStartScreenState extends ConsumerState<LearningStartScreen> {
           SectionTitle(l10n.learnTypes),
           const SizedBox(height: AppTokens.sectionTitleGap),
           _ModeGrid(
-            modes: [
-              _Mode(
-                icon: Symbols.quiz_rounded,
-                title: l10n.learnTest,
-                hint: count == 0 ? l10n.learnTestNeedWords : l10n.learnTestHint,
-                onTap: count == 0 || selected == null
-                    ? null
-                    : () =>
-                          context.push(AppRoutes.wordTestPath(selection!.ids)),
-              ),
-              _Mode(
-                icon: Symbols.style_rounded,
-                title: l10n.learnCards,
-                hint: count == 0
-                    ? l10n.learnTestNeedWords
-                    : l10n.learnCardsHint,
-                onTap: count == 0 || selected == null
-                    ? null
-                    : () => context.push(
-                        AppRoutes.flashcardsPath(selection!.ids),
-                      ),
-              ),
-            ],
+            modes: modes,
+            selected: _mode,
+            enabled: count > 0,
+            onSelect: (i) => setState(() => _mode = i),
           ),
-          const SizedBox(height: AppTokens.sectionGap),
-          SectionTitle(l10n.learnGames),
-          const SizedBox(height: AppTokens.sectionTitleGap),
-          _ModeGrid(
-            modes: [
-              _Mode(
-                icon: Symbols.cable_rounded,
-                title: l10n.learnMatch,
-                hint: count == 0
-                    ? l10n.learnTestNeedWords
-                    : l10n.learnMatchHint,
-                onTap: count == 0 || selected == null
-                    ? null
-                    : () =>
-                          context.push(AppRoutes.lineMatchPath(selection!.ids)),
-              ),
-              _Mode(
-                icon: Symbols.keyboard_rounded,
-                title: l10n.learnFall,
-                hint: count == 0 ? l10n.learnTestNeedWords : l10n.learnFallHint,
-                onTap: count == 0 || selected == null
-                    ? null
-                    : () => context.push(AppRoutes.fallingPath(selection!.ids)),
-              ),
-              _Mode(
-                icon: Symbols.extension_rounded,
-                title: l10n.learnAssemble,
-                hint: count == 0
-                    ? l10n.learnTestNeedWords
-                    : l10n.learnAssembleHint,
-                onTap: count == 0 || selected == null
-                    ? null
-                    : () =>
-                          context.push(AppRoutes.assemblyPath(selection!.ids)),
-              ),
-            ],
-          ),
+          if (count == 0) ...[
+            const SizedBox(height: AppTokens.space12),
+            Text(l10n.learnTestNeedWords, style: theme.textTheme.bodySmall),
+          ],
         ],
       );
     }
 
-    return AppPage(title: l10n.learnTitle, children: [body]);
+    final ready = books != null && selected != null && (selected.wordCount) > 0;
+    return AppPage(
+      title: l10n.learnTitle,
+      bottom: books == null || books.isEmpty
+          ? null
+          : AppButton(
+              label: l10n.learnStartWith(modes[_mode].title),
+              onPressed: ready
+                  ? () => context.push(modes[_mode].path(selection!.ids))
+                  : null,
+            ),
+      children: [body],
+    );
   }
 }
 
 class _Mode {
   const _Mode({
     required this.icon,
+    required this.pastel,
     required this.title,
     required this.hint,
-    required this.onTap,
+    required this.path,
   });
 
   final IconData icon;
+  final AppPastel pastel;
   final String title;
   final String hint;
-  final VoidCallback? onTap;
+  final String Function(List<int> ids) path;
 }
 
-/// 학습 방식을 2열 타일로 보여 준다 (목록 대신): 아이콘 · 이름 · 짧은 설명.
+/// 학습 방식 2열 파스텔 타일 (새 시안 "학습 시작"): 이름 · 짧은 설명 + 오른쪽 아래 흐린 큰 아이콘.
+/// 고른 타일은 초록 2dp 테두리 + 오른쪽 위 체크.
 class _ModeGrid extends StatelessWidget {
-  const _ModeGrid({required this.modes});
+  const _ModeGrid({
+    required this.modes,
+    required this.selected,
+    required this.enabled,
+    required this.onSelect,
+  });
 
   final List<_Mode> modes;
+  final int selected;
+  final bool enabled;
+  final ValueChanged<int> onSelect;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final tokens = context.tokens;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -216,28 +228,86 @@ class _ModeGrid extends StatelessWidget {
           spacing: AppTokens.space12,
           runSpacing: AppTokens.space12,
           children: [
-            for (final mode in modes)
+            for (final (i, mode) in modes.indexed)
               SizedBox(
                 width: width,
+                height: 88,
                 child: Opacity(
-                  opacity: mode.onTap == null ? 0.45 : 1,
-                  child: AppCard(
-                    onTap: mode.onTap,
-                    padding: const EdgeInsets.all(AppTokens.space16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        IconBadge(icon: mode.icon, size: 36),
-                        const SizedBox(height: AppTokens.space12),
-                        Text(mode.title, style: theme.textTheme.titleMedium),
-                        const SizedBox(height: AppTokens.space4),
-                        Text(
-                          mode.hint,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodySmall,
-                        ),
-                      ],
+                  opacity: enabled ? 1 : 0.45,
+                  child: AppPastelCard(
+                    pastel: mode.pastel,
+                    selected: enabled && i == selected,
+                    onTap: enabled ? () => onSelect(i) : null,
+                    padding: EdgeInsets.zero,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(
+                        AppTokens.radiusCard - 2,
+                      ),
+                      child: Stack(
+                        children: [
+                          Positioned(
+                            right: -12,
+                            bottom: -12,
+                            child: Transform.rotate(
+                              angle: -0.17,
+                              child: Icon(
+                                mode.icon,
+                                size: 72,
+                                color: tokens
+                                    .pastel(mode.pastel)
+                                    .text
+                                    .withValues(alpha: 0.18),
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 12,
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  mode.title,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  mode.hint,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                          if (enabled && i == selected)
+                            Positioned(
+                              top: 10,
+                              right: 10,
+                              child: Container(
+                                width: 22,
+                                height: 22,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: tokens.accentFill,
+                                ),
+                                child: Icon(
+                                  Symbols.check_rounded,
+                                  size: 14,
+                                  weight: 700,
+                                  color: theme.colorScheme.onTertiary,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

@@ -545,5 +545,7 @@
   "vocabMenu": "단어장 메뉴",
   "vocabTakeTest": "테스트 보기",
   "vocabWordsBand": "단어 {count}",
-  "@vocabWordsBand": {"placeholders": {"count": {"type": "int"}}}
+  "@vocabWordsBand": {"placeholders": {"count": {"type": "int"}}},
+  "learnStartWith": "{mode} 시작",
+  "@learnStartWith": {"placeholders": {"mode": {"type": "String"}}}
 }
