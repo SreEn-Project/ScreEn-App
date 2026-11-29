@@ -6,6 +6,7 @@ import com.example.translation_poc_app.data.settings.ApiKeyStore
 import com.example.translation_poc_app.data.settings.Engine
 import com.example.translation_poc_app.data.settings.GlossaryEntry as NativeGlossaryEntry
 import com.example.translation_poc_app.data.settings.SettingsRepository
+import com.example.translation_poc_app.data.study.StudyRepository
 import com.example.translation_poc_app.data.vocabulary.VocabularyRepository
 import com.example.translation_poc_app.data.vocabulary.WordDraft
 import com.example.translation_poc_app.data.vocabulary.WordSort
@@ -248,6 +249,12 @@ class VocabularyHostApiImpl(private val repository: VocabularyRepository) : Voca
         repository.updateMeaning(meaningId, input.toDraft())
 
     override suspend fun deleteWordMeaning(meaningId: Long): Boolean = repository.deleteMeaning(meaningId)
+
+    override suspend fun updateWordbookStyle(id: Long, color: Long?, icon: String?, language: String?) =
+        repository.updateWordbookStyle(id, color?.toInt(), icon, language)
+
+    override suspend fun getRecentWrongWords(limit: Long): List<WrongWord> =
+        repository.recentWrongWords(limit.toInt()).map { it.toPigeon() }
 }
 
 /** 서비스 상태 조회 · 시작 · 중지 (NA-01, NA-02). */
@@ -263,4 +270,31 @@ class ServiceHostApiImpl(private val context: Context) : ServiceHostApi {
     override fun stopService() {
         TranslatorService.stop(context)
     }
+}
+
+class StudyHostApiImpl(private val repository: StudyRepository) : StudyHostApi {
+    override suspend fun getGoals(date: String): List<StudyGoal> = repository.goalsOn(date).map { it.toPigeon() }
+
+    override suspend fun getDailyGoals(): List<StudyGoal> = repository.currentDailyGoals().map { it.toPigeon() }
+
+    override suspend fun getDayGoalDates(from: String, to: String): List<String> = repository.dayGoalDates(from, to)
+
+    override suspend fun getCheckedGoalIds(date: String): List<Long> = repository.checkedOn(date)
+
+    override suspend fun getStudyDays(from: String, to: String): List<StudyDay> =
+        repository.days(from, to).map { it.toPigeon() }
+
+    override suspend fun setAutoGoal(kind: String, target: Long, enabled: Boolean) =
+        repository.setAutoGoal(kind, target.toInt(), enabled)
+
+    override suspend fun addCustomGoal(title: String, date: String?): Long = repository.addCustomGoal(title, date)
+
+    override suspend fun removeGoal(id: Long) = repository.removeGoal(id)
+
+    override suspend fun setGoalChecked(goalId: Long, date: String, checked: Boolean) =
+        repository.setChecked(goalId, date, checked)
+
+    override suspend fun addStudyTime(seconds: Long) = repository.addStudyTime(seconds)
+
+    override suspend fun addStudySession() = repository.addSession()
 }

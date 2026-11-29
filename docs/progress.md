@@ -2,6 +2,14 @@
 
 최신 항목을 위에 추가한다. 형식: 날짜 · 기능 ID · 한 일 · 남은 일.
 
+## 2026-11-30 · Room v6 · 학습 목표 데이터 (AD-23, 이슈 #188, 브랜치 `redesign/188-overall`)
+- DB v6 마이그레이션(열 · 표 추가만): 외운 · 틀린 시각, 단어장 색 · 아이콘 · 언어, 학습 목표 · 체크 · 날짜별 학습 시간 (D-075). 스키마 `6.json` 추가.
+- Pigeon: `Wordbook`에 color · icon · language, `VocabularyHostApi.updateWordbookStyle` · `getRecentWrongWords`, 새 `StudyHostApi`(목표 조회 · 설정 · 체크, 날짜별 요약, 학습 시간 · 횟수 기록).
+- Flutter: 새 기능 `features/study_goal`(domain · data · di), 단어장 도메인에 `WrongWord` · 색 필드 · 유스케이스 2개. 학습 시간은 `StudyTimeTracker`(앱 루트), 학습 횟수는 테스트 · 카드 · 게임 3종이 끝날 때 기록.
+- 변경(네이티브): `HistoryDatabase.kt`(v6 · MIGRATION_5_6), `VocabularyDatabase.kt` · `VocabularyRepository.kt`, 새 `data/study/StudyDatabase.kt` · `StudyRepository.kt`, `HostApis.kt` · `Mappers.kt` · `AppGraph.kt` · `MainActivity.kt`, Pigeon 재생성. pubspec · Gradle · Manifest 변경 없음.
+- 확인: analyze 0 · flutter test 통과(목표 계산 단위 테스트 4개 추가) · 디버그 빌드 통과. 네이티브 단위 테스트는 기존 `GemmaModelManagerTest`가 이 PC JDK에서 `com.sun.net.httpserver`를 못 찾아 컴파일되지 않아 돌리지 못했다(이번 변경과 무관). 마이그레이션은 기기에서 앱을 업데이트 설치해 확인 필요.
+- 남은 일: 기록 · 학습 목표 화면, 홈 학습 목표 타일 · 모르는 단어 카드, 단어장 색 고르기 UI.
+
 ## 2026-11-30 · 새 시안 4단계: 학습 · 테스트 · 결과 (이슈 #188, 브랜치 `redesign/188-overall`)
 - 학습 시작: 방식 5개를 파스텔 타일(카드 민트 · 테스트 복숭아 · 짝 맞추기 하늘 · 떨어지는 단어 라일락 · 단어 조립 버터, 흐린 큰 아이콘)로, 골라 두고 아래 "○○ 시작" 버튼으로 시작.
 - 공통 학습 조각(study_widgets): 진행 막대 + "3 / 10" + 정답 수 한 줄, 문제는 민트 파스텔 블록(38), 정답 · 오답 면은 accent-bg / danger-bg, 결과 맨 위는 버터 파스텔 띠 + 큰 점수.

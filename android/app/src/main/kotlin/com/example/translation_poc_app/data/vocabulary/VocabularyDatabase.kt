@@ -17,6 +17,12 @@ data class WordbookEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
     val createdAt: Long,
+    /** 파스텔 색 번호 0~5 (민트 · 복숭아 · 하늘 · 라일락 · 버터 · 장미, AD-23). 없으면 순서대로 돌려 쓴다. */
+    val color: Int? = null,
+    /** 아이콘 이름 (AD-23). */
+    val icon: String? = null,
+    /** 단어장 언어 코드 (AD-23). */
+    val language: String? = null,
 )
 
 /**
@@ -96,6 +102,10 @@ data class WordbookWordEntity(
     /** 테스트 · 게임에서 맞힌 횟수와 푼 횟수 (AD-18). */
     @ColumnInfo(defaultValue = "0") val correctCount: Int = 0,
     @ColumnInfo(defaultValue = "0") val attemptCount: Int = 0,
+    /** 외움으로 바꾼 시각 (AD-23, 하루 외운 단어 수 · 학습 목표). v6 전에 외운 단어는 비어 있다. */
+    val memorizedAt: Long? = null,
+    /** 마지막으로 틀린 시각 (AD-23, 홈 "모르는 단어"). */
+    val lastWrongAt: Long? = null,
 )
 
 /** 목록용: 단어장 + 단어 수 · 외운 단어 수. */
@@ -103,10 +113,23 @@ data class WordbookRow(
     val id: Long,
     val name: String,
     val createdAt: Long,
+    val color: Int?,
+    val icon: String?,
+    val language: String?,
     val wordCount: Int,
     val memorizedCount: Int,
     val correctCount: Int,
     val attemptCount: Int,
+)
+
+/** 최근 틀린 단어 한 줄 (AD-23). */
+data class WrongWordRow(
+    val id: Long,
+    val word: String,
+    val pronunciation: String?,
+    val meaning: String?,
+    val wrongCount: Int,
+    val lastWrongAt: Long,
 )
 
 /** 한 단어를 한 단어장에서 본 모습: 공통 부분 + 그 단어장의 진도. */
@@ -133,8 +156,8 @@ private const val WORD_ROW_SELECT =
 @Dao
 interface VocabularyDao {
     @Query(
-        "SELECT b.id AS id, b.name AS name, b.createdAt AS createdAt, " +
-            "COUNT(l.wordId) AS wordCount, COALESCE(SUM(l.memorized), 0) AS memorizedCount, " +
+        "SELECT b.id AS id, b.name AS name, b.createdAt AS createdAt, b.color AS color, b.icon AS icon, " +
+            "b.language AS language, COUNT(l.wordId) AS wordCount, COALESCE(SUM(l.memorized), 0) AS memorizedCount, " +
             "COALESCE(SUM(l.correctCount), 0) AS correctCount, COALESCE(SUM(l.attemptCount), 0) AS attemptCount " +
             "FROM wordbooks b LEFT JOIN wordbook_words l ON l.wordbookId = b.id " +
             "GROUP BY b.id ORDER BY b.createdAt ASC, b.id ASC",
@@ -253,8 +276,31 @@ interface VocabularyDao {
     )
     suspend fun fillWord(id: Long, pronunciation: String?, partOfSpeech: String?)
 
-    @Query("UPDATE wordbook_words SET memorized = :memorized WHERE wordbookId = :wordbookId AND wordId = :wordId")
-    suspend fun setMemorized(wordbookId: Long, wordId: Long, memorized: Boolean)
+    /** 외움 표시. 켤 때 [now]를 외운 시각으로 남기고, 끌 때 지운다 (AD-23). */
+    @Query(
+        "UPDATE wordbook_words SET memorized = :memorized, " +
+            "memorizedAt = CASE WHEN :memorized THEN COALESCE(memorizedAt, :now) ELSE NULL END " +
+            "WHERE wordbookId = :wordbookId AND wordId = :wordId",
+    )
+    suspend fun setMemorized(wordbookId: Long, wordId: Long, memorized: Boolean, now: Long)
+
+    @Query("UPDATE wordbooks SET color = :color, icon = :icon, language = :language WHERE id = :id")
+    suspend fun updateWordbookStyle(id: Long, color: Int?, icon: String?, language: String?)
+
+    /** [from] 이상 [to] 미만에 외운 단어 수 (같은 단어가 여러 단어장이면 한 번). */
+    @Query("SELECT COUNT(DISTINCT wordId) FROM wordbook_words WHERE memorizedAt >= :from AND memorizedAt < :to")
+    suspend fun memorizedBetween(from: Long, to: Long): Int
+
+    /** 최근 틀린 단어 (홈 "모르는 단어"): 단어 · 대표 뜻 · 틀린 횟수(푼 횟수 − 맞힌 횟수). */
+    @Query(
+        "SELECT w.id AS id, w.word AS word, w.pronunciation AS pronunciation, " +
+            "(SELECT m.meaning FROM word_meanings m WHERE m.wordId = w.id ORDER BY m.id LIMIT 1) AS meaning, " +
+            "MAX(l.attemptCount - l.correctCount) AS wrongCount, MAX(l.lastWrongAt) AS lastWrongAt " +
+            "FROM vocabulary_words w JOIN wordbook_words l ON l.wordId = w.id " +
+            "WHERE l.lastWrongAt IS NOT NULL AND l.memorized = 0 " +
+            "GROUP BY w.id ORDER BY lastWrongAt DESC LIMIT :limit",
+    )
+    suspend fun recentWrongWords(limit: Int): List<WrongWordRow>
 
     @Query("DELETE FROM vocabulary_words WHERE id = :id")
     suspend fun deleteWord(id: Long)
@@ -269,9 +315,11 @@ interface VocabularyDao {
             "correctCount = CASE WHEN attemptCount >= 10 " +
             "THEN CAST(ROUND(correctCount * 9.0 / attemptCount) AS INTEGER) + :correct " +
             "ELSE correctCount + :correct END, " +
-            "attemptCount = MIN(attemptCount + 1, 10) WHERE wordbookId = :wordbookId AND wordId = :wordId",
+            "attemptCount = MIN(attemptCount + 1, 10), " +
+            "lastWrongAt = CASE WHEN :correct = 0 THEN :now ELSE lastWrongAt END " +
+            "WHERE wordbookId = :wordbookId AND wordId = :wordId",
     )
-    suspend fun addAnswer(wordbookId: Long, wordId: Long, correct: Int)
+    suspend fun addAnswer(wordbookId: Long, wordId: Long, correct: Int, now: Long)
 
     /**
      * [wordbookId] 단어장에 단어를 저장한다.

@@ -449,3 +449,12 @@ Material Symbols Rounded 선 아이콘을 위해 `material_symbols_icons` 추가
 - `AppShell`이 `ServiceViewModel.toggle()`을 부른다. 켜져 있으면 같은 버튼이 "번역 끄기". 권한이 빠져 있으면 켜지 않고 권한 안내 화면으로 보낸다 (FL-02 규칙 유지).
 - 홈의 번역 설정 행(대상 언어 · 모델 · 엔진)은 파스텔 바로가기(캡처 모드 · 언어 · 모델)와 설정 탭으로 옮겼다.
 
+## D-075. Room v6: 학습 목표 · 학습 시간 · 외운/틀린 시각 · 단어장 색 (AD-23, #188)
+- 새 시안의 기록(날짜별 목표 달성률) · 학습 목표 · 홈 "모르는 단어" · 단어장 색을 위해 사용자 승인으로 DB를 v6로 올렸다 ([MIGRATION_5_6], 열 · 표 추가만, 기존 데이터 유지).
+- `wordbook_words`에 `memorizedAt` · `lastWrongAt`. 외움을 켤 때 시각을 남기고(이미 있으면 유지) 끄면 지운다. v6 전에 외운 단어의 `memorizedAt`은 비워 둔다(언제 외웠는지 몰라 하루 외운 수에 넣지 않음). 틀리면 `lastWrongAt`을 갱신.
+- `wordbooks`에 `color`(파스텔 0~5) · `icon` · `language`. 비어 있으면 화면이 순서대로 색을 돌려 쓴다.
+- `study_goals`: 매일 목표(date null) · 그 날만의 목표(date). 매일 목표를 바꾸면 옛 줄을 어제로 닫고(endDate) 오늘부터 새 줄 → 지난 날 달성률이 바뀌지 않는다. 종류 memorized · minutes · sessions(자동 집계, 켜고 끔) · custom(직접 체크, `study_goal_checks`).
+- `study_days`: 날짜별 학습 시간(초) · 학습 횟수. 학습 시간 = 앱을 앞에 띄운 시간(`StudyTimeTracker`, 5초 미만 · 6시간 초과 버림), 학습 횟수 = 카드 · 테스트 · 게임 한 판을 끝낸 횟수.
+- 날짜는 기기 시간대 yyyy-MM-dd. minSdk가 낮아 네이티브는 java.time 대신 Calendar.
+- 정렬 · 보기 방식 같은 설정은 계속 DataStore.
+

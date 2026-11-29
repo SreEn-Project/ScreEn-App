@@ -120,3 +120,11 @@ CreateAssemblyGame createAssemblyGame(Ref ref) =>
 @riverpod
 GetWordOfTheDay getWordOfTheDay(Ref ref) =>
     GetWordOfTheDay(ref.watch(vocabularyRepositoryProvider));
+
+@riverpod
+UpdateWordbookStyle updateWordbookStyle(Ref ref) =>
+    UpdateWordbookStyle(ref.watch(vocabularyRepositoryProvider));
+
+@riverpod
+GetRecentWrongWords getRecentWrongWords(Ref ref) =>
+    GetRecentWrongWords(ref.watch(vocabularyRepositoryProvider));

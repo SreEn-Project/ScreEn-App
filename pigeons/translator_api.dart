@@ -342,6 +342,9 @@ class Wordbook {
     required this.correctCount,
     required this.attemptCount,
     required this.createdAtMs,
+    this.color,
+    this.icon,
+    this.language,
   });
 
   int id;
@@ -353,6 +356,30 @@ class Wordbook {
   int correctCount;
   int attemptCount;
   int createdAtMs;
+
+  /// 파스텔 색 번호 0~5 · 아이콘 이름 · 언어 코드 (AD-23). 정하지 않았으면 null.
+  int? color;
+  String? icon;
+  String? language;
+}
+
+/// 최근 틀린 단어 (AD-23, 홈 "모르는 단어").
+class WrongWord {
+  WrongWord({
+    required this.id,
+    required this.word,
+    this.pronunciation,
+    this.meaning,
+    required this.wrongCount,
+    required this.lastWrongAtMs,
+  });
+
+  int id;
+  String word;
+  String? pronunciation;
+  String? meaning;
+  int wrongCount;
+  int lastWrongAtMs;
 }
 
 /// 단어의 뜻 하나. 한 단어에 여러 개 둘 수 있다.
@@ -564,6 +591,96 @@ abstract class VocabularyHostApi {
   /// 뜻 하나를 지운다. 마지막 뜻이면 false.
   @async
   bool deleteWordMeaning(int meaningId);
+
+  /// 단어장 색(0~5) · 아이콘 · 언어를 바꾼다 (AD-23).
+  @async
+  void updateWordbookStyle(int id, int? color, String? icon, String? language);
+
+  /// 최근 틀린 단어 (외운 단어 제외, 최근 순) (AD-23).
+  @async
+  List<WrongWord> getRecentWrongWords(int limit);
+}
+
+/// 학습 목표 하나 (AD-23). kind: memorized · minutes · sessions · custom.
+/// [date]가 null이면 매일 목표, 값(yyyy-MM-dd)이 있으면 그 날만의 목표.
+class StudyGoal {
+  StudyGoal({
+    required this.id,
+    required this.kind,
+    this.title,
+    required this.target,
+    required this.enabled,
+    this.date,
+  });
+
+  int id;
+  String kind;
+  String? title;
+  int target;
+  bool enabled;
+  String? date;
+}
+
+/// 하루 학습 요약 (AD-23): 학습 시간(초) · 학습 횟수 · 외운 단어 수.
+class StudyDay {
+  StudyDay({
+    required this.date,
+    required this.seconds,
+    required this.sessions,
+    required this.memorized,
+  });
+
+  String date;
+  int seconds;
+  int sessions;
+  int memorized;
+}
+
+/// 학습 목표 · 학습 시간 (AD-23). 날짜는 yyyy-MM-dd(기기 시간대).
+@HostApi()
+abstract class StudyHostApi {
+  /// [date]에 적용되는 목표 (그 날의 매일 목표 + 그 날만의 목표).
+  @async
+  List<StudyGoal> getGoals(String date);
+
+  /// 지금 쓰는 매일 목표 (목표 설정 화면).
+  @async
+  List<StudyGoal> getDailyGoals();
+
+  /// [from]~[to] 사이에 그 날만의 목표가 있는 날짜.
+  @async
+  List<String> getDayGoalDates(String from, String to);
+
+  /// [date]에 체크한 직접 체크 목표 id.
+  @async
+  List<int> getCheckedGoalIds(String date);
+
+  /// [from]~[to] 날짜별 요약 (기록이 없는 날은 0).
+  @async
+  List<StudyDay> getStudyDays(String from, String to);
+
+  /// 자동 집계 매일 목표의 목표치 · 켜짐을 오늘부터 바꾼다.
+  @async
+  void setAutoGoal(String kind, int target, bool enabled);
+
+  /// 직접 체크 목표를 더한다. [date]가 null이면 매일. 글이 비면 -1.
+  @async
+  int addCustomGoal(String title, String? date);
+
+  /// 목표를 뺀다 (매일 목표는 어제까지로 닫아 지난 기록을 남긴다).
+  @async
+  void removeGoal(int id);
+
+  @async
+  void setGoalChecked(int goalId, String date, bool checked);
+
+  /// 앱을 쓴 시간(초)을 오늘에 더한다.
+  @async
+  void addStudyTime(int seconds);
+
+  /// 카드 · 테스트 · 게임을 하나 끝냈다.
+  @async
+  void addStudySession();
 }
 
 /// 네이티브 → Flutter 이벤트. 구독 시 현재 상태를 먼저 한 번씩 보낸다.

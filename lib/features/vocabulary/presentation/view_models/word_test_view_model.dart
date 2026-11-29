@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../study_goal/di.dart';
 import '../../di.dart';
 import '../../domain/entities/vocabulary.dart';
 import '../../domain/entities/word_test.dart';
@@ -153,6 +154,10 @@ class WordTestViewModel extends _$WordTestViewModel {
         phase: done ? WordTestPhase.finished : WordTestPhase.running,
       ),
     );
+    if (done) {
+      // 한 판을 끝냈다: 학습 횟수 (AD-23).
+      unawaited(ref.read(addStudySessionProvider)());
+    }
   }
 
   /// 같은 방식으로 새 문제를 만들어 다시 본다.

@@ -13,6 +13,8 @@ import com.example.translation_poc_app.bridge.ServiceHostApi
 import com.example.translation_poc_app.bridge.ServiceHostApiImpl
 import com.example.translation_poc_app.bridge.SettingsHostApi
 import com.example.translation_poc_app.bridge.SettingsHostApiImpl
+import com.example.translation_poc_app.bridge.StudyHostApi
+import com.example.translation_poc_app.bridge.StudyHostApiImpl
 import com.example.translation_poc_app.bridge.TranslatorEventHandler
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -35,6 +37,7 @@ class MainActivity : FlutterActivity() {
         )
         HistoryHostApi.setUp(messenger, HistoryHostApiImpl(AppGraph.historyRepository(this)))
         VocabularyHostApi.setUp(messenger, VocabularyHostApiImpl(AppGraph.vocabularyRepository(this)))
+        StudyHostApi.setUp(messenger, StudyHostApiImpl(AppGraph.studyRepository(this)))
         eventHandler = TranslatorEventHandler(settingsRepository).also {
             EventsStreamHandler.register(messenger, it)
         }
@@ -48,6 +51,7 @@ class MainActivity : FlutterActivity() {
         GemmaHostApi.setUp(messenger, null)
         HistoryHostApi.setUp(messenger, null)
         VocabularyHostApi.setUp(messenger, null)
+        StudyHostApi.setUp(messenger, null)
         eventHandler?.dispose()
         eventHandler = null
         super.cleanUpFlutterEngine(flutterEngine)

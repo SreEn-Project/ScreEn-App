@@ -70,4 +70,15 @@ abstract interface class VocabularyRepository {
 
   /// 뜻 하나를 지운다. 마지막 뜻이면 false.
   Future<bool> deleteMeaning(int meaningId);
+
+  /// 단어장 색(0~5) · 아이콘 · 언어 (AD-23).
+  Future<void> updateWordbookStyle(
+    int id, {
+    int? color,
+    String? icon,
+    String? language,
+  });
+
+  /// 최근 틀린 단어 (외운 단어 제외, 최근 순, AD-23).
+  Future<List<WrongWord>> recentWrongWords(int limit);
 }

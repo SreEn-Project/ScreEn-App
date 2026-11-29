@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:translation_poc_app/features/study_goal/di.dart';
 import 'package:translation_poc_app/features/vocabulary/di.dart';
 import 'package:translation_poc_app/features/vocabulary/domain/entities/vocabulary.dart';
 import 'package:translation_poc_app/features/vocabulary/domain/entities/word_test.dart';
@@ -167,7 +168,12 @@ void main() {
 
     setUp(() {
       container = ProviderContainer(
-        overrides: [vocabularyRepositoryProvider.overrideWithValue(repository)],
+        overrides: [
+          vocabularyRepositoryProvider.overrideWithValue(repository),
+          studyGoalRepositoryProvider.overrideWithValue(
+            FakeStudyGoalRepository(),
+          ),
+        ],
       );
       container.listen(
         wordTestViewModelProvider(WordbookSelection([1])),

@@ -20,6 +20,10 @@ import com.example.translation_poc_app.data.vocabulary.WordEntity
 import com.example.translation_poc_app.data.vocabulary.WordMeaningEntity
 import com.example.translation_poc_app.data.vocabulary.WordbookEntity
 import com.example.translation_poc_app.data.vocabulary.WordbookWordEntity
+import com.example.translation_poc_app.data.study.StudyDao
+import com.example.translation_poc_app.data.study.StudyDayEntity
+import com.example.translation_poc_app.data.study.StudyGoalCheckEntity
+import com.example.translation_poc_app.data.study.StudyGoalEntity
 
 /**
  * 번역 기록 한 줄 (NA-23, FL-13): 번역된 블록 하나. 같은 (원문, 번역, 언어, 엔진)은 한 줄이고
@@ -95,10 +99,14 @@ interface HistoryDao {
 
 /** 버전 2: 단어장 표 추가 (AD-03). 버전 3: 단어별 정답 · 시도 횟수 열 추가 (AD-18). 둘 다 자동 마이그레이션.
  * 버전 4: 한 단어를 여러 단어장에 넣으려고 단어장-단어 연결 표를 따로 둔다 ([MIGRATION_3_4], 직접 작성).
- * 버전 5: 뜻을 단어에서 떼어 여러 개 둘 수 있게 하고(`word_meanings`), 외움 · 정답률을 단어장별 연결 표로 옮긴다 ([MIGRATION_4_5]). */
+ * 버전 5: 뜻을 단어에서 떼어 여러 개 둘 수 있게 하고(`word_meanings`), 외움 · 정답률을 단어장별 연결 표로 옮긴다 ([MIGRATION_4_5]).
+ * 버전 6: 외운 · 틀린 시각, 단어장 색 · 아이콘 · 언어, 학습 목표 · 체크 · 날짜별 학습 시간 (AD-23, [MIGRATION_5_6]). */
 @Database(
-    entities = [TranslationRecord::class, WordbookEntity::class, WordEntity::class, WordMeaningEntity::class, WordbookWordEntity::class],
-    version = 5,
+    entities = [
+        TranslationRecord::class, WordbookEntity::class, WordEntity::class, WordMeaningEntity::class, WordbookWordEntity::class,
+        StudyGoalEntity::class, StudyGoalCheckEntity::class, StudyDayEntity::class,
+    ],
+    version = 6,
     exportSchema = true,
     autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
 )
@@ -106,6 +114,8 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun history(): HistoryDao
 
     abstract fun vocabulary(): VocabularyDao
+
+    abstract fun study(): StudyDao
 
     companion object {
         const val NAME = "screen_translator.db"
@@ -149,7 +159,7 @@ abstract class AppDatabase : RoomDatabase() {
 
         fun create(context: Context): AppDatabase =
             Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, NAME)
-                .addMigrations(MIGRATION_3_4, MIGRATION_4_5)
+                .addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                 .build()
 
         /**
@@ -209,6 +219,35 @@ abstract class AppDatabase : RoomDatabase() {
                 db.execSQL("CREATE INDEX IF NOT EXISTS `index_wordbook_words_wordId` ON `wordbook_words` (`wordId`)")
                 db.execSQL("DROP TABLE `meanings_tmp`")
                 db.execSQL("DROP TABLE `links_tmp`")
+            }
+        }
+
+        /**
+         * 열과 표만 더한다 (기존 데이터는 그대로). 새 열은 비어 있고, 이미 외운 단어의 외운 시각은 비워 둔다
+         * (언제 외웠는지 알 수 없어서 하루 외운 단어 수에 넣지 않는다).
+         */
+        val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `wordbooks` ADD COLUMN `color` INTEGER")
+                db.execSQL("ALTER TABLE `wordbooks` ADD COLUMN `icon` TEXT")
+                db.execSQL("ALTER TABLE `wordbooks` ADD COLUMN `language` TEXT")
+                db.execSQL("ALTER TABLE `wordbook_words` ADD COLUMN `memorizedAt` INTEGER")
+                db.execSQL("ALTER TABLE `wordbook_words` ADD COLUMN `lastWrongAt` INTEGER")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `study_goals` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`kind` TEXT NOT NULL, `title` TEXT, `target` INTEGER NOT NULL, `enabled` INTEGER NOT NULL, " +
+                        "`date` TEXT, `startDate` TEXT NOT NULL, `endDate` TEXT, `createdAt` INTEGER NOT NULL)",
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_study_goals_date` ON `study_goals` (`date`)")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `study_goal_checks` (`goalId` INTEGER NOT NULL, `date` TEXT NOT NULL, " +
+                        "PRIMARY KEY(`goalId`, `date`), " +
+                        "FOREIGN KEY(`goalId`) REFERENCES `study_goals`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)",
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `study_days` (`date` TEXT NOT NULL, `seconds` INTEGER NOT NULL, " +
+                        "`sessions` INTEGER NOT NULL, PRIMARY KEY(`date`))",
+                )
             }
         }
     }

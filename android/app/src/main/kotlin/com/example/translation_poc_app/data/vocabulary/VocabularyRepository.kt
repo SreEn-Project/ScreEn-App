@@ -127,11 +127,21 @@ class VocabularyRepository(
     suspend fun deleteWord(id: Long) = dao.deleteWord(id)
 
     /** 그 단어장에서의 외움 표시. */
-    suspend fun setMemorized(wordbookId: Long, id: Long, memorized: Boolean) = dao.setMemorized(wordbookId, id, memorized)
+    suspend fun setMemorized(wordbookId: Long, id: Long, memorized: Boolean) =
+        dao.setMemorized(wordbookId, id, memorized, System.currentTimeMillis())
+
+    /** 단어장 색 · 아이콘 · 언어 (AD-23). 색은 0~5만 남긴다. */
+    suspend fun updateWordbookStyle(id: Long, color: Int?, icon: String?, language: String?) =
+        dao.updateWordbookStyle(id, color?.takeIf { it in 0..5 }, icon?.trim()?.ifEmpty { null }, language?.trim()?.ifEmpty { null })
+
+    suspend fun recentWrongWords(limit: Int): List<WrongWordRow> = dao.recentWrongWords(limit.coerceIn(1, 50))
+
+    suspend fun memorizedBetween(from: Long, to: Long): Int = dao.memorizedBetween(from, to)
 
     /** 테스트 · 게임에서 푼 결과를 (단어장, 단어)별로 쌓는다 (AD-18). */
     suspend fun recordAnswers(answers: List<WordAnswerEntry>) {
-        for (a in answers) dao.addAnswer(a.wordbookId, a.wordId, if (a.correct) 1 else 0)
+        val now = System.currentTimeMillis()
+        for (a in answers) dao.addAnswer(a.wordbookId, a.wordId, if (a.correct) 1 else 0, now)
     }
 
     companion object {

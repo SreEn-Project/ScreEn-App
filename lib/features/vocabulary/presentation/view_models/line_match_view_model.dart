@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../study_goal/di.dart';
 import '../../di.dart';
 import '../../domain/entities/line_match.dart';
 import '../../domain/entities/vocabulary.dart';
@@ -37,6 +38,10 @@ class LineMatchViewModel extends _$LineMatchViewModel {
     if (current == null || game == null) return MatchOutcome.wrong;
     final (next, outcome) = game.attempt(wordId, meaningOwnerId);
     state = AsyncData(LineMatchState(bookName: current.bookName, game: next));
+    if (!game.finished && next.finished) {
+      // 한 판을 끝냈다: 학습 횟수 (AD-23).
+      unawaited(ref.read(addStudySessionProvider)());
+    }
     unawaited(
       ref.read(recordWordAnswersProvider)([
         WordAnswer(
