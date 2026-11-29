@@ -7,10 +7,10 @@ import '../../../../l10n/app_localizations.dart';
 
 /// 학습 · 테스트 화면이 같이 쓰는 조각 (AD-15). 화면마다 배치가 제각각이던 것을 한 모양으로 맞춘다.
 
-/// 정답 · 오답 표시 배경. 밝은 테마 · 어두운 테마 모두에서 글자가 읽히도록
-/// 컨테이너 색 대신 primary / error를 옅게 깐다 (design.md 알림 색 규칙).
+/// 정답 · 오답 표시 면 (새 시안): 연한 초록(accent-bg) / 위험 면(danger-bg).
+/// 다크 토큰도 같은 역할로 정의돼 있어 글자 대비가 유지된다.
 Color studyFill(ColorScheme colors, {required bool correct}) =>
-    (correct ? colors.primary : colors.error).withValues(alpha: 0.16);
+    correct ? colors.primaryContainer : colors.errorContainer;
 
 /// 시작 화면 맨 위: 단어장 이름과 한 줄 설명.
 class StudySetupHeader extends StatelessWidget {
@@ -127,28 +127,30 @@ class StudyProgress extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    return Column(
+    return Row(
       children: [
-        Row(
-          children: [
-            Text(
-              l10n.testProgress(index + 1, total),
-              style: theme.textTheme.titleMedium,
-            ),
-            const Spacer(),
-            PopEffect(
-              trigger: correct,
-              child: Text(
-                l10n.testCorrectSoFar(correct),
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: colors.primary,
-                ),
-              ),
-            ),
-          ],
+        Expanded(
+          child: AppProgressBar(
+            value: (index + (revealed ? 1 : 0)) / total,
+            height: 8,
+          ),
         ),
-        const SizedBox(height: AppTokens.space12),
-        AppProgressBar(value: (index + (revealed ? 1 : 0)) / total),
+        const SizedBox(width: AppTokens.space12),
+        Text(
+          l10n.testProgress(index + 1, total),
+          style: theme.textTheme.bodySmall?.copyWith(fontSize: 13),
+        ),
+        const SizedBox(width: AppTokens.space12),
+        PopEffect(
+          trigger: correct,
+          child: Text(
+            l10n.testCorrectSoFar(correct),
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: colors.onPrimaryContainer,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -165,19 +167,27 @@ class StudyPrompt extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final mint = context.tokens.pastel(AppPastel.mint);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppTokens.space24),
-      child: SizedBox(
+      padding: const EdgeInsets.symmetric(vertical: AppTokens.space16),
+      child: Container(
         width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+        decoration: BoxDecoration(
+          gradient: mint.surface,
+          borderRadius: BorderRadius.circular(AppTokens.radiusSheet),
+        ),
         child: Column(
           children: [
             Text(
               label,
               style: theme.textTheme.labelMedium?.copyWith(
-                color: colors.primary,
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: mint.text,
               ),
             ),
-            const SizedBox(height: AppTokens.space12),
+            const SizedBox(height: 10),
             AnimatedSwitcher(
               duration: const Duration(milliseconds: 220),
               transitionBuilder: (child, anim) => FadeTransition(
@@ -192,8 +202,9 @@ class StudyPrompt extends StatelessWidget {
                 key: ValueKey(text),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.headlineLarge?.copyWith(
-                  fontSize: 36,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 38,
+                  fontWeight: FontWeight.w700,
+                  color: colors.onSurface,
                 ),
               ),
             ),
@@ -220,7 +231,7 @@ class StudyFeedback extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final tone = correct ? colors.primary : colors.error;
+    final tone = correct ? colors.onPrimaryContainer : colors.onErrorContainer;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
       duration: const Duration(milliseconds: 320),
@@ -234,7 +245,7 @@ class StudyFeedback extends StatelessWidget {
         padding: const EdgeInsets.all(AppTokens.space16),
         decoration: BoxDecoration(
           color: studyFill(colors, correct: correct),
-          borderRadius: BorderRadius.circular(AppTokens.radiusInput),
+          borderRadius: BorderRadius.circular(AppTokens.radiusButton),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -278,7 +289,7 @@ class StudyFeedback extends StatelessWidget {
   }
 }
 
-/// 결과 맨 위 카드: 트로피 + 점수 + 한 줄. [celebrate]면 열릴 때 조각이 터진다.
+/// 결과 맨 위 띠(버터 파스텔): 큰 점수 + 한 줄. [celebrate]면 열릴 때 조각이 터진다.
 class StudyResultHero extends StatefulWidget {
   const StudyResultHero({
     super.key,
@@ -324,8 +335,16 @@ class _StudyResultHeroState extends State<StudyResultHero> {
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: AppTokens.space16),
-          child: SizedBox(
+          child: Container(
             width: double.infinity,
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppTokens.pagePadding,
+              vertical: AppTokens.space24,
+            ),
+            decoration: BoxDecoration(
+              gradient: context.tokens.pastel(AppPastel.butter).surface,
+              borderRadius: BorderRadius.circular(AppTokens.radiusSheet),
+            ),
             child: Column(
               children: [
                 TweenAnimationBuilder<double>(
@@ -334,21 +353,16 @@ class _StudyResultHeroState extends State<StudyResultHero> {
                   curve: Curves.elasticOut,
                   builder: (context, t, child) =>
                       Transform.scale(scale: t, child: child),
-                  child: IconBadge(
+                  child: Text(
+                    widget.score,
                     key: _badge,
-                    icon: Symbols.emoji_events_rounded,
-                    size: 56,
+                    style: theme.textTheme.displaySmall?.copyWith(
+                      color: theme.colorScheme.onPrimaryContainer,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
-                const SizedBox(height: AppTokens.space16),
-                Text(
-                  widget.score,
-                  style: theme.textTheme.displaySmall?.copyWith(
-                    color: theme.colorScheme.primary,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: AppTokens.space4),
+                const SizedBox(height: AppTokens.space8),
                 Text(widget.caption, style: theme.textTheme.bodySmall),
               ],
             ),

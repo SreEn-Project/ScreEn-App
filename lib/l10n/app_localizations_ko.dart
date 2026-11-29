@@ -1546,4 +1546,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String vocabWordsBand(int count) {
     return '단어 $count';
   }
+
+  @override
+  String learnStartWith(String mode) {
+    return '$mode 시작';
+  }
 }

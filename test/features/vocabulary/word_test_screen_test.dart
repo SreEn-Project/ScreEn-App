@@ -52,7 +52,10 @@ void main() {
 
     // 단어가 1개뿐이라 4지선다는 안 되고 입력형으로 시작한다.
     expect(find.text('카드 학습'), findsOneWidget);
+    // 새 시안: 방식 타일을 골라 두고 아래 버튼으로 시작한다.
     await tester.tap(find.text('암기 테스트'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('암기 테스트 시작'));
     await tester.pumpAndSettle();
     expect(find.textContaining('4지선다는'), findsOneWidget);
     await tester.tap(find.text('시작하기'));

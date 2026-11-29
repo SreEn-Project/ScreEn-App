@@ -66,7 +66,7 @@ class _DeckState extends ConsumerState<_Deck> {
           : Row(
               children: [
                 Expanded(
-                  child: AppButton.secondary(
+                  child: AppButton.dangerTonal(
                     label: l10n.cardsUnknown,
                     onPressed: () => _cardKey.currentState?.fling(false),
                   ),
@@ -297,9 +297,17 @@ class _Face extends StatelessWidget {
       if (word.partOfSpeech?.isNotEmpty ?? false) word.partOfSpeech!,
     ].join(' · ');
 
-    return AppCard(
-      color: back ? colors.primaryContainer : null,
+    // 새 시안 "카드 학습": 앞면은 민트 파스텔 + 번짐 그림자, 뒷면은 떠 있는 흰 카드. 모서리 24.
+    final mint = context.tokens.pastel(AppPastel.mint);
+    return Container(
       padding: const EdgeInsets.all(AppTokens.pagePadding),
+      decoration: BoxDecoration(
+        gradient: back ? null : mint.surface,
+        color: back ? colors.surface : null,
+        borderRadius: BorderRadius.circular(AppTokens.space24),
+        border: back ? Border.all(color: floatEdgeColor(colors)) : null,
+        boxShadow: back ? context.tokens.cardShadow : mint.shadow,
+      ),
       child: SizedBox(
         width: double.infinity,
         height: double.infinity,
@@ -311,7 +319,10 @@ class _Face extends StatelessWidget {
               textAlign: TextAlign.center,
               style: back
                   ? theme.textTheme.headlineMedium
-                  : theme.textTheme.displaySmall,
+                  : theme.textTheme.displaySmall?.copyWith(
+                      fontSize: 44,
+                      fontWeight: FontWeight.w800,
+                    ),
             ),
             if (back && extra.isNotEmpty) ...[
               const SizedBox(height: AppTokens.space8),

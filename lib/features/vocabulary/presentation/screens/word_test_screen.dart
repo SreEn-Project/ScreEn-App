@@ -188,6 +188,9 @@ class _RunningState extends ConsumerState<_Running> {
             child: AppCard(
               onTap: revealed ? null : () => model.submit(text),
               color: fill,
+              radius: AppTokens.radiusButton,
+              bordered: fill == null,
+              shadow: fill == null,
               padding: const EdgeInsets.symmetric(
                 horizontal: AppTokens.rowPaddingH,
                 vertical: AppTokens.space16,

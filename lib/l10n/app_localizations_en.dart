@@ -1582,4 +1582,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String vocabWordsBand(int count) {
     return 'Words $count';
   }
+
+  @override
+  String learnStartWith(String mode) {
+    return 'Start $mode';
+  }
 }

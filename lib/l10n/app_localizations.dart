@@ -2935,6 +2935,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Words {count}'**
   String vocabWordsBand(int count);
+
+  /// No description provided for @learnStartWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Start {mode}'**
+  String learnStartWith(String mode);
 }
 
 class _AppLocalizationsDelegate
