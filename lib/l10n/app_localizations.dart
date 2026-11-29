@@ -2911,6 +2911,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Top wordbook · {name}'**
   String homeTopBook(String name);
+
+  /// No description provided for @vocabMyBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'My wordbooks'**
+  String get vocabMyBooks;
+
+  /// No description provided for @vocabMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Wordbook menu'**
+  String get vocabMenu;
+
+  /// No description provided for @vocabTakeTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a test'**
+  String get vocabTakeTest;
+
+  /// No description provided for @vocabWordsBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Words {count}'**
+  String vocabWordsBand(int count);
 }
 
 class _AppLocalizationsDelegate

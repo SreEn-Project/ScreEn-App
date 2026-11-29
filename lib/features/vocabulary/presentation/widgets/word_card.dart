@@ -6,7 +6,9 @@ import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/vocabulary.dart';
 
-/// 단어장 상세의 단어 한 줄 (AD-05): 단어 · 뜻, 외운 표시 토글, 이동 · 삭제 메뉴.
+/// 단어장 상세의 단어 한 줄 (AD-05, 새 시안 "단어장 상세"): 단어(굵게) + 발음 · 뜻,
+/// 외운 단어는 연한 초록 면. 오른쪽에 외움 체크 · ⋮(수정 · 이동 · 넣기 · 빼기).
+/// [AppTileGroup] 안에서 쓴다.
 class WordCard extends StatelessWidget {
   const WordCard({
     super.key,
@@ -26,82 +28,88 @@ class WordCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final accuracy = word.accuracy;
 
     return Pressable(
       onTap: onTap,
       scale: 0.99,
-      child: Padding(
+      child: Container(
+        color: word.memorized
+            ? colors.primaryContainer.withValues(alpha: 0.6)
+            : null,
         padding: const EdgeInsets.fromLTRB(
-          AppTokens.space4,
+          AppTokens.pagePadding,
           AppTokens.space12,
-          AppTokens.space4,
+          AppTokens.space8,
           AppTokens.space12,
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
                     children: [
-                      Text(
-                        word.word,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: AppTokens.space4),
-                      Text(
-                        word.meaning,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: colors.onSurfaceVariant,
+                      Flexible(
+                        child: Text(
+                          word.word,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
+                      if (word.pronunciation?.isNotEmpty ?? false) ...[
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            word.pronunciation!,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              fontSize: 12,
+                              color: context.tokens.mute,
+                            ),
+                          ),
+                        ),
+                      ],
                     ],
                   ),
-                ),
-                AppIconButton(
-                  icon: Symbols.more_vert_rounded,
-                  tooltip: l10n.vocabMove,
-                  plain: true,
-                  size: 40,
-                  onPressed: onMore,
-                ),
-              ],
-            ),
-            Row(
-              children: [
-                if (word.accuracy case final accuracy?) ...[
-                  AppBadge(label: l10n.vocabAccuracy((accuracy * 100).round())),
-                  const SizedBox(width: AppTokens.space8),
-                  Flexible(
-                    child: Text(
-                      l10n.vocabAccuracyDetail(
-                        word.correctCount,
-                        word.attemptCount,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall,
+                  const SizedBox(height: 3),
+                  Text(
+                    [
+                      word.meaning,
+                      if (accuracy != null)
+                        l10n.vocabAccuracy((accuracy * 100).round()),
+                    ].join(' · '),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
                     ),
                   ),
                 ],
-                const Spacer(),
-                AppIconButton(
-                  icon: word.memorized
-                      ? Symbols.check_circle_rounded
-                      : Symbols.radio_button_unchecked_rounded,
-                  tooltip: l10n.vocabMemorizedLabel,
-                  plain: true,
-                  size: 40,
-                  onPressed: onToggleMemorized,
-                ),
-              ],
+              ),
+            ),
+            AppIconButton(
+              icon: word.memorized
+                  ? Symbols.check_circle_rounded
+                  : Symbols.radio_button_unchecked_rounded,
+              tooltip: l10n.vocabMemorizedLabel,
+              plain: true,
+              size: 40,
+              onPressed: onToggleMemorized,
+            ),
+            AppIconButton(
+              icon: Symbols.more_vert_rounded,
+              tooltip: l10n.vocabMove,
+              plain: true,
+              size: 40,
+              onPressed: onMore,
             ),
           ],
         ),

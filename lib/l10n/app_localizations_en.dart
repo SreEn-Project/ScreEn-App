@@ -1568,4 +1568,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String homeTopBook(String name) {
     return 'Top wordbook · $name';
   }
+
+  @override
+  String get vocabMyBooks => 'My wordbooks';
+
+  @override
+  String get vocabMenu => 'Wordbook menu';
+
+  @override
+  String get vocabTakeTest => 'Take a test';
+
+  @override
+  String vocabWordsBand(int count) {
+    return 'Words $count';
+  }
 }

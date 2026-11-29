@@ -71,7 +71,7 @@ void main() {
 
     await tester.tap(find.text('새 단어장').last);
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), '일본어');
+    await tester.enterText(find.byType(TextField).last, '일본어');
     await tester.tap(find.text('만들기'));
     await tester.pumpAndSettle();
 
@@ -95,9 +95,13 @@ void main() {
       ],
     );
 
-    await tester.tap(find.byTooltip('이름 변경').first);
+    await tester.tap(find.text('영어'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), '일본어');
+    await tester.tap(find.byTooltip('단어장 메뉴'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('이름 변경'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, '일본어');
     await tester.tap(find.text('저장'));
     await tester.pumpAndSettle();
 
@@ -113,7 +117,11 @@ void main() {
     );
     expect(find.text('단어 1개'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('삭제'));
+    await tester.tap(find.text('영어'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('단어장 메뉴'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('삭제'));
     await tester.pumpAndSettle();
     expect(find.text('안의 단어 1개도 함께 지워져요.'), findsOneWidget);
     await tester.tap(find.text('삭제'));

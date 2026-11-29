@@ -45,7 +45,7 @@ class AllWordsScreen extends ConsumerWidget {
       body: SafeArea(
         child: Column(
           children: [
-            AppHeader(title: l10n.vocabAllWords, large: true),
+            AppHeader(title: l10n.vocabAllWords),
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppTokens.pagePadding,
@@ -115,14 +115,12 @@ class AllWordsScreen extends ConsumerWidget {
                             ),
                     )
                   : ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppTokens.pagePadding,
-                        AppTokens.space4,
-                        AppTokens.pagePadding,
-                        AppTokens.sectionGap,
+                      padding: const EdgeInsets.only(
+                        top: AppTokens.space4,
+                        bottom: AppTokens.sectionGap,
                       ),
                       itemCount: words.length,
-                      separatorBuilder: (_, _) => const AppDivider(indent: 0),
+                      separatorBuilder: (_, _) => const AppDivider(),
                       itemBuilder: (context, index) {
                         final word = words[index];
                         return _AllWordCard(
@@ -170,9 +168,12 @@ class _AllWordCard extends StatelessWidget {
     return Pressable(
       onTap: onTap,
       scale: 0.99,
-      child: Padding(
+      child: Container(
+        color: word.memorized
+            ? colors.primaryContainer.withValues(alpha: 0.6)
+            : null,
         padding: const EdgeInsets.symmetric(
-          horizontal: AppTokens.space4,
+          horizontal: AppTokens.pagePadding,
           vertical: AppTokens.space12,
         ),
         child: Column(
@@ -186,7 +187,9 @@ class _AllWordCard extends StatelessWidget {
                     word.word,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleMedium,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
                 if (accuracy != null)

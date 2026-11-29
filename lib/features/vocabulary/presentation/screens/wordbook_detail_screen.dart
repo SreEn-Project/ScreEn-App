@@ -56,28 +56,158 @@ class WordbookDetailScreen extends ConsumerWidget {
         ?.where((b) => b.id == wordbookId)
         .firstOrNull;
 
+    final memorized = book?.memorizedCount ?? 0;
+    final total = book?.wordCount ?? 0;
+    final ratio = total == 0 ? 0.0 : memorized / total;
+    final mint = context.tokens.pastel(AppPastel.mint);
+
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
             AppHeader(
               title: name ?? l10n.vocabTitle,
-              large: true,
               trailing: AppIconButton(
-                icon: Symbols.add_rounded,
-                tooltip: l10n.vocabAddWord,
+                icon: Symbols.more_vert_rounded,
+                tooltip: l10n.vocabMenu,
                 plain: true,
-                size: 52,
-                onPressed: () => _addWord(context, model),
+                size: 44,
+                onPressed: book == null
+                    ? null
+                    : () => _showMenu(context, ref, book),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppTokens.pagePadding,
-              ),
-              child: AppSearchField(
-                hint: l10n.vocabSearchHint,
-                onChanged: model.setQuery,
+            Expanded(
+              child: CustomScrollView(
+                slivers: [
+                  // 요약: 민트 면 + 외운 비율 링.
+                  SliverToBoxAdapter(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppTokens.pagePadding,
+                        vertical: AppTokens.space16,
+                      ),
+                      decoration: BoxDecoration(gradient: mint.surface),
+                      child: Row(
+                        children: [
+                          AppProgressRing(
+                            value: ratio,
+                            label: '${(ratio * 100).round()}%',
+                            size: 64,
+                            strokeWidth: 7,
+                          ),
+                          const SizedBox(width: AppTokens.space16),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (book != null && book.accuracy != null)
+                                  Text(
+                                    l10n.vocabBookAccuracy(
+                                      (book.accuracy! * 100).round(),
+                                      book.correctCount,
+                                      book.attemptCount,
+                                    ),
+                                    style: theme.textTheme.labelLarge?.copyWith(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                      color: mint.text,
+                                    ),
+                                  ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  l10n.homeMemorizedRatio(memorized, total),
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppTokens.space12).copyWith(
+                        left: AppTokens.pagePadding,
+                        right: AppTokens.pagePadding,
+                      ),
+                      child: Column(
+                        children: [
+                          AppSearchField(
+                            hint: l10n.vocabSearchHint,
+                            onChanged: model.setQuery,
+                          ),
+                          const SizedBox(height: AppTokens.space12),
+                          Row(
+                            children: [
+                              AppPopupMenu<WordSort>(
+                                icon: Symbols.swap_vert_rounded,
+                                label: sorts[sort]!,
+                                values: WordSort.values,
+                                selected: sort,
+                                itemLabel: (v) => sorts[v]!,
+                                onSelected: model.setSort,
+                              ),
+                              const SizedBox(width: AppTokens.space8),
+                              AppPopupMenu<WordFilter>(
+                                icon: Symbols.filter_list_rounded,
+                                label: filter == WordFilter.all
+                                    ? l10n.vocabFilterLabel
+                                    : filters[filter]!,
+                                values: WordFilter.values,
+                                selected: filter,
+                                itemLabel: (v) => filters[v]!,
+                                onSelected: model.setFilter,
+                                active: filter != WordFilter.all,
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SliverToBoxAdapter(
+                    child: AppSectionBand(l10n.vocabWordsBand(words.length)),
+                  ),
+                  if (words.isEmpty)
+                    SliverToBoxAdapter(
+                      child: state == null
+                          ? const SizedBox.shrink()
+                          : AppEmptyState(
+                              icon: Symbols.menu_book_rounded,
+                              title: state.filtered
+                                  ? l10n.vocabNoResult
+                                  : l10n.vocabNoWords,
+                            ),
+                    )
+                  else
+                    SliverToBoxAdapter(
+                      child: AppTileGroup(
+                        children: [
+                          for (final word in words)
+                            WordCard(
+                              word: word,
+                              onTap: () async {
+                                await context.push(AppRoutes.wordPath(word.id));
+                                // 상세에서 지우거나 옮겼을 수 있다.
+                                await model.refresh();
+                              },
+                              onToggleMemorized: () => model.setMemorized(
+                                word.id,
+                                memorized: !word.memorized,
+                              ),
+                              onMore: () => _showActions(context, ref, word),
+                            ),
+                        ],
+                      ),
+                    ),
+                  const SliverToBoxAdapter(
+                    child: SizedBox(height: AppTokens.sectionGap),
+                  ),
+                ],
               ),
             ),
             Padding(
@@ -85,101 +215,69 @@ class WordbookDetailScreen extends ConsumerWidget {
                 AppTokens.pagePadding,
                 AppTokens.space12,
                 AppTokens.pagePadding,
-                AppTokens.space8,
+                AppTokens.space16,
               ),
               child: Row(
                 children: [
-                  AppPopupMenu<WordSort>(
-                    icon: Symbols.swap_vert_rounded,
-                    label: sorts[sort]!,
-                    values: WordSort.values,
-                    selected: sort,
-                    itemLabel: (v) => sorts[v]!,
-                    onSelected: model.setSort,
-                  ),
-                  const SizedBox(width: AppTokens.space8),
-                  AppPopupMenu<WordFilter>(
-                    icon: Symbols.filter_list_rounded,
-                    label: filter == WordFilter.all
-                        ? l10n.vocabFilterLabel
-                        : filters[filter]!,
-                    values: WordFilter.values,
-                    selected: filter,
-                    itemLabel: (v) => filters[v]!,
-                    onSelected: model.setFilter,
-                    active: filter != WordFilter.all,
-                  ),
-                  if (book != null && book.accuracy != null) ...[
-                    const Spacer(),
-                    Flexible(
-                      child: Text(
-                        l10n.vocabBookAccuracy(
-                          (book.accuracy! * 100).round(),
-                          book.correctCount,
-                          book.attemptCount,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall,
-                      ),
+                  Expanded(
+                    child: AppButton.secondary(
+                      label: l10n.vocabAddWord,
+                      height: 52,
+                      onPressed: () => _addWord(context, model),
                     ),
-                  ],
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: AppButton(
+                      label: l10n.vocabTakeTest,
+                      height: 52,
+                      onPressed: total == 0
+                          ? null
+                          : () => context.push(
+                              AppRoutes.wordTestPath([wordbookId]),
+                            ),
+                    ),
+                  ),
                 ],
               ),
-            ),
-            Expanded(
-              child: words.isEmpty
-                  ? Center(
-                      child: state == null
-                          ? const SizedBox.shrink()
-                          : Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                const IconBadge(
-                                  icon: Symbols.menu_book_rounded,
-                                  size: 48,
-                                ),
-                                const SizedBox(height: AppTokens.space12),
-                                Text(
-                                  state.filtered
-                                      ? l10n.vocabNoResult
-                                      : l10n.vocabNoWords,
-                                  style: theme.textTheme.bodySmall,
-                                ),
-                              ],
-                            ),
-                    )
-                  : ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppTokens.pagePadding,
-                        AppTokens.space4,
-                        AppTokens.pagePadding,
-                        AppTokens.sectionGap,
-                      ),
-                      itemCount: words.length,
-                      separatorBuilder: (_, _) => const AppDivider(indent: 0),
-                      itemBuilder: (context, index) {
-                        final word = words[index];
-                        return WordCard(
-                          word: word,
-                          onTap: () async {
-                            await context.push(AppRoutes.wordPath(word.id));
-                            // 상세에서 지우거나 옮겼을 수 있다.
-                            await model.refresh();
-                          },
-                          onToggleMemorized: () => model.setMemorized(
-                            word.id,
-                            memorized: !word.memorized,
-                          ),
-                          onMore: () => _showActions(context, ref, word),
-                        );
-                      },
-                    ),
             ),
           ],
         ),
       ),
     );
+  }
+
+  /// ⋮ 메뉴: 이름 변경 · 삭제(되돌릴 수 없어 확인창).
+  Future<void> _showMenu(
+    BuildContext context,
+    WidgetRef ref,
+    Wordbook book,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final books = ref.read(wordbooksViewModelProvider.notifier);
+    final action = await showWordbookMenuSheet(context);
+    if (action == null || !context.mounted) return;
+    switch (action) {
+      case WordbookAction.rename:
+        await showWordbookNameSheet(
+          context,
+          title: l10n.vocabRename,
+          confirmLabel: l10n.vocabSave,
+          initialName: book.name,
+          onSubmit: (name) => books.rename(book.id, name),
+        );
+      case WordbookAction.delete:
+        final confirmed = await showDeleteConfirmSheet(
+          context,
+          title: l10n.vocabDeleteBookTitle(book.name),
+          body: book.wordCount > 0
+              ? l10n.vocabDeleteBookBody(book.wordCount)
+              : null,
+        );
+        if (!confirmed) return;
+        await books.delete(book.id);
+        if (context.mounted) context.pop();
+    }
   }
 
   /// 직접 단어 추가: 편집 시트에서 이 단어장에 저장한다.

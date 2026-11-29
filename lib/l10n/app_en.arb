@@ -548,5 +548,10 @@
   "homeMemorizedRatio": "Memorized {memorized} / {words}",
   "@homeMemorizedRatio": {"placeholders": {"memorized": {"type": "int"}, "words": {"type": "int"}}},
   "homeTopBook": "Top wordbook · {name}",
-  "@homeTopBook": {"placeholders": {"name": {"type": "String"}}}
+  "@homeTopBook": {"placeholders": {"name": {"type": "String"}}},
+  "vocabMyBooks": "My wordbooks",
+  "vocabMenu": "Wordbook menu",
+  "vocabTakeTest": "Take a test",
+  "vocabWordsBand": "Words {count}",
+  "@vocabWordsBand": {"placeholders": {"count": {"type": "int"}}}
 }

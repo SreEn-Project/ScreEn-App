@@ -2,6 +2,14 @@
 
 최신 항목을 위에 추가한다. 형식: 날짜 · 기능 ID · 한 일 · 남은 일.
 
+## 2026-11-30 · 새 시안 3단계: 단어장 (이슈 #188, 브랜치 `redesign/188-overall`)
+- 단어장 목록: 검색 칸(전체 단어로) · 전체 단어 카드 · 내 단어장 묶음(파스텔 네모 + 외운 비율 링) · 새 단어장 줄. 이름 변경 · 삭제는 상세의 ⋮ 메뉴로 옮김.
+- 단어장 상세: 민트 요약(링 + 정답률 + 외운 단어) · 검색 · 정렬/필터 · "단어 N" 띠 · 끝까지 닿는 단어 묶음(외운 단어는 연한 초록 면) · 아래 "단어 추가 | 테스트 보기".
+- 전체 단어 · 단어 상세: 끝까지 닿는 행, 단어 상세 맨 위 민트 카드, 출처는 배지.
+- 변경: `wordbooks_screen` · `wordbook_detail_screen` · `all_words_screen` · `word_detail_screen` · `wordbook_card` · `word_card` · `vocabulary_sheets`(`showWordbookMenuSheet`), ARB 4개(ko/en), 위젯 테스트 3개 갱신(메뉴 경로 · 버튼 찾기). pubspec · Gradle · Manifest 변경 없음.
+- 확인: analyze 0 · flutter test 통과 · 디버그 빌드. 기기 확인은 사용자.
+- 남은 일: 기본 제공 단어장 가로 카드(기능 없음) · 단어장 색 지정(Room v6 color 컬럼 뒤).
+
 ## 2026-11-30 · 새 시안 2단계: 홈 (이슈 #188, 브랜치 `redesign/188-overall`)
 - 홈을 시안대로: 학습 기록(연속 일수 · 비율 링 · 주간 칸) · 오늘의 단어 카드 · 파스텔 바로가기 2×2 · 최근 기록 묶음. 번역 시작/중지는 탭바 가운데 버튼(D-074).
 - 변경: `home_screen.dart`(새로 씀), `app_shell.dart`(가운데 번역 버튼, 권한 확인), `word_of_the_day_card.dart`, 새 `AppProgressRing`(core/ui/app_loading.dart), ARB 9개(ko/en) + 생성 코드. pubspec · Gradle · Manifest 변경 없음.

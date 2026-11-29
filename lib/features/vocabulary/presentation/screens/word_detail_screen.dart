@@ -47,7 +47,6 @@ class WordDetailScreen extends ConsumerWidget {
   List<Widget> _content(BuildContext context, WidgetRef ref, VocabularyWord w) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final locale = Localizations.localeOf(context).toString();
     final saved = DateFormat.yMMMd(locale).add_Hm().format(w.savedAt);
     final model = ref.read(wordDetailViewModelProvider(wordId).notifier);
@@ -66,24 +65,39 @@ class WordDetailScreen extends ConsumerWidget {
 
     return [
       const SizedBox(height: AppTokens.space8),
-      SelectableText(w.word, style: theme.textTheme.headlineMedium),
-      if (w.pronunciation != null || w.partOfSpeech != null) ...[
-        const SizedBox(height: AppTokens.space8),
-        Wrap(
-          spacing: AppTokens.space8,
-          crossAxisAlignment: WrapCrossAlignment.center,
+      // 요약: 민트 파스텔 카드에 단어 · 발음 · 품사 (새 시안 "단어 상세").
+      AppPastelCard(
+        pastel: AppPastel.mint,
+        padding: const EdgeInsets.all(AppTokens.pagePadding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (w.pronunciation != null)
-              Text(
-                w.pronunciation!,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: colors.onSurfaceVariant,
-                ),
+            SelectableText(
+              w.word,
+              style: theme.textTheme.headlineMedium?.copyWith(
+                fontWeight: FontWeight.w800,
               ),
-            if (w.partOfSpeech != null) AppBadge(label: w.partOfSpeech!),
+            ),
+            if (w.pronunciation != null || w.partOfSpeech != null) ...[
+              const SizedBox(height: AppTokens.space4),
+              Wrap(
+                spacing: AppTokens.space8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  if (w.pronunciation != null)
+                    Text(
+                      w.pronunciation!,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: context.tokens.pastel(AppPastel.mint).text,
+                      ),
+                    ),
+                  if (w.partOfSpeech != null) AppBadge(label: w.partOfSpeech!),
+                ],
+              ),
+            ],
           ],
         ),
-      ],
+      ),
       ..._meaningBlocks(context, ref, w),
       const SizedBox(height: AppTokens.space12),
       AppButton.secondary(
@@ -246,13 +260,8 @@ class WordDetailScreen extends ConsumerWidget {
                 ),
               ],
               if (meanings[i].sourceApp != null) ...[
-                const SizedBox(height: AppTokens.space4),
-                Text(
-                  meanings[i].sourceApp!,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: colors.onSurfaceVariant,
-                  ),
-                ),
+                const SizedBox(height: AppTokens.space8),
+                AppBadge(label: meanings[i].sourceApp!),
               ],
             ],
           ),
