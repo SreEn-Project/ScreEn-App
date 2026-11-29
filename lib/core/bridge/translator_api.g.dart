@@ -513,6 +513,9 @@ class Wordbook {
     required this.correctCount,
     required this.attemptCount,
     required this.createdAtMs,
+    this.color,
+    this.icon,
+    this.language,
   });
 
   int id;
@@ -530,6 +533,13 @@ class Wordbook {
 
   int createdAtMs;
 
+  /// 파스텔 색 번호 0~5 · 아이콘 이름 · 언어 코드 (AD-23). 정하지 않았으면 null.
+  int? color;
+
+  String? icon;
+
+  String? language;
+
   List<Object?> _toList() {
     return <Object?>[
       id,
@@ -539,6 +549,9 @@ class Wordbook {
       correctCount,
       attemptCount,
       createdAtMs,
+      color,
+      icon,
+      language,
     ];
   }
 
@@ -556,6 +569,9 @@ class Wordbook {
       correctCount: result[4]! as int,
       attemptCount: result[5]! as int,
       createdAtMs: result[6]! as int,
+      color: result[7] as int?,
+      icon: result[8] as String?,
+      language: result[9] as String?,
     );
   }
 
@@ -574,7 +590,10 @@ class Wordbook {
         _deepEquals(memorizedCount, other.memorizedCount) &&
         _deepEquals(correctCount, other.correctCount) &&
         _deepEquals(attemptCount, other.attemptCount) &&
-        _deepEquals(createdAtMs, other.createdAtMs);
+        _deepEquals(createdAtMs, other.createdAtMs) &&
+        _deepEquals(color, other.color) &&
+        _deepEquals(icon, other.icon) &&
+        _deepEquals(language, other.language);
   }
 
   @override
@@ -583,7 +602,84 @@ class Wordbook {
 
   @override
   String toString() {
-    return 'Wordbook(id: $id, name: $name, wordCount: $wordCount, memorizedCount: $memorizedCount, correctCount: $correctCount, attemptCount: $attemptCount, createdAtMs: $createdAtMs)';
+    return 'Wordbook(id: $id, name: $name, wordCount: $wordCount, memorizedCount: $memorizedCount, correctCount: $correctCount, attemptCount: $attemptCount, createdAtMs: $createdAtMs, color: $color, icon: $icon, language: $language)';
+  }
+}
+
+/// 최근 틀린 단어 (AD-23, 홈 "모르는 단어").
+class WrongWord {
+  WrongWord({
+    required this.id,
+    required this.word,
+    this.pronunciation,
+    this.meaning,
+    required this.wrongCount,
+    required this.lastWrongAtMs,
+  });
+
+  int id;
+
+  String word;
+
+  String? pronunciation;
+
+  String? meaning;
+
+  int wrongCount;
+
+  int lastWrongAtMs;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      id,
+      word,
+      pronunciation,
+      meaning,
+      wrongCount,
+      lastWrongAtMs,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static WrongWord decode(Object result) {
+    result as List<Object?>;
+    return WrongWord(
+      id: result[0]! as int,
+      word: result[1]! as String,
+      pronunciation: result[2] as String?,
+      meaning: result[3] as String?,
+      wrongCount: result[4]! as int,
+      lastWrongAtMs: result[5]! as int,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WrongWord || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(id, other.id) &&
+        _deepEquals(word, other.word) &&
+        _deepEquals(pronunciation, other.pronunciation) &&
+        _deepEquals(meaning, other.meaning) &&
+        _deepEquals(wrongCount, other.wrongCount) &&
+        _deepEquals(lastWrongAtMs, other.lastWrongAtMs);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WrongWord(id: $id, word: $word, pronunciation: $pronunciation, meaning: $meaning, wrongCount: $wrongCount, lastWrongAtMs: $lastWrongAtMs)';
   }
 }
 
@@ -1000,6 +1096,137 @@ class VocabWordInput {
   }
 }
 
+/// 학습 목표 하나 (AD-23). kind: memorized · minutes · sessions · custom.
+/// [date]가 null이면 매일 목표, 값(yyyy-MM-dd)이 있으면 그 날만의 목표.
+class StudyGoal {
+  StudyGoal({
+    required this.id,
+    required this.kind,
+    this.title,
+    required this.target,
+    required this.enabled,
+    this.date,
+  });
+
+  int id;
+
+  String kind;
+
+  String? title;
+
+  int target;
+
+  bool enabled;
+
+  String? date;
+
+  List<Object?> _toList() {
+    return <Object?>[id, kind, title, target, enabled, date];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static StudyGoal decode(Object result) {
+    result as List<Object?>;
+    return StudyGoal(
+      id: result[0]! as int,
+      kind: result[1]! as String,
+      title: result[2] as String?,
+      target: result[3]! as int,
+      enabled: result[4]! as bool,
+      date: result[5] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! StudyGoal || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(id, other.id) &&
+        _deepEquals(kind, other.kind) &&
+        _deepEquals(title, other.title) &&
+        _deepEquals(target, other.target) &&
+        _deepEquals(enabled, other.enabled) &&
+        _deepEquals(date, other.date);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'StudyGoal(id: $id, kind: $kind, title: $title, target: $target, enabled: $enabled, date: $date)';
+  }
+}
+
+/// 하루 학습 요약 (AD-23): 학습 시간(초) · 학습 횟수 · 외운 단어 수.
+class StudyDay {
+  StudyDay({
+    required this.date,
+    required this.seconds,
+    required this.sessions,
+    required this.memorized,
+  });
+
+  String date;
+
+  int seconds;
+
+  int sessions;
+
+  int memorized;
+
+  List<Object?> _toList() {
+    return <Object?>[date, seconds, sessions, memorized];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static StudyDay decode(Object result) {
+    result as List<Object?>;
+    return StudyDay(
+      date: result[0]! as String,
+      seconds: result[1]! as int,
+      sessions: result[2]! as int,
+      memorized: result[3]! as int,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! StudyDay || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(date, other.date) &&
+        _deepEquals(seconds, other.seconds) &&
+        _deepEquals(sessions, other.sessions) &&
+        _deepEquals(memorized, other.memorized);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'StudyDay(date: $date, seconds: $seconds, sessions: $sessions, memorized: $memorized)';
+  }
+}
+
 /// 네이티브 → Flutter 이벤트. 구독 시 현재 상태를 먼저 한 번씩 보낸다.
 sealed class TranslatorEvent {}
 
@@ -1129,26 +1356,35 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is Wordbook) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    } else if (value is WordMeaning) {
+    } else if (value is WrongWord) {
       buffer.putUint8(142);
       writeValue(buffer, value.encode());
-    } else if (value is WordbookProgress) {
+    } else if (value is WordMeaning) {
       buffer.putUint8(143);
       writeValue(buffer, value.encode());
-    } else if (value is VocabWord) {
+    } else if (value is WordbookProgress) {
       buffer.putUint8(144);
       writeValue(buffer, value.encode());
-    } else if (value is WordAnswer) {
+    } else if (value is VocabWord) {
       buffer.putUint8(145);
       writeValue(buffer, value.encode());
-    } else if (value is VocabWordInput) {
+    } else if (value is WordAnswer) {
       buffer.putUint8(146);
       writeValue(buffer, value.encode());
-    } else if (value is ServiceStateChanged) {
+    } else if (value is VocabWordInput) {
       buffer.putUint8(147);
       writeValue(buffer, value.encode());
-    } else if (value is SettingsChanged) {
+    } else if (value is StudyGoal) {
       buffer.putUint8(148);
+      writeValue(buffer, value.encode());
+    } else if (value is StudyDay) {
+      buffer.putUint8(149);
+      writeValue(buffer, value.encode());
+    } else if (value is ServiceStateChanged) {
+      buffer.putUint8(150);
+      writeValue(buffer, value.encode());
+    } else if (value is SettingsChanged) {
+      buffer.putUint8(151);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -1193,18 +1429,24 @@ class _PigeonCodec extends StandardMessageCodec {
       case 141:
         return Wordbook.decode(readValue(buffer)!);
       case 142:
-        return WordMeaning.decode(readValue(buffer)!);
+        return WrongWord.decode(readValue(buffer)!);
       case 143:
-        return WordbookProgress.decode(readValue(buffer)!);
+        return WordMeaning.decode(readValue(buffer)!);
       case 144:
-        return VocabWord.decode(readValue(buffer)!);
+        return WordbookProgress.decode(readValue(buffer)!);
       case 145:
-        return WordAnswer.decode(readValue(buffer)!);
+        return VocabWord.decode(readValue(buffer)!);
       case 146:
-        return VocabWordInput.decode(readValue(buffer)!);
+        return WordAnswer.decode(readValue(buffer)!);
       case 147:
-        return ServiceStateChanged.decode(readValue(buffer)!);
+        return VocabWordInput.decode(readValue(buffer)!);
       case 148:
+        return StudyGoal.decode(readValue(buffer)!);
+      case 149:
+        return StudyDay.decode(readValue(buffer)!);
+      case 150:
+        return ServiceStateChanged.decode(readValue(buffer)!);
+      case 151:
         return SettingsChanged.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -2598,6 +2840,305 @@ class VocabularyHostApi {
       isNullValid: false,
     );
     return pigeonVar_replyValue! as bool;
+  }
+
+  /// 단어장 색(0~5) · 아이콘 · 언어를 바꾼다 (AD-23).
+  Future<void> updateWordbookStyle(
+    int id,
+    int? color,
+    String? icon,
+    String? language,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.updateWordbookStyle$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[id, color, icon, language],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+  }
+
+  /// 최근 틀린 단어 (외운 단어 제외, 최근 순) (AD-23).
+  Future<List<WrongWord>> getRecentWrongWords(int limit) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.getRecentWrongWords$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[limit],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return (pigeonVar_replyValue! as List<Object?>).cast<WrongWord>();
+  }
+}
+
+/// 학습 목표 · 학습 시간 (AD-23). 날짜는 yyyy-MM-dd(기기 시간대).
+class StudyHostApi {
+  /// Constructor for [StudyHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  StudyHostApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) : pigeonVar_binaryMessenger = binaryMessenger,
+       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
+           ? '.$messageChannelSuffix'
+           : '';
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  /// [date]에 적용되는 목표 (그 날의 매일 목표 + 그 날만의 목표).
+  Future<List<StudyGoal>> getGoals(String date) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.getGoals$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[date],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return (pigeonVar_replyValue! as List<Object?>).cast<StudyGoal>();
+  }
+
+  /// 지금 쓰는 매일 목표 (목표 설정 화면).
+  Future<List<StudyGoal>> getDailyGoals() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.getDailyGoals$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return (pigeonVar_replyValue! as List<Object?>).cast<StudyGoal>();
+  }
+
+  /// [from]~[to] 사이에 그 날만의 목표가 있는 날짜.
+  Future<List<String>> getDayGoalDates(String from, String to) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.getDayGoalDates$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[from, to],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return (pigeonVar_replyValue! as List<Object?>).cast<String>();
+  }
+
+  /// [date]에 체크한 직접 체크 목표 id.
+  Future<List<int>> getCheckedGoalIds(String date) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.getCheckedGoalIds$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[date],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return (pigeonVar_replyValue! as List<Object?>).cast<int>();
+  }
+
+  /// [from]~[to] 날짜별 요약 (기록이 없는 날은 0).
+  Future<List<StudyDay>> getStudyDays(String from, String to) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.getStudyDays$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[from, to],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return (pigeonVar_replyValue! as List<Object?>).cast<StudyDay>();
+  }
+
+  /// 자동 집계 매일 목표의 목표치 · 켜짐을 오늘부터 바꾼다.
+  Future<void> setAutoGoal(String kind, int target, bool enabled) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.setAutoGoal$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[kind, target, enabled],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+  }
+
+  /// 직접 체크 목표를 더한다. [date]가 null이면 매일. 글이 비면 -1.
+  Future<int> addCustomGoal(String title, String? date) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.addCustomGoal$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[title, date],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as int;
+  }
+
+  /// 목표를 뺀다 (매일 목표는 어제까지로 닫아 지난 기록을 남긴다).
+  Future<void> removeGoal(int id) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.removeGoal$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[id],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+  }
+
+  Future<void> setGoalChecked(int goalId, String date, bool checked) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.setGoalChecked$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[goalId, date, checked],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+  }
+
+  /// 앱을 쓴 시간(초)을 오늘에 더한다.
+  Future<void> addStudyTime(int seconds) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.addStudyTime$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[seconds],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+  }
+
+  /// 카드 · 테스트 · 게임을 하나 끝냈다.
+  Future<void> addStudySession() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.addStudySession$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 }
 

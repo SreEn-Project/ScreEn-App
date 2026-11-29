@@ -742,3 +742,39 @@ final class DeleteWordMeaning implements UseCase<bool, int> {
   @override
   Future<bool> call(int meaningId) => _repository.deleteMeaning(meaningId);
 }
+
+/// 단어장 색 · 아이콘 · 언어 바꾸기 (AD-23).
+final class UpdateWordbookStyle implements UseCase<void, WordbookStyleParams> {
+  const UpdateWordbookStyle(this._repository);
+
+  final VocabularyRepository _repository;
+
+  @override
+  Future<void> call(WordbookStyleParams params) =>
+      _repository.updateWordbookStyle(
+        params.id,
+        color: params.color,
+        icon: params.icon,
+        language: params.language,
+      );
+}
+
+class WordbookStyleParams {
+  const WordbookStyleParams(this.id, {this.color, this.icon, this.language});
+
+  final int id;
+  final int? color;
+  final String? icon;
+  final String? language;
+}
+
+/// 최근 틀린 단어 (AD-23, 홈 "모르는 단어").
+final class GetRecentWrongWords implements UseCase<List<WrongWord>, int> {
+  const GetRecentWrongWords(this._repository);
+
+  final VocabularyRepository _repository;
+
+  @override
+  Future<List<WrongWord>> call(int limit) =>
+      _repository.recentWrongWords(limit);
+}

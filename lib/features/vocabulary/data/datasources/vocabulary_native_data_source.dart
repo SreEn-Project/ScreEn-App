@@ -66,4 +66,14 @@ class VocabularyNativeDataSource {
 
   Future<bool> updateWord(int id, pigeon.VocabWordInput input) =>
       _api.updateWord(id, input);
+
+  Future<void> updateWordbookStyle(
+    int id,
+    int? color,
+    String? icon,
+    String? language,
+  ) => _api.updateWordbookStyle(id, color, icon, language);
+
+  Future<List<pigeon.WrongWord>> getRecentWrongWords(int limit) =>
+      _api.getRecentWrongWords(limit);
 }

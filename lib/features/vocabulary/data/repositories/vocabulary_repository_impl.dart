@@ -110,4 +110,17 @@ class VocabularyRepositoryImpl implements VocabularyRepository {
   @override
   Future<bool> deleteMeaning(int meaningId) =>
       _dataSource.deleteWordMeaning(meaningId);
+
+  @override
+  Future<void> updateWordbookStyle(
+    int id, {
+    int? color,
+    String? icon,
+    String? language,
+  }) => _dataSource.updateWordbookStyle(id, color, icon, language);
+
+  @override
+  Future<List<WrongWord>> recentWrongWords(int limit) async => [
+    for (final w in await _dataSource.getRecentWrongWords(limit)) w.toEntity(),
+  ];
 }

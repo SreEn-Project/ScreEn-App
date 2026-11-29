@@ -13,6 +13,9 @@ import 'package:translation_poc_app/features/models/domain/repositories/model_re
 import 'package:translation_poc_app/features/permission/di.dart';
 import 'package:translation_poc_app/features/permission/domain/entities/app_permissions.dart';
 import 'package:translation_poc_app/features/permission/domain/repositories/permission_repository.dart';
+import 'package:translation_poc_app/features/study_goal/di.dart';
+import 'package:translation_poc_app/features/study_goal/domain/entities/study_goal.dart';
+import 'package:translation_poc_app/features/study_goal/domain/repositories/study_goal_repository.dart';
 import 'package:translation_poc_app/features/vocabulary/di.dart';
 import 'package:translation_poc_app/features/vocabulary/domain/entities/vocabulary.dart';
 import 'package:translation_poc_app/features/vocabulary/domain/repositories/vocabulary_repository.dart';
@@ -725,6 +728,122 @@ class FakeVocabularyRepository implements VocabularyRepository {
     );
     return true;
   }
+
+  final List<WrongWord> wrongWords = [];
+
+  @override
+  Future<void> updateWordbookStyle(
+    int id, {
+    int? color,
+    String? icon,
+    String? language,
+  }) async {
+    final i = books.indexWhere((b) => b.id == id);
+    if (i < 0) return;
+    final b = books[i];
+    books[i] = Wordbook(
+      id: b.id,
+      name: b.name,
+      wordCount: b.wordCount,
+      memorizedCount: b.memorizedCount,
+      createdAt: b.createdAt,
+      correctCount: b.correctCount,
+      attemptCount: b.attemptCount,
+      color: color,
+      icon: icon,
+      language: language,
+    );
+  }
+
+  @override
+  Future<List<WrongWord>> recentWrongWords(int limit) async =>
+      wrongWords.take(limit).toList();
+}
+
+/// 메모리 학습 목표 저장소 (AD-23).
+class FakeStudyGoalRepository implements StudyGoalRepository {
+  final List<StudyGoal> goals = [];
+  final Map<DateTime, StudyDay> dayData = {};
+  final Map<DateTime, Set<int>> checks = {};
+  int sessions = 0;
+  int seconds = 0;
+  int _nextId = 1;
+
+  DateTime _d(DateTime d) => DateTime(d.year, d.month, d.day);
+
+  @override
+  Future<List<StudyGoal>> goalsOn(DateTime date) async => [
+    for (final g in goals)
+      if (g.date == null || _d(g.date!) == _d(date)) g,
+  ];
+
+  @override
+  Future<List<StudyGoal>> dailyGoals() async => [
+    for (final g in goals)
+      if (g.date == null) g,
+  ];
+
+  @override
+  Future<Set<DateTime>> dayGoalDates(DateTime from, DateTime to) async => {
+    for (final g in goals)
+      if (g.date != null) _d(g.date!),
+  };
+
+  @override
+  Future<Set<int>> checkedOn(DateTime date) async => {...?checks[_d(date)]};
+
+  @override
+  Future<List<StudyDay>> days(DateTime from, DateTime to) async {
+    final out = <StudyDay>[];
+    for (
+      var d = _d(from);
+      !d.isAfter(_d(to));
+      d = d.add(const Duration(days: 1))
+    ) {
+      out.add(dayData[d] ?? StudyDay(date: d));
+    }
+    return out;
+  }
+
+  @override
+  Future<void> setAutoGoal(GoalKind kind, int target, bool enabled) async {
+    goals.removeWhere((g) => g.date == null && g.kind == kind);
+    goals.add(
+      StudyGoal(id: _nextId++, kind: kind, target: target, enabled: enabled),
+    );
+  }
+
+  @override
+  Future<int?> addCustomGoal(String title, {DateTime? date}) async {
+    if (title.trim().isEmpty) return null;
+    final id = _nextId++;
+    goals.add(
+      StudyGoal(
+        id: id,
+        kind: GoalKind.custom,
+        title: title.trim(),
+        target: 1,
+        enabled: true,
+        date: date == null ? null : _d(date),
+      ),
+    );
+    return id;
+  }
+
+  @override
+  Future<void> removeGoal(int id) async => goals.removeWhere((g) => g.id == id);
+
+  @override
+  Future<void> setChecked(int goalId, DateTime date, bool checked) async {
+    final set = checks.putIfAbsent(_d(date), () => {});
+    checked ? set.add(goalId) : set.remove(goalId);
+  }
+
+  @override
+  Future<void> addStudyTime(int seconds) async => this.seconds += seconds;
+
+  @override
+  Future<void> addSession() async => sessions++;
 }
 
 /// 네이티브 연결 provider를 가짜로 바꾼다.
@@ -735,7 +854,11 @@ List<Override> fakeNativeOverrides({
   FakeSettingsRepository? settings,
   FakeVocabularyRepository? vocabulary,
   FakeHistoryRepository? history,
+  FakeStudyGoalRepository? study,
 }) => [
+  studyGoalRepositoryProvider.overrideWithValue(
+    study ?? FakeStudyGoalRepository(),
+  ),
   serviceRepositoryProvider.overrideWithValue(FakeServiceRepository(service)),
   settingsRepositoryProvider.overrideWithValue(
     settings ??

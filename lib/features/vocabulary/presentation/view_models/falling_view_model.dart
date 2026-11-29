@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../study_goal/di.dart';
 import '../../di.dart';
 import '../../domain/entities/falling_game.dart';
 import '../../domain/entities/vocabulary.dart';
@@ -94,6 +95,8 @@ class FallingViewModel extends _$FallingViewModel {
     final current = state.value;
     if (current == null || current.phase != FallingPhase.playing) return;
     state = AsyncData(current.copyWith(phase: FallingPhase.over));
+    // 한 판을 끝냈다: 학습 횟수 (AD-23).
+    unawaited(ref.read(addStudySessionProvider)());
     final game = current.game;
     if (game != null) {
       unawaited(ref.read(recordWordAnswersProvider)(game.answers));

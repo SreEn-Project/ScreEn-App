@@ -103,6 +103,9 @@ fun com.example.translation_poc_app.data.vocabulary.WordbookRow.toPigeon() = Wor
     correctCount = correctCount.toLong(),
     attemptCount = attemptCount.toLong(),
     createdAtMs = createdAt,
+    color = color?.toLong(),
+    icon = icon,
+    language = language,
 )
 
 fun com.example.translation_poc_app.data.vocabulary.WordMeaningEntity.toPigeon() = WordMeaning(
@@ -148,3 +151,28 @@ fun VocabSort.toNative() = when (this) {
     VocabSort.OLDEST -> com.example.translation_poc_app.data.vocabulary.WordSort.OLDEST
     VocabSort.ALPHABETICAL -> com.example.translation_poc_app.data.vocabulary.WordSort.ALPHABETICAL
 }
+
+fun com.example.translation_poc_app.data.vocabulary.WrongWordRow.toPigeon() = WrongWord(
+    id = id,
+    word = word,
+    pronunciation = pronunciation,
+    meaning = meaning,
+    wrongCount = wrongCount.toLong(),
+    lastWrongAtMs = lastWrongAt,
+)
+
+fun com.example.translation_poc_app.data.study.StudyGoalEntity.toPigeon() = StudyGoal(
+    id = id,
+    kind = kind,
+    title = title,
+    target = target.toLong(),
+    enabled = enabled,
+    date = date,
+)
+
+fun com.example.translation_poc_app.data.study.StudyDaySummary.toPigeon() = StudyDay(
+    date = date,
+    seconds = seconds,
+    sessions = sessions.toLong(),
+    memorized = memorized.toLong(),
+)

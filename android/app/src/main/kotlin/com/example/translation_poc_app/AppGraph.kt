@@ -1,5 +1,6 @@
 package com.example.translation_poc_app
 
+import com.example.translation_poc_app.data.study.StudyRepository
 import android.content.Context
 import com.example.translation_poc_app.data.settings.ApiKeyStore
 import com.example.translation_poc_app.data.history.AppDatabase
@@ -53,6 +54,17 @@ object AppGraph {
         vocabularyRepository ?: synchronized(this) {
             vocabularyRepository ?: VocabularyRepository(database(context).vocabulary()).also {
                 vocabularyRepository = it
+            }
+        }
+
+    @Volatile
+    private var studyRepository: StudyRepository? = null
+
+    /** 학습 목표 · 학습 시간 (AD-23). */
+    fun studyRepository(context: Context): StudyRepository =
+        studyRepository ?: synchronized(this) {
+            studyRepository ?: StudyRepository(database(context).study(), vocabularyRepository(context)).also {
+                studyRepository = it
             }
         }
 

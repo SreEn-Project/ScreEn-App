@@ -12,6 +12,20 @@ extension WordbookMapper on pigeon.Wordbook {
     correctCount: correctCount,
     attemptCount: attemptCount,
     createdAt: DateTime.fromMillisecondsSinceEpoch(createdAtMs),
+    color: color,
+    icon: icon,
+    language: language,
+  );
+}
+
+extension WrongWordMapper on pigeon.WrongWord {
+  WrongWord toEntity() => WrongWord(
+    id: id,
+    word: word,
+    pronunciation: pronunciation,
+    meaning: meaning,
+    wrongCount: wrongCount,
+    lastWrongAt: DateTime.fromMillisecondsSinceEpoch(lastWrongAtMs),
   );
 }
 

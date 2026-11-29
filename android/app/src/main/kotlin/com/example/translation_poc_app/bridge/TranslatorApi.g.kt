@@ -624,7 +624,11 @@ data class Wordbook (
   /** 단어장 안 모든 단어의 맞힌 횟수 · 푼 횟수 합 (AD-18). */
   val correctCount: Long,
   val attemptCount: Long,
-  val createdAtMs: Long
+  val createdAtMs: Long,
+  /** 파스텔 색 번호 0~5 · 아이콘 이름 · 언어 코드 (AD-23). 정하지 않았으면 null. */
+  val color: Long? = null,
+  val icon: String? = null,
+  val language: String? = null
 )
  {
   companion object {
@@ -636,7 +640,10 @@ data class Wordbook (
       val correctCount = pigeonVar_list[4] as Long
       val attemptCount = pigeonVar_list[5] as Long
       val createdAtMs = pigeonVar_list[6] as Long
-      return Wordbook(id, name, wordCount, memorizedCount, correctCount, attemptCount, createdAtMs)
+      val color = pigeonVar_list[7] as Long?
+      val icon = pigeonVar_list[8] as String?
+      val language = pigeonVar_list[9] as String?
+      return Wordbook(id, name, wordCount, memorizedCount, correctCount, attemptCount, createdAtMs, color, icon, language)
     }
   }
   fun toList(): List<Any?> {
@@ -648,6 +655,9 @@ data class Wordbook (
       correctCount,
       attemptCount,
       createdAtMs,
+      color,
+      icon,
+      language,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -658,7 +668,7 @@ data class Wordbook (
       return true
     }
     val other = other as Wordbook
-    return TranslatorApiPigeonUtils.deepEquals(this.id, other.id) && TranslatorApiPigeonUtils.deepEquals(this.name, other.name) && TranslatorApiPigeonUtils.deepEquals(this.wordCount, other.wordCount) && TranslatorApiPigeonUtils.deepEquals(this.memorizedCount, other.memorizedCount) && TranslatorApiPigeonUtils.deepEquals(this.correctCount, other.correctCount) && TranslatorApiPigeonUtils.deepEquals(this.attemptCount, other.attemptCount) && TranslatorApiPigeonUtils.deepEquals(this.createdAtMs, other.createdAtMs)
+    return TranslatorApiPigeonUtils.deepEquals(this.id, other.id) && TranslatorApiPigeonUtils.deepEquals(this.name, other.name) && TranslatorApiPigeonUtils.deepEquals(this.wordCount, other.wordCount) && TranslatorApiPigeonUtils.deepEquals(this.memorizedCount, other.memorizedCount) && TranslatorApiPigeonUtils.deepEquals(this.correctCount, other.correctCount) && TranslatorApiPigeonUtils.deepEquals(this.attemptCount, other.attemptCount) && TranslatorApiPigeonUtils.deepEquals(this.createdAtMs, other.createdAtMs) && TranslatorApiPigeonUtils.deepEquals(this.color, other.color) && TranslatorApiPigeonUtils.deepEquals(this.icon, other.icon) && TranslatorApiPigeonUtils.deepEquals(this.language, other.language)
   }
 
   override fun hashCode(): Int {
@@ -670,10 +680,74 @@ data class Wordbook (
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.correctCount)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.attemptCount)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.createdAtMs)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.color)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.icon)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.language)
     return result
   }
   override fun toString(): String {
-    return "Wordbook(id=$id, name=$name, wordCount=$wordCount, memorizedCount=$memorizedCount, correctCount=$correctCount, attemptCount=$attemptCount, createdAtMs=$createdAtMs)"
+    return "Wordbook(id=$id, name=$name, wordCount=$wordCount, memorizedCount=$memorizedCount, correctCount=$correctCount, attemptCount=$attemptCount, createdAtMs=$createdAtMs, color=$color, icon=$icon, language=$language)"
+  }
+}
+
+/**
+ * 최근 틀린 단어 (AD-23, 홈 "모르는 단어").
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class WrongWord (
+  val id: Long,
+  val word: String,
+  val pronunciation: String? = null,
+  val meaning: String? = null,
+  val wrongCount: Long,
+  val lastWrongAtMs: Long
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): WrongWord {
+      val id = pigeonVar_list[0] as Long
+      val word = pigeonVar_list[1] as String
+      val pronunciation = pigeonVar_list[2] as String?
+      val meaning = pigeonVar_list[3] as String?
+      val wrongCount = pigeonVar_list[4] as Long
+      val lastWrongAtMs = pigeonVar_list[5] as Long
+      return WrongWord(id, word, pronunciation, meaning, wrongCount, lastWrongAtMs)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      id,
+      word,
+      pronunciation,
+      meaning,
+      wrongCount,
+      lastWrongAtMs,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as WrongWord
+    return TranslatorApiPigeonUtils.deepEquals(this.id, other.id) && TranslatorApiPigeonUtils.deepEquals(this.word, other.word) && TranslatorApiPigeonUtils.deepEquals(this.pronunciation, other.pronunciation) && TranslatorApiPigeonUtils.deepEquals(this.meaning, other.meaning) && TranslatorApiPigeonUtils.deepEquals(this.wrongCount, other.wrongCount) && TranslatorApiPigeonUtils.deepEquals(this.lastWrongAtMs, other.lastWrongAtMs)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.id)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.word)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.pronunciation)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.meaning)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.wrongCount)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.lastWrongAtMs)
+    return result
+  }
+  override fun toString(): String {
+    return "WrongWord(id=$id, word=$word, pronunciation=$pronunciation, meaning=$meaning, wrongCount=$wrongCount, lastWrongAtMs=$lastWrongAtMs)"
   }
 }
 
@@ -1014,6 +1088,121 @@ data class VocabWordInput (
 }
 
 /**
+ * 학습 목표 하나 (AD-23). kind: memorized · minutes · sessions · custom.
+ * [date]가 null이면 매일 목표, 값(yyyy-MM-dd)이 있으면 그 날만의 목표.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class StudyGoal (
+  val id: Long,
+  val kind: String,
+  val title: String? = null,
+  val target: Long,
+  val enabled: Boolean,
+  val date: String? = null
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): StudyGoal {
+      val id = pigeonVar_list[0] as Long
+      val kind = pigeonVar_list[1] as String
+      val title = pigeonVar_list[2] as String?
+      val target = pigeonVar_list[3] as Long
+      val enabled = pigeonVar_list[4] as Boolean
+      val date = pigeonVar_list[5] as String?
+      return StudyGoal(id, kind, title, target, enabled, date)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      id,
+      kind,
+      title,
+      target,
+      enabled,
+      date,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as StudyGoal
+    return TranslatorApiPigeonUtils.deepEquals(this.id, other.id) && TranslatorApiPigeonUtils.deepEquals(this.kind, other.kind) && TranslatorApiPigeonUtils.deepEquals(this.title, other.title) && TranslatorApiPigeonUtils.deepEquals(this.target, other.target) && TranslatorApiPigeonUtils.deepEquals(this.enabled, other.enabled) && TranslatorApiPigeonUtils.deepEquals(this.date, other.date)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.id)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.kind)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.title)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.target)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.enabled)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.date)
+    return result
+  }
+  override fun toString(): String {
+    return "StudyGoal(id=$id, kind=$kind, title=$title, target=$target, enabled=$enabled, date=$date)"
+  }
+}
+
+/**
+ * 하루 학습 요약 (AD-23): 학습 시간(초) · 학습 횟수 · 외운 단어 수.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class StudyDay (
+  val date: String,
+  val seconds: Long,
+  val sessions: Long,
+  val memorized: Long
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): StudyDay {
+      val date = pigeonVar_list[0] as String
+      val seconds = pigeonVar_list[1] as Long
+      val sessions = pigeonVar_list[2] as Long
+      val memorized = pigeonVar_list[3] as Long
+      return StudyDay(date, seconds, sessions, memorized)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      date,
+      seconds,
+      sessions,
+      memorized,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as StudyDay
+    return TranslatorApiPigeonUtils.deepEquals(this.date, other.date) && TranslatorApiPigeonUtils.deepEquals(this.seconds, other.seconds) && TranslatorApiPigeonUtils.deepEquals(this.sessions, other.sessions) && TranslatorApiPigeonUtils.deepEquals(this.memorized, other.memorized)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.date)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.seconds)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.sessions)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.memorized)
+    return result
+  }
+  override fun toString(): String {
+    return "StudyDay(date=$date, seconds=$seconds, sessions=$sessions, memorized=$memorized)"
+  }
+}
+
+/**
  * 네이티브 → Flutter 이벤트. 구독 시 현재 상태를 먼저 한 번씩 보낸다.
  *
  * Generated class from Pigeon that represents data sent in messages.
@@ -1163,35 +1352,50 @@ private open class TranslatorApiPigeonCodec : StandardMessageCodec() {
       }
       142.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordMeaning.fromList(it)
+          WrongWord.fromList(it)
         }
       }
       143.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordbookProgress.fromList(it)
+          WordMeaning.fromList(it)
         }
       }
       144.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          VocabWord.fromList(it)
+          WordbookProgress.fromList(it)
         }
       }
       145.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordAnswer.fromList(it)
+          VocabWord.fromList(it)
         }
       }
       146.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          VocabWordInput.fromList(it)
+          WordAnswer.fromList(it)
         }
       }
       147.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          ServiceStateChanged.fromList(it)
+          VocabWordInput.fromList(it)
         }
       }
       148.toByte() -> {
+        return (readValue(buffer) as? List<Any?>)?.let {
+          StudyGoal.fromList(it)
+        }
+      }
+      149.toByte() -> {
+        return (readValue(buffer) as? List<Any?>)?.let {
+          StudyDay.fromList(it)
+        }
+      }
+      150.toByte() -> {
+        return (readValue(buffer) as? List<Any?>)?.let {
+          ServiceStateChanged.fromList(it)
+        }
+      }
+      151.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
           SettingsChanged.fromList(it)
         }
@@ -1253,32 +1457,44 @@ private open class TranslatorApiPigeonCodec : StandardMessageCodec() {
         stream.write(141)
         writeValue(stream, value.toList())
       }
-      is WordMeaning -> {
+      is WrongWord -> {
         stream.write(142)
         writeValue(stream, value.toList())
       }
-      is WordbookProgress -> {
+      is WordMeaning -> {
         stream.write(143)
         writeValue(stream, value.toList())
       }
-      is VocabWord -> {
+      is WordbookProgress -> {
         stream.write(144)
         writeValue(stream, value.toList())
       }
-      is WordAnswer -> {
+      is VocabWord -> {
         stream.write(145)
         writeValue(stream, value.toList())
       }
-      is VocabWordInput -> {
+      is WordAnswer -> {
         stream.write(146)
         writeValue(stream, value.toList())
       }
-      is ServiceStateChanged -> {
+      is VocabWordInput -> {
         stream.write(147)
         writeValue(stream, value.toList())
       }
-      is SettingsChanged -> {
+      is StudyGoal -> {
         stream.write(148)
+        writeValue(stream, value.toList())
+      }
+      is StudyDay -> {
+        stream.write(149)
+        writeValue(stream, value.toList())
+      }
+      is ServiceStateChanged -> {
+        stream.write(150)
+        writeValue(stream, value.toList())
+      }
+      is SettingsChanged -> {
+        stream.write(151)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -2278,6 +2494,10 @@ interface VocabularyHostApi {
   suspend fun updateWordMeaning(meaningId: Long, input: VocabWordInput): Boolean
   /** 뜻 하나를 지운다. 마지막 뜻이면 false. */
   suspend fun deleteWordMeaning(meaningId: Long): Boolean
+  /** 단어장 색(0~5) · 아이콘 · 언어를 바꾼다 (AD-23). */
+  suspend fun updateWordbookStyle(id: Long, color: Long?, icon: String?, language: String?)
+  /** 최근 틀린 단어 (외운 단어 제외, 최근 순) (AD-23). */
+  suspend fun getRecentWrongWords(limit: Long): List<WrongWord>
 
   companion object {
     /** The codec used by VocabularyHostApi. */
@@ -2677,6 +2897,305 @@ interface VocabularyHostApi {
             CoroutineScope(Dispatchers.Main).launch {
               val wrapped: List<Any?> = try {
                 listOf(api.deleteWordMeaning(meaningIdArg))
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.updateWordbookStyle$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val idArg = args[0] as Long
+            val colorArg = args[1] as Long?
+            val iconArg = args[2] as String?
+            val languageArg = args[3] as String?
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                api.updateWordbookStyle(idArg, colorArg, iconArg, languageArg)
+                listOf(null)
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.getRecentWrongWords$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val limitArg = args[0] as Long
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.getRecentWrongWords(limitArg))
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+    }
+  }
+}
+/**
+ * 학습 목표 · 학습 시간 (AD-23). 날짜는 yyyy-MM-dd(기기 시간대).
+ *
+ * Generated interface from Pigeon that represents a handler of messages from Flutter.
+ */
+interface StudyHostApi {
+  /** [date]에 적용되는 목표 (그 날의 매일 목표 + 그 날만의 목표). */
+  suspend fun getGoals(date: String): List<StudyGoal>
+  /** 지금 쓰는 매일 목표 (목표 설정 화면). */
+  suspend fun getDailyGoals(): List<StudyGoal>
+  /** [from]~[to] 사이에 그 날만의 목표가 있는 날짜. */
+  suspend fun getDayGoalDates(from: String, to: String): List<String>
+  /** [date]에 체크한 직접 체크 목표 id. */
+  suspend fun getCheckedGoalIds(date: String): List<Long>
+  /** [from]~[to] 날짜별 요약 (기록이 없는 날은 0). */
+  suspend fun getStudyDays(from: String, to: String): List<StudyDay>
+  /** 자동 집계 매일 목표의 목표치 · 켜짐을 오늘부터 바꾼다. */
+  suspend fun setAutoGoal(kind: String, target: Long, enabled: Boolean)
+  /** 직접 체크 목표를 더한다. [date]가 null이면 매일. 글이 비면 -1. */
+  suspend fun addCustomGoal(title: String, date: String?): Long
+  /** 목표를 뺀다 (매일 목표는 어제까지로 닫아 지난 기록을 남긴다). */
+  suspend fun removeGoal(id: Long)
+  suspend fun setGoalChecked(goalId: Long, date: String, checked: Boolean)
+  /** 앱을 쓴 시간(초)을 오늘에 더한다. */
+  suspend fun addStudyTime(seconds: Long)
+  /** 카드 · 테스트 · 게임을 하나 끝냈다. */
+  suspend fun addStudySession()
+
+  companion object {
+    /** The codec used by StudyHostApi. */
+    val codec: MessageCodec<Any?> by lazy {
+      TranslatorApiPigeonCodec()
+    }
+    /** Sets up an instance of `StudyHostApi` to handle messages through the `binaryMessenger`. */
+    @JvmOverloads
+    fun setUp(binaryMessenger: BinaryMessenger, api: StudyHostApi?, messageChannelSuffix: String = "") {
+      val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.StudyHostApi.getGoals$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val dateArg = args[0] as String
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.getGoals(dateArg))
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.StudyHostApi.getDailyGoals$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.getDailyGoals())
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.StudyHostApi.getDayGoalDates$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val fromArg = args[0] as String
+            val toArg = args[1] as String
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.getDayGoalDates(fromArg, toArg))
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.StudyHostApi.getCheckedGoalIds$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val dateArg = args[0] as String
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.getCheckedGoalIds(dateArg))
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.StudyHostApi.getStudyDays$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val fromArg = args[0] as String
+            val toArg = args[1] as String
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.getStudyDays(fromArg, toArg))
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.StudyHostApi.setAutoGoal$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val kindArg = args[0] as String
+            val targetArg = args[1] as Long
+            val enabledArg = args[2] as Boolean
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                api.setAutoGoal(kindArg, targetArg, enabledArg)
+                listOf(null)
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.StudyHostApi.addCustomGoal$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val titleArg = args[0] as String
+            val dateArg = args[1] as String?
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.addCustomGoal(titleArg, dateArg))
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.StudyHostApi.removeGoal$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val idArg = args[0] as Long
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                api.removeGoal(idArg)
+                listOf(null)
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.StudyHostApi.setGoalChecked$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val goalIdArg = args[0] as Long
+            val dateArg = args[1] as String
+            val checkedArg = args[2] as Boolean
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                api.setGoalChecked(goalIdArg, dateArg, checkedArg)
+                listOf(null)
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.StudyHostApi.addStudyTime$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val secondsArg = args[0] as Long
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                api.addStudyTime(secondsArg)
+                listOf(null)
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.StudyHostApi.addStudySession$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                api.addStudySession()
+                listOf(null)
               } catch (exception: Throwable) {
                 TranslatorApiPigeonUtils.wrapError(exception)
               }

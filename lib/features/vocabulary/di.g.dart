@@ -1235,3 +1235,99 @@ final class GetWordOfTheDayProvider
 }
 
 String _$getWordOfTheDayHash() => r'd44bce7d72aae7fa55449105ad60bd7a4f252ec9';
+
+@ProviderFor(updateWordbookStyle)
+final updateWordbookStyleProvider = UpdateWordbookStyleProvider._();
+
+final class UpdateWordbookStyleProvider
+    extends
+        $FunctionalProvider<
+          UpdateWordbookStyle,
+          UpdateWordbookStyle,
+          UpdateWordbookStyle
+        >
+    with $Provider<UpdateWordbookStyle> {
+  UpdateWordbookStyleProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'updateWordbookStyleProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$updateWordbookStyleHash();
+
+  @$internal
+  @override
+  $ProviderElement<UpdateWordbookStyle> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  UpdateWordbookStyle create(Ref ref) {
+    return updateWordbookStyle(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(UpdateWordbookStyle value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<UpdateWordbookStyle>(value),
+    );
+  }
+}
+
+String _$updateWordbookStyleHash() =>
+    r'a07bd1e8d3f8ef5d0a9821819370116d541ea894';
+
+@ProviderFor(getRecentWrongWords)
+final getRecentWrongWordsProvider = GetRecentWrongWordsProvider._();
+
+final class GetRecentWrongWordsProvider
+    extends
+        $FunctionalProvider<
+          GetRecentWrongWords,
+          GetRecentWrongWords,
+          GetRecentWrongWords
+        >
+    with $Provider<GetRecentWrongWords> {
+  GetRecentWrongWordsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getRecentWrongWordsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getRecentWrongWordsHash();
+
+  @$internal
+  @override
+  $ProviderElement<GetRecentWrongWords> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  GetRecentWrongWords create(Ref ref) {
+    return getRecentWrongWords(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GetRecentWrongWords value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GetRecentWrongWords>(value),
+    );
+  }
+}
+
+String _$getRecentWrongWordsHash() =>
+    r'5b984fab298c9f49c5f4477eaa212d41b4cca2ff';

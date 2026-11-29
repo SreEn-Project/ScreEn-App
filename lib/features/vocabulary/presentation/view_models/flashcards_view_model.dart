@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../study_goal/di.dart';
 import '../../di.dart';
 import '../../domain/entities/vocabulary.dart';
 import '../../domain/usecases/vocabulary_usecases.dart';
@@ -61,11 +64,14 @@ class FlashcardsViewModel extends _$FlashcardsViewModel {
     final current = state.value;
     final word = current?.current;
     if (current == null || word == null) return;
-    state = AsyncData(
-      memorized
-          ? current.copyWith(known: [...current.known, word])
-          : current.copyWith(unknown: [...current.unknown, word]),
-    );
+    final next = memorized
+        ? current.copyWith(known: [...current.known, word])
+        : current.copyWith(unknown: [...current.unknown, word]);
+    state = AsyncData(next);
+    if (next.finished) {
+      // 한 판을 끝냈다: 학습 횟수 (AD-23).
+      unawaited(ref.read(addStudySessionProvider)());
+    }
     await ref.read(setWordMemorizedProvider)(
       SetMemorizedParams(
         word.id,

@@ -8,6 +8,9 @@ class Wordbook {
     required this.createdAt,
     this.correctCount = 0,
     this.attemptCount = 0,
+    this.color,
+    this.icon,
+    this.language,
   });
 
   final int id;
@@ -15,6 +18,13 @@ class Wordbook {
   final int wordCount;
   final int memorizedCount;
   final DateTime createdAt;
+
+  /// 파스텔 색 번호 0~5 (AD-23). null이면 목록 순서대로 돌려 쓴다.
+  final int? color;
+
+  /// 아이콘 이름 · 언어 코드 (AD-23).
+  final String? icon;
+  final String? language;
 
   /// 단어장 안 모든 단어의 맞힌 횟수 · 푼 횟수 합 (AD-18).
   final int correctCount;
@@ -250,4 +260,23 @@ class WordDraft {
   /// BCP-47 언어 코드. 모르면 "und".
   final String sourceLanguage;
   final String targetLanguage;
+}
+
+/// 최근 틀린 단어 (AD-23, 홈 "모르는 단어"). [wrongCount]는 최근 10번 중 틀린 횟수.
+class WrongWord {
+  const WrongWord({
+    required this.id,
+    required this.word,
+    this.pronunciation,
+    this.meaning,
+    required this.wrongCount,
+    required this.lastWrongAt,
+  });
+
+  final int id;
+  final String word;
+  final String? pronunciation;
+  final String? meaning;
+  final int wrongCount;
+  final DateTime lastWrongAt;
 }

@@ -262,6 +262,47 @@ final class VocabularyHostApiProvider
 
 String _$vocabularyHostApiHash() => r'79a988f0c63c6e78c934eec0906b52266856e404';
 
+@ProviderFor(studyHostApi)
+final studyHostApiProvider = StudyHostApiProvider._();
+
+final class StudyHostApiProvider
+    extends $FunctionalProvider<StudyHostApi, StudyHostApi, StudyHostApi>
+    with $Provider<StudyHostApi> {
+  StudyHostApiProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'studyHostApiProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$studyHostApiHash();
+
+  @$internal
+  @override
+  $ProviderElement<StudyHostApi> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  StudyHostApi create(Ref ref) {
+    return studyHostApi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(StudyHostApi value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<StudyHostApi>(value),
+    );
+  }
+}
+
+String _$studyHostApiHash() => r'40a7715ab5f83f6b73fb471593c57cfc9d01c8a2';
+
 @ProviderFor(translatorEventBus)
 final translatorEventBusProvider = TranslatorEventBusProvider._();
 
