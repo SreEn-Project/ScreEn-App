@@ -387,6 +387,7 @@ Future<bool> showDeleteConfirmSheet(
     message: body,
     confirmLabel: l10n.vocabDelete,
     cancelLabel: l10n.vocabCancel,
+    destructive: true,
   );
 }
 

@@ -105,7 +105,7 @@ class _AppProgressBarState extends State<AppProgressBar>
         child: Container(
           decoration: ShapeDecoration(
             shape: const StadiumBorder(),
-            color: colors.primary,
+            color: context.tokens.accentFill,
           ),
         ),
       ),
@@ -116,7 +116,7 @@ class _AppProgressBarState extends State<AppProgressBar>
       clipBehavior: Clip.antiAlias,
       decoration: ShapeDecoration(
         shape: const StadiumBorder(),
-        color: colors.primaryContainer,
+        color: colors.surfaceContainerHighest,
       ),
       child: widget.value == null
           ? AnimatedBuilder(

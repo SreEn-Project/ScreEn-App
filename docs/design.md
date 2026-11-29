@@ -1,36 +1,48 @@
 # 디자인 가이드
 
-방향: **흰 톤 + 연한 초록 포인트, 미니멀 · 모노톤, Material 3, 캐릭터 없음** (2026-09-29 확정, D-008).
+방향: **흰 바탕 · 떠 있는 카드 · 초록 주색 + 수채화 파스텔 6색, 모서리 중간(14~16)** (2026-11 새 시안, D-073). 이전 방향(흰 톤 + 연한 초록, D-008)을 대체한다.
+시안: claude.ai Design 캔버스 "ScreEn 와이어프레임" (규칙 보드: 색 · UI 모양 규칙 / 다크 모드 색 토큰 / 토스트 · 확인창 · 로딩 / 파스텔 색 지정).
 Flutter 앱 화면과 네이티브 오버레이(Compose)가 같은 토큰을 쓴다.
-코드 위치: `lib/app/theme/` (`app_colors.dart` 색, `app_tokens.dart` 그라데이션 · 그림자 · 치수, `app_theme.dart` 컴포넌트 테마).
+코드 위치: `lib/app/theme/` (`app_colors.dart` 색, `app_pastel.dart` 파스텔 6색, `app_tokens.dart` 그림자 · 치수, `app_theme.dart` 컴포넌트 테마).
 화면 코드에서 색 값을 쓰지 않는다. `Theme.of(context).colorScheme` 과 `context.tokens` (ThemeExtension)로만 가져온다.
 
 ## 원칙
-- 화면 대부분은 흰색 · 회색. 초록은 **포인트에만** (주요 버튼, 강조 글자, 선택 칩, 아이콘 배경, 상태 점).
-- 넓은 여백. 기본 간격 8의 배수, 화면 좌우 여백 20, 섹션 사이 24~32.
-- **카드보다 구역(section)**: 홈 · 설정 · 언어 같은 화면은 카드로 감싸지 않고 큰 글자 + 가는 구분선(`AppDivider`)으로 구역을 나눈다 (`AppCard.flat`). 카드(1dp 테두리, 그림자 없음)는 눌러서 들어가는 타일 · 단어장 · 오늘의 단어처럼 독립된 덩어리에만 쓴다 (리디자인 #188).
-- 반복 목록(기록 · 단어 · 언어)은 행마다 카드로 감싸지 않는다. 평면 행 + `AppDivider`, 또는 카드 하나 안에 행 여러 개. 카드 안에 카드 금지.
-- 버튼 · 칩은 알약 모양 (완전 둥근 모서리).
-- 한 화면에 주요 동작 하나.
-- 파랑 계열 색은 쓰지 않는다.
+- 바탕은 흰색. 초록은 주요 버튼 · 강조 글자 · 선택 표시에, 파스텔은 단어장 · 학습 방식 · 홈 카드 면에만.
+- 화면 맨 위에 요약 카드 하나. 목록은 끝까지 닿는 흰 묶음(행 + 구분선, `AppTileGroup`) 또는 행마다 카드.
+- 섹션: 작은 초록 제목 + 오른쪽 "전체 보기"(`AppSectionBand` · `SectionTitle`).
+- 주요 버튼은 화면당 하나(높이 56), 보조는 선 버튼.
+- 간격: 화면 좌우 20, 카드 사이 14, 카드 안 14~18.
+- 원형은 진행 링 · 점 · 탭바 가운데 번역 버튼만. 나머지는 둥근 사각형.
+- 다크 모드는 그림자를 빼고 표면 색 차이와 구분선으로 층을 나눈다.
 
-## 색 토큰
-| 토큰 | 라이트 | 다크 | 용도 |
+## 색 토큰 (시안 "다크 모드 색 토큰")
+| 시안 토큰 | 코드 | 라이트 | 다크 |
 |---|---|---|---|
-| background | `#FFFFFF` | `#0B1A16` | 화면 배경 (Scaffold) |
-| surface | `#FFFFFF` | `#13241F` | 카드 · 시트 |
-| primary | `#044B39` | `#C8EFC1` | 주요 버튼, 강조 글자 |
-| onPrimary | `#FFFFFF` | `#04261D` | primary 위 글자 |
-| primaryContainer | `#C8EFC1` | `#1D3A31` | 선택 칩, 강조 카드, 아이콘 배경 |
-| onPrimaryContainer | `#044B39` | `#C8EFC1` | 위 배경의 글자 · 아이콘 |
-| secondaryContainer | `#CBF39D` | `#2A4A1F` | 작은 배지, 그라데이션 끝 |
-| accent | `#72C613` | `#8FDB3A` | 상태 점 등 아주 작게만 |
-| onSurface | `#0F1F1A` | `#E4EDE8` | 본문 글자 |
-| onSurfaceVariant | `#6B7570` | `#9AA8A1` | 보조 글자 |
-| outline | `#E3E8E4` | `#24362F` | 입력창 테두리 · 구분선 |
-| error | `#B3261E` | `#F2B8B5` | 오류 |
+| --bg | `tokens.background` | `#FFFFFF` | `#121614` |
+| --surface (카드) | `colorScheme.surface` | `#FFFFFF` | `#1B211E` |
+| --surface2 (칸 · 입력) | `surfaceContainer` | `#F4F7F5` | `#242C28` |
+| --line (구분선) | `outline` | `#E3E9E5` | `#2F3A34` |
+| --text | `onSurface` | `#1C1C1C` | `#E8EEEA` |
+| --sub (보조 글자) | `onSurfaceVariant` | `#757575` | `#9AA7A0` |
+| --mute (흐린 글자) | `tokens.mute` | `#B5B5B5` | `#667169` |
+| --accent (주색 글자) | `primary` | `#2F8A52` | `#5CC486` |
+| --accent-fill (버튼 면) | `tokens.accentFill` (위 글자 `onTertiary` 흰색) | `#2F8A52` | `#3E9B5F` |
+| --accent-bg (연한 초록 면) | `primaryContainer` | `#E3F4E8` | `#1F3A2B` |
+| --danger / --danger-bg | `error` / `errorContainer` | `#B0473F` / `#FBE6E3` | `#F19A91` / `#3A2220` |
+| --warn / --warn-bg | `tokens.warn` / `tokens.warnBg` | `#C4651A` / `#FBE6D6` | `#F2B27A` / `#3A2B1C` |
+| 헤더 · 탭바 선 | `barLineColor()` | `#DFE7E2` | outline |
 
-다크 모드 primary는 배경 대비를 위해 라이트의 primaryContainer 값을 쓴다. 다크 값 중 background · surface 외에는 이 문서에서 정한 값이다.
+## 파스텔 6색 (시안 "파스텔 색 지정", `context.tokens.pastel(AppPastel.x)`)
+라이트는 135° 그라데이션 면 + 같은 색 그림자 두 겹(.18 / .45), 다크는 채도를 낮춘 어두운 면 · 그림자 없음. 면 위 글자는 `text` 색.
+| 색 | 라이트 면 | 다크 면 | 글자 (라이트 / 다크) | 쓰는 곳 |
+|---|---|---|---|---|
+| mint | `#D3EFDB → #EEF9F1` | `#1F3A2B → #18271F` | `#2F8A52` / `#5CC486` | 홈 카드 · 영어/기본 단어장 · 카드 학습 |
+| peach | `#FBDFCD → #FDF1E8` | `#3D2A1F → #2A1D15` | `#C4651A` / `#F2B27A` | 테스트 · 일본어 기본 단어장 |
+| sky | `#D2E5F3 → #EEF6FB` | `#1F3347 → #16222F` | `#2F6AA3` / `#7DB6E6` | 짝 맞추기 · 오늘 표시 |
+| lilac | `#E2D9F3 → #F4F0FB` | `#2D2742 → #201C30` | `#6C4FB0` / `#B9A6EA` | 떨어지는 단어 · 중국어 기본 단어장 |
+| butter | `#F7EDC0 → #FCF8E3` | `#3A3418 → #28240F` | `#8A6D12` / `#E3CF6E` | 단어 조립 · 학습 목표 카드 |
+| rose | `#F6D9DF → #FCEEF1` | `#3D2229 → #2B171C` | `#B0473F` / `#F19A91` | 단어 만들기 · 틀린 단어 표시 |
+한 단어장 · 한 기능에는 한 색만. 목록에서 돌려 쓸 때 `AppPastels.cycle(i)`.
 
 ## 간격 토큰 (#88)
 `AppTokens`의 상수만 쓴다. 숫자를 화면에 직접 적지 않는다.
@@ -45,22 +57,16 @@ Flutter 앱 화면과 네이티브 오버레이(Compose)가 같은 토큰을 쓴
 
 설정 항목에서 현재 값(`_Labeled.value`)은 제목 아래 줄에 둔다 (한 줄에 두면 긴 값이 제목을 민다).
 
-## 그라데이션
-- **홈 상단 상태 카드에만** 쓴다: `#FFFFFF → #CBF39D → #C8EFC1` (왼쪽 위 → 오른쪽 아래).
-- 다크: `#13241F → #1D3A31 → #2A4A1F`.
-
 ## 모양 · 그림자
 | 항목 | 값 |
 |---|---|
-| 모서리 스케일 | XS 8 · S 12 · M 16 · L 20 · XL(카드) 24 (`AppTokens.radius*`). 알약은 칩 · 상태 배지 · 큰 버튼에만 |
-| 카드 모서리 | 24dp |
-| 하단 시트 상단 모서리 | 28dp |
-| 버튼 · 칩 | 알약 (StadiumBorder) |
-| 입력창 | 16dp, 1dp outline 테두리(포커스 시 primary 1.5dp), 그림자 없음 |
-| 카드 그림자 | y 8, blur 24, primary 6% (다크: 검정 24%) — 약하게 |
-| 떠 있는 요소 그림자 (탭바 · 토스트) | `floatShadow`: primary 12% (다크: 검정 40%) |
-| primary 버튼 빛 | y 10, blur 24, spread −4, primary 20% (다크: #C8EFC1 12%) |
-| 큰 버튼 높이 | 56dp |
+| 카드 | 모서리 16 (`radiusCard`). 떠 있는 흰 카드(`AppCard.elevated`)는 짧은 그림자 `0 2 3 / .14` + `0 8 18 -2 / .20`(rgb 20,40,30) + 아주 옅은 테두리 |
+| 파스텔 카드 | 모서리 16, 파스텔 면 + 같은 색 번짐 그림자 (`AppPastelCard`) |
+| 버튼 | 모서리 14 (`radiusButton`), 높이 56. 칩 10 · 입력 12 · 아이콘 네모 12 · 토스트 · 안내 띠 8 · 확인창 12 · 시트 18 · 탭바 위 모서리 20 |
+| 헤더 | 높이 64, 흰 바 + 아래 선 + `barShadow`(0 5 14 rgba(30,60,45,.13)) |
+| 하단 탭바 | 높이 72, 아래에 붙은 흰 면, 위 모서리 20 + 위 선 + 위로 퍼지는 `barShadow` |
+| 팝업 · 확인창 · 토스트 | `floatShadow` (라이트 0 8 22 / .28, 다크 검정 40%) |
+| 다크 모드 | `cardShadow` · `barShadow`는 빈 목록 → 테두리로 층을 나눈다 (`tokens.usesBorders`) |
 
 ## 글자
 - 시스템 기본 글꼴. 제목은 **굵고 크게**, 제목 속 **한 단어만 primary 색**으로 강조한다.
@@ -78,26 +84,28 @@ Material 느낌을 줄이려고 앱 자체 컴포넌트를 `lib/core/ui/`에 두
 |---|---|
 | `Pressable` | 누르면 97% 크기 + 살짝 흐려짐. 물결(ripple) 효과는 테마에서 끔 |
 | `AppPage` · `AppHeader` | 배경 + 가운데 제목 헤더(왼쪽 뒤로가기, 오른쪽 동작 하나) + 스크롤 본문 |
-| `AppBottomNav` | 떠 있는 흰 둥근 탭바 + 그림자, 고른 탭은 primary 아이콘 + 아래 짧은 막대 |
-| `AppButton` | primary: 초록 알약 + 약한 빛 / secondary: 흰 알약 + 1dp 테두리 + primary 글자 / text |
-| `AppIconButton` | 흰 원 + 1dp 테두리(기본), primary 원 + 빛(filled), 배경 없음(plain) |
-| `AppCard` · `AppSection` | 24dp 흰 카드 + 초록 그림자 / 작은 회색 섹션 제목 + 카드 |
+| `AppBottomNav` | 아래에 붙은 흰 탭바(위 모서리 20, 높이 72) + 아이콘 · 글자, 고른 탭은 초록 + 위쪽 짧은 막대. `center`로 가운데 초록 원 버튼(번역 실행)이 바 위로 튀어나온다 |
+| `AppButton` | 모서리 14 · 높이 56. primary: 초록 면 + 흰 글자 / secondary: 1.5dp 초록 선 + 초록 글자 / danger: 빨간 면(지우기 확인) / tonal: 연한 회녹색 면(확인창 취소) / text |
+| `AppIconButton` | 흰 원 + 1dp 테두리(기본), 초록 원(filled), 배경 없음(plain) |
+| `AppCard` · `AppSection` | 16dp 흰 카드 + 1dp 옅은 테두리 / `.elevated` 떠 있는 카드(짧은 그림자) / `.flat` 평평한 구역 · 작은 섹션 제목 + 카드 |
+| `AppSectionBand` · `AppTileGroup` · `AppPastelCard` | 화면 끝까지 닿는 회녹색 띠 + 초록 작은 제목 / 끝까지 닿는 흰 행 묶음(구분선, 짧은 그림자) / 파스텔 면 카드 |
 | `AppListTile` · `AppDivider` | (아이콘 원 36 — 선택, 반복 목록엔 생략 가능) + 제목 + 회색 설명 + 오른쪽 값(primary) · › (`selected: true`면 ✓) / 가는 구분선 |
 | `AppSwitch` | 알약 트랙(켜짐 primary) + 흰 손잡이 |
 | `AppSegmented` · `AppChip` | 회색 트랙 안에서 고른 칸만 흰 알약으로(`enabled: false`면 흐리게 · 누를 수 없음) / 선택 시 primary 알약 |
-| `AppSlider` · `AppProgressBar` | 가는 알약 트랙 + 흰 원 손잡이(primary 테두리) |
+| `AppSlider` · `AppProgressBar` | 가는 트랙(#E3EAE6) + 초록 채움 / 흰 원 손잡이(primary 테두리) |
 | `AppSearchField` | 흰 둥근 창 + 1dp 테두리(포커스 시 primary) |
 | `AppTextField` | 입력창 (흰 둥근 사각형 + 1dp 테두리). 기본 한 줄, `maxLines`로 여러 줄(예문). `obscure`로 API 키 등을 가린다. `onSubmitted`(완료 키) · `enabled`(false면 입력 불가) |
 | `AppBadge` · `AppStatusPill` · `StatusDot` | 작은 연두 배지 / 점 + 글자 알약 / 켜짐 점(accent) |
 | `IconBadge` · `AccentTitle` | 연한 초록 원 + 선 아이콘 / 한 단어 강조 제목 |
-| `AppToast` | 잠깐 뜨는 한 줄 메시지: 흰 알약 + 그림자 + 성격 아이콘(성공 · 안내 primary, 오류 error). 탭바 위, 2.4초, 한 번에 하나. `AppToast.show(context, 문구, kind:)`. SnackBar 금지 |
-| `AppNotice` | 화면 안 안내 배너: 둥근 16dp 사각형 + 아이콘 + 글자. info(회색) · success(primaryContainer) · error(error 10%). 테스트 결과 · 입력 오류 · 안내 문구 |
-| `AppEmptyState` | 빈 목록 · 검색 결과 없음: 연한 초록 원 아이콘 + 제목 + (설명) + (동작 버튼) |
+| `AppToast` | 짧은 결과 한 줄: 어두운 면(모서리 8) + 흰 글자 + 성격별 색 네모 아이콘(성공 초록 · 실패 빨강 · 안내 파랑). 탭바 위에서 올라와 2.5초, 한 번에 하나. 되돌릴 수 있는 삭제는 `actionLabel: 되돌리기` + `onAction`. SnackBar 금지 |
+| `AppNotice` | 화면 안에 계속 보이는 안내 띠: 모서리 8, 연한 면 + 같은 계열 글자, (선택) 굵은 `title` + 설명. info(회녹색) · success(연한 초록) · warning(경고 면) · error(위험 면) |
+| `AppEmptyState` | 빈 목록 · 검색 결과 없음: 연한 초록 원(44) 아이콘 + 제목 + (설명) + (동작 버튼) |
+| `AppSpinner` · `AppLoadingRow` · `AppSkeleton` | 로딩: 1초 안에 끝나면 안 보임, 2초 넘으면 스피너(28, 초록 호) · 스피너 + 설명 칸, 용량이 있으면 `AppProgressBar`, 목록은 스켈레톤 막대 |
 | `AppPopupMenu` | 정렬 · 필터용 알약 메뉴: 흰 알약(켜지면 primaryContainer) + 아이콘 + 글자 + 화살표, 누르면 흰 둥근 카드 목록 팝업(고른 항목에 체크) |
 | `AppAddChip` | 작은 "+ 발음" 칩(옅은 회색 알약 + 연두 + 아이콘). 눌러서 선택 항목 입력칸을 펼칠 때 |
 | `AppScrollBar` | 가로 스크롤 아래의 잡기 쉬운 막대(트랙 8dp · 막대 12dp, 끌기 · 트랙 누르기). 넘칠 때만 보인다 |
 | `ShakeEffect` · `PopEffect` · `BurstLayer` | 게임 효과: 좌우 흔들림(오답 · 목숨 잃음) / 커졌다 돌아오는 팝(점수 · 콤보) / 부서지는 조각(맞힘 · 결과 축하). 의존성 없이 Flutter 애니메이션만 |
-| `showAppConfirm` | 되돌릴 수 없는 동작 전 확인 하단 시트: 제목 + 설명 + primary 확인 + secondary 취소. AlertDialog 금지 |
+| `showAppConfirm` | 되돌릴 수 없는 동작 전 확인창: 가운데 흰 창(모서리 12) + 제목 + 설명 + 버튼 2개(왼쪽 취소 · 오른쪽 확인, `destructive: true`면 빨간 확인). 뒤는 rgba(15,31,26,.45) 막. AlertDialog 금지 |
 
 ## 알림 · 시스템 메시지 (D-061)
 메시지는 **성격과 지속 시간**으로 고른다. 같은 상황은 같은 모양을 쓴다.
@@ -106,7 +114,8 @@ Material 느낌을 줄이려고 앱 자체 컴포넌트를 `lib/core/ui/`에 두
 | 방금 한 동작의 결과(저장 · 삭제 · 실패), 잠깐 알리면 끝 | `AppToast` (Flutter) / `OverlayToast` (오버레이) |
 | 화면에 남아 있어야 하는 안내 · 검증 결과 · 입력 오류 | `AppNotice` |
 | 목록이 비었거나 검색 결과가 없음 | `AppEmptyState` |
-| 되돌릴 수 없는 동작 확인 | `showAppConfirm` |
+| 되돌릴 수 있는 삭제 | `AppToast` + 되돌리기 (확인창 쓰지 않음) |
+| 되돌릴 수 없는 동작 확인 | `showAppConfirm` (지우기는 `destructive: true`) |
 | 값 하나의 상태(받기 실패 등) | 목록 줄의 상태 글자(error 색) |
 - 문구는 "~했어요 / ~해 주세요" 해요체 한 문장. 원인과 해결을 함께 말한다(예: "받지 못했어요. 인터넷 연결을 확인해 주세요").
 - 오류는 error 색 아이콘으로만 구분하고 배경 전체를 빨갛게 칠하지 않는다(알림은 흰 바탕 유지).

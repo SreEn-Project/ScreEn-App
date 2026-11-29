@@ -435,3 +435,12 @@ Material Symbols Rounded 선 아이콘을 위해 `material_symbols_icons` 추가
 - 답을 기록(`recordAnswers`)하거나 외움 표시를 바꿀 때 오늘 날짜(yyyy-MM-dd)만 기기에 저장한다 (shared_preferences, 최근 400일). 네이티브 Room · Pigeon은 바꾸지 않는다.
 - 어제까지 이어졌다면 오늘 아직 안 했어도 연속은 유지(오늘 하면 +1).
 - 진짜 리더보드(다른 사람과 비교)는 서버(SV-)가 필요해 지금은 만들지 않는다. 대신 내 단어장끼리 외운 단어 수로 순위를 보여준다.
+
+## D-073. 새 디자인 시안 적용: 초록 주색 + 파스텔 6색 (#188)
+- 사용자가 새 시안(claude.ai Design 캔버스 "ScreEn 와이어프레임")을 확정했다. D-008(흰 톤 + 연한 초록, #044B39) 색과 D-071의 "카드 대신 평면" 일부를 대체한다.
+- 토큰: 주색 #2F8A52 / 다크 #5CC486, 버튼 면 `accentFill`(다크 #3E9B5F, 흰 글자), 흐린 글자 · 경고 · 토스트 색 추가. 파스텔 6색은 `AppPastel` + `tokens.pastel()`로 라이트 · 다크 면 · 글자 · 그림자를 함께 둔다.
+- 그림자는 라이트에서만(카드 짧은 그림자, 파스텔 번짐 두 겹), 다크는 테두리로 층을 나눈다.
+- 피드백: 토스트는 어두운 면 + 색 네모 아이콘 + 되돌리기, 확인창은 하단 시트 대신 가운데 창(왼쪽 취소, 지우기는 빨간 버튼). 되돌릴 수 있는 삭제는 확인창 대신 토스트 + 되돌리기.
+- 하단 탭바는 아래에 붙은 흰 바(위 모서리 20) + 가운데 튀어나온 번역 버튼 자리(`AppBottomNav.center`).
+- 기존 컴포넌트 public API는 유지하고 variant · 선택 인자만 더했다 (`AppButton.danger/tonal`, `AppNotice.title/warning`, `AppToast.actionLabel`, `showAppConfirm.destructive`).
+

@@ -1,87 +1,96 @@
 import 'package:flutter/material.dart';
 
-/// 색 토큰. 값의 근거와 용도는 docs/design.md 참고.
-/// 화면 코드에서는 이 파일을 직접 쓰지 말고 `Theme.of(context)`로 가져온다.
+/// 색 토큰. 값의 근거와 용도는 docs/design.md 참고 (시안 "다크 모드 색 토큰" · "파스텔 색 지정").
+/// 화면 코드에서는 이 파일을 직접 쓰지 말고 `Theme.of(context)` · `context.tokens`로 가져온다.
 abstract final class AppColors {
+  // --bg
   static const lightBackground = Color(0xFFFFFFFF);
-  static const darkBackground = Color(0xFF0B1A16);
+  static const darkBackground = Color(0xFF121614);
 
-  static const lightAccent = Color(0xFF72C613);
-  static const darkAccent = Color(0xFF8FDB3A);
+  // --mute (흐린 글자)
+  static const lightMute = Color(0xFFB5B5B5);
+  static const darkMute = Color(0xFF667169);
 
-  static const lightHeroGradient = [
-    Color(0xFFFFFFFF),
-    Color(0xFFCBF39D),
-    Color(0xFFC8EFC1),
-  ];
-  static const darkHeroGradient = [
-    Color(0xFF13241F),
-    Color(0xFF1D3A31),
-    Color(0xFF2A4A1F),
-  ];
+  // --accent-fill (주요 버튼 · 선택 칸 면). 다크는 글자용 주색보다 한 단계 어둡다.
+  static const lightAccentFill = Color(0xFF2F8A52);
+  static const darkAccentFill = Color(0xFF3E9B5F);
 
-  // 그림자는 약하게, primary로 살짝 물들인다 (D-015, 리디자인 #188).
-  // 계층은 그림자보다 표면 명도 차 + 1dp 테두리로 나눈다. 라이트: primary 6%, 다크: 검정 24%.
-  static const lightShadow = Color(0x0F044B39);
-  static const darkShadow = Color(0x3D000000);
-  // 떠 있는 요소(팝업 · 시트 · 탭바)용 그림자. 라이트: primary 12%, 다크: 검정 40%.
-  static const lightFloatShadow = Color(0x1F044B39);
-  static const darkFloatShadow = Color(0x66000000);
-  // primary 버튼 아래 번지는 빛. 라이트: primary 20%, 다크: primary(다크) 12%.
-  static const lightGlow = Color(0x33044B39);
-  static const darkGlow = Color(0x1FC8EFC1);
+  // --warn / --warn-bg
+  static const lightWarn = Color(0xFFC4651A);
+  static const darkWarn = Color(0xFFF2B27A);
+  static const lightWarnBg = Color(0xFFFBE6D6);
+  static const darkWarnBg = Color(0xFF3A2B1C);
+
+  // 토스트: 어두운 면 + 흰 글자 (라이트 · 다크 공통 모양, 다크는 표면보다 밝게).
+  static const lightToast = Color(0xFF2B312E);
+  static const darkToast = Color(0xFF323B36);
+  static const toastAction = Color(0xFF8FD9AD);
+  static const toastSuccess = Color(0xFF3E9B5F);
+  static const toastError = Color(0xFFD9776B);
+  static const toastInfo = Color(0xFF5A9BD0);
+
+  // 확인창 뒤 어둡게 덮는 막 rgba(15,31,26,.45).
+  static const scrim = Color(0x730F1F1A);
+
+  // 그림자 바탕색 (라이트 전용, 다크는 그림자 없이 선으로 층을 나눈다).
+  static const shadowInk = Color(0xFF14281E); // rgb(20,40,30)
+  static const shadowGreen = Color(0xFF1E3C2D); // rgb(30,60,45)
 
   static const light = ColorScheme(
     brightness: Brightness.light,
-    primary: Color(0xFF044B39),
+    primary: Color(0xFF2F8A52),
     onPrimary: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFFC8EFC1),
-    onPrimaryContainer: Color(0xFF044B39),
-    secondary: Color(0xFF6B7570),
+    primaryContainer: Color(0xFFE3F4E8),
+    onPrimaryContainer: Color(0xFF1F6B3F),
+    secondary: Color(0xFF757575),
     onSecondary: Color(0xFFFFFFFF),
-    secondaryContainer: Color(0xFFCBF39D),
-    onSecondaryContainer: Color(0xFF0F1F1A),
-    tertiary: Color(0xFF72C613),
-    onTertiary: Color(0xFF0F1F1A),
+    secondaryContainer: Color(0xFFF4F7F5),
+    onSecondaryContainer: Color(0xFF1C1C1C),
+    tertiary: Color(0xFF3E9B5F),
+    onTertiary: Color(0xFFFFFFFF),
     surface: Color(0xFFFFFFFF),
     surfaceContainerLowest: Color(0xFFFFFFFF),
-    surfaceContainerLow: Color(0xFFFAFBFA),
-    surfaceContainer: Color(0xFFF6F8F5),
-    surfaceContainerHigh: Color(0xFFEFF3EF),
-    surfaceContainerHighest: Color(0xFFE8EDE9),
-    onSurface: Color(0xFF0F1F1A),
-    onSurfaceVariant: Color(0xFF6B7570),
-    outline: Color(0xFFE3E8E4),
-    outlineVariant: Color(0xFFEDF1EE),
+    surfaceContainerLow: Color(0xFFF8FAF9),
+    surfaceContainer: Color(0xFFF4F7F5),
+    surfaceContainerHigh: Color(0xFFEEF2F0),
+    surfaceContainerHighest: Color(0xFFE3EAE6),
+    onSurface: Color(0xFF1C1C1C),
+    onSurfaceVariant: Color(0xFF757575),
+    outline: Color(0xFFE3E9E5),
+    outlineVariant: Color(0xFFEEF1EF),
     shadow: Color(0xFF000000),
-    error: Color(0xFFB3261E),
+    error: Color(0xFFB0473F),
     onError: Color(0xFFFFFFFF),
+    errorContainer: Color(0xFFFBE6E3),
+    onErrorContainer: Color(0xFFB0473F),
   );
 
   static const dark = ColorScheme(
     brightness: Brightness.dark,
-    primary: Color(0xFFC8EFC1),
-    onPrimary: Color(0xFF04261D),
-    primaryContainer: Color(0xFF1D3A31),
-    onPrimaryContainer: Color(0xFFC8EFC1),
-    secondary: Color(0xFF9AA8A1),
-    onSecondary: Color(0xFF0B1A16),
-    secondaryContainer: Color(0xFF2A4A1F),
-    onSecondaryContainer: Color(0xFFE4EDE8),
-    tertiary: Color(0xFF8FDB3A),
-    onTertiary: Color(0xFF0B1A16),
-    surface: Color(0xFF13241F),
-    surfaceContainerLowest: Color(0xFF0B1A16),
-    surfaceContainerLow: Color(0xFF101F1B),
-    surfaceContainer: Color(0xFF13241F),
-    surfaceContainerHigh: Color(0xFF1A2E28),
-    surfaceContainerHighest: Color(0xFF213831),
-    onSurface: Color(0xFFE4EDE8),
-    onSurfaceVariant: Color(0xFF9AA8A1),
-    outline: Color(0xFF24362F),
-    outlineVariant: Color(0xFF1C2E28),
+    primary: Color(0xFF5CC486),
+    onPrimary: Color(0xFF0E2418),
+    primaryContainer: Color(0xFF1F3A2B),
+    onPrimaryContainer: Color(0xFF5CC486),
+    secondary: Color(0xFF9AA7A0),
+    onSecondary: Color(0xFF121614),
+    secondaryContainer: Color(0xFF242C28),
+    onSecondaryContainer: Color(0xFFE8EEEA),
+    tertiary: Color(0xFF3E9B5F),
+    onTertiary: Color(0xFFFFFFFF),
+    surface: Color(0xFF1B211E),
+    surfaceContainerLowest: Color(0xFF121614),
+    surfaceContainerLow: Color(0xFF171C1A),
+    surfaceContainer: Color(0xFF242C28),
+    surfaceContainerHigh: Color(0xFF2A322E),
+    surfaceContainerHighest: Color(0xFF2F3A34),
+    onSurface: Color(0xFFE8EEEA),
+    onSurfaceVariant: Color(0xFF9AA7A0),
+    outline: Color(0xFF2F3A34),
+    outlineVariant: Color(0xFF262E2A),
     shadow: Color(0xFF000000),
-    error: Color(0xFFF2B8B5),
-    onError: Color(0xFF601410),
+    error: Color(0xFFF19A91),
+    onError: Color(0xFF3A2220),
+    errorContainer: Color(0xFF3A2220),
+    onErrorContainer: Color(0xFFF19A91),
   );
 }

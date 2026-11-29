@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'app_pastel.dart';
+
+export 'app_pastel.dart';
 
 /// ColorScheme에 없는 디자인 토큰 (docs/design.md).
 /// 화면에서는 `context.tokens`로 가져온다.
@@ -9,39 +12,68 @@ class AppTokens extends ThemeExtension<AppTokens> {
   const AppTokens({
     required this.background,
     required this.accent,
+    required this.accentFill,
+    required this.mute,
+    required this.warn,
+    required this.warnBg,
+    required this.toast,
     required this.heroGradient,
     required this.cardShadow,
     required this.floatShadow,
+    required this.barShadow,
     required this.glowShadow,
+    required this.pastels,
   });
 
-  /// 화면 배경 (카드보다 한 단계 어두운 회녹색).
+  /// 화면 배경 (--bg).
   final Color background;
 
-  /// 상태 점 등 아주 작은 강조에만 쓴다.
+  /// 상태 점 등 아주 작은 강조 (주색과 같은 초록).
   final Color accent;
 
-  /// 홈 상단 상태 카드 전용.
+  /// 주요 버튼 · 선택 칸 · 진행 막대 면 (--accent-fill). 위 글자는 흰색.
+  final Color accentFill;
+
+  /// 흐린 글자 (--mute): 비활성 · 자리 표시.
+  final Color mute;
+
+  /// 경고 글자 · 면 (--warn / --warn-bg).
+  final Color warn;
+  final Color warnBg;
+
+  /// 토스트 면.
+  final Color toast;
+
+  /// 홈 요약 카드 면 (민트 파스텔).
   final Gradient heroGradient;
 
-  /// 카드 · 흰 버튼 · 탭바의 옅고 넓은 그림자 (primary로 물듦).
+  /// 흰 카드가 떠 보이는 짧은 그림자 (라이트만).
   final List<BoxShadow> cardShadow;
 
-  /// 떠 있는 요소(팝업 · 탭바 · 토스트)의 그림자. 카드보다 한 단계 진하다.
+  /// 팝업 · 확인창 · 토스트 그림자.
   final List<BoxShadow> floatShadow;
 
-  /// primary 버튼 아래 번지는 빛.
+  /// 헤더(아래로) · 하단 탭바(위로) 그림자. 아래로 퍼지는 값이며 탭바는 y를 뒤집어 쓴다.
+  final List<BoxShadow> barShadow;
+
+  /// 예전 primary 버튼 빛. 새 시안에는 없어서 빈 목록.
   final List<BoxShadow> glowShadow;
 
-  /// 모서리 스케일: XS 8(작은 배지) · S 12(입력 · 작은 버튼) · M 16(보조 버튼 · 작은 패널)
-  /// · L 20(주요 패널) · XL 24(대표 패널). 알약은 칩 · 상태 배지 · 큰 시작 버튼에만.
+  final Map<AppPastel, PastelStyle> pastels;
+
+  PastelStyle pastel(AppPastel p) => pastels[p]!;
+
+  /// 모서리: XS 8(토스트 · 안내 띠 · 작은 배지) · S 12(입력 · 아이콘 네모 · 확인창)
+  /// · 버튼 14 · M 16(카드) · 시트 18 · L 20(하단 탭바).
   static const double radiusXs = 8;
+  static const double radiusChip = 10;
   static const double radiusS = 12;
+  static const double radiusButton = 14;
   static const double radiusM = 16;
   static const double radiusL = 20;
-  static const double radiusCard = 24;
-  static const double radiusSheet = 28;
-  static const double radiusInput = 16;
+  static const double radiusCard = 16;
+  static const double radiusSheet = 18;
+  static const double radiusInput = 12;
   static const double pagePadding = 20;
 
   /// 간격 토큰 (8 배수 기준, 4 보조). margin · gap · padding은 이 값만 쓴다.
@@ -50,6 +82,12 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const double space12 = 12;
   static const double space16 = 16;
   static const double space24 = 24;
+
+  /// 섹션 띠(AppSectionBand) 높이.
+  static const double bandHeight = 44;
+
+  /// 카드 사이 간격 (시안: 14).
+  static const double cardGap = 14;
 
   /// 카드 안 목록 한 줄의 좌우 · 위아래 패딩, 카드 위아래 패딩, 구분선 들여쓰기.
   static const double rowPaddingH = pagePadding;
@@ -61,104 +99,127 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const double sectionTitleGap = 10;
   static const double sectionTitleIndent = 6;
   static const double largeButtonHeight = 56;
-  static const double headerHeight = 56;
+  static const double headerHeight = 64;
 
-  /// 하단 탭바 높이 + 아래 여백. 스크롤 화면 아래쪽에 이만큼 비워 둔다.
-  static const double bottomNavSpace = 104;
+  /// 하단 탭바 높이 (시안 72).
+  static const double bottomNavHeight = 72;
 
-  static const light = AppTokens(
+  /// 하단 탭바 높이 + 여백. 스크롤 화면 아래쪽에 이만큼 비워 둔다.
+  static const double bottomNavSpace = 96;
+
+  static final light = AppTokens(
     background: AppColors.lightBackground,
-    accent: AppColors.lightAccent,
-    heroGradient: LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: AppColors.lightHeroGradient,
-    ),
+    accent: AppColors.light.primary,
+    accentFill: AppColors.lightAccentFill,
+    mute: AppColors.lightMute,
+    warn: AppColors.lightWarn,
+    warnBg: AppColors.lightWarnBg,
+    toast: AppColors.lightToast,
+    heroGradient: AppPastels.light[AppPastel.mint]!.surface,
     cardShadow: [
       BoxShadow(
-        color: AppColors.lightShadow,
-        offset: Offset(0, 8),
-        blurRadius: 24,
+        color: AppColors.shadowInk.withValues(alpha: 0.14),
+        offset: const Offset(0, 2),
+        blurRadius: 3,
+      ),
+      BoxShadow(
+        color: AppColors.shadowInk.withValues(alpha: 0.20),
+        offset: const Offset(0, 8),
+        blurRadius: 18,
+        spreadRadius: -2,
       ),
     ],
     floatShadow: [
       BoxShadow(
-        color: AppColors.lightFloatShadow,
-        offset: Offset(0, 8),
-        blurRadius: 24,
+        color: AppColors.shadowInk.withValues(alpha: 0.28),
+        offset: const Offset(0, 8),
+        blurRadius: 22,
       ),
     ],
-    glowShadow: [
+    barShadow: [
       BoxShadow(
-        color: AppColors.lightGlow,
-        offset: Offset(0, 10),
-        blurRadius: 24,
-        spreadRadius: -4,
+        color: AppColors.shadowGreen.withValues(alpha: 0.13),
+        offset: const Offset(0, 5),
+        blurRadius: 14,
       ),
     ],
+    glowShadow: const [],
+    pastels: AppPastels.light,
   );
 
-  static const dark = AppTokens(
+  static final dark = AppTokens(
     background: AppColors.darkBackground,
-    accent: AppColors.darkAccent,
-    heroGradient: LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: AppColors.darkHeroGradient,
-    ),
-    cardShadow: [
-      BoxShadow(
-        color: AppColors.darkShadow,
-        offset: Offset(0, 8),
-        blurRadius: 24,
-      ),
+    accent: AppColors.dark.primary,
+    accentFill: AppColors.darkAccentFill,
+    mute: AppColors.darkMute,
+    warn: AppColors.darkWarn,
+    warnBg: AppColors.darkWarnBg,
+    toast: AppColors.darkToast,
+    heroGradient: AppPastels.dark[AppPastel.mint]!.surface,
+    // 다크는 그림자 없이 표면 색 차이와 구분선으로 층을 나눈다 (시안 규칙).
+    cardShadow: const [],
+    floatShadow: const [
+      BoxShadow(color: Color(0x66000000), offset: Offset(0, 8), blurRadius: 22),
     ],
-    floatShadow: [
-      BoxShadow(
-        color: AppColors.darkFloatShadow,
-        offset: Offset(0, 8),
-        blurRadius: 24,
-      ),
-    ],
-    glowShadow: [
-      BoxShadow(
-        color: AppColors.darkGlow,
-        offset: Offset(0, 10),
-        blurRadius: 24,
-        spreadRadius: -4,
-      ),
-    ],
+    barShadow: const [],
+    glowShadow: const [],
+    pastels: AppPastels.dark,
   );
+
+  /// 다크 모드면 그림자 대신 테두리를 그린다.
+  bool get usesBorders => cardShadow.isEmpty;
 
   @override
   AppTokens copyWith({
     Color? background,
     Color? accent,
+    Color? accentFill,
+    Color? mute,
+    Color? warn,
+    Color? warnBg,
+    Color? toast,
     Gradient? heroGradient,
     List<BoxShadow>? cardShadow,
     List<BoxShadow>? floatShadow,
+    List<BoxShadow>? barShadow,
     List<BoxShadow>? glowShadow,
+    Map<AppPastel, PastelStyle>? pastels,
   }) {
     return AppTokens(
       background: background ?? this.background,
       accent: accent ?? this.accent,
+      accentFill: accentFill ?? this.accentFill,
+      mute: mute ?? this.mute,
+      warn: warn ?? this.warn,
+      warnBg: warnBg ?? this.warnBg,
+      toast: toast ?? this.toast,
       heroGradient: heroGradient ?? this.heroGradient,
       cardShadow: cardShadow ?? this.cardShadow,
       floatShadow: floatShadow ?? this.floatShadow,
+      barShadow: barShadow ?? this.barShadow,
       glowShadow: glowShadow ?? this.glowShadow,
+      pastels: pastels ?? this.pastels,
     );
   }
 
   @override
   AppTokens lerp(AppTokens? other, double t) {
     if (other == null) return this;
+    final near = t < 0.5 ? this : other;
     return AppTokens(
       background: Color.lerp(background, other.background, t)!,
       accent: Color.lerp(accent, other.accent, t)!,
+      accentFill: Color.lerp(accentFill, other.accentFill, t)!,
+      mute: Color.lerp(mute, other.mute, t)!,
+      warn: Color.lerp(warn, other.warn, t)!,
+      warnBg: Color.lerp(warnBg, other.warnBg, t)!,
+      toast: Color.lerp(toast, other.toast, t)!,
       heroGradient: Gradient.lerp(heroGradient, other.heroGradient, t)!,
       cardShadow: BoxShadow.lerpList(cardShadow, other.cardShadow, t)!,
       floatShadow: BoxShadow.lerpList(floatShadow, other.floatShadow, t)!,
+      barShadow: BoxShadow.lerpList(barShadow, other.barShadow, t)!,
       glowShadow: BoxShadow.lerpList(glowShadow, other.glowShadow, t)!,
+      pastels: near.pastels,
     );
   }
 }
@@ -167,6 +228,7 @@ extension AppTokensContext on BuildContext {
   AppTokens get tokens => Theme.of(this).extension<AppTokens>()!;
 }
 
-/// 헤더 · 하단 탭바와 본문을 나누는 선 색 (구분선보다 한 단계 진하다).
-Color barLineColor(ColorScheme colors) =>
-    Color.alphaBlend(colors.onSurface.withValues(alpha: 0.14), colors.surface);
+/// 헤더 · 하단 탭바와 본문을 나누는 선 색 (시안 #dfe7e2 / 다크 구분선).
+Color barLineColor(ColorScheme colors) => colors.brightness == Brightness.light
+    ? const Color(0xFFDFE7E2)
+    : colors.outline;

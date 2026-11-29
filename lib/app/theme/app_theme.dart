@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_tokens.dart';
 
-/// 흰 톤 + 연한 초록 포인트 테마 (docs/design.md).
+/// 흰 바탕 + 초록 주색 + 파스텔 면 테마 (docs/design.md, 새 시안).
 /// 화면은 `lib/core/ui/` 자체 컴포넌트로 그린다 (D-015). 여기 Material 컴포넌트 테마는
 /// 라이선스 화면 · 대화상자처럼 Flutter 기본 위젯이 뜨는 곳을 팔레트에 맞추는 용도다.
 abstract final class AppTheme {
@@ -12,6 +12,9 @@ abstract final class AppTheme {
 
   static ThemeData _build(ColorScheme colors, AppTokens tokens) {
     const pill = StadiumBorder();
+    final rounded = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppTokens.radiusButton),
+    );
     final inputBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(AppTokens.radiusInput),
       borderSide: BorderSide(color: colors.outline),
@@ -66,7 +69,9 @@ abstract final class AppTheme {
         style: FilledButton.styleFrom(
           minimumSize: const Size(64, AppTokens.largeButtonHeight),
           padding: const EdgeInsets.symmetric(horizontal: 28),
-          shape: pill,
+          shape: rounded,
+          backgroundColor: tokens.accentFill,
+          foregroundColor: colors.onTertiary,
           textStyle: buttonText,
         ),
       ),
@@ -74,9 +79,9 @@ abstract final class AppTheme {
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(64, AppTokens.largeButtonHeight),
           padding: const EdgeInsets.symmetric(horizontal: 28),
-          shape: pill,
-          side: BorderSide(color: colors.outline),
-          foregroundColor: colors.onSurface,
+          shape: rounded,
+          side: BorderSide(color: colors.primary, width: 1.5),
+          foregroundColor: colors.primary,
           textStyle: buttonText,
         ),
       ),
@@ -86,8 +91,16 @@ abstract final class AppTheme {
           textStyle: textTheme.labelLarge,
         ),
       ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: colors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppTokens.radiusS),
+        ),
+      ),
       chipTheme: ChipThemeData(
-        shape: pill,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppTokens.radiusChip),
+        ),
         side: BorderSide.none,
         backgroundColor: colors.surface,
         selectedColor: colors.primaryContainer,

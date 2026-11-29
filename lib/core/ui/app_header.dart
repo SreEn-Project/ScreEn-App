@@ -45,11 +45,13 @@ class AppHeader extends StatelessWidget {
             : null);
 
     return DecoratedBox(
-      // 본문과 구분되는 아래 가는 선.
+      // 흰 바 + 아래 가는 선 + 짧은 그림자로 본문과 나눈다 (시안 appBar, 높이 64).
       decoration: BoxDecoration(
+        color: theme.colorScheme.surface,
         border: Border(
           bottom: BorderSide(color: barLineColor(theme.colorScheme)),
         ),
+        boxShadow: context.tokens.barShadow,
       ),
       child: SizedBox(
         height: AppTokens.headerHeight,

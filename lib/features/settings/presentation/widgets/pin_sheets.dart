@@ -119,5 +119,6 @@ Future<bool> showPinResetSheet(BuildContext context) {
     message: l10n.pinResetBody,
     confirmLabel: l10n.pinResetConfirm,
     cancelLabel: l10n.pinCancel,
+    destructive: true,
   );
 }

@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import '../../app/theme/app_tokens.dart';
 import 'pressable.dart';
 
-/// 모서리 24dp 카드 + 1dp 옅은 테두리 (그림자는 기본 없음, docs/design.md).
+/// 모서리 16dp 흰 카드 + 1dp 옅은 테두리 (docs/design.md).
+/// [AppCard.elevated]는 시안의 떠 있는 흰 카드: 짧은 그림자(라이트) 또는 구분선(다크).
 /// 반복 목록 행마다 감싸지 말고, 목록은 카드 하나 안에 행 + 구분선으로 묶는다.
 /// [gradient]를 주면 배경 대신 그라데이션을 쓴다 (홈 상단 카드 전용).
 class AppCard extends StatelessWidget {
@@ -20,7 +21,7 @@ class AppCard extends StatelessWidget {
     this.elevated = false,
   });
 
-  /// 테두리 없이 떠 보이는 카드 (큰 그림자). 화면에 붙은 구역 아래에서 덩어리 하나만 띄울 때 쓴다.
+  /// 떠 보이는 흰 카드 (라이트: 짧은 그림자 + 아주 옅은 테두리, 다크: 그림자 없이 구분선). 화면에 붙은 구역 아래에서 덩어리 하나만 띄울 때 쓴다.
   const AppCard.elevated({
     super.key,
     required this.child,
@@ -65,21 +66,25 @@ class AppCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final tokens = context.tokens;
+    final Border? border;
+    if (gradient != null) {
+      border = null;
+    } else if (elevated) {
+      border = Border.all(color: floatEdgeColor(colors));
+    } else if (bordered) {
+      border = Border.all(color: colors.outlineVariant);
+    } else {
+      border = null;
+    }
     final card = DecoratedBox(
       decoration: BoxDecoration(
-        color: gradient == null
-            ? (color ?? Theme.of(context).colorScheme.surface)
-            : null,
+        color: gradient == null ? (color ?? colors.surface) : null,
         gradient: gradient,
         borderRadius: BorderRadius.circular(radius),
-        border: bordered && gradient == null
-            ? Border.all(color: Theme.of(context).colorScheme.outlineVariant)
-            : null,
-        boxShadow: elevated
-            ? _elevatedShadow(Theme.of(context).colorScheme)
-            : shadow
-            ? context.tokens.cardShadow
-            : null,
+        border: border,
+        boxShadow: elevated || shadow ? tokens.cardShadow : null,
       ),
       child: Padding(padding: padding, child: child),
     );
@@ -104,16 +109,11 @@ class FlatScope extends InheritedWidget {
   bool updateShouldNotify(FlatScope oldWidget) => false;
 }
 
-/// 떠 보이는 카드의 그림자: 번지지 않고 짧고 진하게(가까운 그림자 + 받침 그림자).
-List<BoxShadow> _elevatedShadow(ColorScheme colors) => [
-  BoxShadow(
-    color: colors.onSurface.withValues(alpha: 0.16),
-    blurRadius: 4,
-    offset: const Offset(0, 2),
-  ),
-  BoxShadow(
-    color: colors.onSurface.withValues(alpha: 0.14),
-    blurRadius: 12,
-    offset: const Offset(0, 6),
-  ),
-];
+/// 떠 보이는 카드 테두리: 라이트는 그림자를 돕는 아주 옅은 선, 다크는 구분선(층 나눔).
+Color floatEdgeColor(ColorScheme colors) =>
+    colors.brightness == Brightness.light
+    ? const Color(0x1414281E)
+    : colors.outline;
+
+/// 떠 보이는 카드 · tile 묶음의 그림자 (라이트만, 다크는 빈 목록).
+List<BoxShadow> tileShadow(BuildContext context) => context.tokens.cardShadow;
