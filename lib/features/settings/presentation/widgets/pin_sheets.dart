@@ -17,6 +17,7 @@ Future<String?> showPinSheet(
 }) {
   return showModalBottomSheet<String>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     builder: (_) => _PinSheet(title: title, body: body, validate: validate),
@@ -118,5 +119,6 @@ Future<bool> showPinResetSheet(BuildContext context) {
     message: l10n.pinResetBody,
     confirmLabel: l10n.pinResetConfirm,
     cancelLabel: l10n.pinCancel,
+    destructive: true,
   );
 }

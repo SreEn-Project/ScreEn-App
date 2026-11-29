@@ -50,6 +50,7 @@ class _GemmaScreenState extends ConsumerState<GemmaScreen> {
       message: l10n.gemmaDeleteBody,
       confirmLabel: l10n.modelsDelete,
       cancelLabel: l10n.modelsCancel,
+      destructive: true,
     );
     if (ok) await ref.read(gemmaViewModelProvider.notifier).delete();
   }

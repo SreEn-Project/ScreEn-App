@@ -4,17 +4,23 @@ import '../../app/theme/app_tokens.dart';
 import 'pressable.dart';
 
 enum AppButtonVariant {
-  /// primary 알약 + 아래로 번지는 빛. 화면의 주요 동작 하나에만.
+  /// 초록 면 + 흰 글자 (모서리 14, 높이 56). 화면의 주요 동작 하나에만.
   primary,
 
-  /// 흰 알약 + 옅은 그림자, 글자 primary.
+  /// 흰 면 + 1.5dp 초록 테두리, 글자 초록.
   secondary,
+
+  /// 빨간 면 + 흰 글자. 되돌릴 수 없는 삭제 확인에만.
+  danger,
+
+  /// 연한 회녹색 면 + 회색 글자. 확인창의 취소처럼 가벼운 동작.
+  tonal,
 
   /// 배경 없는 글자 버튼.
   text,
 }
 
-/// 앱 버튼 (D-015). Material 버튼 대신 쓴다.
+/// 앱 버튼 (D-015). Material 버튼 대신 쓴다. 모양은 시안 "구조와 모양 규칙".
 class AppButton extends StatelessWidget {
   const AppButton({
     super.key,
@@ -36,6 +42,26 @@ class AppButton extends StatelessWidget {
     this.expand = true,
     this.height = AppTokens.largeButtonHeight,
   }) : variant = AppButtonVariant.secondary;
+
+  const AppButton.danger({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.leading,
+    this.trailingIcon,
+    this.expand = true,
+    this.height = AppTokens.largeButtonHeight,
+  }) : variant = AppButtonVariant.danger;
+
+  const AppButton.tonal({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.leading,
+    this.trailingIcon,
+    this.expand = true,
+    this.height = AppTokens.largeButtonHeight,
+  }) : variant = AppButtonVariant.tonal;
 
   const AppButton.text({
     super.key,
@@ -64,26 +90,24 @@ class AppButton extends StatelessWidget {
     final tokens = context.tokens;
     final enabled = onPressed != null;
 
-    final (
-      Color? background,
-      Color foreground,
-      List<BoxShadow>? shadow,
-    ) = switch (variant) {
+    final (Color? background, Color foreground) = switch (variant) {
       AppButtonVariant.primary => (
-        enabled ? colors.primary : colors.surfaceContainerHighest,
-        enabled ? colors.onPrimary : colors.onSurfaceVariant,
-        enabled ? tokens.glowShadow : null,
+        enabled ? tokens.accentFill : colors.surfaceContainerHighest,
+        enabled ? colors.onTertiary : tokens.mute,
       ),
       AppButtonVariant.secondary => (
         colors.surface,
-        enabled ? colors.primary : colors.onSurfaceVariant,
-        tokens.cardShadow,
+        enabled ? colors.primary : tokens.mute,
       ),
-      AppButtonVariant.text => (
-        null,
-        enabled ? colors.primary : colors.onSurfaceVariant,
-        null,
+      AppButtonVariant.danger => (
+        enabled ? colors.error : colors.surfaceContainerHighest,
+        enabled ? colors.onError : tokens.mute,
       ),
+      AppButtonVariant.tonal => (
+        colors.surfaceContainerHigh,
+        enabled ? colors.onSurfaceVariant : tokens.mute,
+      ),
+      AppButtonVariant.text => (null, enabled ? colors.primary : tokens.mute),
     };
 
     final content = Row(
@@ -116,12 +140,23 @@ class AppButton extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         height: height,
         padding: EdgeInsets.symmetric(
-          horizontal: variant == AppButtonVariant.text ? 12 : 28,
+          horizontal: variant == AppButtonVariant.text ? 12 : 20,
         ),
         decoration: ShapeDecoration(
-          shape: const StadiumBorder(),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+              variant == AppButtonVariant.text
+                  ? AppTokens.radiusS
+                  : AppTokens.radiusButton,
+            ),
+            side: variant == AppButtonVariant.secondary
+                ? BorderSide(
+                    color: enabled ? colors.primary : colors.outline,
+                    width: 1.5,
+                  )
+                : BorderSide.none,
+          ),
           color: background,
-          shadows: shadow,
         ),
         child: content,
       ),
