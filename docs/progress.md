@@ -2,6 +2,12 @@
 
 최신 항목을 위에 추가한다. 형식: 날짜 · 기능 ID · 한 일 · 남은 일.
 
+## 2026-11-30 · 새 시안 2단계: 홈 (이슈 #188, 브랜치 `redesign/188-overall`)
+- 홈을 시안대로: 학습 기록(연속 일수 · 비율 링 · 주간 칸) · 오늘의 단어 카드 · 파스텔 바로가기 2×2 · 최근 기록 묶음. 번역 시작/중지는 탭바 가운데 버튼(D-074).
+- 변경: `home_screen.dart`(새로 씀), `app_shell.dart`(가운데 번역 버튼, 권한 확인), `word_of_the_day_card.dart`, 새 `AppProgressRing`(core/ui/app_loading.dart), ARB 9개(ko/en) + 생성 코드. pubspec · Gradle · Manifest 변경 없음.
+- 확인: analyze 0 · flutter test 통과 · 디버그 빌드. 기기 확인은 사용자.
+- 남은 일: "모르는 단어" 가로 카드 · 학습 목표 타일은 Room v6 이후.
+
 ## 2026-11-30 · 새 시안 1단계: 공통 토대 (이슈 #188, 브랜치 `redesign/188-overall`)
 - 새 시안(초록 주색 + 파스텔 6색)의 색 · 그림자 · 모서리 토큰과 공통 컴포넌트를 바꿨다 (D-073). 화면 배치는 다음 단계(홈 → 단어장 → 학습 → 기록 · 학습 목표 → 설정 → 오버레이 → 온보딩).
 - 변경: `app/theme/app_colors.dart` · `app_tokens.dart` · `app_theme.dart`, 새 `app_pastel.dart`; `core/ui/` 카드 · 버튼(danger · tonal 추가) · 아이콘 버튼 · 헤더(64, 그림자) · 하단 탭바(아래에 붙은 바 + 가운데 버튼 자리) · 토스트(어두운 면 + 되돌리기) · 안내 띠(제목 · 경고) · 확인창(가운데 창, destructive) · 빈 상태 · 진행 막대, 새 `app_loading.dart`(스피너 · 로딩 칸 · 스켈레톤), `app_section.dart`(섹션 띠 · 행 묶음 · 파스텔 카드)를 새 토큰에 맞춤. 지우기 확인 3곳은 빨간 버튼. pubspec · Gradle · Manifest 변경 없음.

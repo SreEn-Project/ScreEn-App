@@ -107,3 +107,50 @@ class _AppSkeletonState extends State<AppSkeleton>
     );
   }
 }
+
+/// 진행 링 (외운 비율 · 학습 결과 점수): 연한 트랙 + 초록 호 + 가운데 글자.
+class AppProgressRing extends StatelessWidget {
+  const AppProgressRing({
+    super.key,
+    required this.value,
+    required this.label,
+    this.size = 84,
+    this.strokeWidth = 10,
+  });
+
+  /// 0~1.
+  final double value;
+  final String label;
+  final double size;
+  final double strokeWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return SizedBox.square(
+      dimension: size,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          CircularProgressIndicator(
+            value: value.clamp(0.0, 1.0),
+            strokeWidth: strokeWidth,
+            strokeCap: StrokeCap.round,
+            color: context.tokens.accentFill,
+            backgroundColor: colors.surfaceContainerHighest,
+          ),
+          Center(
+            child: Text(
+              label,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontSize: size * 0.18,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

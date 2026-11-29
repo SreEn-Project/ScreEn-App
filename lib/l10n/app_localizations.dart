@@ -2863,6 +2863,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count}'**
   String homeRankCount(int count);
+
+  /// No description provided for @navTranslate.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate'**
+  String get navTranslate;
+
+  /// No description provided for @navTranslateStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get navTranslateStop;
+
+  /// No description provided for @homeLearnModes.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards · tests · games'**
+  String get homeLearnModes;
+
+  /// No description provided for @homeCaptureMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture mode'**
+  String get homeCaptureMode;
+
+  /// No description provided for @homeLanguagesTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages · models'**
+  String get homeLanguagesTile;
+
+  /// No description provided for @homeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get homeToday;
+
+  /// No description provided for @homeMemorizedRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorized {memorized} / {words}'**
+  String homeMemorizedRatio(int memorized, int words);
+
+  /// No description provided for @homeTopBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Top wordbook · {name}'**
+  String homeTopBook(String name);
 }
 
 class _AppLocalizationsDelegate

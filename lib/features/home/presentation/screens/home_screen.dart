@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -8,29 +6,25 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/router.dart';
 import '../../../../app/theme/app_tokens.dart';
-import '../../../service/domain/entities/service_status.dart';
-import '../../../settings/domain/entities/translator_settings.dart';
 import '../../../../core/l10n/labels.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../language/domain/entities/supported_language.dart';
-import '../../../language/presentation/view_models/target_language_view_model.dart';
-import '../../../models/presentation/view_models/language_models_view_model.dart';
-import '../../../permission/presentation/view_models/permission_view_model.dart';
-import '../../../settings/presentation/view_models/engine_view_model.dart';
 import '../../../history/domain/entities/history_entry.dart';
 import '../../../history/presentation/view_models/history_view_model.dart';
 import '../../../history/presentation/widgets/history_card.dart';
+import '../../../history/presentation/widgets/history_detail_sheet.dart';
+import '../../../models/presentation/view_models/language_models_view_model.dart';
+import '../../../permission/presentation/view_models/permission_view_model.dart';
+import '../../../settings/presentation/view_models/capture_settings_view_model.dart';
 import '../../../study_log/domain/entities/study_streak.dart';
 import '../../../study_log/presentation/view_models/study_streak_view_model.dart';
 import '../../../vocabulary/domain/entities/vocabulary.dart';
-import '../view_models/service_view_model.dart';
 import '../../../vocabulary/presentation/view_models/wordbooks_view_model.dart';
 import '../../../vocabulary/presentation/widgets/word_of_the_day_card.dart';
 
-/// 홈 (S-03, FL-03).
-/// 캡처 범위는 플로팅 버튼 메뉴에서 고르므로 홈에는 두지 않고, 언어 · 모델 설정을 둔다 (D-016).
-/// 시작/중지는 네이티브 서비스와 연결됨(FL-03). 대상 언어(FL-04) · 모델 수(FL-05)도 실제 값.
+/// 홈 (S-03, 새 시안 "홈").
+/// 맨 위 학습 기록(연속 일수 · 외운 비율 링 · 주간 칸) → 오늘의 단어 → 파스텔 바로가기 4칸 → 최근 기록.
+/// 번역 시작/중지는 하단 탭바 가운데 "번역" 버튼에서 한다 (AppShell).
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -64,296 +58,117 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       wordbooksViewModelProvider,
       (_, _) => ref.read(studyStreakViewModelProvider.notifier).refresh(),
     );
-    final engine = ref.watch(engineViewModelProvider).value ?? EngineType.mlKit;
-    final locale = Localizations.localeOf(context);
-    final targetName = SupportedLanguage.byCode(
-      ref.watch(targetLanguageViewModelProvider).value ?? 'ko',
-    ).displayName(locale.languageCode);
     final models =
         ref.watch(languageModelsViewModelProvider).value ??
         const LanguageModelsState();
-    final service =
-        ref.watch(serviceViewModelProvider).value ?? ServiceStatus.stopped;
-    final running = service == ServiceStatus.running;
-    // 권한 확인 전(로딩)에는 막지 않는다. 확인 결과 빠진 권한이 있으면 시작을 막는다 (FL-02).
-    final permissionsMissing =
-        ref.watch(permissionViewModelProvider).value?.allGranted == false;
+    final capture =
+        ref.watch(captureSettingsViewModelProvider).value ??
+        const CaptureSettings();
 
     final books = ref.watch(wordbooksViewModelProvider).value;
     final bookCount = books?.length ?? 0;
     final wordCount = books?.fold<int>(0, (sum, b) => sum + b.wordCount) ?? 0;
     final memorizedCount =
         books?.fold<int>(0, (sum, b) => sum + b.memorizedCount) ?? 0;
+    final top = books == null || books.isEmpty
+        ? null
+        : (books.toList()
+                ..sort((a, b) => b.memorizedCount.compareTo(a.memorizedCount)))
+              .first;
+
+    const side = EdgeInsets.symmetric(horizontal: AppTokens.pagePadding);
 
     return AppPage(
+      title: l10n.navHome,
       withBottomNav: true,
+      padding: EdgeInsets.zero,
       children: [
-        const _Header(),
-        const _SectionDivider(),
-        // 학습 앱: 학습 기록이 맨 위. 번역 시작은 그 아래 카드에서.
-        _StudyCard(
+        _StudyRecord(
           streak:
               ref.watch(studyStreakViewModelProvider).value ??
               StudyStreak.empty,
           words: wordCount,
           memorized: memorizedCount,
-          ranking:
-              ([...?books]..sort(
-                    (a, b) => b.memorizedCount.compareTo(a.memorizedCount),
-                  ))
-                  .take(3)
-                  .toList(),
+          topBook: top != null && top.memorizedCount > 0 ? top : null,
           empty: bookCount == 0,
-          canStart: wordCount > 0,
           onOpen: () => context.go(AppRoutes.vocabulary),
-          onStart: () => context.push(AppRoutes.learning),
         ),
-        const _SectionDivider(),
-        // 번역 상태와 시작/중지는 한 덩어리: 화면에서 가장 먼저 읽히는 곳.
-        _StatusCard(
-          state: service,
-          targetLanguage: targetName,
-          engine: l10n.engineName(engine),
-          action: AppButton(
-            label: switch (service) {
-              ServiceStatus.running => l10n.homeStop,
-              ServiceStatus.waitingConsent => l10n.homeStarting,
-              ServiceStatus.stopped || ServiceStatus.error => l10n.homeStart,
-            },
-            height: AppTokens.largeButtonHeight,
-            leading: StatusDot(
-              active: running,
-              inactiveColor: Theme.of(context).colorScheme.onPrimary
-                  .withValues(alpha: 0.5),
-            ),
-            onPressed: permissionsMissing && !running
-                ? null
-                : () => ref.read(serviceViewModelProvider.notifier).toggle(),
-          ),
-          hint: permissionsMissing && !running
-              ? AppButton.text(
-                  label: l10n.homePermissionsNeeded,
-                  trailingIcon: Symbols.arrow_forward_rounded,
-                  onPressed: () => context.push(AppRoutes.permission),
-                )
-              : Text(
-                  l10n.homeAreaHint,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-        ),
-        const _SectionDivider(),
-        const WordOfTheDayCard(),
-        const _SectionDivider(),
-        SectionTitle(l10n.homeSectionSetup),
-        const SizedBox(height: AppTokens.space8),
-        AppCard.elevated(
-          padding: const EdgeInsets.symmetric(
-            vertical: AppTokens.cardListPaddingV,
-          ),
-          child: Column(
-            children: [
-              AppListTile(
-                title: l10n.homeTargetLanguage,
-                value: targetName,
-                onTap: () => context.push(AppRoutes.targetLanguage),
+        const SizedBox(height: AppTokens.space16),
+        const Padding(padding: side, child: WordOfTheDayCard()),
+        Padding(
+          padding: side,
+          child: _ShortcutGrid(
+            tiles: [
+              _Shortcut(
+                pastel: AppPastel.peach,
+                title: l10n.homeStudyStart,
+                subtitle: l10n.homeLearnModes,
+                onTap: () => context.push(AppRoutes.learning),
               ),
-              const AppDivider(),
-              AppListTile(
-                title: l10n.homeModels,
-                value: l10n.homeModelsReady(models.installed.length),
-                subtitle: models.downloading.isEmpty
-                    ? null
-                    : l10n.homeModelsDownloading(models.downloading.length),
-                onTap: () => context.push(AppRoutes.languages),
+              _Shortcut(
+                pastel: AppPastel.butter,
+                title: l10n.vocabTitle,
+                subtitle: l10n.homeStudySummary(bookCount, wordCount),
+                onTap: () => context.go(AppRoutes.vocabulary),
               ),
-              const AppDivider(),
-              AppListTile(
-                title: l10n.homeEngine,
-                value: l10n.engineName(engine),
+              _Shortcut(
+                pastel: AppPastel.mint,
+                title: l10n.homeCaptureMode,
+                subtitle: l10n.captureModeName(capture.mode),
                 onTap: () => context.go(AppRoutes.settings),
+              ),
+              _Shortcut(
+                pastel: AppPastel.lilac,
+                title: l10n.homeLanguagesTile,
+                subtitle: l10n.homeModelsReady(models.installed.length),
+                onTap: () => context.push(AppRoutes.languages),
               ),
             ],
           ),
         ),
-        const _SectionDivider(),
-        SectionTitle(
-          l10n.homeRecent,
-          action: AppButton.text(
-            label: l10n.homeRecentSeeAll,
-            onPressed: () => context.go(AppRoutes.history),
+        const SizedBox(height: AppTokens.space24),
+        Padding(
+          padding: side,
+          child: SectionTitle(
+            l10n.homeRecent,
+            action: AppButton.text(
+              label: l10n.homeRecentSeeAll,
+              onPressed: () => context.go(AppRoutes.history),
+            ),
           ),
         ),
-        const SizedBox(height: AppTokens.space12),
+        const SizedBox(height: AppTokens.space8),
         const _RecentSection(),
       ],
     );
   }
 }
 
-class _Header extends StatelessWidget {
-  const _Header();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l10n.homeGreeting, style: theme.textTheme.bodySmall),
-              const SizedBox(height: 4),
-              AccentTitle(
-                text: l10n.homeHeadline,
-                highlight: l10n.homeHeadlineHighlight,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: 12),
-        AppIconButton(
-          icon: Symbols.notifications_rounded,
-          tooltip: l10n.homeNotifications,
-          onPressed: () {},
-        ),
-      ],
-    );
-  }
-}
-
-/// 섹션 사이 가는 선 + 넉넉한 여백. 카드 대신 구역을 이 선으로 나눈다.
-class _SectionDivider extends StatelessWidget {
-  const _SectionDivider();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(vertical: AppTokens.space24),
-      child: AppDivider(indent: 0),
-    );
-  }
-}
-
-/// 번역 구역: 서비스 상태 + 큰 언어 방향 + 시작/중지 버튼 (카드 없이).
-class _StatusCard extends StatelessWidget {
-  const _StatusCard({
-    required this.state,
-    required this.targetLanguage,
-    required this.engine,
-    required this.action,
-    required this.hint,
-  });
-
-  final ServiceStatus state;
-  final String targetLanguage;
-  final String engine;
-  final Widget action;
-  final Widget hint;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            AppStatusPill(
-              label: switch (state) {
-                ServiceStatus.running => l10n.homeStatusOn,
-                ServiceStatus.waitingConsent => l10n.homeStatusStarting,
-                ServiceStatus.error => l10n.homeStatusError,
-                ServiceStatus.stopped => l10n.homeStatusOff,
-              },
-              active: state == ServiceStatus.running,
-            ),
-            const Spacer(),
-            Icon(Symbols.memory_rounded, size: 16, color: colors.primary),
-            const SizedBox(width: 6),
-            Text(
-              engine,
-              style: theme.textTheme.labelLarge?.copyWith(fontSize: 13),
-            ),
-          ],
-        ),
-        const SizedBox(height: AppTokens.space16),
-        Text(
-          l10n.homeSourceAuto,
-          style: theme.textTheme.titleLarge?.copyWith(
-            color: colors.onSurfaceVariant,
-          ),
-        ),
-        const SizedBox(height: AppTokens.space4),
-        Row(
-          children: [
-            Icon(Symbols.arrow_forward_rounded, color: colors.primary),
-            const SizedBox(width: AppTokens.space8),
-            Flexible(
-              child: Text(
-                targetLanguage,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.headlineLarge?.copyWith(
-                  color: colors.primary,
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: AppTokens.space8),
-        Text(switch (state) {
-          ServiceStatus.running => l10n.homeServiceRunningHint,
-          ServiceStatus.waitingConsent => l10n.homeServiceStartingHint,
-          ServiceStatus.error => l10n.homeServiceErrorHint,
-          ServiceStatus.stopped => l10n.homeServiceHint,
-        }, style: theme.textTheme.bodySmall),
-        const SizedBox(height: AppTokens.space24),
-        action,
-        const SizedBox(height: AppTokens.space12),
-        Center(child: hint),
-      ],
-    );
-  }
-}
-
-/// 학습 기록 구역(홈 맨 위): 연속 일수 · 외운 단어 · 내 단어장 순위 + 학습 시작 (카드 없이).
+/// 학습 기록 구역 (화면 끝까지 닿고 아래 구분선): 연속 일수 + 외운 비율 링 + 주간 칸.
 /// 순위는 다른 사람과의 비교가 아니라(서버 없음, D-072) 내 단어장끼리 외운 단어 수 비교.
-class _StudyCard extends StatelessWidget {
-  const _StudyCard({
+class _StudyRecord extends StatelessWidget {
+  const _StudyRecord({
     required this.streak,
     required this.words,
     required this.memorized,
-    required this.ranking,
+    required this.topBook,
     required this.empty,
-    required this.canStart,
     required this.onOpen,
-    required this.onStart,
   });
 
   final StudyStreak streak;
   final int words;
   final int memorized;
-  final List<Wordbook> ranking;
+  final Wordbook? topBook;
   final bool empty;
-  final bool canStart;
   final VoidCallback onOpen;
-  final VoidCallback onStart;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final locale = Localizations.localeOf(context).languageCode;
-    final today = DateTime.now();
+    final ratio = words == 0 ? 0.0 : memorized / words;
 
     final streakHint = streak.studiedToday
         ? l10n.homeStreakDone
@@ -361,59 +176,199 @@ class _StudyCard extends StatelessWidget {
         ? l10n.homeStreakKeep
         : l10n.homeStreakStart;
 
-    // 달력 칸: 요일 · 날짜. 학습한 날은 연한 초록 칸, 오늘은 테두리 + 불꽃.
-    Widget dayCell(int back) {
-      final date = DateTime(today.year, today.month, today.day - back);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: colors.outlineVariant)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppTokens.pagePadding,
+          AppTokens.space8,
+          AppTokens.pagePadding,
+          AppTokens.space16,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.homeStudyRecord,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: colors.primary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                AppButton.text(
+                  label: '${l10n.vocabTitle} ›',
+                  onPressed: onOpen,
+                ),
+              ],
+            ),
+            if (empty)
+              Padding(
+                padding: const EdgeInsets.only(top: AppTokens.space8),
+                child: Text(
+                  l10n.homeStudyEmpty,
+                  style: theme.textTheme.bodySmall,
+                ),
+              )
+            else ...[
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(
+                                text: '${streak.current}',
+                                style: theme.textTheme.displaySmall?.copyWith(
+                                  fontSize: 44,
+                                  height: 1,
+                                  fontWeight: FontWeight.w700,
+                                  color: colors.onPrimaryContainer,
+                                ),
+                              ),
+                              TextSpan(
+                                text: ' ${l10n.homeStreakUnit}',
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: AppTokens.space4),
+                        Text(streakHint, style: theme.textTheme.bodySmall),
+                      ],
+                    ),
+                  ),
+                  AppProgressRing(
+                    value: ratio,
+                    label: '${(ratio * 100).round()}%',
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppTokens.space12),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.homeMemorizedRatio(memorized, words),
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ),
+                  if (topBook != null)
+                    Flexible(
+                      child: Text(
+                        l10n.homeTopBook(topBook!.name),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: AppTokens.space12),
+              _WeekCells(streak: streak),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 주간 칸: 한 번에 한 주(7칸), 옆으로 넘기면 이전 주(8주 전까지). 칸이 반쯤 잘리지 않게 주 단위로 멈춘다.
+/// 공부한 날은 민트 면, 오늘은 경고색 테두리 + 불꽃 + "오늘".
+class _WeekCells extends StatelessWidget {
+  const _WeekCells({required this.streak});
+
+  final StudyStreak streak;
+
+  static const double _height = 58;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final tokens = context.tokens;
+    final mint = tokens.pastel(AppPastel.mint);
+    final locale = Localizations.localeOf(context).languageCode;
+    final now = DateTime.now();
+
+    Widget cell(int back) {
+      final date = DateTime(now.year, now.month, now.day - back);
       final done = streak.studiedBack(back);
       final isToday = back == 0;
-      final label = DateFormat.E(locale).format(date);
-      final fg = done ? colors.onPrimaryContainer : colors.onSurfaceVariant;
+      final fg = isToday
+          ? tokens.warn
+          : done
+          ? mint.text
+          : colors.onSurfaceVariant;
       return Expanded(
         child: Padding(
-          padding: EdgeInsets.only(left: back % 7 == 6 ? 0 : AppTokens.space4),
+          padding: const EdgeInsets.symmetric(horizontal: 3),
           child: Container(
-            height: 72,
+            height: _height,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppTokens.radiusS),
-              color: done ? colors.primaryContainer : null,
+              gradient: done && !isToday ? mint.surface : null,
+              color: isToday
+                  ? (done ? tokens.warnBg : colors.surface)
+                  : done
+                  ? null
+                  : colors.surface,
+              borderRadius: BorderRadius.circular(AppTokens.radiusButton),
               border: Border.all(
+                width: 1.5,
                 color: isToday
-                    ? colors.primary
+                    ? tokens.warn
                     : done
-                    ? Colors.transparent
-                    : colors.outline,
-                width: isToday ? 1.5 : 1,
+                    ? mint.text.withValues(alpha: 0.55)
+                    : colors.primary.withValues(alpha: 0.25),
               ),
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  label,
-                  style: theme.textTheme.bodySmall?.copyWith(color: fg),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '${date.day}',
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: done ? colors.primary : colors.onSurface,
-                    fontWeight: FontWeight.w800,
+                  DateFormat.E(locale).format(date),
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontSize: 11,
+                    color: fg,
                   ),
                 ),
-                const SizedBox(height: 2),
-                if (isToday)
+                if (isToday) ...[
                   Icon(
                     Symbols.local_fire_department_rounded,
                     size: 18,
                     fill: done ? 1 : 0,
-                    color: done
-                        ? context.tokens.accent
-                        : colors.onSurfaceVariant,
-                  )
-                else if (done)
-                  Icon(Symbols.check_rounded, size: 16, color: colors.primary)
-                else
-                  const SizedBox(height: 16),
+                    color: fg,
+                  ),
+                  Text(
+                    l10n.homeToday,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      fontSize: 10,
+                      height: 1,
+                      fontWeight: FontWeight.w700,
+                      color: fg,
+                    ),
+                  ),
+                ] else
+                  Text(
+                    '${date.day}',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: fg,
+                    ),
+                  ),
               ],
             ),
           ),
@@ -421,180 +376,94 @@ class _StudyCard extends StatelessWidget {
       );
     }
 
-    final top = ranking.isEmpty ? 1 : math.max(1, ranking.first.memorizedCount);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.homeStudyRecord,
-                style: theme.textTheme.titleLarge,
-              ),
-            ),
-            AppButton.text(label: l10n.vocabTitle, onPressed: onOpen),
-          ],
+    return SizedBox(
+      height: _height,
+      child: PageView.builder(
+        reverse: true,
+        itemCount: 8,
+        itemBuilder: (_, week) => Row(
+          children: [for (var i = 0; i < 7; i++) cell(week * 7 + (6 - i))],
         ),
-        const SizedBox(height: AppTokens.space12),
-        if (empty)
-          Text(l10n.homeStudyEmpty, style: theme.textTheme.bodySmall)
-        else ...[
-          // 연속 일수: 가장 크게.
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Icon(
-                Symbols.local_fire_department_rounded,
-                fill: 1,
-                color: streak.current > 0
-                    ? colors.primary
-                    : colors.onSurfaceVariant,
-              ),
-              const SizedBox(width: AppTokens.space4),
-              Text(
-                '${streak.current}',
-                style: theme.textTheme.displaySmall?.copyWith(
-                  color: colors.primary,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(width: AppTokens.space8),
-              Text(l10n.homeStreakUnit, style: theme.textTheme.titleMedium),
-              const Spacer(),
-              if (streak.best > 0)
-                Text(
-                  l10n.homeStreakBest(streak.best),
-                  style: theme.textTheme.bodySmall,
-                ),
-            ],
-          ),
-          const SizedBox(height: AppTokens.space4),
-          Text(streakHint, style: theme.textTheme.bodySmall),
-          const SizedBox(height: AppTokens.space16),
-          // 한 번에 한 주(7칸)가 통째로 보이고, 옆으로 넘기면 이전 주(8주 전까지)가 나온다.
-          // 칸이 반쯤 잘려 보이지 않게 주 단위로 딱 멈춘다.
-          SizedBox(
-            height: 72,
-            child: PageView.builder(
-              reverse: true,
-              itemCount: 8,
-              itemBuilder: (_, week) => Row(
-                children: [
-                  for (var i = 0; i < 7; i++) dayCell(week * 7 + (6 - i)),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: AppTokens.space24),
-          // 외운 단어.
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(
-                '$memorized',
-                style: theme.textTheme.headlineLarge?.copyWith(
-                  color: colors.primary,
-                ),
-              ),
-              const SizedBox(width: AppTokens.space8),
-              Expanded(
-                child: Text(
-                  '${l10n.homeStatMemorized} · ${l10n.homeMemorizedOf(words)}',
-                  style: theme.textTheme.bodySmall,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppTokens.space8),
-          _Bar(value: words == 0 ? 0 : memorized / words),
-          if (ranking.length > 1) ...[
-            const SizedBox(height: AppTokens.space24),
-            Text(l10n.homeRankTitle, style: theme.textTheme.titleMedium),
-            const SizedBox(height: AppTokens.space8),
-            for (var i = 0; i < ranking.length; i++)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 24,
-                      child: Text(
-                        '${i + 1}',
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          color: i == 0
-                              ? colors.primary
-                              : colors.onSurfaceVariant,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      flex: 5,
-                      child: Text(
-                        ranking[i].name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodyMedium,
-                      ),
-                    ),
-                    const SizedBox(width: AppTokens.space12),
-                    Expanded(
-                      flex: 4,
-                      child: _Bar(value: ranking[i].memorizedCount / top),
-                    ),
-                    const SizedBox(width: AppTokens.space12),
-                    SizedBox(
-                      width: 40,
-                      child: Text(
-                        l10n.homeRankCount(ranking[i].memorizedCount),
-                        textAlign: TextAlign.end,
-                        style: theme.textTheme.labelLarge,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-          ],
-        ],
-        const SizedBox(height: AppTokens.space24),
-        AppButton.secondary(
-          label: l10n.homeStudyStart,
-          height: 48,
-          onPressed: canStart ? onStart : null,
-        ),
-      ],
-    );
-  }
-}
-
-/// 가는 진행 막대 (0~1).
-class _Bar extends StatelessWidget {
-  const _Bar({required this.value});
-
-  final double value;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(4),
-      child: Stack(
-        children: [
-          Container(height: 6, color: colors.outline.withValues(alpha: 0.5)),
-          FractionallySizedBox(
-            widthFactor: value.clamp(0.0, 1.0),
-            child: Container(height: 6, color: colors.primary),
-          ),
-        ],
       ),
     );
   }
 }
 
+class _Shortcut {
+  const _Shortcut({
+    required this.pastel,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final AppPastel pastel;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+}
+
+/// 파스텔 바로가기 2×2 (모서리 16, 높이 96, 제목 위 · 보조 글자 아래).
+class _ShortcutGrid extends StatelessWidget {
+  const _ShortcutGrid({required this.tiles});
+
+  final List<_Shortcut> tiles;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    Widget tile(_Shortcut s) {
+      final style = context.tokens.pastel(s.pastel);
+      return Expanded(
+        child: AppPastelCard(
+          pastel: s.pastel,
+          onTap: s.onTap,
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          child: SizedBox(
+            height: 62,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  s.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: AppTokens.space4),
+                Text(
+                  s.subtitle,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(color: style.text),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      children: [
+        for (var r = 0; r < tiles.length; r += 2) ...[
+          if (r > 0) const SizedBox(height: AppTokens.space12),
+          Row(
+            children: [
+              tile(tiles[r]),
+              const SizedBox(width: AppTokens.space12),
+              if (r + 1 < tiles.length) tile(tiles[r + 1]) else const Spacer(),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// 최근 기록: 화면 끝까지 닿는 흰 묶음, 행마다 번역문 한 줄 + 언어 방향 + 시간.
 class _RecentSection extends ConsumerStatefulWidget {
   const _RecentSection();
 
@@ -604,8 +473,6 @@ class _RecentSection extends ConsumerStatefulWidget {
 
 class _RecentSectionState extends ConsumerState<_RecentSection>
     with WidgetsBindingObserver {
-  HistoryPeriod _period = HistoryPeriod.all;
-
   @override
   void initState() {
     super.initState();
@@ -629,53 +496,69 @@ class _RecentSectionState extends ConsumerState<_RecentSection>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final periods = {
-      HistoryPeriod.all: l10n.homeRecentFilterAll,
-      HistoryPeriod.today: l10n.homeRecentFilterToday,
-      HistoryPeriod.week: l10n.homeRecentFilterWeek,
-    };
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context);
     final entries =
-        ref.watch(recentHistoryProvider(_period)).value ??
+        ref.watch(recentHistoryProvider(HistoryPeriod.all)).value ??
         const <HistoryEntry>[];
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    if (entries.isEmpty) {
+      return AppEmptyState(
+        icon: Symbols.history_rounded,
+        title: l10n.homeRecentEmpty,
+      );
+    }
+
+    String when(DateTime t) {
+      final now = DateTime.now();
+      final sameDay =
+          t.year == now.year && t.month == now.month && t.day == now.day;
+      return sameDay
+          ? DateFormat.Hm(locale.toString()).format(t)
+          : DateFormat.MMMd(locale.toString()).format(t);
+    }
+
+    return AppTileGroup(
       children: [
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final period in HistoryPeriod.values)
-              AppChip(
-                label: periods[period]!,
-                selected: _period == period,
-                onTap: () => setState(() => _period = period),
+        for (final entry in entries.take(3))
+          Pressable(
+            onTap: () => HistoryDetailSheet.show(context, entry),
+            scale: 0.99,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppTokens.pagePadding,
+                vertical: AppTokens.space12,
               ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        if (entries.isEmpty)
-          AppCard.elevated(
-            padding: EdgeInsets.zero,
-            child: Center(
-              child: AppEmptyState(
-                icon: Symbols.history_rounded,
-                title: l10n.homeRecentEmpty,
-              ),
-            ),
-          )
-        else
-          AppCard.elevated(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppTokens.space12,
-              vertical: AppTokens.cardListPaddingV,
-            ),
-            child: Column(
-              children: [
-                for (final (i, entry) in entries.indexed) ...[
-                  if (i > 0) const AppDivider(indent: 0),
-                  HistoryCard(entry: entry, flat: true),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          entry.translated,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontSize: 15,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '${historyLanguageName(entry.sourceLanguage, locale.languageCode)} → '
+                          '${historyLanguageName(entry.targetLanguage, locale.languageCode)}',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: AppTokens.space12),
+                  Text(
+                    when(entry.translatedAt),
+                    style: theme.textTheme.bodySmall,
+                  ),
                 ],
-              ],
+              ),
             ),
           ),
       ],

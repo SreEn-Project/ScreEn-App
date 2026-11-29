@@ -7,7 +7,8 @@ import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../view_models/word_of_the_day_view_model.dart';
 
-/// 홈의 오늘의 단어 카드 (S-03, AD-14). 저장한 단어가 없으면 아무것도 그리지 않는다.
+/// 홈의 오늘의 단어 카드 (S-03, AD-14). 시안: 떠 있는 흰 카드(모서리 12) + 초록 작은 제목 + 큰 단어.
+/// 저장한 단어가 없으면 아무것도 그리지 않는다.
 class WordOfTheDayCard extends ConsumerWidget {
   const WordOfTheDayCard({super.key});
 
@@ -60,17 +61,21 @@ class WordOfTheDayCard extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppTokens.space12),
       child: AppCard.elevated(
+        radius: AppTokens.radiusS,
+        padding: const EdgeInsets.fromLTRB(18, 8, 10, 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                const IconBadge(icon: Symbols.wb_sunny_rounded, size: 36),
-                const SizedBox(width: AppTokens.space12),
                 Expanded(
                   child: Text(
                     l10n.wotdTitle,
-                    style: theme.textTheme.titleMedium,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: colors.primary,
+                    ),
                   ),
                 ),
                 AppButton.text(
@@ -79,12 +84,25 @@ class WordOfTheDayCard extends ConsumerWidget {
                 ),
               ],
             ),
-            const SizedBox(height: AppTokens.space12),
-            Text(word.word, style: theme.textTheme.headlineSmall),
-            if (word.pronunciation?.isNotEmpty ?? false) ...[
-              const SizedBox(height: AppTokens.space4),
-              Text(word.pronunciation!, style: theme.textTheme.bodySmall),
-            ],
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: word.word,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontSize: 30,
+                      height: 1.15,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  if (word.pronunciation?.isNotEmpty ?? false)
+                    TextSpan(
+                      text: '  ${word.pronunciation!}',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                ],
+              ),
+            ),
             const SizedBox(height: AppTokens.space12),
             if (daily.hasQuiz) ...[
               if (!state.answered)
