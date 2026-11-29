@@ -540,5 +540,10 @@
   "homeMemorizedRatio": "외운 단어 {memorized} / {words}",
   "@homeMemorizedRatio": {"placeholders": {"memorized": {"type": "int"}, "words": {"type": "int"}}},
   "homeTopBook": "내 단어장 1위 · {name}",
-  "@homeTopBook": {"placeholders": {"name": {"type": "String"}}}
+  "@homeTopBook": {"placeholders": {"name": {"type": "String"}}},
+  "vocabMyBooks": "내 단어장",
+  "vocabMenu": "단어장 메뉴",
+  "vocabTakeTest": "테스트 보기",
+  "vocabWordsBand": "단어 {count}",
+  "@vocabWordsBand": {"placeholders": {"count": {"type": "int"}}}
 }

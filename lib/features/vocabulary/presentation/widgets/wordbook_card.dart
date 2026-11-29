@@ -1,78 +1,84 @@
 import 'package:flutter/material.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/vocabulary.dart';
 
-/// 단어장 한 장 카드 (AD-04): 이름 · 단어 수 · 외운 수, 오른쪽에 이름 변경 · 삭제.
+/// 단어장 한 줄 (AD-04, 새 시안 "내 단어장"): 파스텔 네모 + 이름 · 단어 수 · 정답률 + 오른쪽 외운 비율 링.
+/// [AppTileGroup] 안에서 쓴다.
 class WordbookCard extends StatelessWidget {
   const WordbookCard({
     super.key,
     required this.book,
+    required this.pastel,
     required this.onTap,
-    required this.onRename,
-    required this.onDelete,
   });
 
   final Wordbook book;
+  final AppPastel pastel;
   final VoidCallback onTap;
-  final VoidCallback onRename;
-  final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final counts = [
+    final memorizedRatio = book.wordCount == 0
+        ? 0.0
+        : book.memorizedCount / book.wordCount;
+    final sub = [
       l10n.vocabWordCount(book.wordCount),
       if (book.accuracy case final accuracy?)
         l10n.vocabAccuracy((accuracy * 100).round()),
-      if (book.memorizedCount > 0)
-        l10n.vocabMemorizedCount(book.memorizedCount),
     ].join(' · ');
 
-    return AppCard(
+    return Pressable(
       onTap: onTap,
-      padding: const EdgeInsets.fromLTRB(
-        AppTokens.pagePadding,
-        AppTokens.space8,
-        AppTokens.space8,
-        AppTokens.space8,
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  book.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleMedium,
-                ),
-                const SizedBox(height: AppTokens.space4),
-                Text(counts, style: theme.textTheme.bodySmall),
-              ],
+      scale: 0.99,
+      semanticLabel: book.name,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppTokens.pagePadding,
+          vertical: AppTokens.space12,
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                gradient: context.tokens.pastel(pastel).surface,
+                borderRadius: BorderRadius.circular(AppTokens.radiusButton),
+              ),
             ),
-          ),
-          AppIconButton(
-            icon: Symbols.edit_rounded,
-            tooltip: l10n.vocabRename,
-            plain: true,
-            size: 40,
-            onPressed: onRename,
-          ),
-          AppIconButton(
-            icon: Symbols.delete_rounded,
-            tooltip: l10n.vocabDelete,
-            plain: true,
-            size: 40,
-            onPressed: onDelete,
-          ),
-        ],
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    book.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: AppTokens.space4),
+                  Text(sub, style: theme.textTheme.bodySmall),
+                ],
+              ),
+            ),
+            const SizedBox(width: AppTokens.space12),
+            AppProgressRing(
+              value: memorizedRatio,
+              label: '${(memorizedRatio * 100).round()}',
+              size: 36,
+              strokeWidth: 4,
+            ),
+          ],
+        ),
       ),
     );
   }

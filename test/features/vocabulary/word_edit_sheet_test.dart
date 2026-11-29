@@ -67,7 +67,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('단어 추가'));
+    await tester.tap(find.text('단어 추가'));
     await tester.pumpAndSettle();
     final fields = find.descendant(
       of: find.byType(WordEditSheet),
@@ -129,7 +129,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('단어 추가'));
+    await tester.tap(find.text('단어 추가'));
     await tester.pumpAndSettle();
     await tester.enterText(
       find
@@ -225,7 +225,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('단어 추가'));
+    await tester.tap(find.text('단어 추가'));
     await tester.pumpAndSettle();
     final fields = find.descendant(
       of: find.byType(WordEditSheet),
@@ -354,7 +354,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('단어 추가'));
+    await tester.tap(find.text('단어 추가'));
     await tester.pumpAndSettle();
     return (
       repository,

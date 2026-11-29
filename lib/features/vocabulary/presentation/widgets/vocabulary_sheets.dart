@@ -447,3 +447,49 @@ Future<WordAction?> showWordActionsSheet(BuildContext context) {
     },
   );
 }
+
+enum WordbookAction { rename, delete }
+
+/// 단어장 ⋮ 메뉴 (새 시안 "단어장 메뉴"): 이름 변경 · 삭제.
+Future<WordbookAction?> showWordbookMenuSheet(BuildContext context) {
+  return showModalBottomSheet<WordbookAction>(
+    context: context,
+    useRootNavigator: true,
+    useSafeArea: true,
+    builder: (sheetContext) {
+      final l10n = AppLocalizations.of(sheetContext);
+      return SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppTokens.pagePadding,
+            0,
+            AppTokens.pagePadding,
+            AppTokens.sectionGap,
+          ),
+          child: AppCard(
+            padding: EdgeInsets.zero,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AppListTile(
+                  icon: Symbols.edit_rounded,
+                  title: l10n.vocabRename,
+                  onTap: () =>
+                      Navigator.of(sheetContext).pop(WordbookAction.rename),
+                ),
+                const AppDivider(),
+                AppListTile(
+                  icon: Symbols.delete_rounded,
+                  title: l10n.vocabDelete,
+                  onTap: () =>
+                      Navigator.of(sheetContext).pop(WordbookAction.delete),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}

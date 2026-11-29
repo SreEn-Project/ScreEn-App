@@ -1532,4 +1532,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String homeTopBook(String name) {
     return '내 단어장 1위 · $name';
   }
+
+  @override
+  String get vocabMyBooks => '내 단어장';
+
+  @override
+  String get vocabMenu => '단어장 메뉴';
+
+  @override
+  String get vocabTakeTest => '테스트 보기';
+
+  @override
+  String vocabWordsBand(int count) {
+    return '단어 $count';
+  }
 }
