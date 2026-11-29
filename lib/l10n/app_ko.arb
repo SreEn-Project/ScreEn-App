@@ -530,5 +530,15 @@
   "@homeMemorizedOf": {"placeholders": {"words": {"type": "int"}}},
   "homeRankTitle": "내 단어장 순위",
   "homeRankCount": "{count}개",
-  "@homeRankCount": {"placeholders": {"count": {"type": "int"}}}
+  "@homeRankCount": {"placeholders": {"count": {"type": "int"}}},
+  "navTranslate": "번역",
+  "navTranslateStop": "번역 끄기",
+  "homeLearnModes": "카드 · 테스트 · 게임",
+  "homeCaptureMode": "캡처 모드",
+  "homeLanguagesTile": "언어 · 모델",
+  "homeToday": "오늘",
+  "homeMemorizedRatio": "외운 단어 {memorized} / {words}",
+  "@homeMemorizedRatio": {"placeholders": {"memorized": {"type": "int"}, "words": {"type": "int"}}},
+  "homeTopBook": "내 단어장 1위 · {name}",
+  "@homeTopBook": {"placeholders": {"name": {"type": "String"}}}
 }

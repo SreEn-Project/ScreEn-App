@@ -538,5 +538,15 @@
   "@homeMemorizedOf": {"placeholders": {"words": {"type": "int"}}},
   "homeRankTitle": "My wordbook ranking",
   "homeRankCount": "{count}",
-  "@homeRankCount": {"placeholders": {"count": {"type": "int"}}}
+  "@homeRankCount": {"placeholders": {"count": {"type": "int"}}},
+  "navTranslate": "Translate",
+  "navTranslateStop": "Stop",
+  "homeLearnModes": "Cards · tests · games",
+  "homeCaptureMode": "Capture mode",
+  "homeLanguagesTile": "Languages · models",
+  "homeToday": "Today",
+  "homeMemorizedRatio": "Memorized {memorized} / {words}",
+  "@homeMemorizedRatio": {"placeholders": {"memorized": {"type": "int"}, "words": {"type": "int"}}},
+  "homeTopBook": "Top wordbook · {name}",
+  "@homeTopBook": {"placeholders": {"name": {"type": "String"}}}
 }

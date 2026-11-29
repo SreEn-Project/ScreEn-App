@@ -1540,4 +1540,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String homeRankCount(int count) {
     return '$count';
   }
+
+  @override
+  String get navTranslate => 'Translate';
+
+  @override
+  String get navTranslateStop => 'Stop';
+
+  @override
+  String get homeLearnModes => 'Cards · tests · games';
+
+  @override
+  String get homeCaptureMode => 'Capture mode';
+
+  @override
+  String get homeLanguagesTile => 'Languages · models';
+
+  @override
+  String get homeToday => 'Today';
+
+  @override
+  String homeMemorizedRatio(int memorized, int words) {
+    return 'Memorized $memorized / $words';
+  }
+
+  @override
+  String homeTopBook(String name) {
+    return 'Top wordbook · $name';
+  }
 }

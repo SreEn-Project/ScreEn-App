@@ -444,3 +444,8 @@ Material Symbols Rounded 선 아이콘을 위해 `material_symbols_icons` 추가
 - 하단 탭바는 아래에 붙은 흰 바(위 모서리 20) + 가운데 튀어나온 번역 버튼 자리(`AppBottomNav.center`).
 - 기존 컴포넌트 public API는 유지하고 variant · 선택 인자만 더했다 (`AppButton.danger/tonal`, `AppNotice.title/warning`, `AppToast.actionLabel`, `showAppConfirm.destructive`).
 
+## D-074. 번역 시작/중지를 하단 탭바 가운데 버튼으로 (#188)
+- 새 시안의 홈에는 번역 상태 카드가 없고, 탭바 가운데 튀어나온 "번역" 버튼이 번역(플로팅 버튼)을 켠다 (시안 "홈 (번역 탭 누르면 실행)").
+- `AppShell`이 `ServiceViewModel.toggle()`을 부른다. 켜져 있으면 같은 버튼이 "번역 끄기". 권한이 빠져 있으면 켜지 않고 권한 안내 화면으로 보낸다 (FL-02 규칙 유지).
+- 홈의 번역 설정 행(대상 언어 · 모델 · 엔진)은 파스텔 바로가기(캡처 모드 · 언어 · 모델)와 설정 탭으로 옮겼다.
+

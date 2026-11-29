@@ -1504,4 +1504,32 @@ class AppLocalizationsKo extends AppLocalizations {
   String homeRankCount(int count) {
     return '$count개';
   }
+
+  @override
+  String get navTranslate => '번역';
+
+  @override
+  String get navTranslateStop => '번역 끄기';
+
+  @override
+  String get homeLearnModes => '카드 · 테스트 · 게임';
+
+  @override
+  String get homeCaptureMode => '캡처 모드';
+
+  @override
+  String get homeLanguagesTile => '언어 · 모델';
+
+  @override
+  String get homeToday => '오늘';
+
+  @override
+  String homeMemorizedRatio(int memorized, int words) {
+    return '외운 단어 $memorized / $words';
+  }
+
+  @override
+  String homeTopBook(String name) {
+    return '내 단어장 1위 · $name';
+  }
 }
