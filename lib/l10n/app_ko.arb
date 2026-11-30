@@ -532,6 +532,8 @@
   "homeRankCount": "{count}개",
   "@homeRankCount": {"placeholders": {"count": {"type": "int"}}},
   "navTranslate": "번역",
+  "navTranslateRun": "번역 실행",
+  "navTranslateSettings": "번역 설정",
   "navTranslateStop": "번역 끄기",
   "homeLearnModes": "카드 · 테스트 · 게임",
   "homeCaptureMode": "캡처 모드",

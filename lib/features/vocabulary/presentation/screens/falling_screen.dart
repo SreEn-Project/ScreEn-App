@@ -242,7 +242,7 @@ class _PlayingState extends ConsumerState<_Playing>
 
     return Scaffold(
       body: SafeArea(
-        child: Column(
+        child: AppHeaderColumn(
           children: [
             AppHeader(title: l10n.fallTitle),
             Padding(

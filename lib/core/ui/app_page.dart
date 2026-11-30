@@ -42,7 +42,7 @@ class AppPage extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         bottom: !withBottomNav,
-        child: Column(
+        child: AppHeaderColumn(
           children: [
             ?top,
             Expanded(

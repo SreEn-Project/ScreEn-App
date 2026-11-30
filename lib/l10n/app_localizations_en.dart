@@ -1545,6 +1545,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navTranslate => 'Translate';
 
   @override
+  String get navTranslateRun => 'Start translating';
+
+  @override
+  String get navTranslateSettings => 'Translation settings';
+
+  @override
   String get navTranslateStop => 'Stop';
 
   @override

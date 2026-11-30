@@ -61,18 +61,17 @@ class WordbooksScreen extends ConsumerWidget {
     );
 
     return AppPage(
-      title: l10n.vocabTitle,
+      // 시안 "단어장": 바 안에 검색 칸 (누르면 전체 단어 검색).
+      header: AppHeader.custom(
+        content: _SearchLink(
+          hint: l10n.vocabSearchHint,
+          onTap: () => context.push(AppRoutes.allWords),
+        ),
+      ),
       withBottomNav: true,
       padding: EdgeInsets.zero,
       children: [
-        Padding(
-          padding: side,
-          child: _SearchLink(
-            hint: l10n.vocabSearchHint,
-            onTap: () => context.push(AppRoutes.allWords),
-          ),
-        ),
-        const SizedBox(height: AppTokens.cardGap),
+        const SizedBox(height: AppTokens.space8),
         Padding(
           padding: side,
           child: AppCard.elevated(

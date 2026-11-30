@@ -1509,6 +1509,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get navTranslate => '번역';
 
   @override
+  String get navTranslateRun => '번역 실행';
+
+  @override
+  String get navTranslateSettings => '번역 설정';
+
+  @override
   String get navTranslateStop => '번역 끄기';
 
   @override

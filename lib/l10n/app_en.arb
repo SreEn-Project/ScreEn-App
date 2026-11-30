@@ -540,6 +540,8 @@
   "homeRankCount": "{count}",
   "@homeRankCount": {"placeholders": {"count": {"type": "int"}}},
   "navTranslate": "Translate",
+  "navTranslateRun": "Start translating",
+  "navTranslateSettings": "Translation settings",
   "navTranslateStop": "Stop",
   "homeLearnModes": "Cards · tests · games",
   "homeCaptureMode": "Capture mode",
