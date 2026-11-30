@@ -53,7 +53,7 @@ final class FallingViewModelProvider
   }
 }
 
-String _$fallingViewModelHash() => r'a54007281246b175011b10749d2da9f38728a285';
+String _$fallingViewModelHash() => r'63ebe7fb91f3e09d77a615741841449860435332';
 
 /// 하강형 타이핑 (AD-12): 방식 고르기 → 게임 → 결과.
 

@@ -2,6 +2,14 @@
 
 최신 항목을 위에 추가한다. 형식: 날짜 · 기능 ID · 한 일 · 남은 일.
 
+## 2026-11-30 · 새 시안 5단계: 기록 · 학습 목표 화면 (AD-23, 이슈 #188, 브랜치 `redesign/188-overall`)
+- 기록 탭을 새 시안대로: "학습 기록 · 오늘 목표 n% 달성" + 한 달 달력(날짜 원이 목표 달성률만큼 채워짐, 오늘 테두리 · 고른 날 초록 · 그 날만의 목표 점) → 고른 날 목표 띠("m/n 달성 · 목표 설정 ›") + 목표 줄(자동 목표 막대 · custom 체크 · 이 날 목표 추가) → 번역 기록 미리보기 5줄 + "전체 보기"(기존 번역 기록 화면, `/translations`).
+- 학습 목표 설정(`/goals`): 자동 집계 3개(외운 단어 · 학습 시간 · 학습 횟수, 스위치 + 목표치 시트 −10/−/+/+10) · 매일 직접 체크 목표(추가 · 빼기). 바꾼 값은 오늘부터.
+- 홈 "최근 기록 · 전체 보기"는 번역 기록 전체로.
+- 변경: 새 `study_goal/presentation`(view_models · widgets · screens 2개), `router.dart`(기록 탭 화면 교체, `/translations` · `/goals`), `home_screen.dart`, ARB 36개(ko/en), 위젯 테스트 2개 추가. pubspec · Gradle · Manifest 변경 없음.
+- 확인: analyze 0 · flutter test 통과 · 디버그 빌드. 기기 확인은 사용자.
+- 남은 일: 홈 학습 목표 타일 · "모르는 단어" 가로 카드, 단어장 색 고르기 UI.
+
 ## 2026-11-30 · Room v6 · 학습 목표 데이터 (AD-23, 이슈 #188, 브랜치 `redesign/188-overall`)
 - DB v6 마이그레이션(열 · 표 추가만): 외운 · 틀린 시각, 단어장 색 · 아이콘 · 언어, 학습 목표 · 체크 · 날짜별 학습 시간 (D-075). 스키마 `6.json` 추가.
 - Pigeon: `Wordbook`에 color · icon · language, `VocabularyHostApi.updateWordbookStyle` · `getRecentWrongWords`, 새 `StudyHostApi`(목표 조회 · 설정 · 체크, 날짜별 요약, 학습 시간 · 횟수 기록).

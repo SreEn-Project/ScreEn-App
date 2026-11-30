@@ -2941,6 +2941,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start {mode}'**
   String learnStartWith(String mode);
+
+  /// No description provided for @recordStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study record'**
+  String get recordStudy;
+
+  /// No description provided for @recordTodayRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of today\'s goals'**
+  String recordTodayRatio(int percent);
+
+  /// No description provided for @recordLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled by how much of the goals you reached'**
+  String get recordLegend;
+
+  /// No description provided for @recordTranslations.
+  ///
+  /// In en, this message translates to:
+  /// **'Translations'**
+  String get recordTranslations;
+
+  /// No description provided for @recordPrevMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get recordPrevMonth;
+
+  /// No description provided for @recordNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get recordNextMonth;
+
+  /// No description provided for @goalDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals for {date}'**
+  String goalDayTitle(String date);
+
+  /// No description provided for @goalDoneCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/{total} done'**
+  String goalDoneCount(int done, int total);
+
+  /// No description provided for @goalSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal settings'**
+  String get goalSettings;
+
+  /// No description provided for @goalSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Study goals'**
+  String get goalSettingsTitle;
+
+  /// No description provided for @goalMemorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Words memorized'**
+  String get goalMemorized;
+
+  /// No description provided for @goalMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Study time'**
+  String get goalMinutes;
+
+  /// No description provided for @goalSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Study sessions'**
+  String get goalSessions;
+
+  /// No description provided for @goalMemorizedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted when you mark a word as memorized'**
+  String get goalMemorizedHint;
+
+  /// No description provided for @goalMinutesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Time spent in the app'**
+  String get goalMinutesHint;
+
+  /// No description provided for @goalSessionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished cards, tests and games'**
+  String get goalSessionsHint;
+
+  /// No description provided for @goalValueWords.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} / {target} words'**
+  String goalValueWords(int value, int target);
+
+  /// No description provided for @goalValueMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} / {target} min'**
+  String goalValueMinutes(int value, int target);
+
+  /// No description provided for @goalValueSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} / {target}'**
+  String goalValueSessions(int value, int target);
+
+  /// No description provided for @goalTargetWords.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} words'**
+  String goalTargetWords(int n);
+
+  /// No description provided for @goalTargetMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String goalTargetMinutes(int n);
+
+  /// No description provided for @goalTargetSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} times'**
+  String goalTargetSessions(int n);
+
+  /// No description provided for @goalRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% done'**
+  String goalRatio(int percent);
+
+  /// No description provided for @goalDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get goalDone;
+
+  /// No description provided for @goalDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get goalDaily;
+
+  /// No description provided for @goalOnlyThisDay.
+  ///
+  /// In en, this message translates to:
+  /// **'This day'**
+  String get goalOnlyThisDay;
+
+  /// No description provided for @goalAddForDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a goal for this day'**
+  String get goalAddForDay;
+
+  /// No description provided for @goalAddDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a daily goal'**
+  String get goalAddDaily;
+
+  /// No description provided for @goalAutoSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goals · counted automatically'**
+  String get goalAutoSection;
+
+  /// No description provided for @goalCustomSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goals · check yourself'**
+  String get goalCustomSection;
+
+  /// No description provided for @goalSettingsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These goals apply every day. Changes apply from today and past records stay the same. To add a goal for one day, tap that date in Records.'**
+  String get goalSettingsNote;
+
+  /// No description provided for @goalNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals yet. Set them in goal settings.'**
+  String get goalNone;
+
+  /// No description provided for @goalTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal (e.g. read 5 example sentences)'**
+  String get goalTitleHint;
+
+  /// No description provided for @goalTargetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how much counts as done each day.'**
+  String get goalTargetHint;
+
+  /// No description provided for @goalRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove goal'**
+  String get goalRemove;
 }
 
 class _AppLocalizationsDelegate
