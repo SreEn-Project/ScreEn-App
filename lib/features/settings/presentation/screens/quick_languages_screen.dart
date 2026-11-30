@@ -22,7 +22,7 @@ class QuickLanguagesScreen extends ConsumerWidget {
 
     return Scaffold(
       body: SafeArea(
-        child: Column(
+        child: AppHeaderColumn(
           children: [
             AppHeader(title: l10n.quickLanguagesTitle),
             Padding(

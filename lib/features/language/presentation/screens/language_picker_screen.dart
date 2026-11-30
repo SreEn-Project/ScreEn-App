@@ -18,7 +18,7 @@ class LanguagePickerScreen extends ConsumerWidget {
 
     return Scaffold(
       body: SafeArea(
-        child: Column(
+        child: AppHeaderColumn(
           children: [
             AppHeader(title: l10n.languagePickerTitle),
             const SizedBox(height: 8),

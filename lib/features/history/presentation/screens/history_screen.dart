@@ -36,7 +36,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
 
     return Scaffold(
       body: SafeArea(
-        child: Column(
+        child: AppHeaderColumn(
           children: [
             AppHeader(
               title: l10n.historyTitle,

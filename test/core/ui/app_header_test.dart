@@ -5,7 +5,7 @@ import 'package:translation_poc_app/app/theme/app_theme.dart';
 import 'package:translation_poc_app/core/ui/ui.dart';
 
 void main() {
-  testWidgets('오른쪽 글자 버튼은 56px보다 넓어도 잘리지 않고 제목은 가운데에 있다', (tester) async {
+  testWidgets('오른쪽 글자 버튼은 잘리지 않고 제목은 왼쪽 정렬, 바 높이는 64', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.light,
@@ -25,10 +25,8 @@ void main() {
     final paragraph = tester.renderObject<RenderParagraph>(find.text('전체 삭제'));
     expect(paragraph.didExceedMaxLines, isFalse);
 
-    final screen = tester.view.physicalSize / tester.view.devicePixelRatio;
-    expect(
-      tester.getCenter(find.text('번역 기록')).dx,
-      closeTo(screen.width / 2, 0.5),
-    );
+    // 새 시안 `.abar`: 뒤로가기가 없으면 제목은 화면 여백(20)에서 시작한다.
+    expect(tester.getTopLeft(find.text('번역 기록')).dx, closeTo(20, 0.5));
+    expect(tester.getSize(find.byType(AppHeader)).height, 64);
   });
 }

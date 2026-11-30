@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_symbols_icons/symbols.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../app/theme/app_tokens.dart';
 import 'app_icon_button.dart';
 
-/// 가운데 제목 헤더 (AppBar 대신). 왼쪽 · 오른쪽에 동작을 하나씩 둘 수 있다.
-/// [showBack]이 true이고 [leading]이 없으면 뒤로가기 버튼을 넣는다.
+/// 화면 맨 위 바 (새 시안 `.abar`): 높이 64 · 흰 바탕 · 아래 가는 선 + 옅은 그림자.
+/// 왼쪽에 뒤로가기(‹), 그 옆에 제목(17 · 굵게, 왼쪽 정렬), 오른쪽 끝에 [trailing].
+/// [showBack]이 true이고 [leading]이 없으면 돌아갈 곳이 있을 때 뒤로가기를 넣는다.
+/// 그림자가 본문 위에 보이도록 [AppHeaderColumn] 맨 위에 둔다.
 class AppHeader extends StatelessWidget {
   const AppHeader({
     super.key,
@@ -15,74 +18,126 @@ class AppHeader extends StatelessWidget {
     this.trailing,
     this.showBack = true,
     this.large = false,
-  });
+  }) : content = null;
+
+  /// 제목 대신 [content](예: 검색 칸)를 바 안에 넣는다 (시안 "단어장": 검색 칸이 바).
+  const AppHeader.custom({super.key, required Widget this.content})
+    : title = '',
+      leading = null,
+      trailing = null,
+      showBack = false,
+      large = false;
 
   final String title;
   final Widget? leading;
   final Widget? trailing;
   final bool showBack;
 
-  /// 제목과 아이콘 버튼을 키운다 (목록처럼 헤더가 화면의 중심인 곳).
+  /// 예전 큰 제목 헤더용. 새 시안은 모든 화면이 같은 바라서 모양에는 영향이 없다.
   final bool large;
 
-  /// 제목 양옆으로 비워 두는 폭 (아이콘 버튼 하나가 들어가는 크기).
-  static const double _sideSlot = 56;
+  final Widget? content;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final canPop = GoRouter.maybeOf(context)?.canPop() ?? false;
     final start =
         leading ??
         (showBack && canPop
             ? AppIconButton(
-                icon: Symbols.arrow_back_rounded,
+                icon: LucideIcons.chevronLeft,
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 plain: true,
-                size: large ? 52 : 44,
+                size: 44,
                 onPressed: () => context.pop(),
               )
             : null);
 
     return DecoratedBox(
-      // 흰 바 + 아래 가는 선 + 짧은 그림자로 본문과 나눈다 (시안 appBar, 높이 64).
       decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        border: Border(
-          bottom: BorderSide(color: barLineColor(theme.colorScheme)),
-        ),
+        color: colors.surface,
+        border: Border(bottom: BorderSide(color: barLineColor(colors))),
         boxShadow: context.tokens.barShadow,
       ),
       child: SizedBox(
         height: AppTokens.headerHeight,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          // 제목은 항상 가운데. 양옆 동작은 내용 너비만큼 자라서 글자 버튼도 잘리지 않는다.
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: large ? _sideSlot + 8 : _sideSlot,
+        child: content != null
+            ? Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTokens.pagePadding,
+                  vertical: 8,
                 ),
-                child: Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: large
-                      ? theme.textTheme.headlineSmall
-                      : theme.textTheme.titleLarge,
+                child: Center(child: content),
+              )
+            : Padding(
+                padding: EdgeInsets.only(
+                  left: start == null ? AppTokens.pagePadding : 8,
+                  right: 8,
+                ),
+                child: Row(
+                  children: [
+                    if (start != null) ...[start, const SizedBox(width: 4)],
+                    Expanded(
+                      child: Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    ?trailing,
+                  ],
                 ),
               ),
-              if (start != null)
-                Align(alignment: Alignment.centerLeft, child: start),
-              if (trailing != null)
-                Align(alignment: Alignment.centerRight, child: trailing),
-            ],
-          ),
-        ),
       ),
     );
+  }
+}
+
+/// [AppHeader]를 맨 위에 두는 세로 배치. 일반 Column과 같지만 아래 자식부터 그려서
+/// 헤더의 그림자가 본문(스크롤 목록) 위에 보인다.
+class AppHeaderColumn extends Flex {
+  const AppHeaderColumn({
+    super.key,
+    super.mainAxisAlignment,
+    super.mainAxisSize,
+    super.crossAxisAlignment,
+    super.children,
+  }) : super(direction: Axis.vertical);
+
+  @override
+  RenderFlex createRenderObject(BuildContext context) => _TopLastFlex(
+    direction: direction,
+    mainAxisAlignment: mainAxisAlignment,
+    mainAxisSize: mainAxisSize,
+    crossAxisAlignment: crossAxisAlignment,
+    textDirection: getEffectiveTextDirection(context),
+    verticalDirection: verticalDirection,
+  );
+}
+
+class _TopLastFlex extends RenderFlex {
+  _TopLastFlex({
+    required super.direction,
+    required super.mainAxisAlignment,
+    required super.mainAxisSize,
+    required super.crossAxisAlignment,
+    super.textDirection,
+    required super.verticalDirection,
+  });
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    var child = lastChild;
+    while (child != null) {
+      final data = child.parentData! as FlexParentData;
+      context.paintChild(child, data.offset + offset);
+      child = data.previousSibling;
+    }
   }
 }

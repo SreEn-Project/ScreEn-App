@@ -2870,6 +2870,18 @@ abstract class AppLocalizations {
   /// **'Translate'**
   String get navTranslate;
 
+  /// No description provided for @navTranslateRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Start translating'**
+  String get navTranslateRun;
+
+  /// No description provided for @navTranslateSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation settings'**
+  String get navTranslateSettings;
+
   /// No description provided for @navTranslateStop.
   ///
   /// In en, this message translates to:

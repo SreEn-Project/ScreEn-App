@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/study_goal/presentation/widgets/study_time_tracker.dart';
@@ -30,6 +31,16 @@ class App extends ConsumerWidget {
         ),
         routerConfig: ref.watch(routerProvider),
         debugShowCheckedModeBanner: false,
+        // 상태 표시줄은 투명하게 두고 아이콘 색만 테마에 맞춘다 (흰 바가 위까지 이어 보이게).
+        builder: (context, child) {
+          final dark = Theme.of(context).brightness == Brightness.dark;
+          return AnnotatedRegion<SystemUiOverlayStyle>(
+            value:
+                (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
+                    .copyWith(statusBarColor: Colors.transparent),
+            child: child!,
+          );
+        },
       ),
     );
   }
