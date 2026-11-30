@@ -49,6 +49,7 @@
     <string name="region_cancel">취소</string>
     <string name="region_save">저장</string>
     <!-- 오버레이 (NA-19 결과 시트) -->
+    <string name="result_count">번역 결과 %1$d</string>
     <string name="result_title">번역 결과</string>
     <string name="result_languages">자동 감지 → %1$s</string>
     <string name="result_copy">복사</string>

@@ -45,6 +45,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.draw.shadow
 import com.example.translation_poc_app.R
 import com.example.translation_poc_app.data.settings.ResultDisplay
 import com.example.translation_poc_app.translate.EngineId
@@ -75,44 +77,108 @@ internal fun ResultSheet(
 ) {
     val colors = OverlayTheme.colors
     val noRipple = remember { MutableInteractionSource() }
-    val frame = Modifier
-        .fillMaxSize()
-        .background(colors.scrim)
-        .clickable(interactionSource = noRipple, indication = null, onClick = onDismiss)
-    Box(modifier = frame, contentAlignment = Alignment.BottomCenter) {
-        SheetSurface {
+    if (outcome !is TranslationOutcome.Translated) {
+        // 결과가 없을 때는 시트 대신 아래에 떠 있는 작은 안내 카드 (새 시안 "번역 오류" 4종). 뒤는 어둡게 하지 않는다.
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .clickable(interactionSource = noRipple, indication = null, onClick = onDismiss),
+            contentAlignment = Alignment.BottomCenter,
+        ) {
             when (outcome) {
-                is TranslationOutcome.Translated -> ResultList(outcome, display, onDismiss, onCopy, onWord, onAdd)
-                TranslationOutcome.SecureScreen -> Message(
-                    Symbol.VISIBILITY_OFF,
-                    stringResource(R.string.result_secure_title),
-                    stringResource(R.string.result_secure_body),
-                    onDismiss,
+                TranslationOutcome.SecureScreen -> MessageCard(
+                    Symbol.VISIBILITY_OFF, MessageTone.ERROR,
+                    stringResource(R.string.result_secure_title), stringResource(R.string.result_secure_body), onDismiss,
                 )
-                TranslationOutcome.NoText -> Message(
-                    Symbol.TRANSLATE,
-                    stringResource(R.string.result_no_text_title),
-                    stringResource(R.string.result_no_text_body),
-                    onDismiss,
+                TranslationOutcome.NoText -> MessageCard(
+                    Symbol.TRANSLATE, MessageTone.WARN,
+                    stringResource(R.string.result_no_text_title), stringResource(R.string.result_no_text_body), onDismiss,
                 )
-                TranslationOutcome.NoTextInRegion -> Message(
-                    Symbol.CROP,
-                    stringResource(R.string.result_no_text_title),
-                    stringResource(R.string.result_no_text_region_body),
-                    onDismiss,
+                TranslationOutcome.NoTextInRegion -> MessageCard(
+                    Symbol.CROP, MessageTone.WARN,
+                    stringResource(R.string.result_no_text_title), stringResource(R.string.result_no_text_region_body), onDismiss,
                 )
-                is TranslationOutcome.AlreadyInTarget -> Message(
-                    Symbol.CHECK,
+                is TranslationOutcome.AlreadyInTarget -> MessageCard(
+                    Symbol.CHECK, MessageTone.PRIMARY,
                     stringResource(R.string.result_already_target_title),
                     stringResource(R.string.result_already_target_body, languageName(outcome.targetLanguage)),
                     onDismiss,
                 )
                 is TranslationOutcome.Failed -> {
                     val (title, body) = translationFailureText(outcome.error)
-                    Message(Symbol.ERROR, stringResource(title), stringResource(body), onDismiss)
+                    MessageCard(Symbol.ERROR, failureTone(outcome.error), stringResource(title), stringResource(body), onDismiss)
                 }
+                is TranslationOutcome.Translated -> Unit
             }
         }
+        return
+    }
+    val frame = Modifier
+        .fillMaxSize()
+        .background(colors.scrim)
+        .clickable(interactionSource = noRipple, indication = null, onClick = onDismiss)
+    Box(modifier = frame, contentAlignment = Alignment.BottomCenter) {
+        SheetSurface {
+            ResultList(outcome, display, onDismiss, onCopy, onWord, onAdd)
+        }
+    }
+}
+
+/** 안내 카드 색: 글자 없음 · 공간 부족은 경고, 캡처 막힘 · 그 밖 실패는 위험, 언어 모델 없음은 하늘, 네트워크는 버터. */
+internal enum class MessageTone { WARN, ERROR, SKY, BUTTER, PRIMARY }
+
+internal fun failureTone(error: TranslationError?): MessageTone = when (error) {
+    TranslationError.Network -> MessageTone.BUTTER
+    TranslationError.NotEnoughSpace -> MessageTone.WARN
+    is TranslationError.ModelNotDownloaded -> MessageTone.SKY
+    else -> MessageTone.ERROR
+}
+
+/** 아래에 떠 있는 안내 카드: 색 네모 아이콘 + 제목 · 설명 + 닫기. 카드 안을 눌러도 닫히지 않는다. */
+@Composable
+private fun MessageCard(symbol: Symbol, tone: MessageTone, title: String, body: String, onDismiss: () -> Unit) {
+    val colors = OverlayTheme.colors
+    val (fg, bg) = when (tone) {
+        MessageTone.WARN -> colors.warn to colors.warnContainer
+        MessageTone.ERROR -> colors.error to colors.errorContainer
+        MessageTone.SKY -> colors.sky to colors.skyContainer
+        MessageTone.BUTTER -> colors.butter to colors.butterContainer
+        MessageTone.PRIMARY -> colors.onPrimaryContainer to colors.primaryContainer
+    }
+    val slide = remember { Animatable(1f) }
+    LaunchedEffect(Unit) { slide.animateTo(0f, tween(220)) }
+    val offsetPx = with(LocalDensity.current) { 60.dp.toPx() }
+    val swallow = remember { MutableInteractionSource() }
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        modifier = Modifier
+            .graphicsLayer {
+                translationY = slide.value * offsetPx
+                alpha = 1f - slide.value
+            }
+            .windowInsetsPadding(WindowInsets.navigationBars)
+            .padding(start = 12.dp, end = 12.dp, bottom = 20.dp)
+            .fillMaxWidth()
+            .shadow(16.dp, shape, ambientColor = colors.shadow, spotColor = colors.shadow)
+            .clip(shape)
+            .background(colors.surface)
+            .clickable(interactionSource = swallow, indication = null) {}
+            .padding(16.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        Box(
+            modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(bg),
+            contentAlignment = Alignment.Center,
+        ) {
+            SymbolIcon(symbol, fg, size = 22.dp)
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f).padding(top = 1.dp)) {
+            BasicText(title, style = OverlayTheme.label.copy(color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Bold))
+            Spacer(Modifier.height(3.dp))
+            BasicText(body, style = OverlayTheme.caption.copy(color = colors.onSurfaceVariant, fontSize = 12.5.sp))
+        }
+        PlainIconButton(Symbol.CLOSE, stringResource(R.string.result_close), colors.onSurfaceVariant, onDismiss)
     }
 }
 
@@ -120,7 +186,7 @@ internal fun ResultSheet(
 @Composable
 internal fun SheetSurface(content: @Composable ColumnScope.() -> Unit) {
     val colors = OverlayTheme.colors
-    val shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+    val shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
     val maxHeight = (LocalConfiguration.current.screenHeightDp * 0.75f).dp
     val slide = remember { Animatable(1f) }
     LaunchedEffect(Unit) { slide.animateTo(0f, tween(220)) }
@@ -178,15 +244,23 @@ private fun ColumnScope.ResultList(
 
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
+            // 새 시안: 맨 위 언어 방향 알약 + 엔진 배지, 그 아래 "번역 결과 N".
             Row(verticalAlignment = Alignment.CenterVertically) {
-                BasicText(stringResource(R.string.result_title), style = OverlayTheme.title.copy(color = colors.onSurface))
+                BasicText(
+                    stringResource(R.string.result_languages, languageName(result.targetLanguage)),
+                    style = OverlayTheme.badge.copy(color = colors.onPrimaryContainer, fontWeight = FontWeight.Bold),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(colors.primaryContainer)
+                        .padding(horizontal = 10.dp, vertical = 5.dp),
+                )
                 Spacer(Modifier.width(8.dp))
                 OverlayBadge(engineName(result.engine))
             }
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(8.dp))
             BasicText(
-                stringResource(R.string.result_languages, languageName(result.targetLanguage)),
-                style = OverlayTheme.caption.copy(color = colors.onSurfaceVariant),
+                stringResource(R.string.result_count, result.items.size),
+                style = OverlayTheme.badge.copy(color = colors.primary, fontWeight = FontWeight.Bold),
             )
             if (onWord != null && paragraph == null) {
                 Spacer(Modifier.height(2.dp))
@@ -290,7 +364,10 @@ private fun ResultCard(
         Column(Modifier.weight(1f).padding(top = 2.dp)) {
             val originalStyle = OverlayTheme.caption.copy(color = colors.onSurfaceVariant)
             if (item.translated != null) {
-                BasicText(item.translated, style = OverlayTheme.translated.copy(color = colors.onSurface))
+                BasicText(
+                    item.translated,
+                    style = OverlayTheme.translated.copy(color = colors.onSurface, fontSize = 17.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold),
+                )
             } else {
                 BasicText(
                     if (item.status == ItemStatus.UNSUPPORTED) {
@@ -377,34 +454,6 @@ private fun ParagraphCard(text: String, copied: Boolean, onCopy: () -> Unit) {
             stringResource(R.string.result_copy),
             if (copied) colors.primary else colors.onSurfaceVariant,
             onCopy,
-        )
-    }
-}
-
-@Composable
-private fun ColumnScope.Message(symbol: Symbol, title: String, body: String, onDismiss: () -> Unit) {
-    val colors = OverlayTheme.colors
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        SymbolBadge(symbol, size = 56.dp)
-        Spacer(Modifier.height(16.dp))
-        BasicText(title, style = OverlayTheme.title.copy(color = colors.onSurface))
-        Spacer(Modifier.height(6.dp))
-        BasicText(
-            body,
-            style = OverlayTheme.body.copy(
-                color = colors.onSurfaceVariant,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            ),
-        )
-        Spacer(Modifier.height(24.dp))
-        PillButton(
-            text = stringResource(R.string.result_close),
-            style = PillStyle.SECONDARY,
-            onClick = onDismiss,
-            modifier = Modifier.fillMaxWidth(),
         )
     }
 }

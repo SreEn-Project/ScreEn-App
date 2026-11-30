@@ -50,6 +50,7 @@
     <string name="region_cancel">Cancel</string>
     <string name="region_save">Save</string>
     <!-- 오버레이 (NA-19 결과 시트) -->
+    <string name="result_count">Results %1$d</string>
     <string name="result_title">Translation</string>
     <string name="result_languages">Auto detect → %1$s</string>
     <string name="result_copy">Copy</string>
