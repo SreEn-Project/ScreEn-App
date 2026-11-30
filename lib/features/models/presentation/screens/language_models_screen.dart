@@ -71,6 +71,7 @@ class LanguageModelsScreen extends ConsumerWidget {
 
     return AppPage(
       title: l10n.languagesTitle,
+      padding: EdgeInsets.zero,
       children: [
         AppSection(
           title: l10n.languagesSectionTarget,
