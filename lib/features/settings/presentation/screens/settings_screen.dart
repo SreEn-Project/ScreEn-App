@@ -33,6 +33,7 @@ class SettingsScreen extends StatelessWidget {
     return AppPage(
       title: l10n.settingsTitle,
       withBottomNav: true,
+      padding: EdgeInsets.zero,
       children: [
         const _EngineSection(),
         AppSection(
@@ -52,6 +53,17 @@ class SettingsScreen extends StatelessWidget {
         const _QuickLanguagesSection(),
         const _AutoTranslateSection(),
         const _ThemeSection(),
+        AppSection(
+          title: l10n.learnTitle,
+          child: AppCard.flat(
+            padding: EdgeInsets.zero,
+            child: AppListTile(
+              icon: Symbols.flag_rounded,
+              title: l10n.goalSettingsTitle,
+              onTap: () => context.push(AppRoutes.goals),
+            ),
+          ),
+        ),
         AppSection(
           title: l10n.settingsSectionEtc,
           child: AppCard.flat(
@@ -490,8 +502,8 @@ class _ThemeSection extends ConsumerWidget {
 
     return AppSection(
       title: l10n.settingsSectionTheme,
-      child: AppCard(
-        padding: const EdgeInsets.all(AppTokens.pagePadding),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppTokens.space12),
         child: AppSegmented<ThemeMode>(
           values: const [ThemeMode.light, ThemeMode.dark, ThemeMode.system],
           selected: mode,

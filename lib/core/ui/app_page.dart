@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme/app_tokens.dart';
 import 'app_header.dart';
+import 'app_section.dart';
 
 /// 화면 틀: 배경 + 가운데 제목 헤더 + 스크롤 본문 (Scaffold · AppBar 대신 화면에서 쓰는 것).
 /// [header]가 없으면 [title]로 [AppHeader]를 만든다. 둘 다 없으면 헤더 없음.
@@ -70,7 +71,9 @@ class AppPage extends StatelessWidget {
   }
 }
 
-/// 섹션 제목(작은 회색) + 카드 안 항목 묶음. 설정 화면 같은 목록에 쓴다.
+/// 설정형 화면의 한 묶음 (새 시안 "설정"): 화면 끝까지 닿는 회녹색 띠 제목 + 흰 행 묶음.
+/// 부모(AppPage)는 좌우 여백 없이(`padding: EdgeInsets.zero`) 써야 끝까지 닿는다.
+/// 안쪽 [AppCard.flat] 행은 평평한 구역 여백(4)을 쓰므로 16을 더해 화면 여백 20에 맞춘다.
 class AppSection extends StatelessWidget {
   const AppSection({super.key, required this.title, required this.child});
 
@@ -79,27 +82,20 @@ class AppSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Padding(
-      padding: const EdgeInsets.only(top: AppTokens.sectionGap),
+      padding: const EdgeInsets.only(top: 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(
-              left: AppTokens.sectionTitleIndent,
-              bottom: AppTokens.sectionTitleGap,
-            ),
-            child: Text(
-              title,
-              style: theme.textTheme.bodySmall?.copyWith(
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.2,
+          AppSectionBand(title),
+          AppTileGroup(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: child,
               ),
-            ),
+            ],
           ),
-          child,
         ],
       ),
     );
