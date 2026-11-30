@@ -84,18 +84,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 children: [
                   _IntroPage(
                     icon: Symbols.translate_rounded,
+                    pastel: AppPastel.mint,
                     title: l10n.onboardingIntro1Title,
                     highlight: l10n.onboardingIntro1Highlight,
                     body: l10n.onboardingIntro1Body,
                   ),
                   _IntroPage(
                     icon: Symbols.touch_app_rounded,
+                    pastel: AppPastel.sky,
                     title: l10n.onboardingIntro2Title,
                     highlight: l10n.onboardingIntro2Highlight,
                     body: l10n.onboardingIntro2Body,
                   ),
                   _IntroPage(
                     icon: Symbols.shield_lock_rounded,
+                    pastel: AppPastel.lilac,
                     title: l10n.onboardingIntro3Title,
                     highlight: l10n.onboardingIntro3Highlight,
                     body: l10n.onboardingIntro3Body,
@@ -111,10 +114,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                AppTokens.pagePadding,
+                AppTokens.space24,
                 16,
-                AppTokens.pagePadding,
-                24,
+                AppTokens.space24,
+                28,
               ),
               child: Column(
                 children: [
@@ -138,15 +141,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 }
 
+/// 소개 한 장 (새 시안 "온보딩"): 수채화 번짐 원 위 휴대폰 모형(글 줄 + 파스텔 번역 칸) → 큰 제목(한 단어 초록) → 설명.
 class _IntroPage extends StatelessWidget {
   const _IntroPage({
     required this.icon,
+    required this.pastel,
     required this.title,
     required this.highlight,
     required this.body,
   });
 
   final IconData icon;
+  final AppPastel pastel;
   final String title;
   final String highlight;
   final String body;
@@ -156,26 +162,127 @@ class _IntroPage extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppTokens.pagePadding),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.space24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Spacer(),
-          IconBadge(icon: icon, size: 88),
-          const SizedBox(height: 32),
+          Expanded(
+            child: Center(
+              child: _PhoneArt(icon: icon, pastel: pastel),
+            ),
+          ),
           AccentTitle(
             text: title,
             highlight: highlight,
-            style: theme.textTheme.headlineLarge,
+            style: theme.textTheme.headlineLarge?.copyWith(
+              fontSize: 28,
+              height: 1.35,
+            ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 10),
           Text(
             body,
             style: theme.textTheme.bodyLarge?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
+              height: 1.6,
             ),
           ),
-          const Spacer(flex: 2),
+          const SizedBox(height: AppTokens.space8),
+        ],
+      ),
+    );
+  }
+}
+
+/// 온보딩 그림: 민트 · 복숭아 · 하늘 번짐 원 + 흰 휴대폰 모형 안에 파스텔 칸 하나.
+class _PhoneArt extends StatelessWidget {
+  const _PhoneArt({required this.icon, required this.pastel});
+
+  final IconData icon;
+  final AppPastel pastel;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final tokens = context.tokens;
+    final style = tokens.pastel(pastel);
+    Color wash(AppPastel p) => tokens.pastel(p).solid;
+
+    Widget line(double factor) => FractionallySizedBox(
+      widthFactor: factor,
+      alignment: Alignment.centerLeft,
+      child: Container(
+        height: 8,
+        decoration: BoxDecoration(
+          color: colors.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(4),
+        ),
+      ),
+    );
+
+    return SizedBox(
+      width: 300,
+      height: 300,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          for (final (p, a) in [
+            (AppPastel.mint, const Alignment(-0.4, -0.4)),
+            (AppPastel.peach, const Alignment(0.5, -0.3)),
+            (AppPastel.sky, const Alignment(0.1, 0.6)),
+          ])
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    center: a,
+                    radius: 0.6,
+                    colors: [wash(p), wash(p).withValues(alpha: 0)],
+                  ),
+                ),
+              ),
+            ),
+          Container(
+            width: 176,
+            height: 280,
+            padding: const EdgeInsets.fromLTRB(14, 22, 14, 14),
+            decoration: BoxDecoration(
+              color: colors.surface,
+              borderRadius: BorderRadius.circular(26),
+              border: tokens.usesBorders
+                  ? Border.all(color: colors.outline)
+                  : null,
+              boxShadow: tokens.cardShadow,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                line(0.8),
+                const SizedBox(height: 10),
+                line(1),
+                const SizedBox(height: 10),
+                line(0.6),
+                const SizedBox(height: 14),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    gradient: style.surface,
+                    borderRadius: BorderRadius.circular(AppTokens.radiusS),
+                    boxShadow: style.shadow,
+                  ),
+                  child: Icon(icon, color: style.text, size: 28),
+                ),
+                const SizedBox(height: 14),
+                line(1),
+                const SizedBox(height: 10),
+                line(0.8),
+                const SizedBox(height: 10),
+                line(0.6),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -239,17 +346,16 @@ class _PageDots extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
 
     return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         for (var i = 0; i < count; i++)
           AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             margin: const EdgeInsets.symmetric(horizontal: 3),
-            width: i == current ? 20 : 6,
-            height: 6,
+            width: i == current ? 24 : 8,
+            height: 8,
             decoration: ShapeDecoration(
               shape: const StadiumBorder(),
-              color: i == current ? colors.primary : colors.outline,
+              color: i == current ? context.tokens.accentFill : colors.outline,
             ),
           ),
       ],

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/router.dart';
+import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/app_permissions.dart';
@@ -77,18 +78,20 @@ class _PermissionScreenState extends ConsumerState<PermissionScreen> {
             color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
-        const SizedBox(height: 32),
+        const SizedBox(height: 24),
         _PermissionCard(
           icon: Symbols.layers_rounded,
+          pastel: AppPastel.mint,
           title: l10n.permissionOverlayTitle,
           body: l10n.permissionOverlayBody,
           allowed: permissions.overlay,
           actionLabel: l10n.commonOpenSettings,
           onAction: viewModel.requestOverlay,
         ),
-        const SizedBox(height: 16),
+        const AppDivider(indent: 0),
         _PermissionCard(
           icon: Symbols.notifications_rounded,
+          pastel: AppPastel.peach,
           title: l10n.permissionNotificationTitle,
           body: l10n.permissionNotificationBody,
           allowed: permissions.notification,
@@ -103,9 +106,11 @@ class _PermissionScreenState extends ConsumerState<PermissionScreen> {
   }
 }
 
+/// 권한 한 줄 (새 시안 "온보딩 · 권한"): 파스텔 네모 아이콘 + 이름 · 설명 + 오른쪽 알약 버튼(허용 / 허용됨).
 class _PermissionCard extends StatelessWidget {
   const _PermissionCard({
     required this.icon,
+    required this.pastel,
     required this.title,
     required this.body,
     required this.allowed,
@@ -114,6 +119,7 @@ class _PermissionCard extends StatelessWidget {
   });
 
   final IconData icon;
+  final AppPastel pastel;
   final String title;
   final String body;
   final bool allowed;
@@ -124,37 +130,61 @@ class _PermissionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final tokens = context.tokens;
+    final style = tokens.pastel(pastel);
 
-    return AppCard.flat(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              IconBadge(icon: icon, size: 44),
-              const SizedBox(width: 12),
-              Expanded(child: Text(title, style: theme.textTheme.titleMedium)),
-              AppStatusPill(
-                label: allowed ? l10n.commonAllowed : l10n.commonNotAllowed,
-                active: allowed,
-              ),
-            ],
+    final pill = Pressable(
+      onTap: allowed ? null : onAction,
+      semanticLabel: allowed ? l10n.commonAllowed : actionLabel,
+      child: Container(
+        height: 34,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        alignment: Alignment.center,
+        decoration: ShapeDecoration(
+          shape: const StadiumBorder(),
+          color: allowed ? colors.primaryContainer : tokens.accentFill,
+        ),
+        child: Text(
+          allowed ? l10n.commonAllowed : actionLabel,
+          style: theme.textTheme.labelLarge?.copyWith(
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+            color: allowed ? colors.onPrimaryContainer : colors.onTertiary,
           ),
-          const SizedBox(height: 12),
-          Text(body, style: theme.textTheme.bodySmall),
-          if (!allowed) ...[
-            const SizedBox(height: 16),
-            Align(
-              alignment: Alignment.centerRight,
-              child: AppButton.secondary(
-                label: actionLabel,
-                trailingIcon: Symbols.open_in_new_rounded,
-                expand: false,
-                height: 44,
-                onPressed: onAction,
-              ),
+        ),
+      ),
+    );
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppTokens.space16),
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              gradient: style.surface,
+              borderRadius: BorderRadius.circular(AppTokens.radiusS),
             ),
-          ],
+            child: Icon(icon, size: 22, color: style.text),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: theme.textTheme.titleMedium?.copyWith(fontSize: 15),
+                ),
+                const SizedBox(height: 3),
+                Text(body, style: theme.textTheme.bodySmall),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppTokens.space12),
+          pill,
         ],
       ),
     );
