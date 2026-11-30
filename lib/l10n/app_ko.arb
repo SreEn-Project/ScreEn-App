@@ -582,5 +582,11 @@
   "goalNone": "아직 목표가 없어요. 목표 설정에서 정해 보세요.",
   "goalTitleHint": "목표 (예: 예문 5개 읽기)",
   "goalTargetHint": "하루에 얼마나 하면 달성인지 정해요.",
-  "goalRemove": "목표 빼기"
+  "goalRemove": "목표 빼기",
+  "homeGoalToday": "오늘 {done}/{total} 달성",
+  "homeGoalNone": "목표를 정해 보세요",
+  "homeWrongWords": "모르는 단어",
+  "homeReview": "복습하기",
+  "homeWrongCount": "{n}번 틀림",
+  "vocabColor": "색 바꾸기"
 }

@@ -163,3 +163,8 @@ int defaultGoalTarget(GoalKind kind) => switch (kind) {
   GoalKind.sessions => 3,
   GoalKind.custom => 1,
 };
+
+/// 홈 학습 목표 타일: 오늘 목표 진행.
+@riverpod
+Future<DayGoals> todayGoals(Ref ref) =>
+    ref.read(getDayGoalsProvider)(DateTime.now());

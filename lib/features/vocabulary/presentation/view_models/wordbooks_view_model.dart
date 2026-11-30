@@ -25,6 +25,14 @@ class WordbooksViewModel extends _$WordbooksViewModel {
   }
 
   /// 이름이 비었거나 다른 단어장과 겹치면 false.
+  /// 단어장 색 (파스텔 0~5, AD-23).
+  Future<void> setColor(int id, int color) async {
+    await ref.read(updateWordbookStyleProvider)(
+      WordbookStyleParams(id, color: color),
+    );
+    await refresh();
+  }
+
   Future<bool> rename(int id, String name) async {
     final done = await ref.read(renameWordbookProvider)(
       RenameWordbookParams(id, name),

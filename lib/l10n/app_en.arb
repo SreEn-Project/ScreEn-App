@@ -600,5 +600,13 @@
   "goalNone": "No goals yet. Set them in goal settings.",
   "goalTitleHint": "Goal (e.g. read 5 example sentences)",
   "goalTargetHint": "Choose how much counts as done each day.",
-  "goalRemove": "Remove goal"
+  "goalRemove": "Remove goal",
+  "homeGoalToday": "Today {done}/{total} done",
+  "@homeGoalToday": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "homeGoalNone": "Set a goal",
+  "homeWrongWords": "Words to review",
+  "homeReview": "Review",
+  "homeWrongCount": "Missed {n}",
+  "@homeWrongCount": {"placeholders": {"n": {"type": "int"}}},
+  "vocabColor": "Change color"
 }

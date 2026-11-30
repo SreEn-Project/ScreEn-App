@@ -1677,4 +1677,26 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get goalRemove => '목표 빼기';
+
+  @override
+  String homeGoalToday(int done, int total) {
+    return '오늘 $done/$total 달성';
+  }
+
+  @override
+  String get homeGoalNone => '목표를 정해 보세요';
+
+  @override
+  String get homeWrongWords => '모르는 단어';
+
+  @override
+  String get homeReview => '복습하기';
+
+  @override
+  String homeWrongCount(int n) {
+    return '$n번 틀림';
+  }
+
+  @override
+  String get vocabColor => '색 바꾸기';
 }

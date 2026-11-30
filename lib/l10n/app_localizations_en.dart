@@ -1713,4 +1713,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goalRemove => 'Remove goal';
+
+  @override
+  String homeGoalToday(int done, int total) {
+    return 'Today $done/$total done';
+  }
+
+  @override
+  String get homeGoalNone => 'Set a goal';
+
+  @override
+  String get homeWrongWords => 'Words to review';
+
+  @override
+  String get homeReview => 'Review';
+
+  @override
+  String homeWrongCount(int n) {
+    return 'Missed $n';
+  }
+
+  @override
+  String get vocabColor => 'Change color';
 }

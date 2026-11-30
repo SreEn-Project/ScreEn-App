@@ -448,7 +448,7 @@ Future<WordAction?> showWordActionsSheet(BuildContext context) {
   );
 }
 
-enum WordbookAction { rename, delete }
+enum WordbookAction { rename, color, delete }
 
 /// 단어장 ⋮ 메뉴 (새 시안 "단어장 메뉴"): 이름 변경 · 삭제.
 Future<WordbookAction?> showWordbookMenuSheet(BuildContext context) {
@@ -480,6 +480,13 @@ Future<WordbookAction?> showWordbookMenuSheet(BuildContext context) {
                 ),
                 const AppDivider(),
                 AppListTile(
+                  icon: Symbols.palette_rounded,
+                  title: l10n.vocabColor,
+                  onTap: () =>
+                      Navigator.of(sheetContext).pop(WordbookAction.color),
+                ),
+                const AppDivider(),
+                AppListTile(
                   icon: Symbols.delete_rounded,
                   title: l10n.vocabDelete,
                   onTap: () =>
@@ -487,6 +494,72 @@ Future<WordbookAction?> showWordbookMenuSheet(BuildContext context) {
                 ),
               ],
             ),
+          ),
+        ),
+      );
+    },
+  );
+}
+
+/// 단어장 색 고르기 (파스텔 6색, AD-23). 고른 색 번호(0~5).
+Future<int?> showWordbookColorSheet(BuildContext context, {int? selected}) {
+  return showModalBottomSheet<int>(
+    context: context,
+    useRootNavigator: true,
+    useSafeArea: true,
+    builder: (sheetContext) {
+      final l10n = AppLocalizations.of(sheetContext);
+      final theme = Theme.of(sheetContext);
+      final tokens = sheetContext.tokens;
+      return SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppTokens.pagePadding,
+            0,
+            AppTokens.pagePadding,
+            AppTokens.sectionGap,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.vocabColor, style: theme.textTheme.titleLarge),
+              const SizedBox(height: AppTokens.space16),
+              Wrap(
+                spacing: AppTokens.space12,
+                runSpacing: AppTokens.space12,
+                children: [
+                  for (final p in AppPastel.values)
+                    Pressable(
+                      onTap: () => Navigator.of(sheetContext).pop(p.index),
+                      semanticLabel: p.name,
+                      child: Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          gradient: tokens.pastel(p).surface,
+                          borderRadius: BorderRadius.circular(
+                            AppTokens.radiusButton,
+                          ),
+                          border: Border.all(
+                            color: selected == p.index
+                                ? tokens.accentFill
+                                : theme.colorScheme.surface,
+                            width: 3,
+                          ),
+                        ),
+                        child: selected == p.index
+                            ? Icon(
+                                Symbols.check_rounded,
+                                color: tokens.pastel(p).text,
+                              )
+                            : null,
+                      ),
+                    ),
+                ],
+              ),
+            ],
           ),
         ),
       );

@@ -151,7 +151,9 @@ class WordbooksScreen extends ConsumerWidget {
               for (final (i, book) in books.indexed)
                 WordbookCard(
                   book: book,
-                  pastel: AppPastels.cycle(i),
+                  pastel: book.color == null
+                      ? AppPastels.cycle(i)
+                      : AppPastel.values[book.color!.clamp(0, 5)],
                   onTap: () async {
                     await context.push(AppRoutes.wordbookPath(book.id));
                     // 안에서 단어를 지우거나 옮겼을 수 있다.
