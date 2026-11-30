@@ -16,10 +16,12 @@ import '../../../history/presentation/widgets/history_detail_sheet.dart';
 import '../../../models/presentation/view_models/language_models_view_model.dart';
 import '../../../permission/presentation/view_models/permission_view_model.dart';
 import '../../../settings/presentation/view_models/capture_settings_view_model.dart';
+import '../../../study_goal/presentation/view_models/study_record_view_model.dart';
 import '../../../study_log/domain/entities/study_streak.dart';
 import '../../../study_log/presentation/view_models/study_streak_view_model.dart';
 import '../../../vocabulary/domain/entities/vocabulary.dart';
 import '../../../vocabulary/presentation/view_models/wordbooks_view_model.dart';
+import '../../../vocabulary/presentation/view_models/wrong_words_view_model.dart';
 import '../../../vocabulary/presentation/widgets/word_of_the_day_card.dart';
 
 /// 홈 (S-03, 새 시안 "홈").
@@ -77,6 +79,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               .first;
 
     const side = EdgeInsets.symmetric(horizontal: AppTokens.pagePadding);
+    final goals = ref.watch(todayGoalsProvider).value;
+    final wrong = ref.watch(recentWrongWordsProvider).value ?? const [];
 
     return AppPage(
       title: l10n.navHome,
@@ -107,9 +111,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
               _Shortcut(
                 pastel: AppPastel.butter,
-                title: l10n.vocabTitle,
-                subtitle: l10n.homeStudySummary(bookCount, wordCount),
-                onTap: () => context.go(AppRoutes.vocabulary),
+                title: l10n.goalSettingsTitle,
+                subtitle: goals == null || goals.items.isEmpty
+                    ? l10n.homeGoalNone
+                    : l10n.homeGoalToday(goals.doneCount, goals.items.length),
+                progress: goals?.ratio,
+                onTap: () async {
+                  await context.push(
+                    goals == null || goals.items.isEmpty
+                        ? AppRoutes.goals
+                        : AppRoutes.history,
+                  );
+                  ref.invalidate(todayGoalsProvider);
+                },
               ),
               _Shortcut(
                 pastel: AppPastel.mint,
@@ -126,6 +140,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ],
           ),
         ),
+        if (wrong.isNotEmpty) ...[
+          const SizedBox(height: AppTokens.space24),
+          Padding(
+            padding: side,
+            child: SectionTitle(
+              l10n.homeWrongWords,
+              action: AppButton.text(
+                label: '${l10n.homeReview} ›',
+                onPressed: () => context.push(AppRoutes.learning),
+              ),
+            ),
+          ),
+          _WrongWords(words: wrong),
+        ],
         const SizedBox(height: AppTokens.space24),
         Padding(
           padding: side,
@@ -395,12 +423,102 @@ class _Shortcut {
     required this.title,
     required this.subtitle,
     required this.onTap,
+    this.progress,
   });
 
   final AppPastel pastel;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
+
+  /// 있으면 아래에 가는 진행 막대 (학습 목표 타일).
+  final double? progress;
+}
+
+/// 최근 틀린 단어 가로 카드 (새 시안 "모르는 단어"): 장미 배지 "n번 틀림" + 단어 · 발음 · 뜻.
+class _WrongWords extends StatelessWidget {
+  const _WrongWords({required this.words});
+
+  final List<WrongWord> words;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return SizedBox(
+      height: 160,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.fromLTRB(
+          AppTokens.pagePadding,
+          AppTokens.space12,
+          AppTokens.pagePadding,
+          20,
+        ),
+        itemCount: words.length,
+        separatorBuilder: (_, _) => const SizedBox(width: AppTokens.space12),
+        itemBuilder: (context, i) {
+          final w = words[i];
+          return SizedBox(
+            width: 216,
+            child: AppCard.elevated(
+              onTap: () => context.push(AppRoutes.wordPath(w.id)),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 7,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.errorContainer,
+                      borderRadius: BorderRadius.circular(7),
+                    ),
+                    child: Text(
+                      l10n.homeWrongCount(w.wrongCount),
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                        color: colors.onErrorContainer,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    w.word,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  if (w.pronunciation != null)
+                    Text(
+                      w.pronunciation!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(fontSize: 11),
+                    ),
+                  const Spacer(),
+                  Text(
+                    w.meaning ?? '',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
 }
 
 /// 파스텔 바로가기 2×2 (모서리 16, 높이 96, 제목 위 · 보조 글자 아래).
@@ -435,10 +553,14 @@ class _ShortcutGrid extends StatelessWidget {
                 const SizedBox(height: AppTokens.space4),
                 Text(
                   s.subtitle,
-                  maxLines: 2,
+                  maxLines: s.progress == null ? 2 : 1,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.bodySmall?.copyWith(color: style.text),
                 ),
+                if (s.progress != null) ...[
+                  const Spacer(),
+                  AppProgressBar(value: s.progress, height: 5),
+                ],
               ],
             ),
           ),

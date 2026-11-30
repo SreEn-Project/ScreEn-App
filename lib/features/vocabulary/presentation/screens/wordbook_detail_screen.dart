@@ -266,6 +266,12 @@ class WordbookDetailScreen extends ConsumerWidget {
           initialName: book.name,
           onSubmit: (name) => books.rename(book.id, name),
         );
+      case WordbookAction.color:
+        final color = await showWordbookColorSheet(
+          context,
+          selected: book.color,
+        );
+        if (color != null) await books.setColor(book.id, color);
       case WordbookAction.delete:
         final confirmed = await showDeleteConfirmSheet(
           context,

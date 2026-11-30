@@ -3151,6 +3151,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove goal'**
   String get goalRemove;
+
+  /// No description provided for @homeGoalToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today {done}/{total} done'**
+  String homeGoalToday(int done, int total);
+
+  /// No description provided for @homeGoalNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a goal'**
+  String get homeGoalNone;
+
+  /// No description provided for @homeWrongWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Words to review'**
+  String get homeWrongWords;
+
+  /// No description provided for @homeReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get homeReview;
+
+  /// No description provided for @homeWrongCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed {n}'**
+  String homeWrongCount(int n);
+
+  /// No description provided for @vocabColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Change color'**
+  String get vocabColor;
 }
 
 class _AppLocalizationsDelegate

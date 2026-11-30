@@ -105,3 +105,42 @@ abstract class _$GoalSettingsViewModel extends $AsyncNotifier<List<StudyGoal>> {
     return element.handleCreate(ref, build);
   }
 }
+
+/// 홈 학습 목표 타일: 오늘 목표 진행.
+
+@ProviderFor(todayGoals)
+final todayGoalsProvider = TodayGoalsProvider._();
+
+/// 홈 학습 목표 타일: 오늘 목표 진행.
+
+final class TodayGoalsProvider
+    extends
+        $FunctionalProvider<AsyncValue<DayGoals>, DayGoals, FutureOr<DayGoals>>
+    with $FutureModifier<DayGoals>, $FutureProvider<DayGoals> {
+  /// 홈 학습 목표 타일: 오늘 목표 진행.
+  TodayGoalsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'todayGoalsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$todayGoalsHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<DayGoals> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<DayGoals> create(Ref ref) {
+    return todayGoals(ref);
+  }
+}
+
+String _$todayGoalsHash() => r'65dd26109d8f266dc8babcd7e60293d5ed7e4dd2';
