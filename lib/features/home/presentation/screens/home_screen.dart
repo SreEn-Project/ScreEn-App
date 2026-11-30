@@ -133,7 +133,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             l10n.homeRecent,
             action: AppButton.text(
               label: l10n.homeRecentSeeAll,
-              onPressed: () => context.go(AppRoutes.history),
+              onPressed: () => context.push(AppRoutes.translations),
             ),
           ),
         ),

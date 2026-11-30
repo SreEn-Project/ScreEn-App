@@ -1587,4 +1587,130 @@ class AppLocalizationsEn extends AppLocalizations {
   String learnStartWith(String mode) {
     return 'Start $mode';
   }
+
+  @override
+  String get recordStudy => 'Study record';
+
+  @override
+  String recordTodayRatio(int percent) {
+    return '$percent% of today\'s goals';
+  }
+
+  @override
+  String get recordLegend => 'Filled by how much of the goals you reached';
+
+  @override
+  String get recordTranslations => 'Translations';
+
+  @override
+  String get recordPrevMonth => 'Previous month';
+
+  @override
+  String get recordNextMonth => 'Next month';
+
+  @override
+  String goalDayTitle(String date) {
+    return 'Goals for $date';
+  }
+
+  @override
+  String goalDoneCount(int done, int total) {
+    return '$done/$total done';
+  }
+
+  @override
+  String get goalSettings => 'Goal settings';
+
+  @override
+  String get goalSettingsTitle => 'Study goals';
+
+  @override
+  String get goalMemorized => 'Words memorized';
+
+  @override
+  String get goalMinutes => 'Study time';
+
+  @override
+  String get goalSessions => 'Study sessions';
+
+  @override
+  String get goalMemorizedHint => 'Counted when you mark a word as memorized';
+
+  @override
+  String get goalMinutesHint => 'Time spent in the app';
+
+  @override
+  String get goalSessionsHint => 'Finished cards, tests and games';
+
+  @override
+  String goalValueWords(int value, int target) {
+    return '$value / $target words';
+  }
+
+  @override
+  String goalValueMinutes(int value, int target) {
+    return '$value / $target min';
+  }
+
+  @override
+  String goalValueSessions(int value, int target) {
+    return '$value / $target';
+  }
+
+  @override
+  String goalTargetWords(int n) {
+    return '$n words';
+  }
+
+  @override
+  String goalTargetMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String goalTargetSessions(int n) {
+    return '$n times';
+  }
+
+  @override
+  String goalRatio(int percent) {
+    return '$percent% done';
+  }
+
+  @override
+  String get goalDone => 'Done';
+
+  @override
+  String get goalDaily => 'Daily';
+
+  @override
+  String get goalOnlyThisDay => 'This day';
+
+  @override
+  String get goalAddForDay => 'Add a goal for this day';
+
+  @override
+  String get goalAddDaily => 'Add a daily goal';
+
+  @override
+  String get goalAutoSection => 'Daily goals · counted automatically';
+
+  @override
+  String get goalCustomSection => 'Daily goals · check yourself';
+
+  @override
+  String get goalSettingsNote =>
+      'These goals apply every day. Changes apply from today and past records stay the same. To add a goal for one day, tap that date in Records.';
+
+  @override
+  String get goalNone => 'No goals yet. Set them in goal settings.';
+
+  @override
+  String get goalTitleHint => 'Goal (e.g. read 5 example sentences)';
+
+  @override
+  String get goalTargetHint => 'Choose how much counts as done each day.';
+
+  @override
+  String get goalRemove => 'Remove goal';
 }

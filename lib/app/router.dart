@@ -4,6 +4,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../features/about/presentation/screens/about_screen.dart';
 import '../features/history/presentation/screens/history_screen.dart';
+import '../features/study_goal/presentation/screens/goal_settings_screen.dart';
+import '../features/study_goal/presentation/screens/study_record_screen.dart';
 import '../features/home/presentation/screens/home_screen.dart';
 import '../features/language/presentation/screens/language_picker_screen.dart';
 import '../features/models/presentation/screens/language_models_screen.dart';
@@ -37,6 +39,12 @@ abstract final class AppRoutes {
   static const home = '/';
   static const vocabulary = '/vocabulary';
   static const history = '/history';
+
+  /// 번역 기록 전체 (검색 · 삭제). 기록 탭의 "전체 보기".
+  static const translations = '/translations';
+
+  /// 학습 목표 설정 (AD-23).
+  static const goals = '/goals';
   static const settings = '/settings';
 
   // 탭 위로 덮는 화면
@@ -135,9 +143,17 @@ GoRouter createRouter({String initialLocation = AppRoutes.onboarding}) {
               ),
             ],
           ),
-          _tab(AppRoutes.history, const HistoryScreen()),
+          _tab(AppRoutes.history, const StudyRecordScreen()),
           _tab(AppRoutes.settings, const SettingsScreen()),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.translations,
+        builder: (context, state) => const HistoryScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.goals,
+        builder: (context, state) => const GoalSettingsScreen(),
       ),
       GoRoute(
         path: AppRoutes.languages,

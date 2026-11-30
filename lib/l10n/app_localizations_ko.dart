@@ -1551,4 +1551,130 @@ class AppLocalizationsKo extends AppLocalizations {
   String learnStartWith(String mode) {
     return '$mode 시작';
   }
+
+  @override
+  String get recordStudy => '학습 기록';
+
+  @override
+  String recordTodayRatio(int percent) {
+    return '오늘 목표 $percent% 달성';
+  }
+
+  @override
+  String get recordLegend => '목표 달성률만큼 채워져요';
+
+  @override
+  String get recordTranslations => '번역 기록';
+
+  @override
+  String get recordPrevMonth => '이전 달';
+
+  @override
+  String get recordNextMonth => '다음 달';
+
+  @override
+  String goalDayTitle(String date) {
+    return '$date 목표';
+  }
+
+  @override
+  String goalDoneCount(int done, int total) {
+    return '$done/$total 달성';
+  }
+
+  @override
+  String get goalSettings => '목표 설정';
+
+  @override
+  String get goalSettingsTitle => '학습 목표';
+
+  @override
+  String get goalMemorized => '외운 단어';
+
+  @override
+  String get goalMinutes => '학습 시간';
+
+  @override
+  String get goalSessions => '학습 횟수';
+
+  @override
+  String get goalMemorizedHint => '단어를 외움으로 표시하면 세어져요';
+
+  @override
+  String get goalMinutesHint => '앱을 사용한 시간이에요';
+
+  @override
+  String get goalSessionsHint => '카드 · 테스트 · 게임을 끝낸 횟수예요';
+
+  @override
+  String goalValueWords(int value, int target) {
+    return '$value / $target단어';
+  }
+
+  @override
+  String goalValueMinutes(int value, int target) {
+    return '$value / $target분';
+  }
+
+  @override
+  String goalValueSessions(int value, int target) {
+    return '$value / $target회';
+  }
+
+  @override
+  String goalTargetWords(int n) {
+    return '$n개';
+  }
+
+  @override
+  String goalTargetMinutes(int n) {
+    return '$n분';
+  }
+
+  @override
+  String goalTargetSessions(int n) {
+    return '$n회';
+  }
+
+  @override
+  String goalRatio(int percent) {
+    return '달성률 $percent%';
+  }
+
+  @override
+  String get goalDone => '달성 완료';
+
+  @override
+  String get goalDaily => '매일';
+
+  @override
+  String get goalOnlyThisDay => '이 날만';
+
+  @override
+  String get goalAddForDay => '이 날 목표 추가';
+
+  @override
+  String get goalAddDaily => '매일 목표 추가';
+
+  @override
+  String get goalAutoSection => '매일 목표 · 자동 집계';
+
+  @override
+  String get goalCustomSection => '매일 목표 · 직접 체크';
+
+  @override
+  String get goalSettingsNote =>
+      '여기서 정한 목표는 매일 똑같이 적용돼요. 바꾼 값은 오늘부터 적용되고, 지난 기록은 그대로예요. 특정한 날만의 목표는 기록에서 그 날짜를 눌러 추가해요.';
+
+  @override
+  String get goalNone => '아직 목표가 없어요. 목표 설정에서 정해 보세요.';
+
+  @override
+  String get goalTitleHint => '목표 (예: 예문 5개 읽기)';
+
+  @override
+  String get goalTargetHint => '하루에 얼마나 하면 달성인지 정해요.';
+
+  @override
+  String get goalRemove => '목표 빼기';
 }
