@@ -26,19 +26,26 @@
 
 Style · StyleFeedback · StyleDark · StylePastel(토큰 · 토스트 · 확인창 · 로딩 · 다크), Main · HomeScroll · HomeBubble, Wordbooks · WordbooksScroll(검색칸 → 전체 단어 카드 → 내 단어장 묶음), History · HistoryScroll, LearnStart · LearnPick · Cards · Result · GameMatch · GameFalling · GameAssemble · CardFront · CardBack · TestType, WordDetail, WordbookDelete · DialogKeyDelete(가운데 확인창), AiModel · AiModelLoading · AiModelReady(Gemma 화면), EnginePick · ExtKeys · ExtKeyInput(엔진 · AI 키 화면), SheetCapture · SheetDisplay · SheetSize · SheetOpacity · SheetShowDelay · SheetCloseDelay(번역 설정 안 항목 — 값 선택 방식은 현재 분절 버튼, 시트 형태는 후속), AppInfo, Overlay · OverlayPara · OverlayErr*(네이티브 Compose 오버레이), FloatMenu · FloatCapture · FloatLang · FloatSetting · FloatBtn(오버레이 플로팅 메뉴), OnboardLang · OnboardPerm, LangSettings · LangSettingsAdd · LangSettingsTo · LangSettingsFrom · LangSettingsFold · LangSettingsScroll(언어 · 모델 화면, 빠른 언어 편집), GoalWord · GoalAuto · GoalTime · GoalCount(학습 목표 화면).
 
-## 후속 (기능이 없어 제외 — 이유)
+## 이번 통합 브랜치(`redesign/188-overall`)에서 추가로 맞춘 것
+
+| 보드 | 고침 |
+|---|---|
+| Result (결과) | "틀린 단어 다시 풀기"(틀린 문제만 다시) + "확인" |
+| WordListAll · WordListSearch | 전체 단어를 단어장별 묶음으로, 검색하면 "단어장 N" + "단어 N" 두 묶음 · 일치 글자 강조 |
+| GoalTime · GoalAuto · GoalCount | 학습 시간은 시 · 분 휠(5분 단위), 종류별 안내 문구 |
+| SheetCapture · Display · Size · Opacity · ShowDelay · CloseDelay | 번역 설정을 "제목 + 값 ›" 줄로, 누르면 선택/슬라이더 시트 |
+| Onboarding 2~4 · OnboardGoal | 소개 4장 → 언어 → 권한 → 학습 목표 단계 → 홈 |
+
+## 후속 (기능이 없어 제외 — 사용자 결정 필요)
 
 | 보드 | 이유 |
 |---|---|
-| WordbookSearch · WordListAll · WordListSearch · WordListMine | 전용 검색/목록 화면 3종은 아직 없음(검색칸은 전체 단어 화면으로 이동) |
+| WordbookSearch | 최근 검색어(저장소) · 언어별 칩(단어장 언어 필터) 미구현 |
+| WordListMine | 내 단어장 전용 목록(정렬 "최근 학습순") 미구현 — 단어장 탭이 이미 전체를 보여 줌 |
 | 기본 제공 단어장 | 데이터 · 기능 없음 |
-| (#203에서 구현) 학습 범위 · 오답 단어장 · 단어 만들기 타일 | 학습 시작 · 단어장 선택 시트에 반영. 결과 화면의 "틀린 단어 다시 풀기"는 후속 |
 | 오늘의 단어 알림 · 기록 저장 토글 · CacheClear · Backup | 해당 기능 미구현 |
-| SettingsLangFrom/To(설정 안 언어 메뉴) | 현재 언어는 별도 화면(`/languages`)에서 고름. 번역할(source) 언어 선택 기능 없음 |
-| Onboarding 2~4 · OnboardGoal | 온보딩은 1장 + 권한까지만 구현 |
-| StudyGoal 통합 달력 화면 · 시간 목표 시/분 휠 | 목표 설정 화면은 있으나 달력 · 휠 UI 통합은 후속 |
+| SettingsLangFrom/To · OnboardLang의 원문(번역할 언어) | 번역할(source) 언어 선택 기능 없음(현재는 자동 감지) |
 | 단어 정렬 · 보기 방식 영속화 | 보기 방식은 앱 실행 중에만 유지(DataStore 저장은 후속) |
-| 번역 설정의 값 선택 시트화 | 현재는 분절 버튼 · 슬라이더로 직접 조절 |
 
 ## 확인 상태
 
