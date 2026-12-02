@@ -8,6 +8,7 @@ import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/vocabulary.dart';
+import '../view_models/word_view_mode.dart';
 import '../view_models/wordbook_detail_view_model.dart';
 import '../view_models/wordbooks_view_model.dart';
 import '../widgets/vocabulary_sheets.dart';
@@ -34,22 +35,6 @@ class WordbookDetailScreen extends ConsumerWidget {
         .firstOrNull
         ?.name;
     final words = state?.words ?? const <VocabularyWord>[];
-    final sorts = {
-      WordSort.newest: l10n.vocabSortNewest,
-      WordSort.oldest: l10n.vocabSortOldest,
-      WordSort.alphabetical: l10n.vocabSortAlphabetical,
-      WordSort.accuracyHigh: l10n.vocabSortAccuracyHigh,
-      WordSort.accuracyLow: l10n.vocabSortAccuracyLow,
-    };
-    final filters = {
-      WordFilter.all: l10n.vocabFilterAll,
-      WordFilter.notStudied: l10n.vocabFilterNotStudied,
-      WordFilter.low: l10n.vocabFilterLow,
-      WordFilter.mid: l10n.vocabFilterMid,
-      WordFilter.high: l10n.vocabFilterHigh,
-    };
-    final sort = state?.sort ?? WordSort.newest;
-    final filter = state?.filter ?? WordFilter.all;
     final book = ref
         .watch(wordbooksViewModelProvider)
         .value
@@ -59,7 +44,12 @@ class WordbookDetailScreen extends ConsumerWidget {
     final memorized = book?.memorizedCount ?? 0;
     final total = book?.wordCount ?? 0;
     final ratio = total == 0 ? 0.0 : memorized / total;
-    final mint = context.tokens.pastel(AppPastel.mint);
+    final mint = context.tokens.pastel(
+      book?.color == null
+          ? AppPastel.mint
+          : AppPastel.values[book!.color!.clamp(0, 5)],
+    );
+    final viewMode = ref.watch(wordViewModeProvider);
 
     return Scaffold(
       body: SafeArea(
@@ -67,14 +57,16 @@ class WordbookDetailScreen extends ConsumerWidget {
           children: [
             AppHeader(
               title: name ?? l10n.vocabTitle,
-              trailing: AppIconButton(
-                icon: Symbols.more_vert_rounded,
-                tooltip: l10n.vocabMenu,
-                plain: true,
-                size: 44,
-                onPressed: book == null
-                    ? null
-                    : () => _showMenu(context, ref, book),
+              trailing: Builder(
+                builder: (anchor) => AppIconButton(
+                  icon: Symbols.more_vert_rounded,
+                  tooltip: l10n.vocabMenu,
+                  plain: true,
+                  size: 44,
+                  onPressed: book == null
+                      ? null
+                      : () => _showMenu(context, anchor, ref, book),
+                ),
               ),
             ),
             Expanded(
@@ -129,47 +121,6 @@ class WordbookDetailScreen extends ConsumerWidget {
                     ),
                   ),
                   SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppTokens.space12).copyWith(
-                        left: AppTokens.pagePadding,
-                        right: AppTokens.pagePadding,
-                      ),
-                      child: Column(
-                        children: [
-                          AppSearchField(
-                            hint: l10n.vocabSearchHint,
-                            onChanged: model.setQuery,
-                          ),
-                          const SizedBox(height: AppTokens.space12),
-                          Row(
-                            children: [
-                              AppPopupMenu<WordSort>(
-                                icon: Symbols.swap_vert_rounded,
-                                label: sorts[sort]!,
-                                values: WordSort.values,
-                                selected: sort,
-                                itemLabel: (v) => sorts[v]!,
-                                onSelected: model.setSort,
-                              ),
-                              const SizedBox(width: AppTokens.space8),
-                              AppPopupMenu<WordFilter>(
-                                icon: Symbols.filter_list_rounded,
-                                label: filter == WordFilter.all
-                                    ? l10n.vocabFilterLabel
-                                    : filters[filter]!,
-                                values: WordFilter.values,
-                                selected: filter,
-                                itemLabel: (v) => filters[v]!,
-                                onSelected: model.setFilter,
-                                active: filter != WordFilter.all,
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
                     child: AppSectionBand(l10n.vocabWordsBand(words.length)),
                   ),
                   if (words.isEmpty)
@@ -195,11 +146,9 @@ class WordbookDetailScreen extends ConsumerWidget {
                                 // 상세에서 지우거나 옮겼을 수 있다.
                                 await model.refresh();
                               },
-                              onToggleMemorized: () => model.setMemorized(
-                                word.id,
-                                memorized: !word.memorized,
-                              ),
-                              onMore: () => _showActions(context, ref, word),
+                              mode: viewMode,
+                              onMore: (anchor) =>
+                                  _showActions(context, anchor, ref, word),
                             ),
                         ],
                       ),
@@ -247,32 +196,57 @@ class WordbookDetailScreen extends ConsumerWidget {
     );
   }
 
-  /// ⋮ 메뉴: 이름 변경 · 삭제(되돌릴 수 없어 확인창).
+  /// ⋮ 메뉴 (시안 "단어장 메뉴" 팝업): 이름 · 색 · 아이콘 편집 / 단어 정렬 / 보기 방식 / 단어장 삭제(확인창).
   Future<void> _showMenu(
     BuildContext context,
+    BuildContext anchor,
     WidgetRef ref,
     Wordbook book,
   ) async {
     final l10n = AppLocalizations.of(context);
     final books = ref.read(wordbooksViewModelProvider.notifier);
-    final action = await showWordbookMenuSheet(context);
+    final detail = ref.read(wordbookDetailViewModelProvider(wordbookId));
+    final sort = detail.value?.sort ?? WordSort.newest;
+    final viewMode = ref.read(wordViewModeProvider);
+    final action = await showAppMenu<_BookAction>(
+      context,
+      anchor: anchor,
+      items: [
+        AppMenuItem(
+          value: _BookAction.edit,
+          label: l10n.vocabMenuEdit,
+          icon: Symbols.edit_rounded,
+        ),
+        AppMenuItem(
+          value: _BookAction.sort,
+          label: l10n.vocabMenuSort,
+          icon: Symbols.swap_vert_rounded,
+          trailing: _sortLabel(l10n, sort),
+        ),
+        AppMenuItem(
+          value: _BookAction.view,
+          label: l10n.vocabMenuView,
+          icon: Symbols.visibility_rounded,
+          trailing: _viewLabel(l10n, viewMode),
+        ),
+        AppMenuItem(
+          value: _BookAction.delete,
+          label: l10n.vocabMenuDeleteBook,
+          icon: Symbols.delete_rounded,
+          destructive: true,
+        ),
+      ],
+    );
     if (action == null || !context.mounted) return;
     switch (action) {
-      case WordbookAction.rename:
-        await showWordbookNameSheet(
-          context,
-          title: l10n.vocabRename,
-          confirmLabel: l10n.vocabSave,
-          initialName: book.name,
-          onSubmit: (name) => books.rename(book.id, name),
-        );
-      case WordbookAction.color:
-        final color = await showWordbookColorSheet(
-          context,
-          selected: book.color,
-        );
-        if (color != null) await books.setColor(book.id, color);
-      case WordbookAction.delete:
+      case _BookAction.edit:
+        await context.push(AppRoutes.wordbookEditPath(book.id));
+        await books.refresh();
+      case _BookAction.sort:
+        await _showSortSheet(context, ref);
+      case _BookAction.view:
+        await _showViewSheet(context, ref);
+      case _BookAction.delete:
         final confirmed = await showDeleteConfirmSheet(
           context,
           title: l10n.vocabDeleteBookTitle(book.name),
@@ -284,6 +258,163 @@ class WordbookDetailScreen extends ConsumerWidget {
         await books.delete(book.id);
         if (context.mounted) context.pop();
     }
+  }
+
+  String _sortLabel(AppLocalizations l10n, WordSort sort) => switch (sort) {
+    WordSort.newest => l10n.vocabSortNewest,
+    WordSort.oldest => l10n.vocabSortOldest,
+    WordSort.alphabetical => l10n.vocabSortAlphabetical,
+    WordSort.accuracyHigh => l10n.vocabSortAccuracyHigh,
+    WordSort.accuracyLow => l10n.vocabSortAccuracyLow,
+  };
+
+  String _viewLabel(AppLocalizations l10n, WordViewMode mode) => switch (mode) {
+    WordViewMode.both => l10n.vocabViewBoth,
+    WordViewMode.wordOnly => l10n.vocabViewWordOnly,
+    WordViewMode.meaningOnly => l10n.vocabViewMeaningOnly,
+  };
+
+  /// 시안 "단어 정렬" 시트: 정렬 기준 + 필터.
+  Future<void> _showSortSheet(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final model = ref.read(
+      wordbookDetailViewModelProvider(wordbookId).notifier,
+    );
+    final state = ref.read(wordbookDetailViewModelProvider(wordbookId)).value;
+    final filters = {
+      WordFilter.all: l10n.vocabFilterAll,
+      WordFilter.notStudied: l10n.vocabFilterNotStudied,
+      WordFilter.low: l10n.vocabFilterLow,
+      WordFilter.mid: l10n.vocabFilterMid,
+      WordFilter.high: l10n.vocabFilterHigh,
+    };
+    return showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      useSafeArea: true,
+      isScrollControlled: true,
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (sheetContext, setState) {
+          final sort =
+              ref
+                  .read(wordbookDetailViewModelProvider(wordbookId))
+                  .value
+                  ?.sort ??
+              state?.sort ??
+              WordSort.newest;
+          final filter =
+              ref
+                  .read(wordbookDetailViewModelProvider(wordbookId))
+                  .value
+                  ?.filter ??
+              WordFilter.all;
+          return SafeArea(
+            top: false,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppTokens.pagePadding,
+                      0,
+                      AppTokens.pagePadding,
+                      AppTokens.space8,
+                    ),
+                    child: Text(
+                      l10n.vocabSortSheetTitle,
+                      style: Theme.of(sheetContext).textTheme.titleLarge,
+                    ),
+                  ),
+                  for (final v in WordSort.values)
+                    AppListTile(
+                      title: _sortLabel(l10n, v),
+                      selected: v == sort,
+                      trailing: v == sort ? null : const SizedBox.shrink(),
+                      onTap: () {
+                        model.setSort(v);
+                        setState(() {});
+                      },
+                    ),
+                  AppSectionBand(l10n.vocabFilterLabel),
+                  for (final entry in filters.entries)
+                    AppListTile(
+                      title: entry.value,
+                      selected: entry.key == filter,
+                      trailing: entry.key == filter
+                          ? null
+                          : const SizedBox.shrink(),
+                      onTap: () {
+                        model.setFilter(entry.key);
+                        setState(() {});
+                      },
+                    ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  /// 시안 "보기 방식" 시트: 단어와 뜻 모두 / 단어만 / 뜻만. 모든 단어 목록에 적용.
+  Future<void> _showViewSheet(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    return showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      useSafeArea: true,
+      builder: (sheetContext) => Consumer(
+        builder: (sheetContext, ref, _) {
+          final current = ref.watch(wordViewModeProvider);
+          return SafeArea(
+            top: false,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppTokens.pagePadding,
+                    0,
+                    AppTokens.pagePadding,
+                    AppTokens.space4,
+                  ),
+                  child: Text(
+                    l10n.vocabMenuView,
+                    style: Theme.of(sheetContext).textTheme.titleLarge,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppTokens.pagePadding,
+                    0,
+                    AppTokens.pagePadding,
+                    AppTokens.space8,
+                  ),
+                  child: Text(
+                    l10n.vocabViewHint,
+                    style: Theme.of(sheetContext).textTheme.bodySmall,
+                  ),
+                ),
+                for (final mode in WordViewMode.values)
+                  AppListTile(
+                    title: _viewLabel(l10n, mode),
+                    selected: mode == current,
+                    trailing: mode == current ? null : const SizedBox.shrink(),
+                    onTap: () {
+                      ref.read(wordViewModeProvider.notifier).set(mode);
+                      Navigator.of(sheetContext).pop();
+                    },
+                  ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
   }
 
   /// 직접 단어 추가: 편집 시트에서 이 단어장에 저장한다.
@@ -308,15 +439,61 @@ class WordbookDetailScreen extends ConsumerWidget {
 
   Future<void> _showActions(
     BuildContext context,
+    BuildContext anchor,
     WidgetRef ref,
     VocabularyWord word,
   ) async {
+    final l10n = AppLocalizations.of(context);
     final model = ref.read(
       wordbookDetailViewModelProvider(wordbookId).notifier,
     );
-    final action = await showWordActionsSheet(context);
+    final action = await showAppMenu<WordAction>(
+      context,
+      anchor: anchor,
+      items: [
+        AppMenuItem(
+          value: WordAction.detail,
+          label: l10n.vocabActionDetail,
+          icon: Symbols.visibility_rounded,
+        ),
+        AppMenuItem(
+          value: WordAction.memorize,
+          label: word.memorized
+              ? l10n.vocabActionUnmemorize
+              : l10n.vocabActionMemorize,
+          icon: Symbols.check_circle_rounded,
+        ),
+        AppMenuItem(
+          value: WordAction.edit,
+          label: l10n.vocabEditWord,
+          icon: Symbols.edit_rounded,
+        ),
+        AppMenuItem(
+          value: WordAction.move,
+          label: l10n.vocabMove,
+          icon: Symbols.drive_file_move_rounded,
+        ),
+        AppMenuItem(
+          value: WordAction.addTo,
+          label: l10n.vocabAddTo,
+          icon: Symbols.library_add_rounded,
+        ),
+        AppMenuItem(
+          value: WordAction.delete,
+          label: l10n.vocabRemoveFromBook,
+          icon: Symbols.delete_rounded,
+          destructive: true,
+        ),
+      ],
+      width: 248,
+    );
     if (action == null || !context.mounted) return;
     switch (action) {
+      case WordAction.detail:
+        await context.push(AppRoutes.wordPath(word.id));
+        await model.refresh();
+      case WordAction.memorize:
+        await model.setMemorized(word.id, memorized: !word.memorized);
       case WordAction.edit:
         final l10n = AppLocalizations.of(context);
         final edited = await showWordEditSheet(
@@ -363,3 +540,5 @@ class WordbookDetailScreen extends ConsumerWidget {
     }
   }
 }
+
+enum _BookAction { edit, sort, view, delete }

@@ -25,7 +25,37 @@ Future<String?> showWordEditSheet(
   int? editingId,
   int? meaningOfWordId,
   int? editingMeaningId,
+
+  /// true(기본)면 시안 "단어 수정"처럼 전체 화면으로 연다. 번역 기록 · 오버레이에서 바로 담을 때만 시트(false).
+  bool fullScreen = true,
 }) {
+  if (fullScreen) {
+    return Navigator.of(context, rootNavigator: true).push<String>(
+      MaterialPageRoute(
+        builder: (_) => Scaffold(
+          body: SafeArea(
+            bottom: false,
+            child: AppHeaderColumn(
+              children: [
+                AppHeader(title: title),
+                Expanded(
+                  child: WordEditSheet(
+                    title: title,
+                    initial: initial,
+                    wordbookId: wordbookId,
+                    editingId: editingId,
+                    meaningOfWordId: meaningOfWordId,
+                    editingMeaningId: editingMeaningId,
+                    fullScreen: true,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
   return showModalBottomSheet<String>(
     context: context,
     useRootNavigator: true,
@@ -73,7 +103,11 @@ class WordEditSheet extends ConsumerStatefulWidget {
     this.editingId,
     this.meaningOfWordId,
     this.editingMeaningId,
+    this.fullScreen = false,
   });
+
+  /// 전체 화면 모양 (제목은 헤더가 보여 주고, 저장 버튼은 아래 고정 바).
+  final bool fullScreen;
 
   final String title;
   final WordDraft initial;
@@ -459,174 +493,197 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
       ),
     );
 
+    final saveButton = AppButton(
+      label: l10n.vocabSave,
+      onPressed: _canSave(books) ? () => _save(books) : null,
+    );
     final saved = _savedBookName;
     final media = MediaQuery.of(context);
     // 내용 길이에 따라 시트 높이가 들쭉날쭉하지 않게 화면 높이의 0.85로 고정한다 (키보드가 올라오면 그만큼 줄인다).
     final sheetHeight = (media.size.height * 0.85 - media.viewInsets.bottom)
         .clamp(280.0, media.size.height);
+    final body = saved != null
+        ? Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: AppTokens.sectionGap,
+                horizontal: AppTokens.pagePadding,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const IconBadge(icon: Symbols.check_rounded, size: 56),
+                  const SizedBox(height: AppTokens.space16),
+                  Text(
+                    _editing ? l10n.vocabEdited : l10n.vocabSavedTo(saved),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: AppTokens.space4),
+                  Text(_word.text.trim(), style: theme.textTheme.bodySmall),
+                ],
+              ),
+            ),
+          )
+        : SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(
+              AppTokens.pagePadding,
+              0,
+              AppTokens.pagePadding,
+              AppTokens.sectionGap,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (widget.fullScreen)
+                  const SizedBox(height: AppTokens.space8)
+                else ...[
+                  Text(widget.title, style: theme.textTheme.titleLarge),
+                  const SizedBox(height: AppTokens.space16),
+                ],
+                if (!_meaningOnly) field(_word, l10n.vocabWordHint),
+                field(_meaning, l10n.vocabMeaningHint, lines: 3),
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOut,
+                  alignment: Alignment.topCenter,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final o in _options)
+                        if (_shown.contains(o))
+                          field(
+                            _controllerOf(o),
+                            o.hint(l10n),
+                            lines: o == _Option.sentence ? 3 : 1,
+                            option: o,
+                          ),
+                      if (_options.any((o) => !_shown.contains(o)))
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            bottom: AppTokens.space12,
+                          ),
+                          child: Wrap(
+                            spacing: AppTokens.space8,
+                            runSpacing: AppTokens.space8,
+                            children: [
+                              for (final o in _options)
+                                if (!_shown.contains(o))
+                                  AppAddChip(
+                                    label: o.label(l10n),
+                                    onTap: () => setState(() => _shown.add(o)),
+                                  ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                if (!_editing) ...[
+                  for (var i = 0; i < _extras.length; i++)
+                    _extraBlock(context, i),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: AppAddChip(
+                      label: l10n.vocabAddMeaning,
+                      onTap: () => setState(() => _extras.add(_ExtraMeaning())),
+                    ),
+                  ),
+                  const SizedBox(height: AppTokens.space12),
+                ],
+                if (!_editing) ...[
+                  const SizedBox(height: AppTokens.space4),
+                  Text(
+                    l10n.vocabSaveTo,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: AppTokens.space8),
+                  WordbookSelector(
+                    label: creating
+                        ? l10n.vocabNewBook
+                        : books
+                                  .where((b) => b.id == selectedId)
+                                  .firstOrNull
+                                  ?.name ??
+                              '',
+                    count: creating
+                        ? null
+                        : books
+                              .where((b) => b.id == selectedId)
+                              .firstOrNull
+                              ?.wordCount,
+                    onTap: () => _pickBook(books, creating, selectedId),
+                  ),
+                  if (creating) ...[
+                    const SizedBox(height: AppTokens.space12),
+                    AppTextField(
+                      controller: _newBookName,
+                      hint: l10n.vocabNameHint,
+                      maxLength: 30,
+                      onChanged: (_) => setState(() {}),
+                    ),
+                  ],
+                ],
+                if (_alreadySaved) ...[
+                  const SizedBox(height: AppTokens.space12),
+                  Text(
+                    l10n.vocabAlreadyInBook,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.error,
+                    ),
+                  ),
+                ],
+                if (_failed) ...[
+                  const SizedBox(height: AppTokens.space12),
+                  Text(
+                    _editing ? l10n.vocabEditFailed : l10n.vocabSaveFailed,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.error,
+                    ),
+                  ),
+                ],
+                if (!widget.fullScreen) ...[
+                  const SizedBox(height: AppTokens.sectionGap),
+                  saveButton,
+                ],
+              ],
+            ),
+          );
+    if (widget.fullScreen) {
+      return Column(
+        children: [
+          Expanded(child: body),
+          if (saved == null)
+            Container(
+              padding: EdgeInsets.fromLTRB(
+                AppTokens.pagePadding,
+                AppTokens.space12,
+                AppTokens.pagePadding,
+                AppTokens.space16 + media.viewInsets.bottom.clamp(0, 0),
+              ),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surface,
+                border: Border(
+                  top: BorderSide(color: barLineColor(theme.colorScheme)),
+                ),
+                boxShadow: [
+                  for (final sh in context.tokens.barShadow)
+                    sh.copyWith(offset: Offset(sh.offset.dx, -sh.offset.dy)),
+                ],
+              ),
+              child: SafeArea(top: false, child: saveButton),
+            ),
+        ],
+      );
+    }
     return SafeArea(
       top: false,
       child: Padding(
         // 키보드가 올라오면 그만큼 시트를 밀어 올린다.
         padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
-        child: SizedBox(
-          height: sheetHeight,
-          child: saved != null
-              ? Center(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: AppTokens.sectionGap,
-                      horizontal: AppTokens.pagePadding,
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const IconBadge(icon: Symbols.check_rounded, size: 56),
-                        const SizedBox(height: AppTokens.space16),
-                        Text(
-                          _editing
-                              ? l10n.vocabEdited
-                              : l10n.vocabSavedTo(saved),
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.titleLarge,
-                        ),
-                        const SizedBox(height: AppTokens.space4),
-                        Text(
-                          _word.text.trim(),
-                          style: theme.textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
-                  ),
-                )
-              : SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppTokens.pagePadding,
-                    0,
-                    AppTokens.pagePadding,
-                    AppTokens.sectionGap,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(widget.title, style: theme.textTheme.titleLarge),
-                      const SizedBox(height: AppTokens.space16),
-                      if (!_meaningOnly) field(_word, l10n.vocabWordHint),
-                      field(_meaning, l10n.vocabMeaningHint, lines: 3),
-                      AnimatedSize(
-                        duration: const Duration(milliseconds: 220),
-                        curve: Curves.easeOut,
-                        alignment: Alignment.topCenter,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            for (final o in _options)
-                              if (_shown.contains(o))
-                                field(
-                                  _controllerOf(o),
-                                  o.hint(l10n),
-                                  lines: o == _Option.sentence ? 3 : 1,
-                                  option: o,
-                                ),
-                            if (_options.any((o) => !_shown.contains(o)))
-                              Padding(
-                                padding: const EdgeInsets.only(
-                                  bottom: AppTokens.space12,
-                                ),
-                                child: Wrap(
-                                  spacing: AppTokens.space8,
-                                  runSpacing: AppTokens.space8,
-                                  children: [
-                                    for (final o in _options)
-                                      if (!_shown.contains(o))
-                                        AppAddChip(
-                                          label: o.label(l10n),
-                                          onTap: () =>
-                                              setState(() => _shown.add(o)),
-                                        ),
-                                  ],
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                      if (!_editing) ...[
-                        for (var i = 0; i < _extras.length; i++)
-                          _extraBlock(context, i),
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: AppAddChip(
-                            label: l10n.vocabAddMeaning,
-                            onTap: () =>
-                                setState(() => _extras.add(_ExtraMeaning())),
-                          ),
-                        ),
-                        const SizedBox(height: AppTokens.space12),
-                      ],
-                      if (!_editing) ...[
-                        const SizedBox(height: AppTokens.space4),
-                        Text(
-                          l10n.vocabSaveTo,
-                          style: theme.textTheme.labelLarge?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                        const SizedBox(height: AppTokens.space8),
-                        WordbookSelector(
-                          label: creating
-                              ? l10n.vocabNewBook
-                              : books
-                                        .where((b) => b.id == selectedId)
-                                        .firstOrNull
-                                        ?.name ??
-                                    '',
-                          count: creating
-                              ? null
-                              : books
-                                    .where((b) => b.id == selectedId)
-                                    .firstOrNull
-                                    ?.wordCount,
-                          onTap: () => _pickBook(books, creating, selectedId),
-                        ),
-                        if (creating) ...[
-                          const SizedBox(height: AppTokens.space12),
-                          AppTextField(
-                            controller: _newBookName,
-                            hint: l10n.vocabNameHint,
-                            maxLength: 30,
-                            onChanged: (_) => setState(() {}),
-                          ),
-                        ],
-                      ],
-                      if (_alreadySaved) ...[
-                        const SizedBox(height: AppTokens.space12),
-                        Text(
-                          l10n.vocabAlreadyInBook,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: theme.colorScheme.error,
-                          ),
-                        ),
-                      ],
-                      if (_failed) ...[
-                        const SizedBox(height: AppTokens.space12),
-                        Text(
-                          _editing
-                              ? l10n.vocabEditFailed
-                              : l10n.vocabSaveFailed,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: theme.colorScheme.error,
-                          ),
-                        ),
-                      ],
-                      const SizedBox(height: AppTokens.sectionGap),
-                      AppButton(
-                        label: l10n.vocabSave,
-                        onPressed: _canSave(books) ? () => _save(books) : null,
-                      ),
-                    ],
-                  ),
-                ),
-        ),
+        child: SizedBox(height: sheetHeight, child: body),
       ),
     );
   }

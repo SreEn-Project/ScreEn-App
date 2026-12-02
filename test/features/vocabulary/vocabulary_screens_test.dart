@@ -71,7 +71,11 @@ void main() {
 
     await tester.tap(find.text('새 단어장').last);
     await tester.pumpAndSettle();
+    // 새 단어장은 전체 화면 (이름 · 색 · 아이콘 · 태그).
+    expect(find.text('색'), findsOneWidget);
+    expect(find.text('아이콘'), findsOneWidget);
     await tester.enterText(find.byType(TextField).last, '일본어');
+    await tester.pumpAndSettle();
     await tester.tap(find.text('만들기'));
     await tester.pumpAndSettle();
 
@@ -97,11 +101,12 @@ void main() {
 
     await tester.tap(find.text('영어'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('단어장 메뉴'));
+    await tester.tap(find.byTooltip('단어장 메뉴').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('이름 변경'));
+    await tester.tap(find.text('이름 · 색 · 아이콘 편집'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, '일본어');
+    await tester.pumpAndSettle();
     await tester.tap(find.text('저장'));
     await tester.pumpAndSettle();
 
@@ -119,9 +124,9 @@ void main() {
 
     await tester.tap(find.text('영어'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('단어장 메뉴'));
+    await tester.tap(find.byTooltip('단어장 메뉴').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('삭제'));
+    await tester.tap(find.text('단어장 삭제'));
     await tester.pumpAndSettle();
     expect(find.text('안의 단어 1개도 함께 지워져요.'), findsOneWidget);
     await tester.tap(find.text('삭제'));
@@ -167,7 +172,7 @@ void main() {
     expect(find.text('이 단어장은 비어 있어요'), findsOneWidget);
   });
 
-  testWidgets('단어장 상세에서 외운 표시를 바꾼다', (tester) async {
+  testWidgets('단어 ⋮ 메뉴에서 외운 표시를 바꾼다', (tester) async {
     final repository = await pump(
       tester,
       books: [_book],
@@ -175,7 +180,9 @@ void main() {
       location: AppRoutes.wordbookPath(1),
     );
 
-    await tester.tap(find.byTooltip('외운 단어'));
+    await tester.tap(find.byTooltip('단어장 메뉴').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('외움으로 표시'));
     await tester.pumpAndSettle();
 
     expect(repository.savedWords.single.memorized, isTrue);

@@ -13,7 +13,10 @@ class WordbookCard extends StatelessWidget {
     required this.book,
     required this.pastel,
     required this.onTap,
+    this.icon,
   });
+
+  final IconData? icon;
 
   final Wordbook book;
   final AppPastel pastel;
@@ -50,6 +53,13 @@ class WordbookCard extends StatelessWidget {
                 gradient: context.tokens.pastel(pastel).surface,
                 borderRadius: BorderRadius.circular(AppTokens.radiusButton),
               ),
+              child: icon == null
+                  ? null
+                  : Icon(
+                      icon,
+                      size: 24,
+                      color: context.tokens.pastel(pastel).text,
+                    ),
             ),
             const SizedBox(width: 14),
             Expanded(

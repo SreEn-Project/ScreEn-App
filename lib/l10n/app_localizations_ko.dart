@@ -1705,4 +1705,73 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get vocabColor => '색 바꾸기';
+
+  @override
+  String get wordbookEditTitle => '단어장 편집';
+
+  @override
+  String get wordbookFieldName => '이름';
+
+  @override
+  String get wordbookFieldColor => '색';
+
+  @override
+  String get wordbookFieldIcon => '아이콘';
+
+  @override
+  String get wordbookSectionTag => '태그';
+
+  @override
+  String get wordbookTagLanguage => '언어';
+
+  @override
+  String get wordbookTagLanguageHint => '단어장 목록에서 언어별로 걸러 볼 때 써요';
+
+  @override
+  String get wordbookTagNone => '정하지 않음';
+
+  @override
+  String get vocabMenuEdit => '이름 · 색 · 아이콘 편집';
+
+  @override
+  String get vocabMenuSort => '단어 정렬';
+
+  @override
+  String get vocabMenuView => '보기 방식';
+
+  @override
+  String get vocabMenuDeleteBook => '단어장 삭제';
+
+  @override
+  String get vocabViewBoth => '단어와 뜻 모두';
+
+  @override
+  String get vocabViewWordOnly => '단어만';
+
+  @override
+  String get vocabViewMeaningOnly => '뜻만';
+
+  @override
+  String get vocabViewHint => '가려진 쪽은 눌러서 확인해요';
+
+  @override
+  String get vocabSortSheetTitle => '단어 정렬';
+
+  @override
+  String get vocabActionDetail => '단어 상세 보기';
+
+  @override
+  String get vocabActionMemorize => '외움으로 표시';
+
+  @override
+  String get vocabActionUnmemorize => '외움 해제';
+
+  @override
+  String get settingsSectionTranslate => '번역';
+
+  @override
+  String get translateSettingsTitle => '번역 설정';
+
+  @override
+  String get translateSettingsHint => '엔진 · 캡처 · 표시 · 자동 번역';
 }

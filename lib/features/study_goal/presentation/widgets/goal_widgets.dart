@@ -75,72 +75,86 @@ class GoalCalendar extends StatelessWidget {
         DateFormat.E(locale).format(DateTime(2023, 1, 1 + i)),
     ];
 
+    // 시안 "기록" 달력 칸: 38×42 둥근 사각(12). 달성률만큼 아래에서 위로 차오르고(100%는 한 면),
+    // 오늘은 테두리, 고른 날은 진한 초록 면 + 흰 글자, 그 날만의 목표가 있으면 아래 점.
     Widget cell(int dayNumber) {
       final date = DateTime(month.year, month.month, dayNumber);
-      final ratio = ratios[date] ?? 0;
+      final ratio = (ratios[date] ?? 0).clamp(0.0, 1.0);
       final isToday = date == today;
       final isSelected = date == selected;
       final future = date.isAfter(today);
+      final mint = tokens.pastel(AppPastel.mint);
       final fg = isSelected
           ? colors.onTertiary
           : future
           ? tokens.mute
+          : ratio > 0
+          ? mint.text
           : colors.onSurface;
+      final radius = BorderRadius.circular(AppTokens.radiusS);
+      Widget fill;
+      if (isSelected) {
+        fill = ColoredBox(color: tokens.accentFill);
+      } else if (ratio >= 1) {
+        fill = DecoratedBox(decoration: BoxDecoration(gradient: mint.surface));
+      } else {
+        fill = Align(
+          alignment: Alignment.bottomCenter,
+          child: FractionallySizedBox(
+            heightFactor: ratio,
+            widthFactor: 1,
+            child: ColoredBox(color: mint.solid),
+          ),
+        );
+      }
       return Pressable(
         onTap: () => onSelect(date),
-        scale: 0.9,
+        scale: 0.92,
         semanticLabel: DateFormat.MMMd(locale).format(date),
         child: SizedBox(
-          height: 38,
+          height: 48,
           child: Center(
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Container(
-                  width: 34,
-                  height: 34,
-                  clipBehavior: Clip.antiAlias,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: isSelected ? tokens.accentFill : null,
-                    border: isToday && !isSelected
-                        ? Border.all(color: tokens.accentFill, width: 1.5)
-                        : null,
-                  ),
-                  alignment: Alignment.bottomCenter,
-                  child: isSelected || ratio <= 0
-                      ? null
-                      : FractionallySizedBox(
-                          heightFactor: ratio.clamp(0.0, 1.0),
-                          widthFactor: 1,
-                          child: ColoredBox(color: colors.primaryContainer),
-                        ),
-                ),
-                Text(
-                  '$dayNumber',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    fontSize: 13,
-                    color: fg,
-                    fontWeight: isToday || isSelected
-                        ? FontWeight.w800
-                        : FontWeight.w400,
-                  ),
-                ),
-                if (dayGoalDates.contains(date))
-                  Positioned(
-                    bottom: 5,
-                    child: Container(
-                      width: 4,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: isSelected
-                            ? colors.onTertiary
-                            : tokens.accentFill,
-                      ),
+            child: Container(
+              width: 38,
+              height: 42,
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                borderRadius: radius,
+                color: colors.surfaceContainer,
+                border: isToday && !isSelected
+                    ? Border.all(color: tokens.accentFill, width: 2)
+                    : null,
+              ),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  if (ratio > 0 || isSelected) Positioned.fill(child: fill),
+                  Text(
+                    '$dayNumber',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      fontSize: 13,
+                      color: fg,
+                      fontWeight: isToday || isSelected || ratio > 0
+                          ? FontWeight.w700
+                          : FontWeight.w400,
                     ),
                   ),
-              ],
+                  if (dayGoalDates.contains(date))
+                    Positioned(
+                      bottom: 5,
+                      child: Container(
+                        width: 4,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: isSelected
+                              ? colors.onTertiary
+                              : tokens.accentFill,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ),
@@ -208,7 +222,35 @@ class GoalCalendar extends StatelessWidget {
               ],
             ),
           const SizedBox(height: 4),
-          Text(l10n.recordLegend, style: theme.textTheme.bodySmall),
+          Container(
+            padding: const EdgeInsets.only(top: 10),
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: colors.outlineVariant)),
+            ),
+            child: Row(
+              children: [
+                Text('0%', style: theme.textTheme.labelSmall),
+                const SizedBox(width: 6),
+                Container(
+                  width: 36,
+                  height: 5,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(3),
+                    gradient: LinearGradient(
+                      colors: [
+                        colors.surfaceContainer,
+                        tokens.pastel(AppPastel.mint).solid,
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Text('100%', style: theme.textTheme.labelSmall),
+                const Spacer(),
+                Text(l10n.recordLegend, style: theme.textTheme.labelSmall),
+              ],
+            ),
+          ),
         ],
       ),
     );

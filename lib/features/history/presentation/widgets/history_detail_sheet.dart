@@ -49,6 +49,7 @@ class _HistoryDetailSheetState extends State<HistoryDetailSheet> {
     final saved = await showWordEditSheet(
       context,
       title: l10n.vocabHistoryAddTitle,
+      fullScreen: false,
       initial: WordDraft(
         word: _pickedOriginal.trim(),
         meaning: _pickedTranslated.trim(),

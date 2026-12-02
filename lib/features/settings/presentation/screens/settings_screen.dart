@@ -35,24 +35,31 @@ class SettingsScreen extends StatelessWidget {
       withBottomNav: true,
       padding: EdgeInsets.zero,
       children: [
-        const _EngineSection(),
+        // 시안 "설정": 테마 → 번역(언어 · 번역 설정으로 들어가는 줄) → 학습 → 기타.
+        const _ThemeSection(),
         AppSection(
-          title: l10n.languagesTitle,
+          title: l10n.settingsSectionTranslate,
           child: AppCard.flat(
             padding: EdgeInsets.zero,
-            child: AppListTile(
-              icon: Symbols.translate_rounded,
-              title: l10n.languagesTitle,
-              subtitle: l10n.modelsBody,
-              onTap: () => context.push(AppRoutes.languages),
+            child: Column(
+              children: [
+                AppListTile(
+                  icon: Symbols.translate_rounded,
+                  title: l10n.languagesTitle,
+                  subtitle: l10n.modelsBody,
+                  onTap: () => context.push(AppRoutes.languages),
+                ),
+                const AppDivider(),
+                AppListTile(
+                  icon: Symbols.tune_rounded,
+                  title: l10n.translateSettingsTitle,
+                  subtitle: l10n.translateSettingsHint,
+                  onTap: () => context.push(AppRoutes.translateSettings),
+                ),
+              ],
             ),
           ),
         ),
-        const _CaptureSection(),
-        const _DisplaySection(),
-        const _QuickLanguagesSection(),
-        const _AutoTranslateSection(),
-        const _ThemeSection(),
         AppSection(
           title: l10n.learnTitle,
           child: AppCard.flat(
@@ -75,6 +82,28 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
         ),
+      ],
+    );
+  }
+}
+
+/// 번역 설정 (시안 "번역 설정"): 엔진 · 캡처 · 표시 · 빠른 언어 · 자동 번역. 설정 허브에서 들어온다.
+/// 값은 네이티브 설정(DataStore)에 바로 저장되고 실행 중인 오버레이에 반영된다.
+class TranslateSettingsScreen extends StatelessWidget {
+  const TranslateSettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AppPage(
+      title: l10n.translateSettingsTitle,
+      padding: EdgeInsets.zero,
+      children: const [
+        _EngineSection(),
+        _CaptureSection(),
+        _DisplaySection(),
+        _QuickLanguagesSection(),
+        _AutoTranslateSection(),
       ],
     );
   }
