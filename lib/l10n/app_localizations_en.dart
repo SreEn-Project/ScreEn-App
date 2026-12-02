@@ -790,6 +790,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vocabNoWords => 'This list is empty';
 
   @override
+  String get vocabSearchBooks => 'Wordbooks';
+
+  @override
+  String get vocabSearchWords => 'Words';
+
+  @override
   String get vocabNoResult => 'No matching words';
 
   @override

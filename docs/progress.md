@@ -681,3 +681,7 @@
 ## redesign/188-overall: 결과 화면 "틀린 단어 다시 풀기" (AD-09)
 - `WordTestViewModel.retryWrong()`: 틀린 문제만 다시 낸다. 결과 하단 버튼을 "틀린 단어 다시 풀기"(틀린 게 있을 때) + "확인"으로 시안에 맞춤.
 - 테스트: `learning_scope_test.dart` 추가. analyze 0 · test 통과.
+
+## redesign/188-overall: 전체 단어 화면 (WordListAll · WordListSearch)
+- 전체 단어: 단어장별 묶음(띠 제목 + 개수). 검색하면 "단어장 N"(탭하면 단어장) + "단어 N" 두 묶음, 일치 글자는 강조색.
+- 미구현: 최근 검색어 · 언어 칩(WordbookSearch), 내 단어장 전용 목록(WordListMine) — 저장소 · 결정 필요.

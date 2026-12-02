@@ -773,6 +773,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get vocabNoWords => '이 단어장은 비어 있어요';
 
   @override
+  String get vocabSearchBooks => '단어장';
+
+  @override
+  String get vocabSearchWords => '단어';
+
+  @override
   String get vocabNoResult => '찾는 단어가 없어요';
 
   @override

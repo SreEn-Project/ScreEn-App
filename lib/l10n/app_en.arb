@@ -278,6 +278,8 @@
   "vocabBookAccuracy": "Overall {percent}% correct ({correct}/{attempt})",
   "@vocabBookAccuracy": { "placeholders": { "percent": { "type": "int" }, "correct": { "type": "int" }, "attempt": { "type": "int" } } },
   "vocabNoWords": "This list is empty",
+  "vocabSearchBooks": "Wordbooks",
+  "vocabSearchWords": "Words",
   "vocabNoResult": "No matching words",
   "vocabMove": "Move to another list",
   "vocabMoveTitle": "Move to",

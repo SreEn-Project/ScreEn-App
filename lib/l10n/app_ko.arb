@@ -270,6 +270,8 @@
   "vocabBookAccuracy": "전체 정답률 {percent}% ({correct}/{attempt})",
   "@vocabBookAccuracy": { "placeholders": { "percent": { "type": "int" }, "correct": { "type": "int" }, "attempt": { "type": "int" } } },
   "vocabNoWords": "이 단어장은 비어 있어요",
+  "vocabSearchBooks": "단어장",
+  "vocabSearchWords": "단어",
   "vocabNoResult": "찾는 단어가 없어요",
   "vocabMove": "다른 단어장으로 이동",
   "vocabMoveTitle": "이동할 단어장",

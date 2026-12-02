@@ -41,6 +41,86 @@ class AllWordsScreen extends ConsumerWidget {
     final sort = state?.sort ?? WordSort.newest;
     final filter = state?.filter ?? WordFilter.all;
 
+    final query = state?.query.trim() ?? '';
+
+    Widget wordRow(VocabularyWord word) => _AllWordCard(
+      word: word,
+      query: query,
+      bookNames: [
+        for (final id in word.wordbookIds)
+          ?books.where((b) => b.id == id).firstOrNull?.name,
+      ],
+      onTap: () async {
+        await context.push(AppRoutes.wordPath(word.id));
+        // 상세에서 고치거나 지웠을 수 있다.
+        await model.refresh();
+      },
+    );
+
+    Widget band(String title, int count) => AppSectionBand(
+      title,
+      trailing: Text('$count', style: theme.textTheme.labelMedium),
+    );
+
+    // 시안 "전체 단어": 단어장별로 묶어 보여 주고, 검색하면 "단어장 N" + "단어 N" 두 묶음.
+    List<Widget> buildGroups() {
+      if (query.isNotEmpty) {
+        final q = query.toLowerCase();
+        final hitBooks = [
+          for (final b in books)
+            if (b.name.toLowerCase().contains(q)) b,
+        ];
+        return [
+          if (hitBooks.isNotEmpty) ...[
+            band(l10n.vocabSearchBooks, hitBooks.length),
+            for (final b in hitBooks) ...[
+              Pressable(
+                onTap: () => context.push(AppRoutes.wordbookPath(b.id)),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppTokens.pagePadding,
+                    vertical: AppTokens.space12,
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: _Highlight(
+                          text: b.name,
+                          query: query,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        l10n.vocabWordCount(b.wordCount),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const AppDivider(),
+            ],
+          ],
+          band(l10n.vocabSearchWords, words.length),
+          for (final w in words) ...[wordRow(w), const AppDivider()],
+        ];
+      }
+      return [
+        for (final b in books)
+          if (words.any((w) => w.wordbookIds.contains(b.id))) ...[
+            band(
+              b.name,
+              words.where((w) => w.wordbookIds.contains(b.id)).length,
+            ),
+            for (final w in words.where(
+              (w) => w.wordbookIds.contains(b.id),
+            )) ...[wordRow(w), const AppDivider()],
+          ],
+      ];
+    }
+
     return Scaffold(
       body: SafeArea(
         child: AppHeaderColumn(
@@ -114,28 +194,12 @@ class AllWordsScreen extends ConsumerWidget {
                               ],
                             ),
                     )
-                  : ListView.separated(
+                  : ListView(
                       padding: const EdgeInsets.only(
                         top: AppTokens.space4,
                         bottom: AppTokens.sectionGap,
                       ),
-                      itemCount: words.length,
-                      separatorBuilder: (_, _) => const AppDivider(),
-                      itemBuilder: (context, index) {
-                        final word = words[index];
-                        return _AllWordCard(
-                          word: word,
-                          bookNames: [
-                            for (final id in word.wordbookIds)
-                              ?books.where((b) => b.id == id).firstOrNull?.name,
-                          ],
-                          onTap: () async {
-                            await context.push(AppRoutes.wordPath(word.id));
-                            // 상세에서 고치거나 지웠을 수 있다.
-                            await model.refresh();
-                          },
-                        );
-                      },
+                      children: [...buildGroups()],
                     ),
             ),
           ],
@@ -151,8 +215,10 @@ class _AllWordCard extends StatelessWidget {
     required this.word,
     required this.bookNames,
     required this.onTap,
+    this.query = '',
   });
 
+  final String query;
   final VocabularyWord word;
   final List<String> bookNames;
   final VoidCallback onTap;
@@ -183,10 +249,9 @@ class _AllWordCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
-                  child: Text(
-                    word.word,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+                  child: _Highlight(
+                    text: word.word,
+                    query: query,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -221,6 +286,47 @@ class _AllWordCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// [query]와 맞는 부분을 강조색으로 칠한 글자 (시안 "검색 결과").
+class _Highlight extends StatelessWidget {
+  const _Highlight({required this.text, required this.query, this.style});
+
+  final String text;
+  final String query;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final at = query.isEmpty
+        ? -1
+        : text.toLowerCase().indexOf(query.toLowerCase());
+    if (at < 0) {
+      return Text(
+        text,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: style,
+      );
+    }
+    final end = at + query.length;
+    return Text.rich(
+      TextSpan(
+        style: style,
+        children: [
+          TextSpan(text: text.substring(0, at)),
+          TextSpan(
+            text: text.substring(at, end),
+            style: TextStyle(color: colors.primary),
+          ),
+          TextSpan(text: text.substring(end)),
+        ],
+      ),
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
     );
   }
 }

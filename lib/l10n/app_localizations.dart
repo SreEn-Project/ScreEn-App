@@ -1544,6 +1544,18 @@ abstract class AppLocalizations {
   /// **'This list is empty'**
   String get vocabNoWords;
 
+  /// No description provided for @vocabSearchBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Wordbooks'**
+  String get vocabSearchBooks;
+
+  /// No description provided for @vocabSearchWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get vocabSearchWords;
+
   /// No description provided for @vocabNoResult.
   ///
   /// In en, this message translates to:
