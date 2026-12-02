@@ -3199,6 +3199,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change color'**
   String get vocabColor;
+
+  /// No description provided for @wordbookEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit wordbook'**
+  String get wordbookEditTitle;
+
+  /// No description provided for @wordbookFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get wordbookFieldName;
+
+  /// No description provided for @wordbookFieldColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get wordbookFieldColor;
+
+  /// No description provided for @wordbookFieldIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get wordbookFieldIcon;
+
+  /// No description provided for @wordbookSectionTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get wordbookSectionTag;
+
+  /// No description provided for @wordbookTagLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get wordbookTagLanguage;
+
+  /// No description provided for @wordbookTagLanguageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Used to filter the wordbook list by language'**
+  String get wordbookTagLanguageHint;
+
+  /// No description provided for @wordbookTagNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get wordbookTagNone;
+
+  /// No description provided for @vocabMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit name, color, icon'**
+  String get vocabMenuEdit;
+
+  /// No description provided for @vocabMenuSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort words'**
+  String get vocabMenuSort;
+
+  /// No description provided for @vocabMenuView.
+  ///
+  /// In en, this message translates to:
+  /// **'View mode'**
+  String get vocabMenuView;
+
+  /// No description provided for @vocabMenuDeleteBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete wordbook'**
+  String get vocabMenuDeleteBook;
+
+  /// No description provided for @vocabViewBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Word and meaning'**
+  String get vocabViewBoth;
+
+  /// No description provided for @vocabViewWordOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Word only'**
+  String get vocabViewWordOnly;
+
+  /// No description provided for @vocabViewMeaningOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning only'**
+  String get vocabViewMeaningOnly;
+
+  /// No description provided for @vocabViewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the hidden side to reveal it'**
+  String get vocabViewHint;
+
+  /// No description provided for @vocabSortSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort words'**
+  String get vocabSortSheetTitle;
+
+  /// No description provided for @vocabActionDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'View word details'**
+  String get vocabActionDetail;
+
+  /// No description provided for @vocabActionMemorize.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as memorized'**
+  String get vocabActionMemorize;
+
+  /// No description provided for @vocabActionUnmemorize.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmark memorized'**
+  String get vocabActionUnmemorize;
+
+  /// No description provided for @settingsSectionTranslate.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get settingsSectionTranslate;
+
+  /// No description provided for @translateSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation settings'**
+  String get translateSettingsTitle;
+
+  /// No description provided for @translateSettingsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine, capture, display, auto-translate'**
+  String get translateSettingsHint;
 }
 
 class _AppLocalizationsDelegate

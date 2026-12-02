@@ -1741,4 +1741,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vocabColor => 'Change color';
+
+  @override
+  String get wordbookEditTitle => 'Edit wordbook';
+
+  @override
+  String get wordbookFieldName => 'Name';
+
+  @override
+  String get wordbookFieldColor => 'Color';
+
+  @override
+  String get wordbookFieldIcon => 'Icon';
+
+  @override
+  String get wordbookSectionTag => 'Tags';
+
+  @override
+  String get wordbookTagLanguage => 'Language';
+
+  @override
+  String get wordbookTagLanguageHint =>
+      'Used to filter the wordbook list by language';
+
+  @override
+  String get wordbookTagNone => 'Not set';
+
+  @override
+  String get vocabMenuEdit => 'Edit name, color, icon';
+
+  @override
+  String get vocabMenuSort => 'Sort words';
+
+  @override
+  String get vocabMenuView => 'View mode';
+
+  @override
+  String get vocabMenuDeleteBook => 'Delete wordbook';
+
+  @override
+  String get vocabViewBoth => 'Word and meaning';
+
+  @override
+  String get vocabViewWordOnly => 'Word only';
+
+  @override
+  String get vocabViewMeaningOnly => 'Meaning only';
+
+  @override
+  String get vocabViewHint => 'Tap the hidden side to reveal it';
+
+  @override
+  String get vocabSortSheetTitle => 'Sort words';
+
+  @override
+  String get vocabActionDetail => 'View word details';
+
+  @override
+  String get vocabActionMemorize => 'Mark as memorized';
+
+  @override
+  String get vocabActionUnmemorize => 'Unmark memorized';
+
+  @override
+  String get settingsSectionTranslate => 'Translation';
+
+  @override
+  String get translateSettingsTitle => 'Translation settings';
+
+  @override
+  String get translateSettingsHint =>
+      'Engine, capture, display, auto-translate';
 }

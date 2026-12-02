@@ -8,7 +8,7 @@ import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../view_models/wordbooks_view_model.dart';
-import '../widgets/vocabulary_sheets.dart';
+import 'wordbook_form_screen.dart';
 import '../widgets/wordbook_card.dart';
 
 /// 단어장 목록 (X-03, AD-04, 새 시안 "단어장").
@@ -26,12 +26,10 @@ class WordbooksScreen extends ConsumerWidget {
     final books = ref.watch(wordbooksViewModelProvider).value;
     final totalWords = books?.fold<int>(0, (sum, b) => sum + b.wordCount) ?? 0;
 
-    Future<void> create() => showWordbookNameSheet(
-      context,
-      title: l10n.vocabNewBook,
-      confirmLabel: l10n.vocabCreate,
-      onSubmit: (name) async => await model.create(name) != null,
-    );
+    Future<void> create() async {
+      await context.push(AppRoutes.wordbookNew);
+      await model.refresh();
+    }
 
     const side = EdgeInsets.symmetric(horizontal: AppTokens.pagePadding);
 
@@ -150,6 +148,7 @@ class WordbooksScreen extends ConsumerWidget {
               for (final (i, book) in books.indexed)
                 WordbookCard(
                   book: book,
+                  icon: wordbookIcons[book.icon],
                   pastel: book.color == null
                       ? AppPastels.cycle(i)
                       : AppPastel.values[book.color!.clamp(0, 5)],

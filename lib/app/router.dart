@@ -24,6 +24,7 @@ import '../features/vocabulary/presentation/screens/learning_start_screen.dart';
 import '../features/vocabulary/presentation/screens/line_match_screen.dart';
 import '../features/vocabulary/domain/entities/vocabulary.dart';
 import '../features/vocabulary/presentation/screens/word_detail_screen.dart';
+import '../features/vocabulary/presentation/screens/wordbook_form_screen.dart';
 import '../features/vocabulary/presentation/screens/word_test_screen.dart';
 import '../features/vocabulary/presentation/screens/wordbook_detail_screen.dart';
 import '../features/vocabulary/presentation/screens/wordbooks_screen.dart';
@@ -46,6 +47,7 @@ abstract final class AppRoutes {
   /// 학습 목표 설정 (AD-23).
   static const goals = '/goals';
   static const settings = '/settings';
+  static const translateSettings = '/settings/translate';
 
   // 탭 위로 덮는 화면
   static const languages = '/languages';
@@ -57,6 +59,8 @@ abstract final class AppRoutes {
 
   static const allWords = '/vocabulary/words';
   static String wordbookPath(int id) => '/vocabulary/book/$id';
+  static const wordbookNew = '/vocabulary/new';
+  static String wordbookEditPath(int id) => '/vocabulary/book/$id/edit';
   static String wordPath(int id) => '/vocabulary/word/$id';
   static const learning = '/learning';
   static String wordTestPath(List<int> ids) =>
@@ -121,11 +125,25 @@ GoRouter createRouter({String initialLocation = AppRoutes.onboarding}) {
                 routes: [
                   // 단어장 안쪽 화면은 탭바 없이 전체 화면으로 덮는다.
                   GoRoute(
+                    path: 'new',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => const WordbookFormScreen(),
+                  ),
+                  GoRoute(
                     path: 'book/:id',
                     parentNavigatorKey: rootKey,
                     builder: (context, state) => WordbookDetailScreen(
                       wordbookId: int.parse(state.pathParameters['id']!),
                     ),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        parentNavigatorKey: rootKey,
+                        builder: (context, state) => WordbookFormScreen(
+                          wordbookId: int.parse(state.pathParameters['id']!),
+                        ),
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: 'words',
@@ -150,6 +168,10 @@ GoRouter createRouter({String initialLocation = AppRoutes.onboarding}) {
       GoRoute(
         path: AppRoutes.translations,
         builder: (context, state) => const HistoryScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.translateSettings,
+        builder: (context, state) => const TranslateSettingsScreen(),
       ),
       GoRoute(
         path: AppRoutes.goals,

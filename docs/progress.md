@@ -662,3 +662,10 @@
 - 확인: `flutter analyze` 0, `flutter test` 전체 통과(뜻 추가 확인 · 단어장별 진도 · 중복 제거 테스트 추가). 이 환경에 Android SDK가 없어 Kotlin 컴파일 · Room 쿼리 검증 · 마이그레이션 실행 · `schemas/.../4.json`, `5.json` 생성은 못 했다.
 - 추가(사용자 요청): 단어를 처음 만들 때 뜻을 여러 개 입력(뜻마다 문맥 뜻 · 예문), "이 단어장에 이미 있는 단어예요" 안내 문구, **전체 단어 화면**(단어장 목록 위 오른쪽 아이콘 → `/vocabulary/words`: 모든 단어장의 단어를 한 단어씩 검색 · 정렬 · 필터, 든 단어장 표시, 여러 뜻이면 "외 n개", 정답률은 든 모든 단어장의 진도를 합침), 단어 상세에 전체 정답률. 전체 단어는 기존 단어장별 조회를 Dart에서 합쳐 만들어 네이티브 변경은 없다.
 - 남은 일: PC에서 빌드해 스키마 파일 커밋, 기존 데이터가 있는 기기에서 업데이트해 마이그레이션 확인, 단어장 상세 목록에서 뜻이 여러 개임을 표시.
+
+## 시안 대조 감사 · 어긋남 수정 (#201)
+- 계기: 사용자가 단어장 통계 색 · 편집 화면 · 번역 설정 분리 · 달력 채움이 시안과 다르다고 지적. 보드 90장의 제목 · 설명 글을 한 장씩 대조해 [docs/design-audit.md](design-audit.md)에 정리했다 (고침 / 맞음 / 후속).
+- 고친 것: 단어장 상세 요약 색(단어장 색), 단어 수정 전체 화면, 새 단어장 · 단어장 편집 전체 화면(`WordbookFormScreen`: 이름 · 색 · 아이콘 · 언어 태그), ⋮ 팝업 메뉴(`AppMenu`, 단어장 · 단어 줄), 단어 정렬 · 보기 방식(단어만/뜻만) 시트, 설정 허브 + 번역 설정 화면 분리, 학습 달력 칸 채움.
+- 코드 변경: `lib/core/ui/app_menu.dart` 추가, `WordbookFormScreen` · `word_view_mode.dart` 추가, 라우트 `/vocabulary/new` · `/vocabulary/book/:id/edit` · `/settings/translate`, `WordbooksViewModel.setColor` → `saveStyle`, ARB 문구 추가. 새 의존성 · Pigeon · Manifest · DB 변경 없음.
+- 확인: analyze 0, test 전체 통과(단어장 화면 테스트 갱신), 디버그 APK 빌드 성공. 기기에는 설치했으나 잠금(PIN) 상태라 화면 확인은 못 했다.
+- 남은 일: [design-audit.md](design-audit.md)의 "후속" 표 (기능이 없어 제외한 항목, 사용자 결정 필요).

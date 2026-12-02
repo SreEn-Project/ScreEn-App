@@ -24,15 +24,20 @@ class WordbooksViewModel extends _$WordbooksViewModel {
     return created;
   }
 
-  /// 이름이 비었거나 다른 단어장과 겹치면 false.
-  /// 단어장 색 (파스텔 0~5, AD-23).
-  Future<void> setColor(int id, int color) async {
+  /// 단어장 색 · 아이콘 · 언어 태그 (파스텔 0~5, AD-23).
+  Future<void> saveStyle(
+    int id, {
+    int? color,
+    String? icon,
+    String? language,
+  }) async {
     await ref.read(updateWordbookStyleProvider)(
-      WordbookStyleParams(id, color: color),
+      WordbookStyleParams(id, color: color, icon: icon, language: language),
     );
     await refresh();
   }
 
+  /// 이름이 비었거나 다른 단어장과 겹치면 false.
   Future<bool> rename(int id, String name) async {
     final done = await ref.read(renameWordbookProvider)(
       RenameWordbookParams(id, name),
