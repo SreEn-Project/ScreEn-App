@@ -38,7 +38,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Japanese').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Get started'));
+    await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
 
     expect(settings.settings.targetLanguage, 'ja');

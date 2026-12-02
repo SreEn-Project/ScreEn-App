@@ -691,3 +691,7 @@
 
 ## redesign/188-overall: 번역 설정 값 선택 시트 (SheetCapture · Display · Size · Opacity · ShowDelay · CloseDelay)
 - 번역 설정의 분절 버튼 · 슬라이더를 "제목 + 현재 값 ›" 줄로 바꾸고, 누르면 선택 시트(설명 포함) 또는 슬라이더 시트(+확인)가 열린다. `setting_sheets.dart` 추가.
+
+## redesign/188-overall: 온보딩 4장 · 학습 목표 단계 (Onboarding2~4 · OnboardGoal)
+- 소개 4장(번역 · 영역 선택 · 단어장 · 학습, 마지막 장 "시작하기") → 언어 선택("다음") → 권한 → **학습 목표 단계**(`OnboardingGoalScreen`, `/onboarding/goal`: 자동 집계 3개 켜고 끔 · 목표치 5개/10분/1회, 추천 직접 체크 목표, "나중에 하기") → 홈.
+- 미구현: 언어 선택의 원문(번역할 언어) 선택 — 기능 없음, 사용자 결정 필요.

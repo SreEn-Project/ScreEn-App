@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:translation_poc_app/app/app.dart';
 import 'package:translation_poc_app/features/home/presentation/screens/home_screen.dart';
+import 'package:translation_poc_app/features/onboarding/presentation/screens/onboarding_goal_screen.dart';
 import 'package:translation_poc_app/features/permission/presentation/screens/permission_screen.dart';
 
 import 'fakes.dart';
@@ -18,10 +19,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // 온보딩: 건너뛰기 → 언어 선택 페이지 → 시작하기
+    // 온보딩: 건너뛰기 → 언어 선택 페이지 → 다음
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Get started'));
+    await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(find.byType(PermissionScreen), findsOneWidget);
 
@@ -31,6 +32,11 @@ void main() {
     await tester.tap(find.text('Allow'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+
+    // 학습 목표 단계: 추천 값으로 시작한다.
+    expect(find.byType(OnboardingGoalScreen), findsOneWidget);
+    await tester.tap(find.text('Get started'));
     await tester.pumpAndSettle();
 
     expect(find.byType(HomeScreen), findsOneWidget);

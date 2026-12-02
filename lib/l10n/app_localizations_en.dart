@@ -34,41 +34,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingStart => 'Get started';
 
   @override
-  String get onboardingIntro1Title => 'Translate what you see';
+  String get onboardingIntro1Title => 'Translate what\'s on screen instantly';
 
   @override
-  String get onboardingIntro1Highlight => 'Translate';
+  String get onboardingIntro1Highlight => 'instantly';
 
   @override
   String get onboardingIntro1Body =>
-      'Games, comics, social feeds — even text you can\'t copy gets captured and translated.';
+      'Pick an area over any app and see the translation right there.';
 
   @override
-  String get onboardingIntro2Title => 'One button is all it takes';
+  String get onboardingIntro2Title => 'Pick just the part to translate';
 
   @override
-  String get onboardingIntro2Highlight => 'button';
+  String get onboardingIntro2Highlight => 'Pick';
 
   @override
   String get onboardingIntro2Body =>
-      'Tap the button floating over any app to read and translate the text on screen.';
+      'Drag to choose an area, or translate the whole screen at once.';
 
   @override
-  String get onboardingIntro3Title => 'Private, on your device';
+  String get onboardingIntro3Title => 'Save unknown words to a wordbook';
 
   @override
-  String get onboardingIntro3Highlight => 'Private';
+  String get onboardingIntro3Highlight => 'wordbook';
 
   @override
   String get onboardingIntro3Body =>
-      'Basic translation runs on your device. Screenshots are never saved or sent.';
+      'Save translated words with their meanings and examples.';
 
   @override
   String get onboardingLanguageTitle =>
       'Which language should we translate into?';
 
   @override
-  String get onboardingLanguageHighlight => 'language';
+  String get onboardingLanguageHighlight => 'translate';
 
   @override
   String get onboardingLanguageBody => 'You can change this later in Settings.';
@@ -1895,4 +1895,36 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get displayHintOverlay =>
       'Cover the on-screen text with the translation';
+
+  @override
+  String get onboardingIntro4Title => 'Memorize steadily with cards and games';
+
+  @override
+  String get onboardingIntro4Highlight => 'steadily';
+
+  @override
+  String get onboardingIntro4Body =>
+      'Memorize with cards, tests and games, hit your goals and keep a daily streak.';
+
+  @override
+  String get onboardingGoalTitle => 'Set a daily study goal';
+
+  @override
+  String get onboardingGoalHighlight => 'study goal';
+
+  @override
+  String get onboardingGoalBody =>
+      'Turn on goals that count automatically. You can add goals to check off yourself later.';
+
+  @override
+  String get onboardingGoalAuto => 'Auto-counted · Recommended';
+
+  @override
+  String get onboardingGoalManual => 'Check yourself · Recommended';
+
+  @override
+  String get onboardingGoalSample => 'Read 5 example sentences';
+
+  @override
+  String get onboardingGoalLater => 'Maybe later';
 }

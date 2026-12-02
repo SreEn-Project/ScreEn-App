@@ -13,6 +13,7 @@ import '../features/settings/di.dart';
 import '../features/gemma/presentation/screens/gemma_screen.dart';
 import '../features/settings/presentation/screens/ai_setup_screen.dart';
 import '../features/settings/presentation/screens/quick_languages_screen.dart';
+import '../features/onboarding/presentation/screens/onboarding_goal_screen.dart';
 import '../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../features/permission/presentation/screens/permission_screen.dart';
 import '../features/settings/presentation/screens/settings_screen.dart';
@@ -35,6 +36,7 @@ part 'router.g.dart';
 abstract final class AppRoutes {
   static const onboarding = '/onboarding';
   static const permission = '/permission';
+  static const onboardingGoal = '/onboarding/goal';
 
   // 하단 탭 (AppShell): 홈 · 단어장 · 기록 · 설정
   static const home = '/';
@@ -114,6 +116,10 @@ GoRouter createRouter({String initialLocation = AppRoutes.onboarding}) {
       GoRoute(
         path: AppRoutes.permission,
         builder: (context, state) => const PermissionScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.onboardingGoal,
+        builder: (context, state) => const OnboardingGoalScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),

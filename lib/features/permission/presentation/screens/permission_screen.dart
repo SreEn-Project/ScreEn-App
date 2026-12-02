@@ -60,7 +60,9 @@ class _PermissionScreenState extends ConsumerState<PermissionScreen> {
           ],
           AppButton(
             label: l10n.permissionContinue,
-            onPressed: allAllowed ? () => context.go(AppRoutes.home) : null,
+            onPressed: allAllowed
+                ? () => context.go(AppRoutes.onboardingGoal)
+                : null,
           ),
         ],
       ),

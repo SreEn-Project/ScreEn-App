@@ -149,55 +149,55 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingIntro1Title.
   ///
   /// In en, this message translates to:
-  /// **'Translate what you see'**
+  /// **'Translate what\'s on screen instantly'**
   String get onboardingIntro1Title;
 
   /// No description provided for @onboardingIntro1Highlight.
   ///
   /// In en, this message translates to:
-  /// **'Translate'**
+  /// **'instantly'**
   String get onboardingIntro1Highlight;
 
   /// No description provided for @onboardingIntro1Body.
   ///
   /// In en, this message translates to:
-  /// **'Games, comics, social feeds — even text you can\'t copy gets captured and translated.'**
+  /// **'Pick an area over any app and see the translation right there.'**
   String get onboardingIntro1Body;
 
   /// No description provided for @onboardingIntro2Title.
   ///
   /// In en, this message translates to:
-  /// **'One button is all it takes'**
+  /// **'Pick just the part to translate'**
   String get onboardingIntro2Title;
 
   /// No description provided for @onboardingIntro2Highlight.
   ///
   /// In en, this message translates to:
-  /// **'button'**
+  /// **'Pick'**
   String get onboardingIntro2Highlight;
 
   /// No description provided for @onboardingIntro2Body.
   ///
   /// In en, this message translates to:
-  /// **'Tap the button floating over any app to read and translate the text on screen.'**
+  /// **'Drag to choose an area, or translate the whole screen at once.'**
   String get onboardingIntro2Body;
 
   /// No description provided for @onboardingIntro3Title.
   ///
   /// In en, this message translates to:
-  /// **'Private, on your device'**
+  /// **'Save unknown words to a wordbook'**
   String get onboardingIntro3Title;
 
   /// No description provided for @onboardingIntro3Highlight.
   ///
   /// In en, this message translates to:
-  /// **'Private'**
+  /// **'wordbook'**
   String get onboardingIntro3Highlight;
 
   /// No description provided for @onboardingIntro3Body.
   ///
   /// In en, this message translates to:
-  /// **'Basic translation runs on your device. Screenshots are never saved or sent.'**
+  /// **'Save translated words with their meanings and examples.'**
   String get onboardingIntro3Body;
 
   /// No description provided for @onboardingLanguageTitle.
@@ -209,7 +209,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingLanguageHighlight.
   ///
   /// In en, this message translates to:
-  /// **'language'**
+  /// **'translate'**
   String get onboardingLanguageHighlight;
 
   /// No description provided for @onboardingLanguageBody.
@@ -3487,6 +3487,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cover the on-screen text with the translation'**
   String get displayHintOverlay;
+
+  /// No description provided for @onboardingIntro4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorize steadily with cards and games'**
+  String get onboardingIntro4Title;
+
+  /// No description provided for @onboardingIntro4Highlight.
+  ///
+  /// In en, this message translates to:
+  /// **'steadily'**
+  String get onboardingIntro4Highlight;
+
+  /// No description provided for @onboardingIntro4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorize with cards, tests and games, hit your goals and keep a daily streak.'**
+  String get onboardingIntro4Body;
+
+  /// No description provided for @onboardingGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a daily study goal'**
+  String get onboardingGoalTitle;
+
+  /// No description provided for @onboardingGoalHighlight.
+  ///
+  /// In en, this message translates to:
+  /// **'study goal'**
+  String get onboardingGoalHighlight;
+
+  /// No description provided for @onboardingGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on goals that count automatically. You can add goals to check off yourself later.'**
+  String get onboardingGoalBody;
+
+  /// No description provided for @onboardingGoalAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-counted · Recommended'**
+  String get onboardingGoalAuto;
+
+  /// No description provided for @onboardingGoalManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Check yourself · Recommended'**
+  String get onboardingGoalManual;
+
+  /// No description provided for @onboardingGoalSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Read 5 example sentences'**
+  String get onboardingGoalSample;
+
+  /// No description provided for @onboardingGoalLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe later'**
+  String get onboardingGoalLater;
 }
 
 class _AppLocalizationsDelegate

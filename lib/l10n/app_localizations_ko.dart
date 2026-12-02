@@ -34,39 +34,37 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingStart => '시작하기';
 
   @override
-  String get onboardingIntro1Title => '보이는 그대로 번역해요';
+  String get onboardingIntro1Title => '화면의 글자를 바로 번역해요';
 
   @override
-  String get onboardingIntro1Highlight => '번역';
+  String get onboardingIntro1Highlight => '바로 번역';
 
   @override
-  String get onboardingIntro1Body =>
-      '게임, 만화, SNS처럼 글자를 복사할 수 없는 화면도 찍어서 바로 번역해요.';
+  String get onboardingIntro1Body => '다른 앱 위에서 영역을 고르면 그 자리에서 번역 결과를 보여줘요.';
 
   @override
-  String get onboardingIntro2Title => '버튼 하나면 충분해요';
+  String get onboardingIntro2Title => '번역할 곳만 골라서 번역해요';
 
   @override
-  String get onboardingIntro2Highlight => '버튼';
+  String get onboardingIntro2Highlight => '골라서';
 
   @override
-  String get onboardingIntro2Body => '다른 앱 위에 떠 있는 버튼을 누르면 지금 화면의 글자를 읽어 번역해요.';
+  String get onboardingIntro2Body => '끌어서 영역을 고르거나, 화면 전체를 한 번에 번역할 수 있어요.';
 
   @override
-  String get onboardingIntro3Title => '기기 안에서 안전하게';
+  String get onboardingIntro3Title => '모르는 단어는 단어장에 담아요';
 
   @override
-  String get onboardingIntro3Highlight => '안전';
+  String get onboardingIntro3Highlight => '단어장';
 
   @override
-  String get onboardingIntro3Body =>
-      '기본 번역은 기기 안에서 처리돼요. 화면 이미지는 저장하거나 보내지 않아요.';
+  String get onboardingIntro3Body => '번역한 단어를 단어장에 저장하고, 뜻과 예문을 함께 모아 둘 수 있어요.';
 
   @override
   String get onboardingLanguageTitle => '어떤 언어로 번역할까요?';
 
   @override
-  String get onboardingLanguageHighlight => '언어';
+  String get onboardingLanguageHighlight => '번역';
 
   @override
   String get onboardingLanguageBody => '나중에 설정에서 바꿀 수 있어요.';
@@ -1853,4 +1851,35 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get displayHintOverlay => '화면 글자 위치에 번역을 덮어요';
+
+  @override
+  String get onboardingIntro4Title => '카드와 게임으로 꾸준히 외워요';
+
+  @override
+  String get onboardingIntro4Highlight => '꾸준히';
+
+  @override
+  String get onboardingIntro4Body => '카드, 테스트, 게임으로 외우고 목표를 달성해 매일 기록을 이어가요.';
+
+  @override
+  String get onboardingGoalTitle => '하루 학습 목표를 정해요';
+
+  @override
+  String get onboardingGoalHighlight => '학습 목표';
+
+  @override
+  String get onboardingGoalBody =>
+      '자동으로 세어 주는 목표를 켜 보세요. 직접 체크할 목표는 나중에 추가할 수 있어요.';
+
+  @override
+  String get onboardingGoalAuto => '자동 집계 · 추천';
+
+  @override
+  String get onboardingGoalManual => '직접 체크 · 추천';
+
+  @override
+  String get onboardingGoalSample => '예문 5개 읽기';
+
+  @override
+  String get onboardingGoalLater => '나중에 하기';
 }

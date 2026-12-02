@@ -21,7 +21,8 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 }
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
-  static const _pageCount = 4;
+  static const _pageCount = 5;
+  static const _introCount = 4;
 
   final _controller = PageController();
   int _page = 0;
@@ -90,18 +91,25 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     body: l10n.onboardingIntro1Body,
                   ),
                   _IntroPage(
-                    icon: Symbols.touch_app_rounded,
+                    icon: Symbols.crop_free_rounded,
                     pastel: AppPastel.sky,
                     title: l10n.onboardingIntro2Title,
                     highlight: l10n.onboardingIntro2Highlight,
                     body: l10n.onboardingIntro2Body,
                   ),
                   _IntroPage(
-                    icon: Symbols.shield_lock_rounded,
+                    icon: Symbols.menu_book_rounded,
                     pastel: AppPastel.lilac,
                     title: l10n.onboardingIntro3Title,
                     highlight: l10n.onboardingIntro3Highlight,
                     body: l10n.onboardingIntro3Body,
+                  ),
+                  _IntroPage(
+                    icon: Symbols.style_rounded,
+                    pastel: AppPastel.butter,
+                    title: l10n.onboardingIntro4Title,
+                    highlight: l10n.onboardingIntro4Highlight,
+                    body: l10n.onboardingIntro4Body,
                   ),
                   _LanguagePage(
                     selectedCode: targetLanguage,
@@ -125,7 +133,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   const SizedBox(height: 20),
                   AppButton(
                     height: AppTokens.largeButtonHeight,
-                    label: _isLanguagePage
+                    // 시안: 소개 마지막 장은 "시작하기", 언어 선택부터는 "다음".
+                    label: _page == _introCount - 1
                         ? l10n.onboardingStart
                         : l10n.commonNext,
                     trailingIcon: Symbols.arrow_forward_rounded,
