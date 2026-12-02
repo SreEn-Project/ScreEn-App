@@ -3170,6 +3170,42 @@ abstract class AppLocalizations {
   /// **'Goal (e.g. read 5 example sentences)'**
   String get goalTitleHint;
 
+  /// No description provided for @goalTargetHintWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Set how many words to memorize per day.'**
+  String get goalTargetHintWords;
+
+  /// No description provided for @goalTargetHintTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Set how many minutes to use the app per day.'**
+  String get goalTargetHintTime;
+
+  /// No description provided for @goalTargetHintCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Set how many cards, tests or games to finish per day.'**
+  String get goalTargetHintCount;
+
+  /// No description provided for @goalHourUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'h'**
+  String get goalHourUnit;
+
+  /// No description provided for @goalMinuteUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get goalMinuteUnit;
+
+  /// No description provided for @goalTimeWheelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin hours and minutes · minutes step by 5'**
+  String get goalTimeWheelHint;
+
   /// No description provided for @goalTargetHint.
   ///
   /// In en, this message translates to:

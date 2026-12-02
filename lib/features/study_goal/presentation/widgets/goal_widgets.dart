@@ -410,6 +410,10 @@ Future<int?> showGoalTargetSheet(
     useRootNavigator: true,
     useSafeArea: true,
     builder: (sheetContext) {
+      // 시안 "학습 시간": 시 · 분 휠 (분은 5분 단위).
+      if (kind == GoalKind.minutes) {
+        return _TimeWheelSheet(initial: initial);
+      }
       var value = initial;
       final step10 = kind != GoalKind.sessions;
       return StatefulBuilder(
@@ -456,7 +460,12 @@ Future<int?> showGoalTargetSheet(
                   ),
                 ),
                 const SizedBox(height: AppTokens.space4),
-                Text(l10n.goalTargetHint, style: theme.textTheme.bodySmall),
+                Text(
+                  kind == GoalKind.memorized
+                      ? l10n.goalTargetHintWords
+                      : l10n.goalTargetHintCount,
+                  style: theme.textTheme.bodySmall,
+                ),
                 const SizedBox(height: AppTokens.space24),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -581,6 +590,165 @@ class _GoalTitleSheetState extends State<_GoalTitleSheet> {
           ),
           const SizedBox(height: AppTokens.space16),
           AppButton(label: l10n.vocabSave, onPressed: _submit),
+        ],
+      ),
+    );
+  }
+}
+
+/// 학습 시간 목표 시트: 시간 · 분 휠 (시안 "학습 시간"). 저장하면 총 분.
+class _TimeWheelSheet extends StatefulWidget {
+  const _TimeWheelSheet({required this.initial});
+
+  final int initial;
+
+  @override
+  State<_TimeWheelSheet> createState() => _TimeWheelSheetState();
+}
+
+class _TimeWheelSheetState extends State<_TimeWheelSheet> {
+  static const _maxHours = 12;
+  static const _step = 5;
+
+  late int _hours = (widget.initial ~/ 60).clamp(0, _maxHours);
+  late int _minutes = (widget.initial % 60) ~/ _step * _step;
+  late final _hourController = FixedExtentScrollController(initialItem: _hours);
+  late final _minuteController = FixedExtentScrollController(
+    initialItem: _minutes ~/ _step,
+  );
+
+  @override
+  void dispose() {
+    _hourController.dispose();
+    _minuteController.dispose();
+    super.dispose();
+  }
+
+  Widget _wheel({
+    required FixedExtentScrollController controller,
+    required int count,
+    required String Function(int) label,
+    required ValueChanged<int> onChanged,
+    required String unit,
+  }) {
+    final theme = Theme.of(context);
+    return Expanded(
+      child: SizedBox(
+        height: 160,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Container(
+              height: 40,
+              decoration: BoxDecoration(
+                color: theme.colorScheme.primaryContainer,
+                borderRadius: BorderRadius.circular(AppTokens.radiusButton),
+              ),
+            ),
+            ListWheelScrollView.useDelegate(
+              controller: controller,
+              itemExtent: 40,
+              diameterRatio: 2.2,
+              perspective: 0.003,
+              physics: const FixedExtentScrollPhysics(),
+              onSelectedItemChanged: onChanged,
+              childDelegate: ListWheelChildBuilderDelegate(
+                childCount: count,
+                builder: (context, i) => Center(
+                  child: Text(
+                    label(i),
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: Padding(
+                padding: const EdgeInsets.only(right: AppTokens.space16),
+                child: Text(unit, style: theme.textTheme.bodySmall),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    // 0시간 0분은 목표가 아니라서 최소 5분.
+    final total = (_hours * 60 + _minutes).clamp(_step, 999);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppTokens.pagePadding,
+        0,
+        AppTokens.pagePadding,
+        AppTokens.pagePadding,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.goalName(GoalKind.minutes),
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: AppTokens.space4),
+          Text(l10n.goalTargetHintTime, style: theme.textTheme.bodySmall),
+          const SizedBox(height: AppTokens.space16),
+          Row(
+            children: [
+              _wheel(
+                controller: _hourController,
+                count: _maxHours + 1,
+                label: (i) => '$i',
+                onChanged: (i) => setState(() => _hours = i),
+                unit: l10n.goalHourUnit,
+              ),
+              const SizedBox(width: AppTokens.space12),
+              _wheel(
+                controller: _minuteController,
+                count: 60 ~/ _step,
+                label: (i) => '${i * _step}',
+                onChanged: (i) => setState(() => _minutes = i * _step),
+                unit: l10n.goalMinuteUnit,
+              ),
+            ],
+          ),
+          const SizedBox(height: AppTokens.space8),
+          Center(
+            child: Text(
+              l10n.goalTimeWheelHint,
+              style: theme.textTheme.bodySmall,
+            ),
+          ),
+          const SizedBox(height: AppTokens.space16),
+          Row(
+            children: [
+              Expanded(
+                child: AppButton.secondary(
+                  label: l10n.vocabCancel,
+                  height: 48,
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: AppButton(
+                  label: l10n.vocabSave,
+                  height: 48,
+                  onPressed: () => Navigator.of(context).pop(total),
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

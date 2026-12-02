@@ -685,3 +685,6 @@
 ## redesign/188-overall: 전체 단어 화면 (WordListAll · WordListSearch)
 - 전체 단어: 단어장별 묶음(띠 제목 + 개수). 검색하면 "단어장 N"(탭하면 단어장) + "단어 N" 두 묶음, 일치 글자는 강조색.
 - 미구현: 최근 검색어 · 언어 칩(WordbookSearch), 내 단어장 전용 목록(WordListMine) — 저장소 · 결정 필요.
+
+## redesign/188-overall: 학습 목표 시트 (GoalTime · GoalAuto · GoalCount)
+- 학습 시간 목표는 시 · 분 휠(분 5분 단위, 최소 5분), 종류별 안내 문구. 달력 · 이 날만 목표는 기록 화면에 이미 있음.

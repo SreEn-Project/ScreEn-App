@@ -1724,6 +1724,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goalTitleHint => 'Goal (e.g. read 5 example sentences)';
 
   @override
+  String get goalTargetHintWords => 'Set how many words to memorize per day.';
+
+  @override
+  String get goalTargetHintTime =>
+      'Set how many minutes to use the app per day.';
+
+  @override
+  String get goalTargetHintCount =>
+      'Set how many cards, tests or games to finish per day.';
+
+  @override
+  String get goalHourUnit => 'h';
+
+  @override
+  String get goalMinuteUnit => 'min';
+
+  @override
+  String get goalTimeWheelHint => 'Spin hours and minutes · minutes step by 5';
+
+  @override
   String get goalTargetHint => 'Choose how much counts as done each day.';
 
   @override

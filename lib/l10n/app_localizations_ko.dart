@@ -1688,6 +1688,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get goalTitleHint => '목표 (예: 예문 5개 읽기)';
 
   @override
+  String get goalTargetHintWords => '하루에 몇 개를 외우면 달성인지 정해요.';
+
+  @override
+  String get goalTargetHintTime => '하루에 앱을 몇 분 사용하면 달성인지 정해요.';
+
+  @override
+  String get goalTargetHintCount => '카드 · 테스트 · 게임을 하루에 몇 번 끝내면 달성인지 정해요.';
+
+  @override
+  String get goalHourUnit => '시간';
+
+  @override
+  String get goalMinuteUnit => '분';
+
+  @override
+  String get goalTimeWheelHint => '시간과 분을 각각 돌려서 골라요 · 분은 5분 단위';
+
+  @override
   String get goalTargetHint => '하루에 얼마나 하면 달성인지 정해요.';
 
   @override
