@@ -3445,6 +3445,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a new word'**
   String get learnMakeWordHint;
+
+  /// No description provided for @settingsSheetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get settingsSheetConfirm;
+
+  /// No description provided for @captureHintFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate the whole screen at once'**
+  String get captureHintFull;
+
+  /// No description provided for @captureHintRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to pick the area to translate'**
+  String get captureHintRegion;
+
+  /// No description provided for @captureHintFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate only the saved area'**
+  String get captureHintFixed;
+
+  /// No description provided for @displayHintList.
+  ///
+  /// In en, this message translates to:
+  /// **'Show original and translation per block'**
+  String get displayHintList;
+
+  /// No description provided for @displayHintParagraph.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as one continuous paragraph'**
+  String get displayHintParagraph;
+
+  /// No description provided for @displayHintOverlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover the on-screen text with the translation'**
+  String get displayHintOverlay;
 }
 
 class _AppLocalizationsDelegate

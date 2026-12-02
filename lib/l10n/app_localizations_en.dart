@@ -1873,4 +1873,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get learnMakeWordHint => 'Add a new word';
+
+  @override
+  String get settingsSheetConfirm => 'OK';
+
+  @override
+  String get captureHintFull => 'Translate the whole screen at once';
+
+  @override
+  String get captureHintRegion => 'Drag to pick the area to translate';
+
+  @override
+  String get captureHintFixed => 'Translate only the saved area';
+
+  @override
+  String get displayHintList => 'Show original and translation per block';
+
+  @override
+  String get displayHintParagraph => 'Show as one continuous paragraph';
+
+  @override
+  String get displayHintOverlay =>
+      'Cover the on-screen text with the translation';
 }

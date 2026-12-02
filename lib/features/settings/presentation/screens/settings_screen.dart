@@ -17,6 +17,7 @@ import '../view_models/display_settings_view_model.dart';
 import '../view_models/engine_view_model.dart';
 import '../view_models/hide_after_interaction_view_model.dart';
 import '../view_models/quick_languages_view_model.dart';
+import '../widgets/setting_sheets.dart';
 import '../../../../core/l10n/labels.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -221,47 +222,6 @@ class _RadioMark extends StatelessWidget {
   }
 }
 
-/// 제목(+ 오른쪽 값) 아래에 조절 요소를 두는 항목.
-class _Labeled extends StatelessWidget {
-  const _Labeled({required this.label, required this.child, this.value});
-
-  final String label;
-  final String? value;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: FlatScope.of(context)
-            ? FlatScope.rowPaddingH
-            : AppTokens.rowPaddingH,
-        vertical: AppTokens.rowPaddingV,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(label, style: theme.textTheme.titleMedium),
-          // 현재 값은 제목과 한 줄을 나눠 쓰지 않고 아래 줄에 둔다 (긴 값이 제목을 밀지 않게).
-          if (value != null) ...[
-            const SizedBox(height: AppTokens.space4),
-            Text(
-              value!,
-              style: theme.textTheme.labelLarge?.copyWith(
-                color: theme.colorScheme.primary,
-              ),
-            ),
-          ],
-          const SizedBox(height: AppTokens.space12),
-          child,
-        ],
-      ),
-    );
-  }
-}
-
 /// 캡처 모드 (FL-08): 기본 캡처 모드 · 고정 영역 초기화. 플로팅 버튼 메뉴에서 고른 모드와 같은 값이다.
 class _CaptureSection extends ConsumerWidget {
   const _CaptureSection();
@@ -281,14 +241,34 @@ class _CaptureSection extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _Labeled(
-              label: l10n.settingsDefaultCaptureMode,
-              child: AppSegmented<CaptureMode>(
-                values: CaptureMode.values,
-                selected: settings.mode,
-                label: l10n.captureModeName,
-                onChanged: viewModel.setMode,
-              ),
+            AppListTile(
+              title: l10n.settingsDefaultCaptureMode,
+              value: l10n.captureModeName(settings.mode),
+              onTap: () async {
+                final mode = await showSettingChoiceSheet<CaptureMode>(
+                  context,
+                  title: l10n.settingsDefaultCaptureMode,
+                  selected: settings.mode,
+                  choices: [
+                    SettingChoice(
+                      CaptureMode.fullScreen,
+                      l10n.captureModeFull,
+                      hint: l10n.captureHintFull,
+                    ),
+                    SettingChoice(
+                      CaptureMode.dragRegion,
+                      l10n.captureModeRegion,
+                      hint: l10n.captureHintRegion,
+                    ),
+                    SettingChoice(
+                      CaptureMode.fixedRegion,
+                      l10n.captureModeFixed,
+                      hint: l10n.captureHintFixed,
+                    ),
+                  ],
+                );
+                if (mode != null) await viewModel.setMode(mode);
+              },
             ),
             const AppDivider(),
             AppListTile(
@@ -325,51 +305,70 @@ class _DisplaySection extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _Labeled(
-              label: l10n.settingsDisplayMode,
-              child: AppSegmented<DisplayMode>(
-                values: DisplayMode.values,
-                selected: settings.mode,
-                label: l10n.displayModeName,
-                onChanged: viewModel.setMode,
-              ),
+            AppListTile(
+              title: l10n.settingsDisplayMode,
+              value: l10n.displayModeName(settings.mode),
+              onTap: () async {
+                final mode = await showSettingChoiceSheet<DisplayMode>(
+                  context,
+                  title: l10n.settingsDisplayMode,
+                  selected: settings.mode,
+                  choices: [
+                    SettingChoice(
+                      DisplayMode.list,
+                      l10n.displayModeList,
+                      hint: l10n.displayHintList,
+                    ),
+                    SettingChoice(
+                      DisplayMode.paragraph,
+                      l10n.displayModeParagraph,
+                      hint: l10n.displayHintParagraph,
+                    ),
+                    SettingChoice(
+                      DisplayMode.overlay,
+                      l10n.displayModeOverlay,
+                      hint: l10n.displayHintOverlay,
+                    ),
+                  ],
+                );
+                if (mode != null) await viewModel.setMode(mode);
+              },
             ),
             const AppDivider(),
             const _HideAfterInteraction(),
             const AppDivider(),
-            _Labeled(
-              label: l10n.settingsButtonSize,
+            AppListTile(
+              title: l10n.settingsButtonSize,
               value: '${settings.buttonSizeDp}dp',
-              child: AppSlider(
-                value: settings.buttonSizeDp.toDouble(),
-                min: minButtonSizeDp.toDouble(),
-                max: maxButtonSizeDp.toDouble(),
-                divisions:
-                    (maxButtonSizeDp - minButtonSizeDp) ~/ buttonSizeStepDp,
-                onChanged: (v) {
-                  if (v.round() != settings.buttonSizeDp) {
-                    viewModel.setButtonSize(v.round());
-                  }
-                },
-              ),
+              onTap: () async {
+                final v = await showSettingSliderSheet(
+                  context,
+                  title: l10n.settingsButtonSize,
+                  value: settings.buttonSizeDp,
+                  min: minButtonSizeDp,
+                  max: maxButtonSizeDp,
+                  step: buttonSizeStepDp,
+                  format: (v) => '${v}dp',
+                );
+                if (v != null) await viewModel.setButtonSize(v);
+              },
             ),
             const AppDivider(),
-            _Labeled(
-              label: l10n.settingsButtonOpacity,
+            AppListTile(
+              title: l10n.settingsButtonOpacity,
               value: '${settings.buttonOpacityPercent}%',
-              child: AppSlider(
-                value: settings.buttonOpacityPercent.toDouble(),
-                min: minButtonOpacityPercent.toDouble(),
-                max: maxButtonOpacityPercent.toDouble(),
-                divisions:
-                    (maxButtonOpacityPercent - minButtonOpacityPercent) ~/
-                    buttonOpacityStepPercent,
-                onChanged: (v) {
-                  if (v.round() != settings.buttonOpacityPercent) {
-                    viewModel.setButtonOpacity(v.round());
-                  }
-                },
-              ),
+              onTap: () async {
+                final v = await showSettingSliderSheet(
+                  context,
+                  title: l10n.settingsButtonOpacity,
+                  value: settings.buttonOpacityPercent,
+                  min: minButtonOpacityPercent,
+                  max: maxButtonOpacityPercent,
+                  step: buttonOpacityStepPercent,
+                  format: (v) => '$v%',
+                );
+                if (v != null) await viewModel.setButtonOpacity(v);
+              },
             ),
           ],
         ),
@@ -439,23 +438,24 @@ class _HideAfterInteraction extends ConsumerWidget {
             (ms / 1000).toStringAsFixed(ms % 1000 == 0 ? 0 : 1),
           );
 
-    return _Labeled(
-      label: l10n.settingsHideAfterInteraction,
+    final shown = hideMs < 0 && !autoOn
+        ? hideNever
+        : nearestChoice(hideAfterInteractionChoicesMs.sublist(0, 4), hideMs);
+    return AppListTile(
+      title: l10n.settingsHideAfterInteraction,
       value: overlay
           ? label(autoOn && hideMs < 0 ? 0 : hideMs)
           : l10n.settingsHideOverlayOnly,
-      child: AppSegmented<int>(
-        enabled: overlay,
-        values: choices,
-        selected: hideMs < 0 && !autoOn
-            ? hideNever
-            : nearestChoice(
-                hideAfterInteractionChoicesMs.sublist(0, 4),
-                hideMs,
-              ),
-        label: label,
-        onChanged: viewModel.setHide,
-      ),
+      enabled: overlay,
+      onTap: () async {
+        final ms = await showSettingChoiceSheet<int>(
+          context,
+          title: l10n.settingsHideAfterInteraction,
+          selected: shown,
+          choices: [for (final c in choices) SettingChoice(c, label(c))],
+        );
+        if (ms != null) await viewModel.setHide(ms);
+      },
     );
   }
 }
@@ -499,18 +499,24 @@ class _AutoTranslateSection extends ConsumerWidget {
             ),
             if (settings.enabled && settings.available) ...[
               const AppDivider(),
-              _Labeled(
-                label: l10n.settingsAutoShowDelay,
+              AppListTile(
+                title: l10n.settingsAutoShowDelay,
                 value: delayLabel(settings.showDelayMs),
-                child: AppSegmented<int>(
-                  values: autoShowDelayChoicesMs,
-                  selected: nearestChoice(
-                    autoShowDelayChoicesMs,
-                    settings.showDelayMs,
-                  ),
-                  label: delayLabel,
-                  onChanged: viewModel.setShowDelay,
-                ),
+                onTap: () async {
+                  final ms = await showSettingChoiceSheet<int>(
+                    context,
+                    title: l10n.settingsAutoShowDelay,
+                    selected: nearestChoice(
+                      autoShowDelayChoicesMs,
+                      settings.showDelayMs,
+                    ),
+                    choices: [
+                      for (final c in autoShowDelayChoicesMs)
+                        SettingChoice(c, delayLabel(c)),
+                    ],
+                  );
+                  if (ms != null) await viewModel.setShowDelay(ms);
+                },
               ),
             ],
           ],

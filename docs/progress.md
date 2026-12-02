@@ -688,3 +688,6 @@
 
 ## redesign/188-overall: 학습 목표 시트 (GoalTime · GoalAuto · GoalCount)
 - 학습 시간 목표는 시 · 분 휠(분 5분 단위, 최소 5분), 종류별 안내 문구. 달력 · 이 날만 목표는 기록 화면에 이미 있음.
+
+## redesign/188-overall: 번역 설정 값 선택 시트 (SheetCapture · Display · Size · Opacity · ShowDelay · CloseDelay)
+- 번역 설정의 분절 버튼 · 슬라이더를 "제목 + 현재 값 ›" 줄로 바꾸고, 누르면 선택 시트(설명 포함) 또는 슬라이더 시트(+확인)가 열린다. `setting_sheets.dart` 추가.

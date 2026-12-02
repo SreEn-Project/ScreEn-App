@@ -633,5 +633,12 @@
   "learnWrongBook": "오답 단어장",
   "learnWrongBookHint": "자동 · 틀린 적 있는 단어만 · 외우면 빠져요",
   "learnMakeWord": "단어 만들기",
-  "learnMakeWordHint": "새 단어 추가"
+  "learnMakeWordHint": "새 단어 추가",
+  "settingsSheetConfirm": "확인",
+  "captureHintFull": "화면 전체를 한 번에 번역해요",
+  "captureHintRegion": "번역할 영역을 끌어서 골라요",
+  "captureHintFixed": "저장해 둔 영역만 번역해요",
+  "displayHintList": "블록마다 원문과 번역을 나눠 보여요",
+  "displayHintParagraph": "한 문단으로 이어서 보여요",
+  "displayHintOverlay": "화면 글자 위치에 번역을 덮어요"
 }

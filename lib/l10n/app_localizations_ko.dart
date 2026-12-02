@@ -1832,4 +1832,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get learnMakeWordHint => '새 단어 추가';
+
+  @override
+  String get settingsSheetConfirm => '확인';
+
+  @override
+  String get captureHintFull => '화면 전체를 한 번에 번역해요';
+
+  @override
+  String get captureHintRegion => '번역할 영역을 끌어서 골라요';
+
+  @override
+  String get captureHintFixed => '저장해 둔 영역만 번역해요';
+
+  @override
+  String get displayHintList => '블록마다 원문과 번역을 나눠 보여요';
+
+  @override
+  String get displayHintParagraph => '한 문단으로 이어서 보여요';
+
+  @override
+  String get displayHintOverlay => '화면 글자 위치에 번역을 덮어요';
 }

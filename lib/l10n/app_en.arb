@@ -653,5 +653,12 @@
   "learnWrongBook": "Wrong answers",
   "learnWrongBookHint": "Auto · only words you got wrong · drops out once memorized",
   "learnMakeWord": "Make a word",
-  "learnMakeWordHint": "Add a new word"
+  "learnMakeWordHint": "Add a new word",
+  "settingsSheetConfirm": "OK",
+  "captureHintFull": "Translate the whole screen at once",
+  "captureHintRegion": "Drag to pick the area to translate",
+  "captureHintFixed": "Translate only the saved area",
+  "displayHintList": "Show original and translation per block",
+  "displayHintParagraph": "Show as one continuous paragraph",
+  "displayHintOverlay": "Cover the on-screen text with the translation"
 }
