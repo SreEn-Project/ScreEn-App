@@ -1320,7 +1320,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get testRetry => '다시 풀기';
 
   @override
-  String get testDone => '끝내기';
+  String get testRetryWrong => '틀린 단어 다시 풀기';
+
+  @override
+  String get testDone => '확인';
 
   @override
   String get vocabStudy => '단어 학습';

@@ -1350,6 +1350,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get testRetry => 'Try again';
 
   @override
+  String get testRetryWrong => 'Retry wrong words';
+
+  @override
   String get testDone => 'Done';
 
   @override

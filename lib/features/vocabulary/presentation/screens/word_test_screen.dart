@@ -300,8 +300,10 @@ class _Result extends ConsumerWidget {
       title: l10n.testResultTitle,
       bottom: _BottomBar(
         children: [
-          AppButton(label: l10n.testRetry, onPressed: model.retry),
-          const SizedBox(height: AppTokens.space8),
+          if (wrong.isNotEmpty) ...[
+            AppButton(label: l10n.testRetryWrong, onPressed: model.retryWrong),
+            const SizedBox(height: AppTokens.space8),
+          ],
           AppButton.secondary(
             label: l10n.testDone,
             onPressed: () => context.pop(),

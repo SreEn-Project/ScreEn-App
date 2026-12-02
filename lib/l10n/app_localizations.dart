@@ -2534,6 +2534,12 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get testRetry;
 
+  /// No description provided for @testRetryWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry wrong words'**
+  String get testRetryWrong;
+
   /// No description provided for @testDone.
   ///
   /// In en, this message translates to:

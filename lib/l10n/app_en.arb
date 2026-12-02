@@ -468,6 +468,7 @@
   "testYourAnswer": "Your answer: {answer}",
   "@testYourAnswer": { "placeholders": { "answer": { "type": "String" } } },
   "testRetry": "Try again",
+  "testRetryWrong": "Retry wrong words",
   "testDone": "Done",
   "vocabStudy": "Study words",
   "vocabStudyHint": "Check what you know with a word test",

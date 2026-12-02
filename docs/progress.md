@@ -677,3 +677,7 @@
 - 코드 변경: `vocabulary.dart` · `vocabulary_usecases.dart` · `router.dart` · `learning_start_screen.dart` · `vocabulary_sheets.dart` · `selection_summary.dart`(신규) · `wrong_words_view_model.dart`(`wrongWordCount`), ARB 추가, 테스트 3개(`learning_scope_test.dart`). 새 의존성 · Pigeon · DB · Manifest 변경 없음.
 - 확인: analyze 0, test 통과, 디버그 APK 기기 설치 후 학습 시작 화면(범위 · 단어 만들기 → 저장 → 단어 수 갱신) 확인. 오답 단어장 항목은 기기에 틀린 기록이 없어 단위 테스트로 확인.
 - 남은 일: 결과 화면 "틀린 단어 다시 풀기"(틀린 단어만 재시험).
+
+## redesign/188-overall: 결과 화면 "틀린 단어 다시 풀기" (AD-09)
+- `WordTestViewModel.retryWrong()`: 틀린 문제만 다시 낸다. 결과 하단 버튼을 "틀린 단어 다시 풀기"(틀린 게 있을 때) + "확인"으로 시안에 맞춤.
+- 테스트: `learning_scope_test.dart` 추가. analyze 0 · test 통과.
