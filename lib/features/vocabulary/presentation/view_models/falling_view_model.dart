@@ -1,3 +1,5 @@
+import 'selection_summary.dart';
+
 import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -54,7 +56,7 @@ class FallingViewModel extends _$FallingViewModel {
   @override
   Future<FallingState> build(WordbookSelection selection) async {
     final books = await ref.watch(getWordbooksProvider)();
-    return FallingState(book: selection.summarize(books));
+    return FallingState(book: await summarizeSelection(ref, selection, books));
   }
 
   void setMode(FallingMode mode) {

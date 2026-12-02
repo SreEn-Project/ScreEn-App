@@ -78,6 +78,8 @@ abstract final class AppRoutes {
 /// 학습 경로의 `:id`(쉼표로 이은 단어장 id들)를 읽는다 (AD-07).
 WordbookSelection _selection(GoRouterState state) => WordbookSelection(
   (state.pathParameters['id'] ?? '').split(',').map(int.tryParse).nonNulls,
+  // `?n=20`: 일부만 학습 (시안 "학습 범위").
+  limit: int.tryParse(state.uri.queryParameters['n'] ?? ''),
 );
 
 /// 첫 실행이면 온보딩, 이미 마쳤으면 홈에서 시작한다 (FL-01). 저장된 설정을 한 번 읽는다.

@@ -1774,4 +1774,35 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get translateSettingsHint => '엔진 · 캡처 · 표시 · 자동 번역';
+
+  @override
+  String get learnRange => '학습 범위';
+
+  @override
+  String get learnRangeAll => '전체';
+
+  @override
+  String get learnRangePart => '일부만';
+
+  @override
+  String learnRangeOf(int total, int n) {
+    return '$total단어 중 $n개';
+  }
+
+  @override
+  String learnRangeCount(int n) {
+    return '$n개';
+  }
+
+  @override
+  String get learnWrongBook => '오답 단어장';
+
+  @override
+  String get learnWrongBookHint => '자동 · 틀린 적 있는 단어만 · 외우면 빠져요';
+
+  @override
+  String get learnMakeWord => '단어 만들기';
+
+  @override
+  String get learnMakeWordHint => '새 단어 추가';
 }

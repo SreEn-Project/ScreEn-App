@@ -1812,4 +1812,36 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get translateSettingsHint =>
       'Engine, capture, display, auto-translate';
+
+  @override
+  String get learnRange => 'Range';
+
+  @override
+  String get learnRangeAll => 'All';
+
+  @override
+  String get learnRangePart => 'Part';
+
+  @override
+  String learnRangeOf(int total, int n) {
+    return '$n of $total words';
+  }
+
+  @override
+  String learnRangeCount(int n) {
+    return '$n';
+  }
+
+  @override
+  String get learnWrongBook => 'Wrong answers';
+
+  @override
+  String get learnWrongBookHint =>
+      'Auto · only words you got wrong · drops out once memorized';
+
+  @override
+  String get learnMakeWord => 'Make a word';
+
+  @override
+  String get learnMakeWordHint => 'Add a new word';
 }

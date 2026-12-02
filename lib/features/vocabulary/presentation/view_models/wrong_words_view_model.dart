@@ -9,3 +9,8 @@ part 'wrong_words_view_model.g.dart';
 @riverpod
 Future<List<WrongWord>> recentWrongWords(Ref ref) =>
     ref.read(getRecentWrongWordsProvider)(10);
+
+/// 오답 단어장의 단어 수 (시안 "오답 단어장 · 자동"): 틀린 적 있고 아직 못 외운 단어.
+@riverpod
+Future<int> wrongWordCount(Ref ref) async =>
+    (await ref.read(getRecentWrongWordsProvider)(1 << 20)).length;

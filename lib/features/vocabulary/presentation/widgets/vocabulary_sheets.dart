@@ -253,14 +253,21 @@ Future<List<int>?> showWordbookMultiPickerSheet(
   required List<Wordbook> books,
   required Set<int> selectedIds,
   required String title,
+
+  /// 오답 단어장의 단어 수. 0이면 항목을 보이지 않는다.
+  int wrongCount = 0,
 }) {
   return showModalBottomSheet<List<int>>(
     context: context,
     useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
-    builder: (sheetContext) =>
-        _WordbookMultiPicker(books: books, initial: selectedIds, title: title),
+    builder: (sheetContext) => _WordbookMultiPicker(
+      books: books,
+      initial: selectedIds,
+      title: title,
+      wrongCount: wrongCount,
+    ),
   );
 }
 
@@ -269,11 +276,13 @@ class _WordbookMultiPicker extends StatefulWidget {
     required this.books,
     required this.initial,
     required this.title,
+    required this.wrongCount,
   });
 
   final List<Wordbook> books;
   final Set<int> initial;
   final String title;
+  final int wrongCount;
 
   @override
   State<_WordbookMultiPicker> createState() => _WordbookMultiPickerState();
@@ -282,8 +291,16 @@ class _WordbookMultiPicker extends StatefulWidget {
 class _WordbookMultiPickerState extends State<_WordbookMultiPicker> {
   late final Set<int> _picked = {...widget.initial};
 
+  /// 오답 단어장은 따로 하나만 고른다 (다른 단어장과 섞지 않는다).
   void _toggle(int id) {
     setState(() {
+      if (id == WordbookSelection.wrongBookId) {
+        final was = _picked.contains(id);
+        _picked.clear();
+        if (!was) _picked.add(id);
+        return;
+      }
+      _picked.remove(WordbookSelection.wrongBookId);
       if (!_picked.remove(id)) _picked.add(id);
     });
   }
@@ -314,6 +331,62 @@ class _WordbookMultiPickerState extends State<_WordbookMultiPicker> {
               child: ListView(
                 shrinkWrap: true,
                 children: [
+                  if (widget.wrongCount > 0) ...[
+                    AppCard(
+                      onTap: () => _toggle(WordbookSelection.wrongBookId),
+                      color: _picked.contains(WordbookSelection.wrongBookId)
+                          ? colors.primaryContainer
+                          : null,
+                      shadow: !_picked.contains(WordbookSelection.wrongBookId),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppTokens.rowPaddingH,
+                        vertical: AppTokens.space12,
+                      ),
+                      child: Row(
+                        children: [
+                          const IconBadge(
+                            icon: Symbols.replay_rounded,
+                            size: 40,
+                          ),
+                          const SizedBox(width: AppTokens.space12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l10n.learnWrongBook,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.titleMedium,
+                                ),
+                                Text(
+                                  l10n.learnWrongBookHint,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                          Text(
+                            l10n.vocabWordCount(widget.wrongCount),
+                            style: theme.textTheme.bodySmall,
+                          ),
+                          if (_picked.contains(
+                            WordbookSelection.wrongBookId,
+                          )) ...[
+                            const SizedBox(width: AppTokens.space8),
+                            Icon(
+                              Symbols.check_rounded,
+                              color: colors.primary,
+                              size: 22,
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: AppTokens.space8),
+                  ],
                   for (final book in widget.books) ...[
                     AppCard(
                       onTap: () => _toggle(book.id),

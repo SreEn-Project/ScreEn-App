@@ -389,12 +389,33 @@ Future<List<VocabularyWord>> _wordsOf(
   WordbookSelection selection,
 ) async {
   final all = <int, VocabularyWord>{};
-  for (final id in selection.ids) {
-    for (final word in await repository.words(id)) {
-      all.putIfAbsent(word.id, () => word);
+  if (selection.isWrongBook) {
+    // 오답 단어장: 틀린 적 있고 아직 못 외운 단어. 진도는 단어장마다라 그 단어가 든 단어장의 것을 쓴다.
+    final wrongIds = {
+      for (final w in await repository.recentWrongWords(1 << 20)) w.id,
+    };
+    for (final book in await repository.wordbooks()) {
+      for (final word in await repository.words(book.id)) {
+        if (wrongIds.contains(word.id) && !word.memorized) {
+          all.putIfAbsent(word.id, () => word);
+        }
+      }
+    }
+  } else {
+    for (final id in selection.ids) {
+      for (final word in await repository.words(id)) {
+        all.putIfAbsent(word.id, () => word);
+      }
     }
   }
-  return all.values.toList();
+  final words = all.values.toList();
+  final limit = selection.limit;
+  if (limit != null && limit > 0 && words.length > limit) {
+    // 일부만: 무작위로 limit개 (시안 "학습 범위").
+    words.shuffle();
+    return words.take(limit).toList();
+  }
+  return words;
 }
 
 class CreateWordTestParams {
