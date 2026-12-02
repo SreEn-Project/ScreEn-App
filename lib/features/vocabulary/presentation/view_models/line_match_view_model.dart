@@ -1,3 +1,5 @@
+import 'selection_summary.dart';
+
 import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -24,7 +26,7 @@ class LineMatchViewModel extends _$LineMatchViewModel {
   @override
   Future<LineMatchState> build(WordbookSelection selection) async {
     final books = await ref.watch(getWordbooksProvider)();
-    final book = selection.summarize(books);
+    final book = await summarizeSelection(ref, selection, books);
     final game = await ref.read(createLineMatchGameProvider)(
       CreateLineMatchGameParams(selection),
     );

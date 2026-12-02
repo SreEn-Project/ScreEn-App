@@ -84,7 +84,9 @@ class _Setup extends ConsumerWidget {
       children: [
         StudySetupHeader(
           icon: Symbols.menu_book_rounded,
-          title: book?.name ?? '',
+          title: selection.isWrongBook
+              ? l10n.learnWrongBook
+              : (book?.name ?? ''),
           subtitle: l10n.testQuestionCount(questionCount),
         ),
         const SizedBox(height: AppTokens.sectionGap),

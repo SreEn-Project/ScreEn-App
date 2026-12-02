@@ -613,5 +613,16 @@
   "vocabActionUnmemorize": "외움 해제",
   "settingsSectionTranslate": "번역",
   "translateSettingsTitle": "번역 설정",
-  "translateSettingsHint": "엔진 · 캡처 · 표시 · 자동 번역"
+  "translateSettingsHint": "엔진 · 캡처 · 표시 · 자동 번역",
+  "learnRange": "학습 범위",
+  "learnRangeAll": "전체",
+  "learnRangePart": "일부만",
+  "learnRangeOf": "{total}단어 중 {n}개",
+  "@learnRangeOf": {"placeholders": {"total": {"type": "int"}, "n": {"type": "int"}}},
+  "learnRangeCount": "{n}개",
+  "@learnRangeCount": {"placeholders": {"n": {"type": "int"}}},
+  "learnWrongBook": "오답 단어장",
+  "learnWrongBookHint": "자동 · 틀린 적 있는 단어만 · 외우면 빠져요",
+  "learnMakeWord": "단어 만들기",
+  "learnMakeWordHint": "새 단어 추가"
 }

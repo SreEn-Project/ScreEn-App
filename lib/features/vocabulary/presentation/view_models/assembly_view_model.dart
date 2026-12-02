@@ -1,3 +1,5 @@
+import 'selection_summary.dart';
+
 import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -82,7 +84,7 @@ class AssemblyViewModel extends _$AssemblyViewModel {
   @override
   Future<AssemblyState> build(WordbookSelection selection) async {
     final books = await ref.watch(getWordbooksProvider)();
-    return AssemblyState(book: selection.summarize(books));
+    return AssemblyState(book: await summarizeSelection(ref, selection, books));
   }
 
   void setMode(AssemblyMode mode) {

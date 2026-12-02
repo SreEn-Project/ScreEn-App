@@ -37,8 +37,17 @@ class Wordbook {
 
 /// 한 번에 학습할 단어장 모음 (AD-07). 값으로 비교하므로 Riverpod family 인자로 쓴다.
 class WordbookSelection {
-  WordbookSelection(Iterable<int> ids)
+  WordbookSelection(Iterable<int> ids, {this.limit})
     : ids = List.unmodifiable({...ids}.toList()..sort());
+
+  /// 오답 단어장 (시안 "학습 단어장 선택"): 진짜 단어장이 아니라 "틀린 적 있고 아직 못 외운 단어" 모음이다.
+  /// 단어장 id는 1부터라 겹치지 않는다.
+  static const wrongBookId = -1;
+
+  /// 일부만 학습할 때 뽑을 단어 수 (시안 "학습 범위"). null이면 전부.
+  final int? limit;
+
+  bool get isWrongBook => ids.contains(wrongBookId);
 
   /// 정렬된 단어장 id (중복 없음).
   final List<int> ids;
@@ -69,12 +78,13 @@ class WordbookSelection {
   @override
   bool operator ==(Object other) =>
       other is WordbookSelection &&
+      other.limit == limit &&
       other.ids.length == ids.length &&
       [for (var i = 0; i < ids.length; i++) other.ids[i] == ids[i]]
           .every((e) => e);
 
   @override
-  int get hashCode => Object.hashAll(ids);
+  int get hashCode => Object.hash(limit, Object.hashAll(ids));
 }
 
 /// 단어의 뜻 하나. 한 단어에 여러 개 둘 수 있다.

@@ -669,3 +669,11 @@
 - 코드 변경: `lib/core/ui/app_menu.dart` 추가, `WordbookFormScreen` · `word_view_mode.dart` 추가, 라우트 `/vocabulary/new` · `/vocabulary/book/:id/edit` · `/settings/translate`, `WordbooksViewModel.setColor` → `saveStyle`, ARB 문구 추가. 새 의존성 · Pigeon · Manifest · DB 변경 없음.
 - 확인: analyze 0, test 전체 통과(단어장 화면 테스트 갱신), 디버그 APK 빌드 성공. 기기에는 설치했으나 잠금(PIN) 상태라 화면 확인은 못 했다.
 - 남은 일: [design-audit.md](design-audit.md)의 "후속" 표 (기능이 없어 제외한 항목, 사용자 결정 필요).
+
+## 학습 범위 · 오답 단어장 · 단어 만들기 (AD-07, #203)
+- 시안 "학습 시작 · 학습 단어장 선택" 기준. 학습 시작에 **학습 범위**(전체 | 일부만, −10 − N + +10) 추가: 일부만이면 고른 단어 중 N개를 무작위로 뽑는다 (`WordbookSelection.limit`, 경로 `?n=N`, `_wordsOf`에서 처리).
+- **오답 단어장**: 단어장 선택 시트 맨 위 자동 항목(틀린 적 있고 아직 못 외운 단어, 외우면 빠짐). 가상 id `WordbookSelection.wrongBookId`(-1), 다른 단어장과 섞지 않는다. 기존 `recentWrongWords` 조회(`lastWrongAt`)를 그대로 써서 DB · Pigeon 변경 없음. 게임 · 테스트 시작 화면은 `summarizeSelection`으로 단어 수를 세고 제목에 "오답 단어장"을 쓴다.
+- **단어 만들기** 타일: 학습 유형 끝에 두고, 누르면 새 단어 추가 전체 화면을 연다(저장 후 단어 수 갱신).
+- 코드 변경: `vocabulary.dart` · `vocabulary_usecases.dart` · `router.dart` · `learning_start_screen.dart` · `vocabulary_sheets.dart` · `selection_summary.dart`(신규) · `wrong_words_view_model.dart`(`wrongWordCount`), ARB 추가, 테스트 3개(`learning_scope_test.dart`). 새 의존성 · Pigeon · DB · Manifest 변경 없음.
+- 확인: analyze 0, test 통과, 디버그 APK 기기 설치 후 학습 시작 화면(범위 · 단어 만들기 → 저장 → 단어 수 갱신) 확인. 오답 단어장 항목은 기기에 틀린 기록이 없어 단위 테스트로 확인.
+- 남은 일: 결과 화면 "틀린 단어 다시 풀기"(틀린 단어만 재시험).

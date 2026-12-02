@@ -31,7 +31,8 @@ Style · StyleFeedback · StyleDark · StylePastel(토큰 · 토스트 · 확인
 | 보드 | 이유 |
 |---|---|
 | WordbookSearch · WordListAll · WordListSearch · WordListMine | 전용 검색/목록 화면 3종은 아직 없음(검색칸은 전체 단어 화면으로 이동) |
-| 기본 제공 단어장 · 단어 만들기 · 학습 범위(전체/일부) · 오답 단어장 | 데이터 · 기능 없음 (오답 시각은 DB v6에 컬럼만 있음) |
+| 기본 제공 단어장 | 데이터 · 기능 없음 |
+| (#203에서 구현) 학습 범위 · 오답 단어장 · 단어 만들기 타일 | 학습 시작 · 단어장 선택 시트에 반영. 결과 화면의 "틀린 단어 다시 풀기"는 후속 |
 | 오늘의 단어 알림 · 기록 저장 토글 · CacheClear · Backup | 해당 기능 미구현 |
 | SettingsLangFrom/To(설정 안 언어 메뉴) | 현재 언어는 별도 화면(`/languages`)에서 고름. 번역할(source) 언어 선택 기능 없음 |
 | Onboarding 2~4 · OnboardGoal | 온보딩은 1장 + 권한까지만 구현 |

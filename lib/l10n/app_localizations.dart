@@ -3337,6 +3337,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Engine, capture, display, auto-translate'**
   String get translateSettingsHint;
+
+  /// No description provided for @learnRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Range'**
+  String get learnRange;
+
+  /// No description provided for @learnRangeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get learnRangeAll;
+
+  /// No description provided for @learnRangePart.
+  ///
+  /// In en, this message translates to:
+  /// **'Part'**
+  String get learnRangePart;
+
+  /// No description provided for @learnRangeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total} words'**
+  String learnRangeOf(int total, int n);
+
+  /// No description provided for @learnRangeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}'**
+  String learnRangeCount(int n);
+
+  /// No description provided for @learnWrongBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong answers'**
+  String get learnWrongBook;
+
+  /// No description provided for @learnWrongBookHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto · only words you got wrong · drops out once memorized'**
+  String get learnWrongBookHint;
+
+  /// No description provided for @learnMakeWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a word'**
+  String get learnMakeWord;
+
+  /// No description provided for @learnMakeWordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a new word'**
+  String get learnMakeWordHint;
 }
 
 class _AppLocalizationsDelegate

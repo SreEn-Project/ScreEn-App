@@ -1,3 +1,5 @@
+import 'selection_summary.dart';
+
 import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -52,7 +54,7 @@ class FlashcardsViewModel extends _$FlashcardsViewModel {
   @override
   Future<FlashcardsState> build(WordbookSelection selection) async {
     final books = await ref.watch(getWordbooksProvider)();
-    final book = selection.summarize(books);
+    final book = await summarizeSelection(ref, selection, books);
     final deck = await ref.read(createFlashcardDeckProvider)(
       CreateFlashcardDeckParams(selection),
     );

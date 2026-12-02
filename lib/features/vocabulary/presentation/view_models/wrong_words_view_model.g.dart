@@ -51,3 +51,41 @@ final class RecentWrongWordsProvider
 }
 
 String _$recentWrongWordsHash() => r'5e29a13e6e28728ae852a457f5ca11022eee9eb0';
+
+/// 오답 단어장의 단어 수 (시안 "오답 단어장 · 자동"): 틀린 적 있고 아직 못 외운 단어.
+
+@ProviderFor(wrongWordCount)
+final wrongWordCountProvider = WrongWordCountProvider._();
+
+/// 오답 단어장의 단어 수 (시안 "오답 단어장 · 자동"): 틀린 적 있고 아직 못 외운 단어.
+
+final class WrongWordCountProvider
+    extends $FunctionalProvider<AsyncValue<int>, int, FutureOr<int>>
+    with $FutureModifier<int>, $FutureProvider<int> {
+  /// 오답 단어장의 단어 수 (시안 "오답 단어장 · 자동"): 틀린 적 있고 아직 못 외운 단어.
+  WrongWordCountProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'wrongWordCountProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$wrongWordCountHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<int> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<int> create(Ref ref) {
+    return wrongWordCount(ref);
+  }
+}
+
+String _$wrongWordCountHash() => r'ed8b6fae68d7db7d33acd168365b095a77eb67f3';

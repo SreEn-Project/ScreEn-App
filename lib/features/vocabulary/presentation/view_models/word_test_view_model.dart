@@ -1,3 +1,5 @@
+import 'selection_summary.dart';
+
 import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -87,7 +89,7 @@ class WordTestViewModel extends _$WordTestViewModel {
   Future<WordTestState> build(WordbookSelection selection) async {
     final books = await ref.watch(getWordbooksProvider)();
     final total = books.fold<int>(0, (sum, b) => sum + b.wordCount);
-    final book = selection.summarize(books);
+    final book = await summarizeSelection(ref, selection, books);
     final choiceAvailable = total >= CreateWordTest.minWordsForChoice;
     return WordTestState(
       book: book,

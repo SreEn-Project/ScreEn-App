@@ -633,5 +633,16 @@
   "vocabActionUnmemorize": "Unmark memorized",
   "settingsSectionTranslate": "Translation",
   "translateSettingsTitle": "Translation settings",
-  "translateSettingsHint": "Engine, capture, display, auto-translate"
+  "translateSettingsHint": "Engine, capture, display, auto-translate",
+  "learnRange": "Range",
+  "learnRangeAll": "All",
+  "learnRangePart": "Part",
+  "learnRangeOf": "{n} of {total} words",
+  "@learnRangeOf": {"placeholders": {"total": {"type": "int"}, "n": {"type": "int"}}},
+  "learnRangeCount": "{n}",
+  "@learnRangeCount": {"placeholders": {"n": {"type": "int"}}},
+  "learnWrongBook": "Wrong answers",
+  "learnWrongBookHint": "Auto · only words you got wrong · drops out once memorized",
+  "learnMakeWord": "Make a word",
+  "learnMakeWordHint": "Add a new word"
 }

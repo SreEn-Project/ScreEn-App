@@ -40,7 +40,7 @@ final class WordbooksViewModelProvider
 }
 
 String _$wordbooksViewModelHash() =>
-    r'acf3f4a1134ba4b1ef8086ebb787a265086fa4e1';
+    r'7021668d7664e19b54ace83620908da6863d3095';
 
 /// 단어장 목록 (AD-04): 만들기 · 이름 변경 · 삭제.
 /// 오버레이에서 단어를 저장해도 이 화면은 열릴 때 다시 읽는다 ([refresh]).
