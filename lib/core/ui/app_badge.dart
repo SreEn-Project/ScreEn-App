@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/app_tokens.dart';
+import '../../app/theme/app_type.dart';
 
 /// 작은 배지 (secondaryContainer). 예: "대상 언어 전용".
 class AppBadge extends StatelessWidget {
@@ -22,7 +23,7 @@ class AppBadge extends StatelessWidget {
       child: Text(
         label,
         style: theme.textTheme.labelSmall?.copyWith(
-          fontSize: 11,
+          fontSize: AppType.micro,
           fontWeight: FontWeight.w700,
           color: colors.onSecondaryContainer,
         ),
@@ -60,7 +61,7 @@ class AppStatusPill extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.labelSmall?.copyWith(
-                fontSize: 12,
+                fontSize: AppType.caption,
                 fontWeight: FontWeight.w700,
                 color: active
                     ? colors.onPrimaryContainer

@@ -14,6 +14,7 @@ import '../../../history/presentation/widgets/history_card.dart';
 import '../../../history/presentation/widgets/history_detail_sheet.dart';
 import '../view_models/study_record_view_model.dart';
 import '../widgets/goal_widgets.dart';
+import '../../../../app/theme/app_type.dart';
 
 /// 기록 탭 (새 시안 "기록", AD-23): 학습 기록 달력(날짜별 목표 달성률) → 고른 날의 목표 → 번역 기록 미리보기.
 /// 번역 기록 전체(검색 · 삭제)는 "전체 보기"로 연다.
@@ -195,7 +196,7 @@ class _RecentTranslations extends ConsumerWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.titleMedium?.copyWith(
-                            fontSize: 15,
+                            fontSize: AppType.title,
                           ),
                         ),
                       ],

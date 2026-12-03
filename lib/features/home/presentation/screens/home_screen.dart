@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/router.dart';
@@ -23,6 +23,7 @@ import '../../../vocabulary/domain/entities/vocabulary.dart';
 import '../../../vocabulary/presentation/view_models/wordbooks_view_model.dart';
 import '../../../vocabulary/presentation/view_models/wrong_words_view_model.dart';
 import '../../../vocabulary/presentation/widgets/word_of_the_day_card.dart';
+import '../../../../app/theme/app_type.dart';
 
 /// 홈 (S-03, 새 시안 "홈").
 /// 맨 위 학습 기록(연속 일수 · 외운 비율 링 · 주간 칸) → 오늘의 단어 → 파스텔 바로가기 4칸 → 최근 기록.
@@ -256,7 +257,7 @@ class _StudyRecord extends StatelessWidget {
                               TextSpan(
                                 text: '${streak.current}',
                                 style: theme.textTheme.displaySmall?.copyWith(
-                                  fontSize: 44,
+                                  fontSize: AppType.hero,
                                   height: 1,
                                   fontWeight: FontWeight.w700,
                                   color: colors.onPrimaryContainer,
@@ -368,7 +369,7 @@ class _WeekCells extends StatelessWidget {
                 Text(
                   DateFormat.E(locale).format(date),
                   style: theme.textTheme.labelSmall?.copyWith(
-                    fontSize: 11,
+                    fontSize: AppType.micro,
                     color: fg,
                   ),
                 ),
@@ -382,7 +383,7 @@ class _WeekCells extends StatelessWidget {
                   Text(
                     l10n.homeToday,
                     style: theme.textTheme.labelSmall?.copyWith(
-                      fontSize: 10,
+                      fontSize: AppType.micro,
                       height: 1,
                       fontWeight: FontWeight.w700,
                       color: fg,
@@ -392,7 +393,7 @@ class _WeekCells extends StatelessWidget {
                   Text(
                     '${date.day}',
                     style: theme.textTheme.titleMedium?.copyWith(
-                      fontSize: 15,
+                      fontSize: AppType.title,
                       fontWeight: FontWeight.w700,
                       color: fg,
                     ),
@@ -480,7 +481,7 @@ class _WrongWords extends StatelessWidget {
                     child: Text(
                       l10n.homeWrongCount(w.wrongCount),
                       style: theme.textTheme.labelSmall?.copyWith(
-                        fontSize: 10,
+                        fontSize: AppType.micro,
                         fontWeight: FontWeight.w700,
                         color: colors.onErrorContainer,
                       ),
@@ -500,7 +501,9 @@ class _WrongWords extends StatelessWidget {
                       w.pronunciation!,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(fontSize: 11),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontSize: AppType.micro,
+                      ),
                     ),
                   const Spacer(),
                   Text(
@@ -662,7 +665,7 @@ class _RecentSectionState extends ConsumerState<_RecentSection>
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.titleMedium?.copyWith(
-                            fontSize: 15,
+                            fontSize: AppType.title,
                           ),
                         ),
                         const SizedBox(height: 2),

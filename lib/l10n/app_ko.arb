@@ -421,6 +421,7 @@
   "assembleUndo": "되돌리기",
   "assembleDragHint": "끌어서 넣거나 눌러서 채워요. 놓은 카드를 끌면 순서를 바꿔요",
   "assembleResultTitle": "단어 조립 결과",
+  "wotdSpeak": "발음 듣기",
   "wotdTitle": "오늘의 단어",
   "wotdAnother": "다른 단어",
   "wotdReveal": "뜻 보기",

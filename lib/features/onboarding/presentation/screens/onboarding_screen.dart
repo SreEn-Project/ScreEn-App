@@ -10,6 +10,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../language/presentation/view_models/target_language_view_model.dart';
 import '../../../language/presentation/widgets/language_list.dart';
 import '../../../settings/di.dart';
+import '../../../../app/theme/app_type.dart';
 
 /// 온보딩 (S-01, FL-01): 소개 3장 + 대상 언어 선택 → 권한 안내.
 /// 고른 대상 언어는 바로 저장하고, 시작하면 완료 표시를 남겨 다음부터 건너뛴다.
@@ -184,7 +185,7 @@ class _IntroPage extends StatelessWidget {
             text: title,
             highlight: highlight,
             style: theme.textTheme.headlineLarge?.copyWith(
-              fontSize: 28,
+              fontSize: AppType.headline,
               height: 1.35,
             ),
           ),

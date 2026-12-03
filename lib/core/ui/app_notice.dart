@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../app/theme/app_tokens.dart';
+import '../../app/theme/app_type.dart';
 
 /// 메시지 성격. 색은 토큰에서 정한다:
 /// info = 회녹색 면 · success = 연한 초록 면 · warning = 경고 면 · error = 위험 면.
@@ -64,7 +65,7 @@ class AppNotice extends StatelessWidget {
     final theme = Theme.of(context);
     final foreground = kind.foreground(context);
     final body = theme.textTheme.bodySmall?.copyWith(
-      fontSize: 12.5,
+      fontSize: AppType.caption,
       height: 1.5,
       color: foreground,
     );
@@ -86,7 +87,7 @@ class AppNotice extends StatelessWidget {
               Text(
                 title!,
                 style: body?.copyWith(
-                  fontSize: 13,
+                  fontSize: AppType.body,
                   fontWeight: FontWeight.w700,
                 ),
               ),

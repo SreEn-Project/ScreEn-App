@@ -9,6 +9,7 @@ import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/app_permissions.dart';
 import '../view_models/permission_view_model.dart';
+import '../../../../app/theme/app_type.dart';
 
 /// 권한 안내 (S-02, FL-02). 다른 앱 위에 표시 · 알림 권한을 확인하고 요청한다.
 /// 시스템 설정에서 앱으로 돌아오면 다시 확인한다. 둘 다 허용해야 계속할 수 있다.
@@ -150,7 +151,7 @@ class _PermissionCard extends StatelessWidget {
         child: Text(
           allowed ? l10n.commonAllowed : actionLabel,
           style: theme.textTheme.labelLarge?.copyWith(
-            fontSize: 13,
+            fontSize: AppType.body,
             fontWeight: FontWeight.w700,
             color: allowed ? colors.onPrimaryContainer : colors.onTertiary,
           ),
@@ -178,7 +179,9 @@ class _PermissionCard extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: theme.textTheme.titleMedium?.copyWith(fontSize: 15),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontSize: AppType.title,
+                  ),
                 ),
                 const SizedBox(height: 3),
                 Text(body, style: theme.textTheme.bodySmall),

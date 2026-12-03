@@ -4,6 +4,7 @@ import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/vocabulary.dart';
+import '../../../../app/theme/app_type.dart';
 
 /// 단어장 한 줄 (AD-04, 새 시안 "내 단어장"): 파스텔 네모 + 이름 · 단어 수 · 정답률 + 오른쪽 외운 비율 링.
 /// [AppTileGroup] 안에서 쓴다.
@@ -71,7 +72,7 @@ class WordbookCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.titleMedium?.copyWith(
-                      fontSize: 15,
+                      fontSize: AppType.title,
                       fontWeight: FontWeight.w700,
                     ),
                   ),

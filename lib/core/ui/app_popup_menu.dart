@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../app/theme/app_tokens.dart';
+import '../../app/theme/app_type.dart';
 
 /// 정렬 · 필터처럼 항목 하나를 고르는 작은 팝업 메뉴. 흰 둥근 카드 + 그림자, 고른 항목에 체크.
 /// 닫혀 있을 때는 [label] 알약(+ 아래 화살표)이 보인다. [active]면 강조 색.
@@ -95,7 +96,7 @@ class AppPopupMenu<T> extends StatelessWidget {
             Text(
               label,
               style: theme.textTheme.labelLarge?.copyWith(
-                fontSize: 13,
+                fontSize: AppType.body,
                 color: active
                     ? colors.onPrimaryContainer
                     : colors.onSurfaceVariant,

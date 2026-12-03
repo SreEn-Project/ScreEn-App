@@ -1,3 +1,7 @@
+import 'data/datasources/speech_native_data_source.dart';
+import 'data/repositories/speech_repository_impl.dart';
+import 'domain/repositories/speech_repository.dart';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../core/bridge/bridge_providers.dart';
@@ -118,8 +122,15 @@ CreateAssemblyGame createAssemblyGame(Ref ref) =>
     CreateAssemblyGame(ref.watch(vocabularyRepositoryProvider));
 
 @riverpod
-GetWordOfTheDay getWordOfTheDay(Ref ref) =>
-    GetWordOfTheDay(ref.watch(vocabularyRepositoryProvider));
+GetWordsOfTheDay getWordsOfTheDay(Ref ref) =>
+    GetWordsOfTheDay(ref.watch(vocabularyRepositoryProvider));
+
+@riverpod
+SpeechRepository speechRepository(Ref ref) =>
+    SpeechRepositoryImpl(SpeechNativeDataSource());
+
+@riverpod
+SpeakText speakText(Ref ref) => SpeakText(ref.watch(speechRepositoryProvider));
 
 @riverpod
 UpdateWordbookStyle updateWordbookStyle(Ref ref) =>

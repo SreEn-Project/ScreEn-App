@@ -17,6 +17,7 @@ import 'package:translation_poc_app/features/study_goal/di.dart';
 import 'package:translation_poc_app/features/study_goal/domain/entities/study_goal.dart';
 import 'package:translation_poc_app/features/study_goal/domain/repositories/study_goal_repository.dart';
 import 'package:translation_poc_app/features/vocabulary/di.dart';
+import 'package:translation_poc_app/features/vocabulary/domain/repositories/speech_repository.dart';
 import 'package:translation_poc_app/features/vocabulary/domain/entities/vocabulary.dart';
 import 'package:translation_poc_app/features/vocabulary/domain/repositories/vocabulary_repository.dart';
 import 'package:translation_poc_app/features/service/di.dart';
@@ -855,6 +856,7 @@ List<Override> fakeNativeOverrides({
   FakeVocabularyRepository? vocabulary,
   FakeHistoryRepository? history,
   FakeStudyGoalRepository? study,
+  FakeSpeechRepository? speech,
 }) => [
   studyGoalRepositoryProvider.overrideWithValue(
     study ?? FakeStudyGoalRepository(),
@@ -874,6 +876,7 @@ List<Override> fakeNativeOverrides({
   vocabularyRepositoryProvider.overrideWithValue(
     vocabulary ?? FakeVocabularyRepository(),
   ),
+  speechRepositoryProvider.overrideWithValue(speech ?? FakeSpeechRepository()),
   permissionRepositoryProvider.overrideWithValue(
     FakePermissionRepository(
       overlay: permissionsGranted,
@@ -881,3 +884,11 @@ List<Override> fakeNativeOverrides({
     ),
   ),
 ];
+
+class FakeSpeechRepository implements SpeechRepository {
+  final spoken = <(String, String)>[];
+
+  @override
+  Future<void> speak(String text, String languageCode) async =>
+      spoken.add((text, languageCode));
+}

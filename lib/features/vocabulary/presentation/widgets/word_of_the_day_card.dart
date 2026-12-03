@@ -1,96 +1,159 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../../../app/router.dart';
 import '../../../../app/theme/app_tokens.dart';
+import '../../../../app/theme/app_type.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/vocabulary.dart';
 import '../view_models/word_of_the_day_view_model.dart';
 
-/// 홈의 오늘의 단어 카드 (S-03, AD-14). 시안: 떠 있는 흰 카드(모서리 12) + 초록 작은 제목 + 큰 단어.
-/// 저장한 단어가 없으면 아무것도 그리지 않는다.
-class WordOfTheDayCard extends ConsumerWidget {
+/// 홈의 오늘의 단어 카드 (S-03, AD-14, 새 시안 "홈"): 제목 + 아이콘 버튼 둘(다른 단어 · 발음 듣기),
+/// 옆으로 넘겨 보는 단어(큰 단어 · 발음 · 뜻 · 품사 · 예문), 아래 쪽 점. 저장한 단어가 없으면 그리지 않는다.
+class WordOfTheDayCard extends ConsumerStatefulWidget {
   const WordOfTheDayCard({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<WordOfTheDayCard> createState() => _WordOfTheDayCardState();
+}
+
+class _WordOfTheDayCardState extends ConsumerState<WordOfTheDayCard> {
+  final _controller = PageController();
+
+  static const double _pageHeight = 92;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final state = ref.watch(wordOfTheDayViewModelProvider).value;
-    final daily = state?.daily;
-    if (state == null || daily == null) return const SizedBox.shrink();
+    if (state == null || state.words.isEmpty) return const SizedBox.shrink();
 
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final model = ref.read(wordOfTheDayViewModelProvider.notifier);
-    final word = daily.word;
+    // 글자 크기를 키운 기기에서도 잘리지 않게 높이도 같이 키운다.
+    final scale = MediaQuery.textScalerOf(context).scale(1);
 
-    Widget choice(String text) {
-      final isAnswer = text == word.meaning;
-      final isPicked = state.picked == text;
-      final Color? fill = !state.answered
-          ? null
-          : isAnswer
-          ? colors.primaryContainer
-          : isPicked
-          ? colors.errorContainer
-          : colors.surfaceContainerHigh;
-      return Padding(
-        padding: const EdgeInsets.only(bottom: AppTokens.space8),
-        child: AppCard(
-          onTap: state.answered ? null : () => model.answer(text),
-          color: fill,
-          shadow: false,
-          radius: AppTokens.radiusInput,
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppTokens.rowPaddingH,
-            vertical: AppTokens.space12,
-          ),
-          child: Row(
-            children: [
-              Expanded(child: Text(text, style: theme.textTheme.bodyLarge)),
-              if (state.answered && isAnswer)
-                Icon(Symbols.check_rounded, color: colors.primary, size: 20)
-              else if (isPicked)
-                Icon(Symbols.close_rounded, color: colors.error, size: 20),
-            ],
-          ),
-        ),
-      );
-    }
+    Widget action(IconData icon, String tooltip, VoidCallback onTap) => Padding(
+      padding: const EdgeInsets.only(left: 2),
+      child: AppIconButton(
+        icon: icon,
+        tooltip: tooltip,
+        size: 36,
+        onPressed: onTap,
+      ),
+    );
 
     return Padding(
       padding: const EdgeInsets.only(bottom: AppTokens.space12),
       child: AppCard.elevated(
         radius: AppTokens.radiusS,
-        padding: const EdgeInsets.fromLTRB(18, 8, 10, 14),
+        padding: const EdgeInsets.fromLTRB(0, 10, 0, 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.wotdTitle,
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: colors.primary,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 0, 12, 0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.wotdTitle,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        fontSize: AppType.caption,
+                        fontWeight: FontWeight.w700,
+                        color: colors.primary,
+                      ),
                     ),
                   ),
-                ),
-                AppButton.text(
-                  label: l10n.wotdAnother,
-                  onPressed: model.another,
-                ),
-              ],
+                  action(Symbols.refresh_rounded, l10n.wotdAnother, () async {
+                    await model.another();
+                    if (_controller.hasClients) _controller.jumpToPage(0);
+                  }),
+                  action(
+                    Symbols.volume_up_rounded,
+                    l10n.wotdSpeak,
+                    model.speak,
+                  ),
+                ],
+              ),
             ),
+            SizedBox(
+              height: _pageHeight * scale,
+              child: PageView.builder(
+                controller: _controller,
+                itemCount: state.words.length,
+                onPageChanged: model.setPage,
+                itemBuilder: (context, i) => _WordPage(word: state.words[i]),
+              ),
+            ),
+            if (state.words.length > 1)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, AppTokens.space8, 18, 0),
+                child: Row(
+                  children: [
+                    for (var i = 0; i < state.words.length; i++)
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 160),
+                        margin: const EdgeInsets.only(right: 6),
+                        width: i == state.page ? 16 : 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          color: i == state.page
+                              ? colors.primary
+                              : colors.surfaceContainerHighest,
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _WordPage extends StatelessWidget {
+  const _WordPage({required this.word});
+
+  final VocabularyWord word;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final mute = context.tokens.mute;
+    final sentence = word.sentence ?? word.meanings.firstOrNull?.sentence ?? '';
+    final meaning = [
+      word.meaning,
+      if (word.partOfSpeech?.isNotEmpty ?? false) word.partOfSpeech!,
+    ].join(' · ');
+
+    return Pressable(
+      onTap: () => context.push(AppRoutes.wordPath(word.id)),
+      scale: 0.99,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             Text.rich(
               TextSpan(
                 children: [
                   TextSpan(
                     text: word.word,
                     style: theme.textTheme.headlineSmall?.copyWith(
-                      fontSize: 30,
+                      fontSize: AppType.display,
                       height: 1.15,
                       fontWeight: FontWeight.w800,
                     ),
@@ -98,39 +161,31 @@ class WordOfTheDayCard extends ConsumerWidget {
                   if (word.pronunciation?.isNotEmpty ?? false)
                     TextSpan(
                       text: '  ${word.pronunciation!}',
-                      style: theme.textTheme.bodySmall,
+                      style: theme.textTheme.bodySmall?.copyWith(color: mute),
                     ),
                 ],
               ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            const SizedBox(height: AppTokens.space12),
-            if (daily.hasQuiz) ...[
-              if (!state.answered)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: AppTokens.space8),
-                  child: Text(
-                    l10n.testPromptWord,
-                    style: theme.textTheme.bodySmall,
-                  ),
-                ),
-              for (final text in daily.choices) choice(text),
-              if (state.answered)
-                Text(
-                  state.correct
-                      ? l10n.testCorrect
-                      : l10n.testWrong(word.meaning),
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: state.correct ? colors.primary : colors.error,
-                  ),
-                ),
-            ] else if (state.answered)
-              Text(word.meaning, style: theme.textTheme.titleMedium)
-            else
-              AppButton.secondary(
-                label: l10n.wotdReveal,
-                height: 44,
-                onPressed: model.reveal,
+            const SizedBox(height: 3),
+            Text(
+              meaning,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontSize: AppType.title,
               ),
+            ),
+            if (sentence.isNotEmpty) ...[
+              const SizedBox(height: 3),
+              Text(
+                sentence,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodySmall?.copyWith(color: mute),
+              ),
+            ],
           ],
         ),
       ),

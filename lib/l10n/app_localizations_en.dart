@@ -1238,6 +1238,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assembleResultTitle => 'Word assembly results';
 
   @override
+  String get wotdSpeak => 'Listen';
+
+  @override
   String get wotdTitle => 'Word of the day';
 
   @override

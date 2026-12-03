@@ -10,6 +10,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../language/domain/entities/supported_language.dart';
 import '../../../language/presentation/widgets/language_list.dart';
 import '../view_models/wordbooks_view_model.dart';
+import '../../../../app/theme/app_type.dart';
 
 /// 단어장 아이콘 고르기 목록 (시안 "새 단어장": 책 · 모자 · 비행기 · 가방 · 게임 · 식사).
 const wordbookIcons = <String, IconData>{
@@ -154,7 +155,7 @@ class _WordbookFormScreenState extends ConsumerState<WordbookFormScreen> {
       child: Text(
         text,
         style: theme.textTheme.labelLarge?.copyWith(
-          fontSize: 12,
+          fontSize: AppType.caption,
           fontWeight: FontWeight.w700,
           color: colors.primary,
         ),

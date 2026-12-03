@@ -4,8 +4,8 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../app/theme/app_tokens.dart';
-import '../../../../core/ui/ui.dart';
 import '../../../../core/l10n/labels.dart';
+import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/translator_settings.dart';
 import '../view_models/ai_options_view_model.dart';

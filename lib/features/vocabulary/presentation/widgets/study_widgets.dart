@@ -4,6 +4,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../app/theme/app_type.dart';
 
 /// 학습 · 테스트 화면이 같이 쓰는 조각 (AD-15). 화면마다 배치가 제각각이던 것을 한 모양으로 맞춘다.
 
@@ -138,7 +139,7 @@ class StudyProgress extends StatelessWidget {
         const SizedBox(width: AppTokens.space12),
         Text(
           l10n.testProgress(index + 1, total),
-          style: theme.textTheme.bodySmall?.copyWith(fontSize: 13),
+          style: theme.textTheme.bodySmall?.copyWith(fontSize: AppType.body),
         ),
         const SizedBox(width: AppTokens.space12),
         PopEffect(
@@ -182,7 +183,7 @@ class StudyPrompt extends StatelessWidget {
             Text(
               label,
               style: theme.textTheme.labelMedium?.copyWith(
-                fontSize: 12,
+                fontSize: AppType.caption,
                 fontWeight: FontWeight.w700,
                 color: mint.text,
               ),
@@ -202,7 +203,7 @@ class StudyPrompt extends StatelessWidget {
                 key: ValueKey(text),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.headlineLarge?.copyWith(
-                  fontSize: 38,
+                  fontSize: AppType.score,
                   fontWeight: FontWeight.w700,
                   color: colors.onSurface,
                 ),

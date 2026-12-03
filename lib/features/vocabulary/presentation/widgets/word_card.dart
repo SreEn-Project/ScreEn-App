@@ -6,6 +6,7 @@ import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/vocabulary.dart';
 import '../view_models/word_view_mode.dart';
+import '../../../../app/theme/app_type.dart';
 
 /// 단어장 상세의 단어 한 줄 (AD-05, 새 시안 "단어장 상세"): 단어(굵게) + 발음 · 뜻,
 /// 외운 단어는 연한 초록 면 + 체크 표시. 오른쪽 ⋮ 에서 상세 · 외움 · 수정 · 이동 · 넣기 · 빼기.
@@ -112,7 +113,7 @@ class _WordCardState extends State<WordCard> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.bodySmall?.copyWith(
-                                fontSize: 12,
+                                fontSize: AppType.caption,
                                 color: mute,
                               ),
                             ),

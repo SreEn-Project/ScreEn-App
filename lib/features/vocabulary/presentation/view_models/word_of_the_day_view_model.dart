@@ -1,33 +1,28 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../di.dart';
-import '../../domain/entities/daily_word.dart';
+import '../../domain/entities/vocabulary.dart';
 import '../../domain/usecases/vocabulary_usecases.dart';
 
 part 'word_of_the_day_view_model.g.dart';
 
-/// 홈의 오늘의 단어 카드(AD-14) 상태. 저장한 단어가 없으면 [daily]가 null이고 카드를 숨긴다.
+/// 홈의 오늘의 단어 카드(AD-14) 상태. 저장한 단어가 없으면 [words]가 비고 카드를 숨긴다.
 class WordOfTheDayState {
   const WordOfTheDayState({
-    this.daily,
+    this.words = const [],
     this.skip = 0,
-    this.picked,
-    this.revealed = false,
+    this.page = 0,
   });
 
-  final DailyWord? daily;
+  /// 옆으로 넘겨 보는 오늘의 단어들.
+  final List<VocabularyWord> words;
   final int skip;
+  final int page;
 
-  /// 고른 보기. 아직 안 골랐으면 null.
-  final String? picked;
+  VocabularyWord? get current => words.isEmpty ? null : words[page];
 
-  /// 보기 없이 뜻을 확인한 경우.
-  final bool revealed;
-
-  /// 답했거나 뜻을 확인해서 뜻을 보여 주는 중.
-  bool get answered => picked != null || revealed;
-
-  bool get correct => picked != null && picked == daily?.word.meaning;
+  WordOfTheDayState copyWith({int? page}) =>
+      WordOfTheDayState(words: words, skip: skip, page: page ?? this.page);
 }
 
 /// 오늘의 단어 (AD-14).
@@ -37,40 +32,31 @@ class WordOfTheDayViewModel extends _$WordOfTheDayViewModel {
   Future<WordOfTheDayState> build() => _load(0);
 
   Future<WordOfTheDayState> _load(int skip) async {
-    final daily = await ref.read(getWordOfTheDayProvider)(
-      GetWordOfTheDayParams(DateTime.now(), skip: skip),
+    final words = await ref.read(getWordsOfTheDayProvider)(
+      GetWordsOfTheDayParams(DateTime.now(), skip: skip),
     );
-    return WordOfTheDayState(daily: daily, skip: skip);
+    return WordOfTheDayState(words: words, skip: skip);
   }
 
-  void answer(String choice) {
+  void setPage(int page) {
     final current = state.value;
-    if (current == null || current.answered || current.daily == null) return;
-    state = AsyncData(
-      WordOfTheDayState(
-        daily: current.daily,
-        skip: current.skip,
-        picked: choice,
-      ),
-    );
+    if (current == null || page < 0 || page >= current.words.length) return;
+    state = AsyncData(current.copyWith(page: page));
   }
 
-  void reveal() {
-    final current = state.value;
-    if (current == null || current.answered || current.daily == null) return;
-    state = AsyncData(
-      WordOfTheDayState(
-        daily: current.daily,
-        skip: current.skip,
-        revealed: true,
-      ),
-    );
-  }
-
-  /// 다른 단어로 바꾼다.
+  /// 다른 단어들로 바꾼다.
   Future<void> another() async {
     final current = state.value;
     if (current == null) return;
     state = AsyncData(await _load(current.skip + 1));
+  }
+
+  /// 지금 보이는 단어를 읽어 준다.
+  Future<void> speak() async {
+    final word = state.value?.current;
+    if (word == null) return;
+    await ref.read(speakTextProvider)(
+      SpeakTextParams(word.word, word.sourceLanguage),
+    );
   }
 }

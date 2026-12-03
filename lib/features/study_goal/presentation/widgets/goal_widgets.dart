@@ -6,6 +6,7 @@ import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/study_goal.dart';
+import '../../../../app/theme/app_type.dart';
 
 extension GoalKindLabels on AppLocalizations {
   String goalName(GoalKind kind) => switch (kind) {
@@ -132,7 +133,7 @@ class GoalCalendar extends StatelessWidget {
                   Text(
                     '$dayNumber',
                     style: theme.textTheme.bodySmall?.copyWith(
-                      fontSize: 13,
+                      fontSize: AppType.body,
                       color: fg,
                       fontWeight: isToday || isSelected || ratio > 0
                           ? FontWeight.w700
@@ -186,7 +187,7 @@ class GoalCalendar extends StatelessWidget {
                   DateFormat.yMMMM(locale).format(month),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.titleMedium?.copyWith(
-                    fontSize: 15,
+                    fontSize: AppType.title,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -208,7 +209,7 @@ class GoalCalendar extends StatelessWidget {
                     w,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.labelSmall?.copyWith(
-                      fontSize: 11,
+                      fontSize: AppType.micro,
                       color: colors.onSurfaceVariant,
                     ),
                   ),
@@ -292,7 +293,9 @@ class GoalProgressRow extends StatelessWidget {
                 Expanded(
                   child: Text(
                     l10n.goalName(goal.kind),
-                    style: theme.textTheme.titleMedium?.copyWith(fontSize: 15),
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontSize: AppType.title,
+                    ),
                   ),
                 ),
                 Text(

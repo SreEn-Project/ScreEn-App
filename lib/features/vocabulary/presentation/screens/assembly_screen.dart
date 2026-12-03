@@ -7,9 +7,9 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/vocabulary.dart';
 import '../../domain/entities/word_assembly.dart';
 import '../../domain/usecases/vocabulary_usecases.dart';
-import '../../domain/entities/vocabulary.dart';
 import '../view_models/assembly_view_model.dart';
 import '../widgets/study_widgets.dart';
 

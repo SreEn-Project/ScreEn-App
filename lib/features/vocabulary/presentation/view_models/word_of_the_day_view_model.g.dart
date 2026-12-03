@@ -37,7 +37,7 @@ final class WordOfTheDayViewModelProvider
 }
 
 String _$wordOfTheDayViewModelHash() =>
-    r'd1a5bfa1460e01798f40b1b9c8fe6ddf15c4392e';
+    r'70af938153cda6b59eac7f71e44866dda537e265';
 
 /// 오늘의 단어 (AD-14).
 

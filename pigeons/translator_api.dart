@@ -283,6 +283,13 @@ abstract class GemmaHostApi {
   void clearHuggingFaceToken();
 }
 
+/// 발음 듣기: 기기의 음성 합성(Android TextToSpeech).
+@HostApi()
+abstract class SpeechHostApi {
+  /// [languageTag]는 BCP-47 코드. 그 언어 음성이 없으면 기기 기본 음성으로 읽는다.
+  void speak(String text, String languageTag);
+}
+
 @HostApi()
 abstract class ServiceHostApi {
   ServiceState getServiceState();

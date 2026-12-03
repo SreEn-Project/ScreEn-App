@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/app_tokens.dart';
+import '../../app/theme/app_type.dart';
 
 /// 로딩 규칙 (시안 "토스트 · 확인창 · 로딩"):
 /// 1초 안에 끝나는 일은 로딩을 보이지 않는다. 2초 넘으면 [AppSpinner],
@@ -51,7 +52,7 @@ class AppLoadingRow extends StatelessWidget {
             child: Text(
               label,
               style: theme.textTheme.bodyMedium?.copyWith(
-                fontSize: 13,
+                fontSize: AppType.body,
                 fontWeight: FontWeight.w600,
               ),
             ),

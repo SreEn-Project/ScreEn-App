@@ -1,6 +1,8 @@
 package com.example.translation_poc_app.bridge
 
+import java.util.Locale
 import android.content.Context
+import android.speech.tts.TextToSpeech
 import com.example.translation_poc_app.data.history.HistoryRepository
 import com.example.translation_poc_app.data.settings.ApiKeyStore
 import com.example.translation_poc_app.data.settings.Engine
@@ -258,6 +260,44 @@ class VocabularyHostApiImpl(private val repository: VocabularyRepository) : Voca
 }
 
 /** 서비스 상태 조회 · 시작 · 중지 (NA-01, NA-02). */
+/** 발음 듣기. 음성 합성은 처음 쓸 때 준비하고, 준비되기 전 요청은 마지막 것만 기억해 뒀다가 읽는다. */
+class SpeechHostApiImpl(private val context: Context) : SpeechHostApi {
+    private var engine: TextToSpeech? = null
+    private var ready = false
+    private var pending: Pair<String, String>? = null
+
+    override fun speak(text: String, languageTag: String) {
+        pending = text to languageTag
+        if (engine == null) {
+            engine = TextToSpeech(context) { status ->
+                ready = status == TextToSpeech.SUCCESS
+                if (ready) {
+                    flush()
+                } else {
+                    shutdown()
+                }
+            }
+        } else if (ready) {
+            flush()
+        }
+    }
+
+    private fun flush() {
+        val (text, tag) = pending ?: return
+        val tts = engine ?: return
+        pending = null
+        val locale = Locale.forLanguageTag(tag)
+        if (tts.isLanguageAvailable(locale) >= TextToSpeech.LANG_AVAILABLE) tts.language = locale
+        tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "word")
+    }
+
+    fun shutdown() {
+        engine?.shutdown()
+        engine = null
+        ready = false
+    }
+}
+
 class ServiceHostApiImpl(private val context: Context) : ServiceHostApi {
     override fun getServiceState(): ServiceState = TranslatorServiceState.state.value.toPigeon()
 

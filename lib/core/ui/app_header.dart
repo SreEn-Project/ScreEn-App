@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../app/theme/app_tokens.dart';
 import 'app_icon_button.dart';
+import '../../app/theme/app_type.dart';
 
 /// 화면 맨 위 바 (새 시안 `.abar`): 높이 64 · 흰 바탕 · 아래 가는 선 + 옅은 그림자.
 /// 왼쪽에 뒤로가기(‹), 그 옆에 제목(17 · 굵게, 왼쪽 정렬), 오른쪽 끝에 [trailing].
@@ -85,7 +86,7 @@ class AppHeader extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.titleLarge?.copyWith(
-                          fontSize: 17,
+                          fontSize: AppType.appBar,
                           fontWeight: FontWeight.w700,
                         ),
                       ),

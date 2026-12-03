@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 import 'app_tokens.dart';
+import 'app_type.dart';
 
 /// 흰 바탕 + 초록 주색 + 파스텔 면 테마 (docs/design.md, 새 시안).
 /// 화면은 `lib/core/ui/` 자체 컴포넌트로 그린다 (D-015). 여기 Material 컴포넌트 테마는
@@ -24,7 +25,7 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: colors.brightness,
     ).textTheme.merge(_textTheme(colors));
-    final buttonText = textTheme.labelLarge!.copyWith(fontSize: 16);
+    final buttonText = textTheme.labelLarge!.copyWith(fontSize: AppType.titleL);
 
     return ThemeData(
       useMaterial3: true,
@@ -43,7 +44,7 @@ abstract final class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: textTheme.titleLarge!.copyWith(
-          fontSize: 20,
+          fontSize: AppType.heading,
           fontWeight: FontWeight.w700,
         ),
       ),
@@ -104,9 +105,9 @@ abstract final class AppTheme {
         side: BorderSide.none,
         backgroundColor: colors.surface,
         selectedColor: colors.primaryContainer,
-        labelStyle: textTheme.bodyMedium!.copyWith(fontSize: 14),
+        labelStyle: textTheme.bodyMedium!.copyWith(fontSize: AppType.bodyL),
         secondaryLabelStyle: textTheme.labelLarge!.copyWith(
-          fontSize: 14,
+          fontSize: AppType.bodyL,
           color: colors.onPrimaryContainer,
         ),
         showCheckmark: false,
@@ -141,32 +142,43 @@ abstract final class AppTheme {
   static TextTheme _textTheme(ColorScheme colors) {
     return TextTheme(
       headlineLarge: TextStyle(
-        fontSize: 32,
+        fontSize: AppType.headline,
         height: 1.25,
         fontWeight: FontWeight.w700,
         color: colors.onSurface,
       ),
       headlineSmall: TextStyle(
-        fontSize: 24,
+        fontSize: AppType.h1,
         height: 1.3,
         fontWeight: FontWeight.w700,
         color: colors.onSurface,
       ),
       titleLarge: TextStyle(
-        fontSize: 18,
+        fontSize: AppType.tile,
         fontWeight: FontWeight.w600,
         color: colors.onSurface,
       ),
       titleMedium: TextStyle(
-        fontSize: 16,
+        fontSize: AppType.titleL,
         fontWeight: FontWeight.w600,
         color: colors.onSurface,
       ),
-      bodyLarge: TextStyle(fontSize: 15, height: 1.5, color: colors.onSurface),
-      bodyMedium: TextStyle(fontSize: 15, height: 1.5, color: colors.onSurface),
-      bodySmall: TextStyle(fontSize: 13, color: colors.onSurfaceVariant),
+      bodyLarge: TextStyle(
+        fontSize: AppType.title,
+        height: 1.5,
+        color: colors.onSurface,
+      ),
+      bodyMedium: TextStyle(
+        fontSize: AppType.title,
+        height: 1.5,
+        color: colors.onSurface,
+      ),
+      bodySmall: TextStyle(
+        fontSize: AppType.body,
+        color: colors.onSurfaceVariant,
+      ),
       labelLarge: TextStyle(
-        fontSize: 15,
+        fontSize: AppType.title,
         fontWeight: FontWeight.w600,
         color: colors.onSurface,
       ),

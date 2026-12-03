@@ -8,8 +8,9 @@ import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../view_models/wordbooks_view_model.dart';
-import 'wordbook_form_screen.dart';
 import '../widgets/wordbook_card.dart';
+import 'wordbook_form_screen.dart';
+import '../../../../app/theme/app_type.dart';
 
 /// 단어장 목록 (X-03, AD-04, 새 시안 "단어장").
 /// 검색 칸(전체 단어로) → 전체 단어 카드 → 내 단어장 묶음(파스텔 네모 + 외운 비율 링) → 새 단어장.
@@ -48,7 +49,7 @@ class WordbooksScreen extends ConsumerWidget {
             Text(
               l10n.vocabNewBook,
               style: theme.textTheme.labelLarge?.copyWith(
-                fontSize: 14,
+                fontSize: AppType.bodyL,
                 fontWeight: FontWeight.w700,
                 color: colors.primary,
               ),
@@ -84,7 +85,7 @@ class WordbooksScreen extends ConsumerWidget {
                       Text(
                         l10n.vocabAllWords,
                         style: theme.textTheme.titleMedium?.copyWith(
-                          fontSize: 14,
+                          fontSize: AppType.bodyL,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -113,7 +114,7 @@ class WordbooksScreen extends ConsumerWidget {
                 child: Text(
                   l10n.vocabMyBooks,
                   style: theme.textTheme.labelLarge?.copyWith(
-                    fontSize: 12,
+                    fontSize: AppType.caption,
                     fontWeight: FontWeight.w700,
                     color: colors.primary,
                   ),
@@ -200,7 +201,7 @@ class _SearchLink extends StatelessWidget {
             Text(
               hint,
               style: theme.textTheme.bodyMedium?.copyWith(
-                fontSize: 14,
+                fontSize: AppType.bodyL,
                 color: colors.onSurfaceVariant,
               ),
             ),

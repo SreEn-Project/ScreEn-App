@@ -54,7 +54,7 @@ final class FlashcardsViewModelProvider
 }
 
 String _$flashcardsViewModelHash() =>
-    r'a8dc931d905a14ea9548a6deb83b4ee4d38204ae';
+    r'e1e1d953927e71c85819c36a5e8addc8fffd6c9a';
 
 /// 카드 학습 (AD-08): 카드를 한 장씩 넘기며 외움 · 못 외움을 기록하고, 결과에서 못 외운 단어만 다시 본다.
 

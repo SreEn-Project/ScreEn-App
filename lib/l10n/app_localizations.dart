@@ -2348,6 +2348,12 @@ abstract class AppLocalizations {
   /// **'Word assembly results'**
   String get assembleResultTitle;
 
+  /// No description provided for @wotdSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get wotdSpeak;
+
   /// No description provided for @wotdTitle.
   ///
   /// In en, this message translates to:

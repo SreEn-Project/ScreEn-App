@@ -6,6 +6,9 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../../app/router.dart';
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../app/theme/theme_mode_provider.dart';
+import '../../../../core/l10n/labels.dart';
+import '../../../../core/ui/ui.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../gemma/presentation/view_models/gemma_view_model.dart';
 import '../../../language/domain/entities/supported_language.dart';
 import '../../domain/entities/translator_settings.dart';
@@ -18,9 +21,6 @@ import '../view_models/engine_view_model.dart';
 import '../view_models/hide_after_interaction_view_model.dart';
 import '../view_models/quick_languages_view_model.dart';
 import '../widgets/setting_sheets.dart';
-import '../../../../core/l10n/labels.dart';
-import '../../../../core/ui/ui.dart';
-import '../../../../l10n/app_localizations.dart';
 
 /// 설정 탭 (S-04, FL-06). FL-07 표시, FL-08 캡처 모드 항목도 여기 있다.
 /// 대상 언어 · 언어 모델은 "언어" 탭으로 옮겼다 (D-016).

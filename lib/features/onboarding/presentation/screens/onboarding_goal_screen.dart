@@ -9,6 +9,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../study_goal/domain/entities/study_goal.dart';
 import '../../../study_goal/presentation/view_models/study_record_view_model.dart';
 import '../../../study_goal/presentation/widgets/goal_widgets.dart';
+import '../../../../app/theme/app_type.dart';
 
 /// 온보딩 마지막 단계 (새 시안 "온보딩 · 학습 목표"): 자동 집계 목표 3개의 켜고 끔 · 목표치와
 /// 직접 체크할 추천 목표 하나를 정하고 시작한다. "나중에 하기"는 아무것도 저장하지 않고 홈으로 간다.
@@ -83,7 +84,7 @@ class _OnboardingGoalScreenState extends ConsumerState<OnboardingGoalScreen> {
                     Text(
                       l10n.goalName(kind),
                       style: theme.textTheme.titleMedium?.copyWith(
-                        fontSize: 15,
+                        fontSize: AppType.title,
                         color: on ? null : theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
@@ -95,7 +96,7 @@ class _OnboardingGoalScreenState extends ConsumerState<OnboardingGoalScreen> {
               Text(
                 l10n.goalTarget(kind, _targets[kind]!),
                 style: theme.textTheme.bodySmall?.copyWith(
-                  fontSize: 13,
+                  fontSize: AppType.body,
                   color: on ? null : context.tokens.mute,
                 ),
               ),

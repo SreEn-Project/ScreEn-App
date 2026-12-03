@@ -53,7 +53,7 @@ final class WordTestViewModelProvider
   }
 }
 
-String _$wordTestViewModelHash() => r'5ee472d48faffb2f798722d70fb6d3070fc24c36';
+String _$wordTestViewModelHash() => r'f2a2681896a2edcd0b9aeabb55dc190515dff023';
 
 /// 암기 테스트 (AD-09, L-03): 방식 고르기 → 문제 풀기(제출하면 바로 정답 · 오답) → 점수와 틀린 단어.
 

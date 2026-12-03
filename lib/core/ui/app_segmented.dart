@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import 'pressable.dart';
+import '../../app/theme/app_type.dart';
 
 /// 여러 값 중 하나를 고르는 알약 묶음 (ChoiceChip · SegmentedButton 대신).
 /// 회색 트랙 안에서 고른 칸만 흰 알약으로 떠오른다.
@@ -65,7 +66,7 @@ class AppSegmented<T> extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelLarge?.copyWith(
-                        fontSize: 14,
+                        fontSize: AppType.bodyL,
                         color: value == selected
                             ? colors.primary
                             : colors.onSurfaceVariant,
@@ -112,7 +113,7 @@ class AppChip extends StatelessWidget {
         child: Text(
           label,
           style: theme.textTheme.labelLarge?.copyWith(
-            fontSize: 14,
+            fontSize: AppType.bodyL,
             color: selected ? colors.onPrimary : colors.onSurfaceVariant,
           ),
         ),
@@ -151,7 +152,7 @@ class AppAddChip extends StatelessWidget {
             Text(
               label,
               style: theme.textTheme.labelLarge?.copyWith(
-                fontSize: 13,
+                fontSize: AppType.body,
                 color: colors.onSurfaceVariant,
               ),
             ),

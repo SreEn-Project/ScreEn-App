@@ -695,3 +695,7 @@
 ## redesign/188-overall: 온보딩 4장 · 학습 목표 단계 (Onboarding2~4 · OnboardGoal)
 - 소개 4장(번역 · 영역 선택 · 단어장 · 학습, 마지막 장 "시작하기") → 언어 선택("다음") → 권한 → **학습 목표 단계**(`OnboardingGoalScreen`, `/onboarding/goal`: 자동 집계 3개 켜고 끔 · 목표치 5개/10분/1회, 추천 직접 체크 목표, "나중에 하기") → 홈.
 - 미구현: 언어 선택의 원문(번역할 언어) 선택 — 기능 없음, 사용자 결정 필요.
+
+## redesign/188-overall: 오늘의 단어 (AD-14, 시안 "홈")
+- 퀴즈형 카드 → 아이콘 버튼 둘(다른 단어 · 발음 듣기) + 가로로 넘기는 단어 3개 + 쪽 점. 외우지 않은 단어 먼저.
+- 발음 듣기: Pigeon `SpeechHostApi` 추가(Android TextToSpeech, Manifest에 TTS_SERVICE queries). 글자 크기 규격 `AppType` 추가.

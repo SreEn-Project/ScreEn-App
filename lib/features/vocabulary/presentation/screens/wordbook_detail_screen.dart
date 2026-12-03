@@ -14,6 +14,7 @@ import '../view_models/wordbooks_view_model.dart';
 import '../widgets/vocabulary_sheets.dart';
 import '../widgets/word_card.dart';
 import '../widgets/word_edit_sheet.dart';
+import '../../../../app/theme/app_type.dart';
 
 /// 단어장 상세 (X-04, AD-05): 단어 검색 · 정렬 · 이동 · 삭제 · 외운 단어 체크, 탭하면 단어 상세.
 class WordbookDetailScreen extends ConsumerWidget {
@@ -101,7 +102,7 @@ class WordbookDetailScreen extends ConsumerWidget {
                                       book.attemptCount,
                                     ),
                                     style: theme.textTheme.labelLarge?.copyWith(
-                                      fontSize: 12,
+                                      fontSize: AppType.caption,
                                       fontWeight: FontWeight.w700,
                                       color: mint.text,
                                     ),

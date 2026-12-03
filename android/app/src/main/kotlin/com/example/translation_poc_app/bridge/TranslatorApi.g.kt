@@ -2290,6 +2290,46 @@ interface GemmaHostApi {
     }
   }
 }
+/**
+ * 발음 듣기: 기기의 음성 합성(Android TextToSpeech).
+ *
+ * Generated interface from Pigeon that represents a handler of messages from Flutter.
+ */
+interface SpeechHostApi {
+  /** [languageTag]는 BCP-47 코드. 그 언어 음성이 없으면 기기 기본 음성으로 읽는다. */
+  fun speak(text: String, languageTag: String)
+
+  companion object {
+    /** The codec used by SpeechHostApi. */
+    val codec: MessageCodec<Any?> by lazy {
+      TranslatorApiPigeonCodec()
+    }
+    /** Sets up an instance of `SpeechHostApi` to handle messages through the `binaryMessenger`. */
+    @JvmOverloads
+    fun setUp(binaryMessenger: BinaryMessenger, api: SpeechHostApi?, messageChannelSuffix: String = "") {
+      val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.SpeechHostApi.speak$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val textArg = args[0] as String
+            val languageTagArg = args[1] as String
+            val wrapped: List<Any?> = try {
+              api.speak(textArg, languageTagArg)
+              listOf(null)
+            } catch (exception: Throwable) {
+              TranslatorApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+    }
+  }
+}
 /** Generated interface from Pigeon that represents a handler of messages from Flutter. */
 interface ServiceHostApi {
   fun getServiceState(): ServiceState

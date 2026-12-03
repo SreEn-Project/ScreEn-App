@@ -7,6 +7,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/study_goal.dart';
 import '../view_models/study_record_view_model.dart';
 import '../widgets/goal_widgets.dart';
+import '../../../../app/theme/app_type.dart';
 
 /// 학습 목표 설정 (새 시안 "학습 목표", AD-23): 자동 집계 목표 3개(켜고 끔 · 목표치)와
 /// 매일 직접 체크하는 목표. 바꾼 값은 오늘부터 적용된다.
@@ -58,7 +59,7 @@ class GoalSettingsScreen extends ConsumerWidget {
                     Text(
                       l10n.goalName(kind),
                       style: theme.textTheme.titleMedium?.copyWith(
-                        fontSize: 15,
+                        fontSize: AppType.title,
                         color: enabled ? null : colors.onSurfaceVariant,
                       ),
                     ),
@@ -70,7 +71,7 @@ class GoalSettingsScreen extends ConsumerWidget {
               Text(
                 l10n.goalTarget(kind, target),
                 style: theme.textTheme.bodySmall?.copyWith(
-                  fontSize: 13,
+                  fontSize: AppType.body,
                   color: enabled ? null : context.tokens.mute,
                 ),
               ),

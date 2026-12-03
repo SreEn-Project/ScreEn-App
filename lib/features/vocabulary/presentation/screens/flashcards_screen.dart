@@ -10,6 +10,7 @@ import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/vocabulary.dart';
 import '../view_models/flashcards_view_model.dart';
+import '../../../../app/theme/app_type.dart';
 
 /// 카드 학습 (L-02, AD-08): 카드를 탭해 뒤집고, 좌우로 밀어 외움 · 못 외움을 기록한다.
 class FlashcardsScreen extends ConsumerWidget {
@@ -320,7 +321,7 @@ class _Face extends StatelessWidget {
               style: back
                   ? theme.textTheme.headlineMedium
                   : theme.textTheme.displaySmall?.copyWith(
-                      fontSize: 44,
+                      fontSize: AppType.hero,
                       fontWeight: FontWeight.w800,
                     ),
             ),

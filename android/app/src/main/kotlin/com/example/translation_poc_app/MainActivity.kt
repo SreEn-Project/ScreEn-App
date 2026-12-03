@@ -11,6 +11,8 @@ import com.example.translation_poc_app.bridge.ModelHostApi
 import com.example.translation_poc_app.bridge.ModelHostApiImpl
 import com.example.translation_poc_app.bridge.ServiceHostApi
 import com.example.translation_poc_app.bridge.ServiceHostApiImpl
+import com.example.translation_poc_app.bridge.SpeechHostApi
+import com.example.translation_poc_app.bridge.SpeechHostApiImpl
 import com.example.translation_poc_app.bridge.SettingsHostApi
 import com.example.translation_poc_app.bridge.SettingsHostApiImpl
 import com.example.translation_poc_app.bridge.StudyHostApi
@@ -22,6 +24,8 @@ import io.flutter.embedding.engine.FlutterEngine
 class MainActivity : FlutterActivity() {
     private var eventHandler: TranslatorEventHandler? = null
 
+    private var speech: SpeechHostApiImpl? = null
+
     // Pigeon 브리지 연결 (NA-01). 번역 서비스는 이 엔진과 무관하게 돈다.
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -30,6 +34,7 @@ class MainActivity : FlutterActivity() {
 
         SettingsHostApi.setUp(messenger, SettingsHostApiImpl(settingsRepository, AppGraph.apiKeyStore(this)))
         ServiceHostApi.setUp(messenger, ServiceHostApiImpl(applicationContext))
+        speech = SpeechHostApiImpl(applicationContext).also { SpeechHostApi.setUp(messenger, it) }
         ModelHostApi.setUp(messenger, ModelHostApiImpl())
         GemmaHostApi.setUp(
             messenger,
@@ -47,6 +52,9 @@ class MainActivity : FlutterActivity() {
         val messenger = flutterEngine.dartExecutor.binaryMessenger
         SettingsHostApi.setUp(messenger, null)
         ServiceHostApi.setUp(messenger, null)
+        SpeechHostApi.setUp(messenger, null)
+        speech?.shutdown()
+        speech = null
         ModelHostApi.setUp(messenger, null)
         GemmaHostApi.setUp(messenger, null)
         HistoryHostApi.setUp(messenger, null)

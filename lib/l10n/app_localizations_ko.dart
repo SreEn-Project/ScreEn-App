@@ -1209,6 +1209,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get assembleResultTitle => '단어 조립 결과';
 
   @override
+  String get wotdSpeak => '발음 듣기';
+
+  @override
   String get wotdTitle => '오늘의 단어';
 
   @override
