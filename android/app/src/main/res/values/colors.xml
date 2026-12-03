@@ -10,6 +10,9 @@
     <color name="brand_on_surface">#1C1C1C</color>
     <color name="brand_on_surface_variant">#757575</color>
     <color name="brand_outline">#E3E9E5</color>
+    <color name="brand_surface_muted">#F4F7F5</color>
+    <color name="brand_selected_row">#EBF6EF</color>
+    <color name="brand_divider">#EEF1EF</color>
     <color name="brand_error">#B0473F</color>
     <color name="brand_error_container">#FBE6E3</color>
     <!-- 오버레이 오류 카드 아이콘 면 · 글자 (경고 · 하늘 · 버터 파스텔) -->

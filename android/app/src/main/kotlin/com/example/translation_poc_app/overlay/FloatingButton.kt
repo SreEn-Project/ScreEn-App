@@ -194,6 +194,8 @@ internal data class MenuOption(
     val label: String,
     val selected: Boolean,
     val enabled: Boolean = true,
+    /** 오른쪽에 초록 글씨로 보이는 지금 값 (설정 메뉴). */
+    val value: String? = null,
     val onSelect: () -> Unit,
 )
 
@@ -260,8 +262,8 @@ private fun LanguageTab(name: String, focused: Boolean, modifier: Modifier, onCl
         modifier = modifier
             .height(34.dp)
             .clip(shape)
-            .background(if (focused) colors.primaryContainer else colors.surface)
-            .border(if (focused) 1.5.dp else 1.dp, if (focused) colors.primary else colors.outline, shape)
+            .background(if (focused) colors.primaryContainer else colors.surfaceMuted)
+            .then(if (focused) Modifier.border(1.5.dp, colors.primary, shape) else Modifier)
             .pressable(onClick = onClick)
             .padding(horizontal = 8.dp),
         horizontalArrangement = Arrangement.Center,
@@ -366,17 +368,31 @@ private fun OptionRow(option: MenuOption) {
             .background(if (option.selected) colors.primaryContainer else colors.surface)
             .alpha(if (option.enabled) 1f else 0.4f)
             .then(if (option.enabled) Modifier.pressable { option.onSelect() } else Modifier)
-            .padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
+            .padding(start = 6.dp, end = 12.dp, top = 5.dp, bottom = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        SymbolBadge(option.symbol, size = 36.dp, filled = !option.selected)
-        Spacer(Modifier.width(12.dp))
+        Box(
+            Modifier.size(36.dp).clip(CircleShape).background(if (option.selected) colors.surface else colors.surfaceMuted),
+            contentAlignment = Alignment.Center,
+        ) {
+            SymbolIcon(option.symbol, colors.onPrimaryContainer, size = 20.dp)
+        }
+        Spacer(Modifier.width(10.dp))
         BasicText(
             option.label,
             style = OverlayTheme.body.copy(
                 color = if (option.selected) colors.onPrimaryContainer else colors.onSurface,
+                fontWeight = if (option.selected) androidx.compose.ui.text.font.FontWeight.Bold else androidx.compose.ui.text.font.FontWeight.Medium,
             ),
         )
+        if (option.value != null) {
+            Spacer(Modifier.weight(1f))
+            BasicText(
+                option.value,
+                style = OverlayTheme.caption.copy(color = colors.primary, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
+                modifier = Modifier.padding(start = 14.dp),
+            )
+        }
     }
 }
 

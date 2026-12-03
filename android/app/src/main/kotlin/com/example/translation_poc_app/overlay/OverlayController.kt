@@ -687,16 +687,21 @@ class OverlayController(
     private fun settingsOptions(): List<MenuOption> {
         // 드래그 영역이나 덮어쓰기가 아닌 표시에서는 자동 번역을 쓸 수 없다: 끈 채로 비활성으로 보인다 (#71).
         val available = mode != CaptureRange.DRAG_REGION && display == ResultDisplay.OVERLAY
-        val autoLabel = if (available) {
-            context.getString(
-                R.string.overlay_setting_auto_translate,
-                context.getString(if (autoTranslate) R.string.overlay_on else R.string.overlay_off),
-            )
-        } else {
-            context.getString(R.string.overlay_setting_auto_translate_drag)
-        }
+        val autoValue = context.getString(
+            when {
+                !available -> R.string.overlay_unavailable
+                autoTranslate -> R.string.overlay_on
+                else -> R.string.overlay_off
+            },
+        )
         val options = mutableListOf(
-            MenuOption(Symbol.AUTO_AWESOME, autoLabel, autoTranslate, enabled = available) {
+            MenuOption(
+                Symbol.AUTO_AWESOME,
+                context.getString(R.string.overlay_setting_auto_translate),
+                autoTranslate,
+                enabled = available,
+                value = autoValue,
+            ) {
                 val enable = !autoTranslate
                 // 저장된 설정이 돌아오기 전에 바로 번역을 시작하므로 켜진 상태를 먼저 반영한다 (끝난 번역이 감시를 시작하도록).
                 autoTranslate = enable
@@ -711,13 +716,10 @@ class OverlayController(
         val shownHideMs = if (autoTranslate && storedHideMs < 0) AppSettings.DEFAULT_HIDE_AFTER_INTERACTION_MS else storedHideMs
         options += MenuOption(
             Symbol.VISIBILITY_OFF,
-            if (overlayDisplay) {
-                context.getString(R.string.overlay_setting_hide, hideLabel(shownHideMs))
-            } else {
-                context.getString(R.string.overlay_setting_hide_overlay_only)
-            },
+            context.getString(R.string.overlay_setting_hide),
             selected = false,
             enabled = overlayDisplay,
+            value = if (overlayDisplay) hideLabel(shownHideMs) else context.getString(R.string.overlay_overlay_only),
         ) {
             showChoices(QuickSettingChoices.hide(autoTranslate), shownHideMs, settingsRepository::setHideAfterInteractionMs)
         }
@@ -725,8 +727,9 @@ class OverlayController(
         if (autoTranslate) {
             options += MenuOption(
                 Symbol.AUTO_AWESOME,
-                context.getString(R.string.overlay_setting_show_delay, hideLabel(storedShowDelayMs)),
+                context.getString(R.string.overlay_setting_show_delay),
                 selected = false,
+                value = durationLabel(storedShowDelayMs),
             ) {
                 showChoices(QuickSettingChoices.showDelay(), storedShowDelayMs, settingsRepository::setAutoShowDelayMs)
             }
@@ -734,8 +737,9 @@ class OverlayController(
         // AI 번역 엔진: 누르면 ML Kit · Gemini AI · Groq AI · Gemma(기기 안) 목록이 열린다. 저장은 앱 설정과 같은 엔진 설정이라 서로 맞는다.
         options += MenuOption(
             Symbol.AUTO_AWESOME,
-            context.getString(R.string.overlay_setting_engine, engineLabel(engine)),
+            context.getString(R.string.overlay_setting_engine),
             selected = false,
+            value = engineLabel(engine),
         ) { showEngineChoices() }
         return options
     }
@@ -800,11 +804,17 @@ class OverlayController(
         }
     }
 
+    /** 기다리는 시간의 이름표: 0 = 바로, 그 외 "1초". */
+    private fun durationLabel(ms: Long): String =
+        if (ms <= 0) hideLabel(ms) else context.getString(R.string.overlay_time_duration, secondsText(ms))
+
+    private fun secondsText(ms: Long): String = (ms / 1000.0).let { if (ms % 1000 == 0L) it.toInt().toString() else it.toString() }
+
     /** 시간 값의 이름표: 0 = 바로, 음수 = 직접 닫기, 그 외 초. */
     private fun hideLabel(ms: Long): String = when {
         ms < 0 -> context.getString(R.string.overlay_time_manual)
         ms == 0L -> context.getString(R.string.overlay_time_instant)
-        else -> context.getString(R.string.overlay_time_seconds, (ms / 1000.0).let { if (ms % 1000 == 0L) it.toInt().toString() else it.toString() })
+        else -> context.getString(R.string.overlay_time_seconds, secondsText(ms))
     }
 
     /**
@@ -1016,6 +1026,7 @@ class OverlayController(
                         onCopy = ::copy,
                         onWord = if (vocabulary != null) ({ target -> post { openWord(target) } }) else null,
                         onAdd = if (vocabulary != null) ({ item -> post { openBlockAdd(item) } }) else null,
+                        onRetranslate = { post(::retranslate) },
                     )
                 }
             }
@@ -1230,6 +1241,18 @@ class OverlayController(
         if (resume) watcher.arm() else watcher.stop()
     }
 
+    /** 결과 시트의 "다시 번역": 시트를 걷고 같은 영역의 화면을 다시 읽어 번역한다. */
+    private fun retranslate() {
+        val region = lastRegion
+        val wordMode = forceList
+        dismissSheet()
+        scope.launch {
+            // 시트가 화면에서 사라진 뒤에 캡처한다.
+            delay(RETRANSLATE_DELAY_MS)
+            translate(region, wordMode)
+        }
+    }
+
     /** 결과를 걷고 감시도 멈춘다 (새 번역 · 영역 선택을 시작할 때). */
     private fun dismissSheet() {
         watcher.stop()
@@ -1271,6 +1294,7 @@ class OverlayController(
         const val TAG = "OverlayController"
         const val MENU_CLOSE_GRACE_MS = 300L
         const val MOVE_CHECK_MS = 250L
+        const val RETRANSLATE_DELAY_MS = 250L
         const val MOVE_SETTLE_MS = 700L
 
         /** 번역 중 화면 이동으로 보는 바뀐 칸 비율. 스크롤 · 화면 전환은 이보다 훨씬 크다. */

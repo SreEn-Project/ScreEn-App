@@ -37,6 +37,12 @@ data class OverlayColors(
     val onSurface: Color,
     val onSurfaceVariant: Color,
     val outline: Color,
+    /** 칸 · 구역 띠 배경 (surface2). */
+    val surfaceMuted: Color,
+    /** 목록에서 고른 줄의 연한 초록. */
+    val selectedRow: Color,
+    /** 줄 사이 옅은 구분선. */
+    val divider: Color,
     val error: Color,
     val errorContainer: Color,
     val warn: Color,
@@ -76,6 +82,9 @@ fun OverlayTheme(content: @Composable () -> Unit) {
         onSurface = colorResource(R.color.brand_on_surface),
         onSurfaceVariant = colorResource(R.color.brand_on_surface_variant),
         outline = colorResource(R.color.brand_outline),
+        surfaceMuted = colorResource(R.color.brand_surface_muted),
+        selectedRow = colorResource(R.color.brand_selected_row),
+        divider = colorResource(R.color.brand_divider),
         error = colorResource(R.color.brand_error),
         errorContainer = colorResource(R.color.brand_error_container),
         warn = colorResource(R.color.brand_warn),

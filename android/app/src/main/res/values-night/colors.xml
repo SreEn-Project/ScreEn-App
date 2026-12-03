@@ -11,6 +11,9 @@
     <color name="brand_on_surface">#E8EEEA</color>
     <color name="brand_on_surface_variant">#9AA7A0</color>
     <color name="brand_outline">#2F3A34</color>
+    <color name="brand_surface_muted">#242C28</color>
+    <color name="brand_selected_row">#1D3025</color>
+    <color name="brand_divider">#262F2A</color>
     <color name="brand_error">#F19A91</color>
     <color name="brand_error_container">#3A2220</color>
     <color name="brand_warn">#F2B27A</color>
