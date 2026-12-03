@@ -724,13 +724,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String vocabDeleteBookTitle(String name) {
-    return 'Delete “$name”?';
+    return 'Delete $name?';
   }
 
   @override
-  String vocabDeleteBookBody(int count) {
-    return 'Words inside will be deleted too ($count).';
-  }
+  String get vocabDeleteBookBody =>
+      'Only this wordbook goes away. Words that are also in other wordbooks stay; words found nowhere else are deleted too.';
 
   @override
   String get vocabSearchHint => 'Search words';
@@ -847,7 +846,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vocabAddDuplicate => 'That list already has this word';
 
   @override
-  String get vocabRemoveFromBook => 'Remove from this list';
+  String get vocabRemoveFromBook => 'Remove from wordbook';
 
   @override
   String get vocabRemoveFromBookTitle => 'Remove from this list?';
@@ -2245,4 +2244,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get vocabSortSheetHint =>
       'Applies to every word list. Accuracy comes from tests and games; unsolved words go last.';
+
+  @override
+  String vocabMeaningsBand(int count) {
+    return 'Meanings $count';
+  }
+
+  @override
+  String get vocabStudyingShort => 'Learning';
+
+  @override
+  String vocabProgressSolved(String status, int attempt, int correct) {
+    return '$status · $correct of $attempt correct';
+  }
+
+  @override
+  String vocabProgressUnsolved(String status) {
+    return '$status · Not tested yet';
+  }
+
+  @override
+  String vocabSourceFrom(String app) {
+    return 'Translated · $app';
+  }
+
+  @override
+  String get vocabAddBook => 'Add to wordbook';
+
+  @override
+  String get vocabKeepOneBook => 'A word must stay in at least one wordbook';
 }

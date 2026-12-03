@@ -29,6 +29,7 @@ import '../features/vocabulary/presentation/screens/built_in_wordbooks_screen.da
 import '../features/vocabulary/presentation/screens/my_wordbooks_screen.dart';
 import '../features/vocabulary/presentation/screens/word_search_screen.dart';
 import '../features/vocabulary/presentation/screens/word_detail_screen.dart';
+import '../features/vocabulary/presentation/screens/word_edit_screen.dart';
 import '../features/vocabulary/presentation/screens/word_test_screen.dart';
 import '../features/vocabulary/presentation/screens/wordbook_detail_screen.dart';
 import '../features/vocabulary/presentation/screens/wordbook_form_screen.dart';
@@ -73,6 +74,7 @@ abstract final class AppRoutes {
   static const wordbookNew = '/vocabulary/new';
   static String wordbookEditPath(int id) => '/vocabulary/book/$id/edit';
   static String wordPath(int id) => '/vocabulary/word/$id';
+  static String wordEditPath(int id) => '/vocabulary/word/$id/edit';
   static const learning = '/learning';
   static String wordTestPath(List<int> ids) =>
       '/learning/test/${ids.join(',')}';
@@ -188,6 +190,15 @@ GoRouter createRouter({String initialLocation = AppRoutes.onboarding}) {
                     builder: (context, state) => WordDetailScreen(
                       wordId: int.parse(state.pathParameters['id']!),
                     ),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        parentNavigatorKey: rootKey,
+                        builder: (context, state) => WordEditScreen(
+                          wordId: int.parse(state.pathParameters['id']!),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

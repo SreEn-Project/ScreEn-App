@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/router.dart';
 import '../../../../app/theme/app_tokens.dart';
+import '../../../../core/l10n/korean.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../history/presentation/widgets/history_card.dart';
@@ -59,7 +61,8 @@ class WordbookDetailScreen extends ConsumerWidget {
               title: name ?? l10n.vocabTitle,
               trailing: Builder(
                 builder: (anchor) => AppIconButton(
-                  icon: Symbols.more_vert_rounded,
+                  icon: LucideIcons.ellipsisVertical,
+                  iconSize: 22,
                   tooltip: l10n.vocabMenu,
                   plain: true,
                   size: 44,
@@ -238,27 +241,20 @@ class WordbookDetailScreen extends ConsumerWidget {
       context,
       anchor: anchor,
       items: [
-        AppMenuItem(
-          value: _BookAction.edit,
-          label: l10n.vocabMenuEdit,
-          icon: Symbols.edit_rounded,
-        ),
+        AppMenuItem(value: _BookAction.edit, label: l10n.vocabMenuEdit),
         AppMenuItem(
           value: _BookAction.sort,
           label: l10n.vocabMenuSort,
-          icon: Symbols.swap_vert_rounded,
           trailing: wordSortLabel(l10n, sort),
         ),
         AppMenuItem(
           value: _BookAction.view,
           label: l10n.vocabMenuView,
-          icon: Symbols.visibility_rounded,
           trailing: wordViewShortLabel(l10n, viewMode),
         ),
         AppMenuItem(
           value: _BookAction.delete,
           label: l10n.vocabMenuDeleteBook,
-          icon: Symbols.delete_rounded,
           destructive: true,
         ),
       ],
@@ -275,10 +271,12 @@ class WordbookDetailScreen extends ConsumerWidget {
       case _BookAction.delete:
         final confirmed = await showDeleteConfirmSheet(
           context,
-          title: l10n.vocabDeleteBookTitle(book.name),
-          body: book.wordCount > 0
-              ? l10n.vocabDeleteBookBody(book.wordCount)
-              : null,
+          title: l10n.vocabDeleteBookTitle(
+            Localizations.localeOf(context).languageCode == 'ko'
+                ? '${book.name}${objectParticle(book.name)}'
+                : book.name,
+          ),
+          body: l10n.vocabDeleteBookBody,
         );
         if (!confirmed) return;
         await books.delete(book.id);
@@ -320,41 +318,20 @@ class WordbookDetailScreen extends ConsumerWidget {
       context,
       anchor: anchor,
       items: [
-        AppMenuItem(
-          value: WordAction.detail,
-          label: l10n.vocabActionDetail,
-          icon: Symbols.visibility_rounded,
-        ),
+        AppMenuItem(value: WordAction.detail, label: l10n.vocabActionDetail),
         AppMenuItem(
           value: WordAction.memorize,
           label: word.memorized
               ? l10n.vocabActionUnmemorize
               : l10n.vocabActionMemorize,
-          icon: Symbols.check_circle_rounded,
-        ),
-        AppMenuItem(
-          value: WordAction.edit,
-          label: l10n.vocabEditWord,
-          icon: Symbols.edit_rounded,
-        ),
-        AppMenuItem(
-          value: WordAction.move,
-          label: l10n.vocabMove,
-          icon: Symbols.drive_file_move_rounded,
-        ),
-        AppMenuItem(
-          value: WordAction.addTo,
-          label: l10n.vocabAddTo,
-          icon: Symbols.library_add_rounded,
         ),
         AppMenuItem(
           value: WordAction.delete,
           label: l10n.vocabRemoveFromBook,
-          icon: Symbols.delete_rounded,
           destructive: true,
         ),
       ],
-      width: 248,
+      width: 210,
     );
     if (action == null || !context.mounted) return;
     switch (action) {
@@ -363,41 +340,6 @@ class WordbookDetailScreen extends ConsumerWidget {
         await model.refresh();
       case WordAction.memorize:
         await model.setMemorized(word.id, memorized: !word.memorized);
-      case WordAction.edit:
-        final l10n = AppLocalizations.of(context);
-        final edited = await showWordEditSheet(
-          context,
-          title: l10n.vocabEditWord,
-          initial: word.toDraft(),
-          editingId: word.id,
-        );
-        if (edited != null) await model.refresh();
-      case WordAction.move:
-        final books = await ref.read(wordbooksViewModelProvider.future);
-        if (!context.mounted) return;
-        final target = await showWordbookPickerSheet(
-          context,
-          books: books,
-          exceptId: wordbookId,
-        );
-        if (target != null) await model.move(word.id, target);
-      case WordAction.addTo:
-        final l10n = AppLocalizations.of(context);
-        final books = await ref.read(wordbooksViewModelProvider.future);
-        if (!context.mounted) return;
-        final target = await showWordbookPickerSheet(
-          context,
-          books: books,
-          exceptId: wordbookId,
-          title: l10n.vocabAddToTitle,
-        );
-        if (target == null || !context.mounted) return;
-        final added = await model.addTo(word.id, target);
-        if (!context.mounted) return;
-        AppToast.show(
-          context,
-          added ? l10n.vocabAddedToast : l10n.vocabAddDuplicate,
-        );
       case WordAction.delete:
         final l10n = AppLocalizations.of(context);
         final confirmed = await showDeleteConfirmSheet(

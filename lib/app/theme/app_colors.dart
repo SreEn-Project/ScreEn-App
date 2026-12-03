@@ -29,6 +29,11 @@ abstract final class AppColors {
   static const toastError = Color(0xFFD9776B);
   static const toastInfo = Color(0xFF5A9BD0);
 
+  // 입력칸 · 확인창 취소 버튼의 선 (시안 `.fld2` · `.dlg`).
+  static const lightBodyInk = Color(0xFF555555);
+  static const lightFieldLine = Color(0xFFCFDCD4);
+  static const lightQuietLine = Color(0xFFC9D6CE);
+
   // 확인창 뒤 어둡게 덮는 막 rgba(15,31,26,.45).
   static const scrim = Color(0x730F1F1A);
 

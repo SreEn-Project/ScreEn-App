@@ -18,6 +18,7 @@ class AppIconButton extends StatelessWidget {
     this.soft = false,
     this.size = 48,
     this.iconSize,
+    this.color,
   });
 
   final IconData icon;
@@ -30,6 +31,9 @@ class AppIconButton extends StatelessWidget {
   final bool soft;
   final double size;
   final double? iconSize;
+
+  /// 아이콘 색을 따로 정할 때 (줄 끝의 흐린 ⋮ 등).
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +69,11 @@ class AppIconButton extends StatelessWidget {
                 ? null
                 : Border.all(color: colors.outline),
           ),
-          child: Icon(icon, size: iconSize ?? size * 0.46, color: foreground),
+          child: Icon(
+            icon,
+            size: iconSize ?? size * 0.46,
+            color: color ?? foreground,
+          ),
         ),
       ),
     );

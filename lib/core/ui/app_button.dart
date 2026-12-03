@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/app_tokens.dart';
+import '../../app/theme/app_type.dart';
 import 'pressable.dart';
 
 enum AppButtonVariant {
@@ -147,7 +148,7 @@ class AppButton extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.labelLarge?.copyWith(
               color: foreground,
-              fontSize: variant == AppButtonVariant.text ? 15 : 16,
+              fontSize: AppType.title,
             ),
           ),
         ),
@@ -175,7 +176,7 @@ class AppButton extends StatelessWidget {
                   : AppTokens.radiusButton,
             ),
             side: variant == AppButtonVariant.secondary && quietBorder
-                ? BorderSide(color: colors.surfaceContainerHighest)
+                ? BorderSide(color: quietLineColor(colors), width: 1.5)
                 : variant == AppButtonVariant.secondary
                 ? BorderSide(
                     color: enabled ? colors.primary : colors.outline,

@@ -705,13 +705,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String vocabDeleteBookTitle(String name) {
-    return '‘$name’ 단어장을 삭제할까요?';
+    return '$name 삭제할까요?';
   }
 
   @override
-  String vocabDeleteBookBody(int count) {
-    return '안의 단어 $count개도 함께 지워져요.';
-  }
+  String get vocabDeleteBookBody =>
+      '단어장에서만 사라져요. 다른 단어장에도 있는 단어는 그대로 남고, 어디에도 없는 단어는 함께 삭제돼요.';
 
   @override
   String get vocabSearchHint => '단어 검색';
@@ -828,7 +827,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get vocabAddDuplicate => '그 단어장에 같은 단어가 이미 있어요';
 
   @override
-  String get vocabRemoveFromBook => '이 단어장에서 빼기';
+  String get vocabRemoveFromBook => '단어장에서 빼기';
 
   @override
   String get vocabRemoveFromBookTitle => '이 단어장에서 뺄까요?';
@@ -2199,4 +2198,33 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get vocabSortSheetHint =>
       '모든 단어 목록에 똑같이 적용돼요. 정답률은 테스트 · 게임에서 맞힌 비율이고, 아직 안 푼 단어는 맨 뒤로 가요.';
+
+  @override
+  String vocabMeaningsBand(int count) {
+    return '뜻 $count';
+  }
+
+  @override
+  String get vocabStudyingShort => '학습 중';
+
+  @override
+  String vocabProgressSolved(String status, int attempt, int correct) {
+    return '$status · $attempt회 중 $correct회 정답';
+  }
+
+  @override
+  String vocabProgressUnsolved(String status) {
+    return '$status · 아직 안 풀었어요';
+  }
+
+  @override
+  String vocabSourceFrom(String app) {
+    return '번역 · $app';
+  }
+
+  @override
+  String get vocabAddBook => '단어장 추가';
+
+  @override
+  String get vocabKeepOneBook => '단어장 하나에는 들어 있어야 해요';
 }

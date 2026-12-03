@@ -464,4 +464,4 @@ Future<bool> showDeleteConfirmSheet(
   );
 }
 
-enum WordAction { detail, memorize, edit, move, addTo, delete }
+enum WordAction { detail, memorize, delete }

@@ -1433,14 +1433,14 @@ abstract class AppLocalizations {
   /// No description provided for @vocabDeleteBookTitle.
   ///
   /// In en, this message translates to:
-  /// **'Delete “{name}”?'**
+  /// **'Delete {name}?'**
   String vocabDeleteBookTitle(String name);
 
   /// No description provided for @vocabDeleteBookBody.
   ///
   /// In en, this message translates to:
-  /// **'Words inside will be deleted too ({count}).'**
-  String vocabDeleteBookBody(int count);
+  /// **'Only this wordbook goes away. Words that are also in other wordbooks stay; words found nowhere else are deleted too.'**
+  String get vocabDeleteBookBody;
 
   /// No description provided for @vocabSearchHint.
   ///
@@ -1661,7 +1661,7 @@ abstract class AppLocalizations {
   /// No description provided for @vocabRemoveFromBook.
   ///
   /// In en, this message translates to:
-  /// **'Remove from this list'**
+  /// **'Remove from wordbook'**
   String get vocabRemoveFromBook;
 
   /// No description provided for @vocabRemoveFromBookTitle.
@@ -4117,6 +4117,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Applies to every word list. Accuracy comes from tests and games; unsolved words go last.'**
   String get vocabSortSheetHint;
+
+  /// No description provided for @vocabMeaningsBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Meanings {count}'**
+  String vocabMeaningsBand(int count);
+
+  /// No description provided for @vocabStudyingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get vocabStudyingShort;
+
+  /// No description provided for @vocabProgressSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'{status} · {correct} of {attempt} correct'**
+  String vocabProgressSolved(String status, int attempt, int correct);
+
+  /// No description provided for @vocabProgressUnsolved.
+  ///
+  /// In en, this message translates to:
+  /// **'{status} · Not tested yet'**
+  String vocabProgressUnsolved(String status);
+
+  /// No description provided for @vocabSourceFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated · {app}'**
+  String vocabSourceFrom(String app);
+
+  /// No description provided for @vocabAddBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to wordbook'**
+  String get vocabAddBook;
+
+  /// No description provided for @vocabKeepOneBook.
+  ///
+  /// In en, this message translates to:
+  /// **'A word must stay in at least one wordbook'**
+  String get vocabKeepOneBook;
 }
 
 class _AppLocalizationsDelegate

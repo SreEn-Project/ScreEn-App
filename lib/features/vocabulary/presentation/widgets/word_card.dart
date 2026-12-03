@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:material_symbols_icons/symbols.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
@@ -44,34 +44,34 @@ class _WordCardState extends State<WordCard> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final word = widget.word;
-    final masked = widget.mode != WordViewMode.both && !_revealed;
-    final hideWord = masked && widget.mode == WordViewMode.meaningOnly;
-    final hideMeaning = masked && widget.mode == WordViewMode.wordOnly;
+    final both = widget.mode == WordViewMode.both;
+    // 한쪽만 보기에서는 누르면 반대쪽으로 뒤집힌다.
+    final flipped = !both && _revealed;
+    final showWord =
+        both || (widget.mode == WordViewMode.wordOnly) != _revealed;
+    final showMeaning =
+        both || (widget.mode == WordViewMode.meaningOnly) != _revealed;
     final mute = context.tokens.mute;
-
-    Widget hidden() => Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-      decoration: BoxDecoration(
-        color: colors.surfaceContainer,
-        borderRadius: BorderRadius.circular(AppTokens.radiusS),
-      ),
-      child: Text('· · ·', style: theme.textTheme.bodySmall),
+    final head = theme.textTheme.titleMedium?.copyWith(
+      fontSize: AppType.titleL,
+      fontWeight: FontWeight.w700,
+      color: flipped ? colors.tertiary : null,
     );
 
     return Pressable(
-      onTap: widget.mode == WordViewMode.both
-          ? widget.onTap
-          : () => setState(() => _revealed = !_revealed),
+      onTap: both ? widget.onTap : () => setState(() => _revealed = !_revealed),
       scale: 0.99,
       child: Container(
-        color: word.memorized
+        color: flipped
+            ? colors.surfaceContainerHigh
+            : word.memorized
             ? colors.primaryContainer.withValues(alpha: 0.7)
             : null,
-        padding: const EdgeInsets.fromLTRB(
+        padding: EdgeInsets.fromLTRB(
           AppTokens.pagePadding,
-          13,
+          both ? 13 : 6,
           AppTokens.space8,
-          13,
+          both ? 13 : 6,
         ),
         child: Row(
           children: [
@@ -79,9 +79,7 @@ class _WordCardState extends State<WordCard> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (hideWord)
-                    hidden()
-                  else
+                  if (showWord)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.baseline,
                       textBaseline: TextBaseline.alphabetic,
@@ -91,10 +89,7 @@ class _WordCardState extends State<WordCard> {
                             word.word,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontSize: AppType.titleL,
-                              fontWeight: FontWeight.w700,
-                            ),
+                            style: head,
                           ),
                         ),
                         if (word.pronunciation?.isNotEmpty ?? false) ...[
@@ -113,25 +108,27 @@ class _WordCardState extends State<WordCard> {
                         ],
                       ],
                     ),
-                  const SizedBox(height: 3),
-                  if (hideMeaning)
-                    hidden()
-                  else
+                  if (both) const SizedBox(height: 3),
+                  if (showMeaning)
                     Text(
                       word.meaning,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        fontSize: AppType.body,
-                        color: colors.onSurfaceVariant,
-                      ),
+                      style: both
+                          ? theme.textTheme.bodySmall?.copyWith(
+                              fontSize: AppType.body,
+                              color: colors.onSurfaceVariant,
+                            )
+                          : head,
                     ),
                 ],
               ),
             ),
             Builder(
               builder: (anchor) => AppIconButton(
-                icon: Symbols.more_vert_rounded,
+                icon: LucideIcons.ellipsisVertical,
+                iconSize: 18,
+                color: mute,
                 tooltip: l10n.vocabMenu,
                 plain: true,
                 size: 40,

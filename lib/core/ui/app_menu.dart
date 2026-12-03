@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/app_tokens.dart';
+import '../../app/theme/app_type.dart';
 import 'pressable.dart';
 
 /// 팝업 메뉴 한 줄 (시안 "단어장 메뉴 (popup)" · "단어 옵션 (more_vert)").
@@ -8,16 +9,14 @@ class AppMenuItem<T> {
   const AppMenuItem({
     required this.value,
     required this.label,
-    this.icon,
     this.trailing,
     this.destructive = false,
   });
 
   final T value;
   final String label;
-  final IconData? icon;
 
-  /// 오른쪽에 흐리게 보이는 현재 값 (예: 정렬 "최신순").
+  /// 오른쪽에 초록 작은 글자로 보이는 현재 값 (예: 정렬 "최신순").
   final String? trailing;
 
   /// 빨간 글자 (삭제).
@@ -25,12 +24,13 @@ class AppMenuItem<T> {
 }
 
 /// [anchor] 근처(보통 ⋮ 버튼)에 흰 카드 메뉴를 띄우고 고른 값을 돌려준다.
-/// 시트 대신 쓴다: 막은 어둡지 않고, 바깥을 누르면 닫힌다. 모서리 16 + 떠 있는 그림자.
+/// 시트 대신 쓴다: 막은 어둡지 않고, 바깥을 누르면 닫힌다.
+/// 폭 224 · 모서리 14 · 안 여백 6 · 줄 높이 44(모서리 10) · 글자 14, 아이콘 없음.
 Future<T?> showAppMenu<T>(
   BuildContext context, {
   required BuildContext anchor,
   required List<AppMenuItem<T>> items,
-  double width = 216,
+  double width = 224,
 }) {
   final box = anchor.findRenderObject() as RenderBox;
   final overlay =
@@ -40,10 +40,10 @@ Future<T?> showAppMenu<T>(
   final screen = overlay.size;
   // 버튼 오른쪽 끝에 맞추고, 화면 밖으로 나가지 않게 한다.
   final right = (screen.width - (origin.dx + box.size.width)).clamp(
-    AppTokens.space8,
+    AppTokens.space12,
     screen.width,
   );
-  final top = origin.dy + box.size.height;
+  final top = origin.dy + box.size.height + AppTokens.space4;
 
   return showGeneralDialog<T>(
     context: context,
@@ -69,15 +69,13 @@ Future<T?> showAppMenu<T>(
             child: Material(
               type: MaterialType.transparency,
               child: Container(
+                padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
                   color: colors.surface,
-                  borderRadius: BorderRadius.circular(AppTokens.radiusM),
-                  border: tokens.usesBorders
-                      ? Border.all(color: colors.outline)
-                      : null,
+                  borderRadius: BorderRadius.circular(AppTokens.radiusButton),
+                  border: Border.all(color: colors.outline),
                   boxShadow: tokens.floatShadow,
                 ),
-                clipBehavior: Clip.antiAlias,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -88,26 +86,19 @@ Future<T?> showAppMenu<T>(
                         scale: 1,
                         semanticLabel: item.label,
                         child: Container(
-                          height: 48,
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          height: 44,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppTokens.space12,
+                          ),
                           child: Row(
                             children: [
-                              if (item.icon != null) ...[
-                                Icon(
-                                  item.icon,
-                                  size: 18,
-                                  color: item.destructive
-                                      ? colors.error
-                                      : colors.onSurfaceVariant,
-                                ),
-                                const SizedBox(width: 10),
-                              ],
                               Expanded(
                                 child: Text(
                                   item.label,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: theme.textTheme.bodyMedium?.copyWith(
+                                    fontSize: AppType.bodyL,
                                     fontWeight: FontWeight.w600,
                                     color: item.destructive
                                         ? colors.error
@@ -118,7 +109,11 @@ Future<T?> showAppMenu<T>(
                               if (item.trailing != null)
                                 Text(
                                   item.trailing!,
-                                  style: theme.textTheme.bodySmall,
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    fontSize: AppType.caption,
+                                    fontWeight: FontWeight.w500,
+                                    color: colors.primary,
+                                  ),
                                 ),
                             ],
                           ),

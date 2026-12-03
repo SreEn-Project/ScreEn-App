@@ -7,6 +7,7 @@ import 'package:translation_poc_app/core/ui/ui.dart';
 import 'package:translation_poc_app/features/history/domain/entities/history_entry.dart';
 import 'package:translation_poc_app/features/history/presentation/widgets/history_detail_sheet.dart';
 import 'package:translation_poc_app/features/vocabulary/domain/entities/vocabulary.dart';
+import 'package:translation_poc_app/features/vocabulary/presentation/screens/word_edit_screen.dart';
 import 'package:translation_poc_app/features/vocabulary/presentation/widgets/word_edit_sheet.dart';
 import 'package:translation_poc_app/l10n/app_localizations.dart';
 
@@ -296,39 +297,45 @@ void main() {
 
     await tester.tap(find.text('단어 수정'));
     await tester.pumpAndSettle();
-    // 수정 시트에는 단어장 선택이 없고, 기존 내용이 채워져 있다.
-    expect(find.text('저장할 단어장'), findsNothing);
+    // 수정 화면: 단어 · 발음 · 품사 · 뜻 · 예문, 들어 있는 단어장.
     final fields = find.descendant(
-      of: find.byType(WordEditSheet),
+      of: find.byType(WordEditScreen),
       matching: find.byType(TextField),
     );
+    expect(fields, findsNWidgets(5));
     expect(find.widgetWithText(TextField, 'aple'), findsOneWidget);
+    expect(find.text('단어장 추가'), findsOneWidget);
 
     // 다른 단어와 겹치면 저장하지 못한다.
     await tester.enterText(fields.at(0), 'banana');
     await tester.pump();
-    await tester.tap(find.text('저장').last);
+    await tester.tap(find.text('저장'));
     await tester.pumpAndSettle();
     expect(find.textContaining('수정하지 못했어요'), findsOneWidget);
     expect(repository.savedWords.first.word, 'aple');
 
     await tester.enterText(fields.at(0), 'apple');
-    await tester.enterText(fields.at(1), '사과나무 열매');
+    await tester.enterText(fields.at(3), '사과나무 열매');
+    // 뜻을 하나 더한다.
+    await tester.tap(find.text('뜻 추가'));
+    await tester.pumpAndSettle();
+    await tester.enterText(fields.at(4), '능금');
     await tester.pump();
-    await tester.tap(find.text('저장').last);
-    await tester.pump(const Duration(milliseconds: 200));
+    await tester.tap(find.text('저장'));
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('단어를 수정했어요'), findsOneWidget);
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 6));
     await tester.pumpAndSettle();
 
     final edited = repository.savedWords.first;
     expect(edited.word, 'apple');
     expect(edited.meaning, '사과나무 열매');
+    expect(repository.extraMeanings[7]!.map((m) => m.meaning), ['능금']);
     expect(edited.memorized, isTrue);
     expect(edited.correctCount, 3);
     expect(edited.attemptCount, 4);
-    // 상세 화면도 새 내용으로 바뀐다.
-    expect(find.text('apple'), findsOneWidget);
+    // 상세 화면(바 제목 + 큰 글자)도 새 내용으로 바뀐다.
+    expect(find.text('apple'), findsNWidgets(2));
   });
 
   Future<(FakeVocabularyRepository, Finder)> openAddSheet(

@@ -11,22 +11,16 @@ import '../view_models/wordbooks_view_model.dart';
 import 'vocabulary_sheets.dart';
 import 'wordbook_selector.dart';
 
-/// 단어 편집 시트 (AD-03): 단어장에 저장하기 전에 단어 · 뜻 · 발음 등을 고친다.
+/// 단어 담기 시트 (AD-03): 단어장에 저장하기 전에 단어 · 뜻 · 발음 등을 채운다.
 /// 직접 추가 · 번역 기록에서 추가가 같이 쓴다. 저장하면 단어장 이름을 돌려주고, 닫으면 null.
-/// [wordbookId]를 주면 그 단어장이 미리 골라진다.
-/// [editingId]를 주면 저장된 그 단어를 고치는 모드다: 단어장 선택 없이, 정답률 등 기록은 유지한 채 내용만 바꾼다.
-/// [meaningOfWordId]를 주면 그 단어에 뜻을 더하는 모드, [editingMeaningId]를 주면 그 뜻 하나를 고치는 모드다
-/// (단어 · 발음 · 품사 없이 뜻 · 문맥 뜻 · 예문만 다룬다).
+/// [wordbookId]를 주면 그 단어장이 미리 골라진다. 저장된 단어를 고치는 것은 [WordEditScreen]이 한다.
 Future<String?> showWordEditSheet(
   BuildContext context, {
   required String title,
   required WordDraft initial,
   int? wordbookId,
-  int? editingId,
-  int? meaningOfWordId,
-  int? editingMeaningId,
 
-  /// true(기본)면 시안 "단어 수정"처럼 전체 화면으로 연다. 번역 기록 · 오버레이에서 바로 담을 때만 시트(false).
+  /// true(기본)면 시안 "단어 수정"과 같은 모양으로 전체 화면으로 연다. 번역 기록 · 오버레이에서 바로 담을 때만 시트(false).
   bool fullScreen = true,
 }) {
   if (fullScreen) {
@@ -43,9 +37,6 @@ Future<String?> showWordEditSheet(
                     title: title,
                     initial: initial,
                     wordbookId: wordbookId,
-                    editingId: editingId,
-                    meaningOfWordId: meaningOfWordId,
-                    editingMeaningId: editingMeaningId,
                     fullScreen: true,
                   ),
                 ),
@@ -61,14 +52,8 @@ Future<String?> showWordEditSheet(
     useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
-    builder: (_) => WordEditSheet(
-      title: title,
-      initial: initial,
-      wordbookId: wordbookId,
-      editingId: editingId,
-      meaningOfWordId: meaningOfWordId,
-      editingMeaningId: editingMeaningId,
-    ),
+    builder: (_) =>
+        WordEditSheet(title: title, initial: initial, wordbookId: wordbookId),
   );
 }
 
@@ -100,9 +85,6 @@ class WordEditSheet extends ConsumerStatefulWidget {
     required this.title,
     required this.initial,
     this.wordbookId,
-    this.editingId,
-    this.meaningOfWordId,
-    this.editingMeaningId,
     this.fullScreen = false,
   });
 
@@ -112,15 +94,6 @@ class WordEditSheet extends ConsumerStatefulWidget {
   final String title;
   final WordDraft initial;
   final int? wordbookId;
-
-  /// 저장된 단어를 고칠 때 그 단어 id.
-  final int? editingId;
-
-  /// 단어에 뜻을 더할 때 그 단어 id.
-  final int? meaningOfWordId;
-
-  /// 뜻 하나를 고칠 때 그 뜻 id.
-  final int? editingMeaningId;
 
   @override
   ConsumerState<WordEditSheet> createState() => _WordEditSheetState();
@@ -214,20 +187,8 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
     });
   }
 
-  bool get _meaningOnly =>
-      widget.meaningOfWordId != null || widget.editingMeaningId != null;
-
-  /// 단어장 선택 없이 이미 있는 단어를 고치거나 뜻을 더하는 모드.
-  bool get _editing => widget.editingId != null || _meaningOnly;
-
-  /// 이 모드에서 보여 줄 부가 항목.
-  List<_Option> get _options => _meaningOnly
-      ? const [_Option.contextMeaning, _Option.sentence]
-      : _Option.values;
-
   bool _canSave(List<Wordbook> books) {
     if (_word.text.trim().isEmpty || _meaning.text.trim().isEmpty) return false;
-    if (_editing) return !_busy;
     final hasBook = _creating(books)
         ? _newBookName.text.trim().isNotEmpty
         : books.any((b) => b.id == _effectiveBookId(books));
@@ -264,26 +225,6 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
       _busy = true;
       _failed = false;
     });
-    if (_editing) {
-      final model = ref.read(wordEditViewModelProvider.notifier);
-      final ok = widget.meaningOfWordId != null
-          ? await model.addMeaning(widget.meaningOfWordId!, _draft())
-          : widget.editingMeaningId != null
-          ? await model.updateMeaning(widget.editingMeaningId!, _draft())
-          : await model.update(widget.editingId!, _draft());
-      if (!mounted) return;
-      if (!ok) {
-        setState(() {
-          _busy = false;
-          _failed = true;
-        });
-        return;
-      }
-      setState(() => _savedBookName = '');
-      await Future<void>.delayed(const Duration(milliseconds: 900));
-      if (mounted) Navigator.of(context).pop('');
-      return;
-    }
     final booksModel = ref.read(wordbooksViewModelProvider.notifier);
     int? bookId;
     String? bookName;
@@ -515,7 +456,7 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
                   const IconBadge(icon: Symbols.check_rounded, size: 56),
                   const SizedBox(height: AppTokens.space16),
                   Text(
-                    _editing ? l10n.vocabEdited : l10n.vocabSavedTo(saved),
+                    l10n.vocabSavedTo(saved),
                     textAlign: TextAlign.center,
                     style: theme.textTheme.titleLarge,
                   ),
@@ -541,7 +482,7 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
                   Text(widget.title, style: theme.textTheme.titleLarge),
                   const SizedBox(height: AppTokens.space16),
                 ],
-                if (!_meaningOnly) field(_word, l10n.vocabWordHint),
+                field(_word, l10n.vocabWordHint),
                 field(_meaning, l10n.vocabMeaningHint, lines: 3),
                 AnimatedSize(
                   duration: const Duration(milliseconds: 220),
@@ -550,7 +491,7 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      for (final o in _options)
+                      for (final o in _Option.values)
                         if (_shown.contains(o))
                           field(
                             _controllerOf(o),
@@ -558,7 +499,7 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
                             lines: o == _Option.sentence ? 3 : 1,
                             option: o,
                           ),
-                      if (_options.any((o) => !_shown.contains(o)))
+                      if (_Option.values.any((o) => !_shown.contains(o)))
                         Padding(
                           padding: const EdgeInsets.only(
                             bottom: AppTokens.space12,
@@ -567,7 +508,7 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
                             spacing: AppTokens.space8,
                             runSpacing: AppTokens.space8,
                             children: [
-                              for (final o in _options)
+                              for (final o in _Option.values)
                                 if (!_shown.contains(o))
                                   AppAddChip(
                                     label: o.label(l10n),
@@ -579,7 +520,7 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
                     ],
                   ),
                 ),
-                if (!_editing) ...[
+                ...[
                   for (var i = 0; i < _extras.length; i++)
                     _extraBlock(context, i),
                   Align(
@@ -591,7 +532,7 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
                   ),
                   const SizedBox(height: AppTokens.space12),
                 ],
-                if (!_editing) ...[
+                ...[
                   const SizedBox(height: AppTokens.space4),
                   Text(
                     l10n.vocabSaveTo,
@@ -638,7 +579,7 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
                 if (_failed) ...[
                   const SizedBox(height: AppTokens.space12),
                   Text(
-                    _editing ? l10n.vocabEditFailed : l10n.vocabSaveFailed,
+                    l10n.vocabSaveFailed,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.error,
                     ),

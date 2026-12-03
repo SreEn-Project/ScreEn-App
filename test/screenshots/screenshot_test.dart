@@ -450,6 +450,11 @@ void main() {
       ('28_cache', AppRoutes.cache),
       ('29_backup', AppRoutes.backup),
       ('30_about', AppRoutes.about),
+      ('31_word_detail', AppRoutes.wordPath(1)),
+      ('32_word_edit', AppRoutes.wordEditPath(1)),
+      ('33_book_new', AppRoutes.wordbookNew),
+      ('34_book_edit', AppRoutes.wordbookEditPath(1)),
+      ('35_book_detail', AppRoutes.wordbookPath(1)),
     ]) {
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(
@@ -466,6 +471,40 @@ void main() {
         await tester.pump(const Duration(seconds: 10));
       }
     }
+
+    // 단어장 상세의 메뉴 · 삭제 확인.
+    Future<void> openBook() async {
+      await tester.pumpWidget(const SizedBox());
+      // 팝업 · 확인창까지 찍도록 앱 전체를 한 겹 감싼다.
+      await tester.pumpWidget(
+        RepaintBoundary(
+          child: _route(AppRoutes.wordbookPath(1), vocabulary: vocabulary),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await openBook();
+    await tester.tap(find.byTooltip('단어장 메뉴').first);
+    await tester.pumpAndSettle();
+    await _shoot(tester, '36_book_menu');
+    await tester.tap(find.text('단어장 삭제'));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '37_book_delete');
+    await openBook();
+    await tester.tap(find.byTooltip('단어장 메뉴').at(2));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '38_word_menu');
+    await openBook();
+    await tester.tap(find.byTooltip('단어장 메뉴').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('보기 방식'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('단어만'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('journey'));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '39_word_only');
 
     debugDisableShadows = true;
   });

@@ -206,7 +206,7 @@ class AppSlider extends StatelessWidget {
   }
 }
 
-/// 한 줄 입력창: 흰 둥근 사각형 + 옅은 그림자. [obscure]면 입력을 가린다 (API 키 등).
+/// 입력창 (시안 `.fld2`): 흰 면 + 회녹색 선 + 옅은 그림자, 모서리 14 · 높이 48 이상 · 글자 15. [obscure]면 입력을 가린다 (API 키 등).
 class AppTextField extends StatelessWidget {
   const AppTextField({
     super.key,
@@ -224,6 +224,8 @@ class AppTextField extends StatelessWidget {
     this.enabled = true,
     this.focusNode,
     this.textInputAction,
+    this.minLines = 1,
+    this.suffix,
   });
 
   final TextEditingController controller;
@@ -238,6 +240,12 @@ class AppTextField extends StatelessWidget {
 
   /// 여러 줄 입력이면 1보다 크게 (예문 등).
   final int maxLines;
+
+  /// 처음부터 보이는 줄 수 (예문 칸 84).
+  final int minLines;
+
+  /// 칸 오른쪽 끝에 두는 버튼 (× 등).
+  final Widget? suffix;
 
   /// 키보드의 완료 키를 눌렀다.
   final ValueChanged<String>? onSubmitted;
@@ -256,12 +264,18 @@ class AppTextField extends StatelessWidget {
 
     OutlineInputBorder border(Color color, [double width = 1]) =>
         OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppTokens.radiusInput),
+          borderRadius: BorderRadius.circular(AppTokens.radiusButton),
           borderSide: BorderSide(color: color, width: width),
         );
 
+    final line = fieldLineColor(colors);
+    final style = theme.textTheme.bodyLarge?.copyWith(fontSize: AppType.title);
+
     return DecoratedBox(
-      decoration: const BoxDecoration(),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppTokens.radiusButton),
+        boxShadow: fieldShadow(colors),
+      ),
       child: TextField(
         controller: controller,
         focusNode: focusNode,
@@ -275,23 +289,23 @@ class AppTextField extends StatelessWidget {
         maxLength: maxLength,
         autofocus: autofocus,
         textAlign: textAlign,
-        minLines: 1,
-        maxLines: maxLines,
+        minLines: minLines,
+        maxLines: maxLines < minLines ? minLines : maxLines,
         autocorrect: false,
         enableSuggestions: false,
-        style: theme.textTheme.bodyLarge,
+        style: style,
         cursorColor: colors.primary,
         decoration: InputDecoration(
           hintText: hint,
           counterText: '',
-          hintStyle: theme.textTheme.bodyLarge?.copyWith(
-            color: colors.onSurfaceVariant,
-          ),
+          hintStyle: style?.copyWith(color: colors.onSurfaceVariant),
+          isDense: true,
+          suffixIcon: suffix,
           filled: true,
           fillColor: colors.surface,
-          border: border(colors.outline),
-          enabledBorder: border(colors.outline),
-          disabledBorder: border(colors.outline),
+          border: border(line),
+          enabledBorder: border(line),
+          disabledBorder: border(line),
           focusedBorder: border(colors.primary, 1.5),
           contentPadding: const EdgeInsets.symmetric(
             horizontal: AppTokens.rowPaddingH,

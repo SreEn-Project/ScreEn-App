@@ -80,6 +80,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const double radiusInput = 12;
   static const double pagePadding = 20;
 
+  /// 입력 화면(단어장 · 단어 편집)의 칸 · 버튼 좌우 여백 (시안: 40).
+  static const double formInset = 40;
+
   /// 간격 토큰 (8 배수 기준, 4 보조). margin · gap · padding은 이 값만 쓴다.
   static const double space4 = 4;
   static const double space8 = 8;
@@ -244,3 +247,37 @@ extension AppTokensContext on BuildContext {
 Color barLineColor(ColorScheme colors) => colors.brightness == Brightness.light
     ? const Color(0xFFDFE7E2)
     : colors.outline;
+
+/// 입력칸 선 (시안 `.fld2` #cfdcd4).
+Color fieldLineColor(ColorScheme colors) =>
+    colors.brightness == Brightness.light
+    ? AppColors.lightFieldLine
+    : colors.outline;
+
+/// 흰 면 버튼의 회녹색 선 (시안 `.dlg` 취소 #c9d6ce).
+Color quietLineColor(ColorScheme colors) =>
+    colors.brightness == Brightness.light
+    ? AppColors.lightQuietLine
+    : colors.outline;
+
+/// 입력칸이 살짝 떠 보이는 그림자 (시안 `.fld2`, 라이트만).
+List<BoxShadow> fieldShadow(ColorScheme colors) =>
+    colors.brightness == Brightness.light
+    ? [
+        BoxShadow(
+          color: AppColors.shadowGreen.withValues(alpha: 0.06),
+          offset: const Offset(0, 2),
+          blurRadius: 4,
+        ),
+        BoxShadow(
+          color: AppColors.shadowGreen.withValues(alpha: 0.12),
+          offset: const Offset(0, 6),
+          blurRadius: 16,
+        ),
+      ]
+    : const [];
+
+/// 예문 · 설명처럼 본문보다 한 단계 옅은 글자 (시안 #555).
+Color bodyInkColor(ColorScheme colors) => colors.brightness == Brightness.light
+    ? AppColors.lightBodyInk
+    : colors.onSurfaceVariant;
