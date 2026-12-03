@@ -51,6 +51,8 @@ extension GoalKindLabels on AppLocalizations {
 
 /// 기록 탭의 한 달 달력 (시안 "History" `.cal`): 38×42 둥근 사각이 그 날 목표 달성률만큼
 /// 아래부터 차오른다. 고른 날은 테두리 + 진한 면, 그 날만의 목표가 있으면 아래 점.
+/// 홈의 "주 고르기" 시트도 같은 달력을 쓴다: [highlighted]로 한 주를 함께 고르고,
+/// [enabled]로 고를 수 있는 날을 정한다.
 class GoalCalendar extends StatelessWidget {
   const GoalCalendar({
     super.key,
@@ -60,6 +62,9 @@ class GoalCalendar extends StatelessWidget {
     required this.dayGoalDates,
     required this.onSelect,
     required this.onMoveMonth,
+    this.highlighted = const {},
+    this.enabled,
+    this.firstWeekday = DateTime.sunday,
   });
 
   final DateTime month;
@@ -68,6 +73,15 @@ class GoalCalendar extends StatelessWidget {
   final Set<DateTime> dayGoalDates;
   final ValueChanged<DateTime> onSelect;
   final ValueChanged<int> onMoveMonth;
+
+  /// [selected]와 같은 모양으로 함께 칠할 날들.
+  final Set<DateTime> highlighted;
+
+  /// 누를 수 있는 날. null이면 모두. 누를 수 없는 날은 흐린 글자.
+  final bool Function(DateTime)? enabled;
+
+  /// 한 주의 첫 요일 ([DateTime.sunday] 또는 [DateTime.monday]).
+  final int firstWeekday;
 
   @override
   Widget build(BuildContext context) {
@@ -79,7 +93,8 @@ class GoalCalendar extends StatelessWidget {
 
     Widget cell(DateTime date) {
       final ratio = (ratios[date] ?? 0).clamp(0.0, 1.0);
-      final isSelected = date == selected;
+      final isSelected = date == selected || highlighted.contains(date);
+      final on = enabled?.call(date) ?? true;
       final fill = isSelected
           ? Color.alphaBlend(
               colors.tertiary.withValues(alpha: 0.22),
@@ -121,7 +136,11 @@ class GoalCalendar extends StatelessWidget {
               '${date.day}',
               style: theme.textTheme.bodySmall?.copyWith(
                 fontSize: AppType.body,
-                color: ratio > 0 || isSelected ? mint.text : colors.onSurface,
+                color: ratio > 0 || isSelected
+                    ? mint.text
+                    : on
+                    ? colors.onSurface
+                    : tokens.mute,
                 fontWeight: isSelected
                     ? FontWeight.w800
                     : ratio > 0
@@ -153,6 +172,8 @@ class GoalCalendar extends StatelessWidget {
       onSelect: onSelect,
       onMoveMonth: onMoveMonth,
       cell: cell,
+      enabled: enabled,
+      firstWeekday: firstWeekday,
       footer: Container(
         margin: const EdgeInsets.only(top: 10),
         padding: const EdgeInsets.only(top: 10),
@@ -286,7 +307,7 @@ class _Dot extends StatelessWidget {
   );
 }
 
-/// 달력 카드 틀: 달 이동 줄 + 요일(일요일 시작) + 날짜 칸.
+/// 달력 카드 틀: 달 이동 줄 + 요일 + 날짜 칸.
 class _CalendarCard extends StatelessWidget {
   const _CalendarCard({
     required this.month,
@@ -296,6 +317,7 @@ class _CalendarCard extends StatelessWidget {
     required this.onMoveMonth,
     this.enabled,
     this.footer,
+    this.firstWeekday = DateTime.sunday,
   });
 
   final DateTime month;
@@ -305,6 +327,7 @@ class _CalendarCard extends StatelessWidget {
   final ValueChanged<int> onMoveMonth;
   final bool Function(DateTime)? enabled;
   final Widget? footer;
+  final int firstWeekday;
 
   @override
   Widget build(BuildContext context) {
@@ -313,7 +336,7 @@ class _CalendarCard extends StatelessWidget {
     final colors = theme.colorScheme;
     final locale = Localizations.localeOf(context).toString();
     final days = DateTime(month.year, month.month + 1, 0).day;
-    final lead = DateTime(month.year, month.month).weekday % 7;
+    final lead = (DateTime(month.year, month.month).weekday - firstWeekday) % 7;
     final dates = <DateTime?>[
       for (var i = 0; i < lead; i++) null,
       for (var d = 1; d <= days; d++) DateTime(month.year, month.month, d),
@@ -376,7 +399,9 @@ class _CalendarCard extends StatelessWidget {
               for (var i = 0; i < 7; i++)
                 Expanded(
                   child: Text(
-                    DateFormat.E(locale).format(DateTime(2023, 1, 1 + i)),
+                    // 2023-01-01은 일요일.
+                    DateFormat.E(locale)
+                        .format(DateTime(2023, 1, 1 + (firstWeekday + i) % 7)),
                     textAlign: TextAlign.center,
                     style: theme.textTheme.labelSmall?.copyWith(
                       fontSize: AppType.micro,

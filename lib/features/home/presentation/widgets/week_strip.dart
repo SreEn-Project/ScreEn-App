@@ -6,7 +6,7 @@ import '../../../../app/theme/app_tokens.dart';
 import '../../../../app/theme/app_type.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../settings/presentation/widgets/setting_sheets.dart';
+import '../../../study_goal/presentation/widgets/goal_widgets.dart';
 import '../../../study_log/domain/entities/study_streak.dart';
 
 /// 홈에서 넘겨 볼 수 있는 주 수.
@@ -14,7 +14,7 @@ const homeWeeks = 8;
 
 /// 홈 주간 칸 (시안 "홈" `.cells` + `.weekhd`): 월요일부터 한 주 7칸, 옆으로 넘기면 이전 주.
 /// 칸은 그날의 목표 달성률만큼 아래부터 채운다 (목표가 없던 날은 학습했으면 가득).
-/// 아래 줄: ‹ 이전 주 · 날짜 범위(눌러서 주 고르기) · 다음 주 ›.
+/// 아래 줄: ‹ 이전 주 · 날짜 범위(눌러서 달력에서 주 고르기) · 다음 주 ›.
 class WeekStrip extends StatefulWidget {
   const WeekStrip({super.key, required this.streak, required this.ratios});
 
@@ -63,15 +63,83 @@ class _WeekStripState extends State<WeekStrip> {
     );
   }
 
+  /// [date]가 속한 주가 몇 주 전인지. DST와 무관하게 달력 날짜 차이로 센다.
+  static int _weeksBack(DateTime today, DateTime date) {
+    DateTime utc(DateTime d) => DateTime.utc(d.year, d.month, d.day);
+    return utc(_date(today, 0, 0)).difference(utc(_date(date, 0, 0))).inDays ~/
+        7;
+  }
+
+  /// 지난 날 칸을 채우는 비율: 목표 달성률, 목표가 없던 날은 학습했으면 가득.
+  double _ratio(DateTime today, DateTime date) {
+    final back = DateTime.utc(
+      today.year,
+      today.month,
+      today.day,
+    ).difference(DateTime.utc(date.year, date.month, date.day)).inDays;
+    if (back < 0) return 0;
+    return widget.ratios[date] ?? (widget.streak.studiedBack(back) ? 1.0 : 0.0);
+  }
+
+  /// 주 고르기 시트: 기록 탭과 같은 달력에서 날짜를 누르면 그 주를 보여 준다.
   Future<void> _pick(DateTime today) async {
-    final picked = await showSettingChoiceSheet<int>(
-      context,
-      title: AppLocalizations.of(context).homeWeekPick,
-      choices: [
-        for (var w = 0; w < homeWeeks; w++)
-          SettingChoice(w, _range(context, today, w)),
-      ],
-      selected: _week,
+    final first = _date(today, homeWeeks - 1, 0);
+    final last = _date(today, 0, 6);
+    final ratios = <DateTime, double?>{
+      for (var w = 0; w < homeWeeks; w++)
+        for (var d = 0; d < 7; d++)
+          _date(today, w, d): _ratio(today, _date(today, w, d)),
+    };
+    final week = <DateTime>{for (var d = 0; d < 7; d++) _date(today, _week, d)};
+    final end = _date(today, _week, 6);
+    final shown = end.isAfter(today) ? today : end;
+    var month = DateTime(shown.year, shown.month);
+
+    final picked = await showModalBottomSheet<int>(
+      context: context,
+      useRootNavigator: true,
+      useSafeArea: true,
+      isScrollControlled: true,
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (context, setState) {
+          final l10n = AppLocalizations.of(context);
+          return SingleChildScrollView(
+            padding: const EdgeInsets.only(bottom: AppTokens.pagePadding),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AppSheetTitle(l10n.homeWeekPick, hint: l10n.homeWeekPickHint),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppTokens.pagePadding,
+                  ),
+                  child: GoalCalendar(
+                    month: month,
+                    selected: _date(today, _week, 0),
+                    highlighted: week,
+                    ratios: ratios,
+                    dayGoalDates: const {},
+                    firstWeekday: DateTime.monday,
+                    enabled: (d) => !d.isBefore(first) && !d.isAfter(last),
+                    onSelect: (d) =>
+                        Navigator.of(sheetContext).pop(_weeksBack(today, d)),
+                    onMoveMonth: (delta) {
+                      final next = DateTime(month.year, month.month + delta);
+                      // 넘겨 볼 수 있는 주가 있는 달까지만.
+                      if (next.isBefore(DateTime(first.year, first.month)) ||
+                          next.isAfter(last)) {
+                        return;
+                      }
+                      setState(() => month = next);
+                    },
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
     );
     if (picked != null && mounted) _go(picked);
   }
@@ -171,16 +239,7 @@ class _WeekStripState extends State<WeekStrip> {
     final colors = context.tokens.week;
     final locale = Localizations.localeOf(context).languageCode;
     final isToday = date == today;
-    // DST와 무관하게 달력 날짜 차이로 센다.
-    final back = DateTime.utc(
-      today.year,
-      today.month,
-      today.day,
-    ).difference(DateTime.utc(date.year, date.month, date.day)).inDays;
-    final studied = back >= 0 && widget.streak.studiedBack(back);
-    final ratio = back < 0
-        ? 0.0
-        : (widget.ratios[date] ?? (studied ? 1.0 : 0.0));
+    final ratio = _ratio(today, date);
     final full = ratio >= 1 && !isToday;
     final line = isToday
         ? colors.todayLine

@@ -707,3 +707,8 @@
 - 알려진 문제(이번 변경 전부터): `GemmaModelManagerTest.kt`가 `com.sun.net.httpserver`를 못 찾아 테스트 소스가 컴파일되지 않는다(그 파일을 빼고 실행). `CancellableHttpTest` 1개가 "Socket closed"로 실패.
 - 남은 일: 기기에서 오버레이(결과 시트 · 플로팅 메뉴) 화면 확인, 위 네이티브 테스트 2건 수정, 외부 AI 키의 "고급 설정" 유지 여부 결정.
 
+## redesign/188-overall: 주 고르기 시트를 공통 달력으로 (FL-01, AD-23, PR #205)
+- 홈 주간 칸의 "주 고르기" 시트가 주 목록 대신 기록 탭의 `GoalCalendar`를 그대로 쓴다. 날짜를 누르면 그 날이 속한 주로 넘어간다 (D-080).
+- 변경: `goal_widgets.dart`(`highlighted` · `enabled` · `firstWeekday` 인자 추가, 기본값은 전과 같음), `week_strip.dart`, ARB `homeWeekPickHint`.
+- 확인: analyze 0 · flutter test 통과(`week_pick_test.dart` 추가) · 스크린샷 `73_sheet_week`.
+- 남은 일: 기기 화면 확인.

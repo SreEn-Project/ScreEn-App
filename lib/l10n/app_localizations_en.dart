@@ -2663,4 +2663,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCloseManualHint => 'Blocks the screen until you close it';
+
+  @override
+  String get homeWeekPickHint => 'Tap a date to show that week';
 }

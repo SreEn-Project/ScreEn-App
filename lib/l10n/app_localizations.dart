@@ -4843,6 +4843,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Blocks the screen until you close it'**
   String get settingsCloseManualHint;
+
+  /// No description provided for @homeWeekPickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a date to show that week'**
+  String get homeWeekPickHint;
 }
 
 class _AppLocalizationsDelegate

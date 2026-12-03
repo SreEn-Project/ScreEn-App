@@ -19,6 +19,7 @@ import 'package:translation_poc_app/app/router.dart';
 import 'package:translation_poc_app/features/settings/domain/entities/translator_settings.dart';
 import 'package:translation_poc_app/features/service/domain/entities/service_status.dart';
 import 'package:translation_poc_app/app/theme/app_theme.dart';
+import 'package:translation_poc_app/core/ui/ui.dart';
 import 'package:translation_poc_app/l10n/app_localizations.dart';
 
 import 'package:translation_poc_app/features/vocabulary/domain/entities/vocabulary.dart';
@@ -818,6 +819,17 @@ void main() {
     await tester.tap(find.text('단어 정렬'));
     await tester.pumpAndSettle();
     await _shoot(tester, '72_sheet_word_sort');
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(RepaintBoundary(child: _route(AppRoutes.home)));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byWidgetPredicate(
+        (w) => w is Pressable && w.semanticLabel == '주 고르기',
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _shoot(tester, '73_sheet_week');
 
     debugDisableShadows = true;
   });

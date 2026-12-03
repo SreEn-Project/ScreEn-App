@@ -2617,4 +2617,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsCloseManualHint => '닫을 때까지 화면을 막아요';
+
+  @override
+  String get homeWeekPickHint => '날짜를 누르면 그 주를 보여 줘요';
 }
