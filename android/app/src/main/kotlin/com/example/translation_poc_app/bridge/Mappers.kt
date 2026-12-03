@@ -26,6 +26,9 @@ fun Settings.toPigeon() = AppSettings(
     ageConfirmed = ageConfirmed,
     aiTone = aiTone.toPigeon(),
     glossary = glossary.map { GlossaryEntry(it.source, it.target) },
+    sourceLanguage = sourceLanguage,
+    saveHistory = saveHistory,
+    aiOrder = aiOrder.map { it.toPigeon() },
 )
 
 fun AiTone.toPigeon() = when (this) {

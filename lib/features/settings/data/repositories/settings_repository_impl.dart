@@ -21,6 +21,24 @@ class SettingsRepositoryImpl implements SettingsRepository {
       _dataSource.setTargetLanguage(languageCode);
 
   @override
+  Future<void> setSourceLanguage(String languageCode) =>
+      _dataSource.setSourceLanguage(languageCode);
+
+  @override
+  Future<void> setSaveHistory(bool enabled) =>
+      _dataSource.setSaveHistory(enabled);
+
+  @override
+  Future<void> setAiOrder(List<EngineType> order) =>
+      _dataSource.setAiOrder([for (final e in order) e.toPigeon()]);
+
+  @override
+  Future<int> cacheBytes() => _dataSource.getCacheBytes();
+
+  @override
+  Future<void> clearCache() => _dataSource.clearCache();
+
+  @override
   Future<void> setEngine(EngineType engine) =>
       _dataSource.setEngine(engine.toPigeon());
 

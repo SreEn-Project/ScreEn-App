@@ -22,7 +22,7 @@ void main() {
     container.read(routerProvider).push(AppRoutes.about);
     await tester.pumpAndSettle();
 
-    expect(find.text('Version 1.2.3 (45)'), findsOneWidget);
+    expect(find.text('1.2.3 (45)'), findsOneWidget);
 
     await tester.tap(find.text('Open source licenses'));
     await tester.pumpAndSettle();

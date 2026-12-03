@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:material_symbols_icons/symbols.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../app/theme/app_tokens.dart';
+import '../../../../app/theme/app_type.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../view_models/app_info_view_model.dart';
 
-/// 정보 (S-08, FL-14).
-/// 버전은 package_info_plus, 라이선스는 showLicensePage. 개인정보처리방침은 주소가 정해지면 url_launcher로 연다.
+final _gemmaTermsUrl = Uri.parse('https://ai.google.dev/gemma/terms');
+
+/// 앱 정보 (S-08, FL-14, 시안 "앱 정보").
+/// 버전은 package_info_plus, 라이선스는 showLicensePage. 이용 약관 · 개인정보 처리방침은 주소가 정해지면 연다.
 class AboutScreen extends ConsumerWidget {
   const AboutScreen({super.key});
 
@@ -16,51 +20,61 @@ class AboutScreen extends ConsumerWidget {
     final version = ref.watch(appInfoProvider).value?.displayVersion;
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    void notYet() => AppToast.show(context, l10n.notReady);
 
     return AppPage(
       title: l10n.aboutTitle,
+      padding: EdgeInsets.zero,
+      topPadding: 0,
       children: [
-        const SizedBox(height: 16),
-        const Center(
-          child: IconBadge(icon: Symbols.translate_rounded, size: 88),
-        ),
-        const SizedBox(height: 16),
-        Text(
-          l10n.appTitle,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.headlineSmall,
-        ),
-        const SizedBox(height: 4),
-        // 버전을 읽기 전에는 자리만 잡아 화면이 출렁이지 않게 한다.
-        Text(
-          version == null ? ' ' : '${l10n.aboutVersion} $version',
-          textAlign: TextAlign.center,
-          style: theme.textTheme.bodySmall,
-        ),
-        const SizedBox(height: 32),
-        AppCard(
-          padding: const EdgeInsets.symmetric(vertical: 6),
+        Padding(
+          padding: const EdgeInsets.all(AppTokens.pagePadding),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AppListTile(
-                icon: Symbols.policy_rounded,
-                title: l10n.aboutPrivacy,
-                subtitle: l10n.aboutPending,
-                enabled: false,
-                onTap: () {},
+              Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      l10n.appTitle,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontSize: AppType.tile,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  if (version != null) ...[
+                    const SizedBox(width: AppTokens.space8),
+                    AppBadge(label: version),
+                  ],
+                ],
               ),
-              const AppDivider(),
-              AppListTile(
-                icon: Symbols.description_rounded,
-                title: l10n.aboutLicenses,
-                onTap: () => showLicensePage(
-                  context: context,
-                  applicationName: l10n.appTitle,
-                  applicationVersion: version,
-                ),
-              ),
+              const SizedBox(height: 6),
+              Text(l10n.aboutTagline, style: theme.textTheme.bodySmall),
             ],
           ),
+        ),
+        AppRowSection(
+          title: l10n.aboutSectionLegal,
+          children: [
+            AppSettingRow(title: l10n.aboutTerms, onTap: notYet),
+            AppSettingRow(title: l10n.aboutPrivacy, onTap: notYet),
+            AppSettingRow(
+              title: l10n.aboutLicenses,
+              onTap: () => showLicensePage(
+                context: context,
+                applicationName: l10n.appTitle,
+                applicationVersion: version,
+              ),
+            ),
+            AppSettingRow(
+              title: l10n.aboutGemmaTerms,
+              onTap: () => launchUrl(
+                _gemmaTermsUrl,
+                mode: LaunchMode.externalApplication,
+              ),
+            ),
+          ],
         ),
       ],
     );

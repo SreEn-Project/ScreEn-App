@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../di.dart';
 import '../../domain/entities/vocabulary.dart';
 import '../../domain/usecases/vocabulary_usecases.dart';
+import 'word_view_mode.dart';
 import 'wordbooks_view_model.dart';
 
 part 'wordbook_detail_view_model.g.dart';
@@ -48,8 +49,22 @@ class WordbookDetailViewModel extends _$WordbookDetailViewModel {
     Future.microtask(
       () => ref.read(wordbooksViewModelProvider.notifier).refresh(),
     );
-    final words = await ref.watch(getWordsProvider)(GetWordsParams(wordbookId));
-    return WordbookDetailState(words: words);
+    // 정렬은 설정 화면 · 시트에서도 바꾼다 (모든 단어 목록에 같이 적용).
+    ref.listen(wordSortProvider, (_, next) {
+      if (state.hasValue && next != _current.sort) {
+        _reload(_current.copyWith(sort: next));
+      }
+    });
+    var sort = ref.read(wordSortProvider);
+    Future<List<VocabularyWord>> load() =>
+        ref.read(getWordsProvider)(GetWordsParams(wordbookId, sort: sort));
+    var words = await load();
+    // 저장해 둔 정렬을 읽는 사이에 값이 바뀌었으면 다시 읽는다.
+    if (sort != ref.read(wordSortProvider)) {
+      sort = ref.read(wordSortProvider);
+      words = await load();
+    }
+    return WordbookDetailState(sort: sort, words: words);
   }
 
   WordbookDetailState get _current =>
@@ -58,7 +73,11 @@ class WordbookDetailViewModel extends _$WordbookDetailViewModel {
   Future<void> setQuery(String query) =>
       _reload(_current.copyWith(query: query));
 
-  Future<void> setSort(WordSort sort) => _reload(_current.copyWith(sort: sort));
+  Future<void> setSort(WordSort sort) async {
+    final done = _reload(_current.copyWith(sort: sort));
+    await ref.read(wordSortProvider.notifier).set(sort);
+    await done;
+  }
 
   Future<void> setFilter(WordFilter filter) =>
       _reload(_current.copyWith(filter: filter));

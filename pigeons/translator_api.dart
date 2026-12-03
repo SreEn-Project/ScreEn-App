@@ -57,6 +57,9 @@ class AppSettings {
     required this.ageConfirmed,
     required this.aiTone,
     required this.glossary,
+    required this.sourceLanguage,
+    required this.saveHistory,
+    required this.aiOrder,
   });
 
   /// BCP-47 언어 코드. 예: "ko", "en", "ja".
@@ -99,6 +102,15 @@ class AppSettings {
 
   /// AI 번역 용어집 (FL-11). 입력 순서 유지.
   List<GlossaryEntry> glossary;
+
+  /// 번역할(원문) 언어. "auto" = 자동 감지.
+  String sourceLanguage;
+
+  /// 번역 기록을 저장할지 (NA-23). 기본 켜짐.
+  bool saveHistory;
+
+  /// AI 엔진 우선순위. 위에서부터 시도하고 마지막은 항상 ML Kit.
+  List<EngineType> aiOrder;
 }
 
 @HostApi()
@@ -152,6 +164,23 @@ abstract class SettingsHostApi {
 
   @async
   void setAiTone(AiTone tone);
+
+  @async
+  void setSourceLanguage(String languageCode);
+
+  @async
+  void setSaveHistory(bool enabled);
+
+  @async
+  void setAiOrder(List<EngineType> order);
+
+  /// 앱 캐시 폴더 용량 (바이트).
+  @async
+  int getCacheBytes();
+
+  /// 앱 캐시를 비운다. 기록 · 단어장 · 설정 · 받은 모델은 건드리지 않는다.
+  @async
+  void clearCache();
 
   /// 용어집 전체를 바꾼다 (FL-11). 네이티브가 빈 칸 · 중복 · 개수를 정리해 저장한다.
   @async

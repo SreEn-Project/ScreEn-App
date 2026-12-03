@@ -42,10 +42,23 @@ class LanguageModelsViewModel extends _$LanguageModelsViewModel {
   LanguageModelsState get _current =>
       state.value ?? const LanguageModelsState();
 
+  /// 받는 중에 취소한 언어. ML Kit은 받기를 멈출 수 없어 다 받은 뒤 지운다.
+  final _cancelled = <String>{};
+
+  void cancel(String code) {
+    final now = _current;
+    if (!now.downloading.contains(code)) return;
+    _cancelled.add(code);
+    state = AsyncData(
+      now.copyWith(downloading: {...now.downloading}..remove(code)),
+    );
+  }
+
   /// 모델을 받는다. 이미 받는 중이거나 받은 언어면 무시한다.
   Future<void> download(String code) async {
     final now = _current;
     if (now.downloading.contains(code) || now.installed.contains(code)) return;
+    _cancelled.remove(code);
     state = AsyncData(
       now.copyWith(
         downloading: {...now.downloading, code},
@@ -61,6 +74,11 @@ class LanguageModelsViewModel extends _$LanguageModelsViewModel {
       );
     } catch (_) {
       ok = false;
+    }
+
+    if (_cancelled.remove(code)) {
+      if (ok) await ref.read(deleteModelProvider)(code);
+      return;
     }
 
     final after = _current;

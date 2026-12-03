@@ -78,6 +78,26 @@ class FakeSettingsRepository implements SettingsRepository {
       settings = settings.copyWith(targetLanguage: languageCode);
 
   @override
+  Future<void> setSourceLanguage(String languageCode) async =>
+      settings = settings.copyWith(sourceLanguage: languageCode);
+
+  @override
+  Future<void> setSaveHistory(bool enabled) async =>
+      settings = settings.copyWith(saveHistory: enabled);
+
+  @override
+  Future<void> setAiOrder(List<EngineType> order) async =>
+      settings = settings.copyWith(aiOrder: order);
+
+  int cacheSize = 134217728;
+
+  @override
+  Future<int> cacheBytes() async => cacheSize;
+
+  @override
+  Future<void> clearCache() async => cacheSize = 0;
+
+  @override
   Future<void> setEngine(EngineType engine) async =>
       settings = settings.copyWith(engine: engine);
 

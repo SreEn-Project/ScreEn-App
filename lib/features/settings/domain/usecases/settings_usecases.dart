@@ -325,3 +325,53 @@ final class ResetApiKeyProtection implements NoParamsUseCase<void> {
   @override
   Future<void> call() => _repository.resetApiKeyProtection();
 }
+
+/// 번역할(원문) 언어 변경.
+final class ChangeSourceLanguage implements UseCase<void, String> {
+  const ChangeSourceLanguage(this._repository);
+
+  final SettingsRepository _repository;
+
+  @override
+  Future<void> call(String code) => _repository.setSourceLanguage(code);
+}
+
+/// 번역 기록 저장 켜기 · 끄기 (NA-23).
+final class ChangeSaveHistory implements UseCase<void, bool> {
+  const ChangeSaveHistory(this._repository);
+
+  final SettingsRepository _repository;
+
+  @override
+  Future<void> call(bool enabled) => _repository.setSaveHistory(enabled);
+}
+
+/// AI 엔진 우선순위 변경.
+final class ChangeAiOrder implements UseCase<void, List<EngineType>> {
+  const ChangeAiOrder(this._repository);
+
+  final SettingsRepository _repository;
+
+  @override
+  Future<void> call(List<EngineType> order) => _repository.setAiOrder(order);
+}
+
+/// 앱 캐시 용량 (바이트).
+final class GetCacheSize implements NoParamsUseCase<int> {
+  const GetCacheSize(this._repository);
+
+  final SettingsRepository _repository;
+
+  @override
+  Future<int> call() => _repository.cacheBytes();
+}
+
+/// 앱 캐시 비우기.
+final class ClearCache implements NoParamsUseCase<void> {
+  const ClearCache(this._repository);
+
+  final SettingsRepository _repository;
+
+  @override
+  Future<void> call() => _repository.clearCache();
+}

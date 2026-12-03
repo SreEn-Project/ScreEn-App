@@ -24,32 +24,24 @@ Future<T?> showSettingChoiceSheet<T>(
     context: context,
     useRootNavigator: true,
     useSafeArea: true,
-    builder: (sheetContext) => Padding(
+    isScrollControlled: true,
+    builder: (sheetContext) => SingleChildScrollView(
       padding: const EdgeInsets.only(bottom: AppTokens.space16),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppTokens.pagePadding,
-              0,
-              AppTokens.pagePadding,
-              AppTokens.space8,
+          AppSheetTitle(title),
+          AppSheetChoices<SettingChoice<T>>(
+            values: choices,
+            selected: choices.firstWhere(
+              (c) => c.value == selected,
+              orElse: () => choices.first,
             ),
-            child: Text(
-              title,
-              style: Theme.of(sheetContext).textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w800),
-            ),
+            title: (c) => c.label,
+            hint: (c) => c.hint,
+            onSelected: (c) => Navigator.of(sheetContext).pop(c.value),
           ),
-          for (final c in choices)
-            AppListTile(
-              title: c.label,
-              subtitle: c.hint,
-              selected: c.value == selected,
-              onTap: () => Navigator.of(sheetContext).pop(c.value),
-            ),
         ],
       ),
     ),

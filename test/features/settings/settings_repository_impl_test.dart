@@ -28,6 +28,9 @@ pigeon.AppSettings _pigeonSettings({String targetLanguage = 'ko'}) =>
       ageConfirmed: true,
       aiTone: pigeon.AiTone.formal,
       glossary: [pigeon.GlossaryEntry(source: 'Mana', target: '마나')],
+      sourceLanguage: 'en',
+      saveHistory: false,
+      aiOrder: [pigeon.EngineType.groq, pigeon.EngineType.gemini],
     );
 
 void main() {
@@ -72,6 +75,9 @@ void main() {
         ageConfirmed: true,
         aiTone: AiTone.formal,
         glossary: [GlossaryEntry(source: 'Mana', target: '마나')],
+        sourceLanguage: 'en',
+        saveHistory: false,
+        aiOrder: [EngineType.groq, EngineType.gemini],
       ),
     );
   });

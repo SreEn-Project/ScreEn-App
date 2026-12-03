@@ -125,3 +125,23 @@ ClearApiKeyPin clearApiKeyPin(Ref ref) =>
 @riverpod
 ResetApiKeyProtection resetApiKeyProtection(Ref ref) =>
     ResetApiKeyProtection(ref.watch(settingsRepositoryProvider));
+
+@riverpod
+ChangeSourceLanguage changeSourceLanguage(Ref ref) =>
+    ChangeSourceLanguage(ref.watch(settingsRepositoryProvider));
+
+@riverpod
+ChangeSaveHistory changeSaveHistory(Ref ref) =>
+    ChangeSaveHistory(ref.watch(settingsRepositoryProvider));
+
+@riverpod
+ChangeAiOrder changeAiOrder(Ref ref) =>
+    ChangeAiOrder(ref.watch(settingsRepositoryProvider));
+
+@riverpod
+GetCacheSize getCacheSize(Ref ref) =>
+    GetCacheSize(ref.watch(settingsRepositoryProvider));
+
+@riverpod
+ClearCache clearCache(Ref ref) =>
+    ClearCache(ref.watch(settingsRepositoryProvider));

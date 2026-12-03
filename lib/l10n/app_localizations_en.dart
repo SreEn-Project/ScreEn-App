@@ -1821,7 +1821,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vocabViewMeaningOnly => 'Meaning only';
 
   @override
-  String get vocabViewHint => 'Tap the hidden side to reveal it';
+  String get vocabViewHint =>
+      'Applies to every word list. Tap the hidden side to reveal it.';
 
   @override
   String get vocabSortSheetTitle => 'Sort words';
@@ -1843,7 +1844,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get translateSettingsHint =>
-      'Engine, capture, display, auto-translate';
+      'Engine · capture · display · auto translate';
 
   @override
   String get learnRange => 'Range';
@@ -2036,4 +2037,212 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vocabModeMeaningOnly => 'Meanings only';
+
+  @override
+  String get sourceAuto => 'Auto detect';
+
+  @override
+  String get pairSource => 'From';
+
+  @override
+  String get pairTarget => 'To';
+
+  @override
+  String get pairSwap => 'Swap languages';
+
+  @override
+  String get seeDetail => 'Details';
+
+  @override
+  String settingsGoalCount(int count) {
+    return '$count goals';
+  }
+
+  @override
+  String get settingsWordAlarm => 'Word of the day reminder';
+
+  @override
+  String get settingsWordView => 'Word display';
+
+  @override
+  String get settingsSectionData => 'Data';
+
+  @override
+  String get settingsSaveHistory => 'Save history';
+
+  @override
+  String get cacheTitle => 'Cache';
+
+  @override
+  String get cacheHeadline => 'Translation cache';
+
+  @override
+  String get cacheBody => 'Saves time when the same text is translated again.';
+
+  @override
+  String get cacheUsage => 'Usage';
+
+  @override
+  String get cacheCurrent => 'Current size';
+
+  @override
+  String get cacheLimit => 'Size limit';
+
+  @override
+  String get cacheAuto => 'Auto cleanup';
+
+  @override
+  String get cacheAutoTrim => 'Delete oldest when over the limit';
+
+  @override
+  String get cacheClear => 'Clear cache';
+
+  @override
+  String get cacheCleared => 'Cache cleared';
+
+  @override
+  String get backupTitle => 'Backup & restore';
+
+  @override
+  String get backupSection => 'Backup';
+
+  @override
+  String get backupExport => 'Export to file';
+
+  @override
+  String get backupExportHint => 'Wordbooks · study records · settings';
+
+  @override
+  String get backupImport => 'Import from file';
+
+  @override
+  String get backupImportHint => 'Restore from an exported file';
+
+  @override
+  String get backupKeyNote => 'API keys are not included in backups.';
+
+  @override
+  String get notReady => 'Not available yet';
+
+  @override
+  String get aboutTagline => 'Translate the text on your screen.';
+
+  @override
+  String get aboutSectionLegal => 'Terms & licenses';
+
+  @override
+  String get aboutTerms => 'Terms of service';
+
+  @override
+  String get aboutGemmaTerms => 'Gemma terms of use';
+
+  @override
+  String quickLanguagesNote(int max) {
+    return 'Shown first in the floating button menu and the language menus. Add from downloaded languages, up to $max.';
+  }
+
+  @override
+  String get quickRemove => 'Remove';
+
+  @override
+  String get quickAdd => 'Add language';
+
+  @override
+  String get quickAddTitle => 'Add quick languages';
+
+  @override
+  String get quickAddHint =>
+      'Choose from downloaded languages. To use another language, download it first.';
+
+  @override
+  String get quickAddEmpty =>
+      'No downloaded languages to add. Download one first.';
+
+  @override
+  String quickAddConfirm(int count) {
+    return 'Add $count';
+  }
+
+  @override
+  String countItems(int count) {
+    return '$count';
+  }
+
+  @override
+  String get modelsBase => 'Default';
+
+  @override
+  String get modelsBaseLanguage => 'Default language';
+
+  @override
+  String modelsSizeShort(int size) {
+    return '${size}MB';
+  }
+
+  @override
+  String modelsTotal(int size) {
+    return 'Downloaded languages: ${size}MB';
+  }
+
+  @override
+  String get modelsDownloadFailedShort => 'Download failed';
+
+  @override
+  String get enginePickTitle => 'Engine';
+
+  @override
+  String get enginePickHint =>
+      'Engines are tried from the top; on failure the next one is used. ML Kit is always last.';
+
+  @override
+  String get enginePriority => 'Priority';
+
+  @override
+  String get engineLastResort => 'Final fallback';
+
+  @override
+  String get engineAlways => 'Always on';
+
+  @override
+  String get engineMlKitShort => 'Default · free · offline';
+
+  @override
+  String get engineInUse => 'In use';
+
+  @override
+  String get engineReady => 'Ready';
+
+  @override
+  String get engineNotDownloaded => 'Not downloaded';
+
+  @override
+  String get engineKeyNeeded => 'Key needed';
+
+  @override
+  String get enginePrivateAi => 'Translation AI';
+
+  @override
+  String get enginePrivateAiHint => 'Fast on-device translation';
+
+  @override
+  String get externalKeysTitle => 'External AI keys';
+
+  @override
+  String get externalKeysHint => 'Gemini · Groq · age check';
+
+  @override
+  String get vocabViewBothShort => 'Word + meaning';
+
+  @override
+  String get vocabViewBothHint => 'Show both in one row';
+
+  @override
+  String get vocabViewWordOnlyHint => 'Meaning is hidden. Tap to check';
+
+  @override
+  String get vocabViewMeaningOnlyHint => 'Word is hidden. Tap to check';
+
+  @override
+  String get vocabSortSheetHint =>
+      'Applies to every word list. Accuracy comes from tests and games; unsolved words go last.';
 }

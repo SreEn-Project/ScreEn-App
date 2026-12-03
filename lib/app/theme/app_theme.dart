@@ -21,10 +21,12 @@ abstract final class AppTheme {
       borderSide: BorderSide(color: colors.outline),
     );
     // 컴포넌트 글자 스타일은 textTheme에서 파생해 글꼴 설정을 물려받게 한다.
-    final textTheme = ThemeData(
-      useMaterial3: true,
-      brightness: colors.brightness,
-    ).textTheme.merge(_textTheme(colors));
+    final textTheme = _noTracking(
+      ThemeData(
+        useMaterial3: true,
+        brightness: colors.brightness,
+      ).textTheme.merge(_textTheme(colors)),
+    );
     final buttonText = textTheme.labelLarge!.copyWith(fontSize: AppType.titleL);
 
     return ThemeData(
@@ -136,6 +138,28 @@ abstract final class AppTheme {
         border: inputBorder,
         enabledBorder: inputBorder,
       ),
+    );
+  }
+
+  /// 시안은 자간을 주지 않는다: Material 기본 자간(0.1~0.5)을 모두 0으로 둔다.
+  static TextTheme _noTracking(TextTheme t) {
+    TextStyle? flat(TextStyle? s) => s?.copyWith(letterSpacing: 0);
+    return t.copyWith(
+      displayLarge: flat(t.displayLarge),
+      displayMedium: flat(t.displayMedium),
+      displaySmall: flat(t.displaySmall),
+      headlineLarge: flat(t.headlineLarge),
+      headlineMedium: flat(t.headlineMedium),
+      headlineSmall: flat(t.headlineSmall),
+      titleLarge: flat(t.titleLarge),
+      titleMedium: flat(t.titleMedium),
+      titleSmall: flat(t.titleSmall),
+      bodyLarge: flat(t.bodyLarge),
+      bodyMedium: flat(t.bodyMedium),
+      bodySmall: flat(t.bodySmall),
+      labelLarge: flat(t.labelLarge),
+      labelMedium: flat(t.labelMedium),
+      labelSmall: flat(t.labelSmall),
     );
   }
 

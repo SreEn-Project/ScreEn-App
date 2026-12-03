@@ -24,6 +24,9 @@ extension AppSettingsMapper on pigeon.AppSettings {
       for (final e in glossary)
         GlossaryEntry(source: e.source, target: e.target),
     ],
+    sourceLanguage: sourceLanguage,
+    saveHistory: saveHistory,
+    aiOrder: [for (final e in aiOrder) e.toEntity()],
   );
 }
 

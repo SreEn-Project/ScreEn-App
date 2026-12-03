@@ -1,5 +1,8 @@
 package com.example.translation_poc_app.bridge
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import java.io.File
 import java.util.Locale
 import android.content.Context
 import android.speech.tts.TextToSpeech
@@ -28,6 +31,7 @@ import com.example.translation_poc_app.translate.LanguageModelManager
 class SettingsHostApiImpl(
     private val repository: SettingsRepository,
     private val apiKeys: ApiKeyStore,
+    private val cacheDir: File,
 ) : SettingsHostApi {
     override suspend fun getSettings(): AppSettings = repository.current().toPigeon()
 
@@ -65,6 +69,21 @@ class SettingsHostApiImpl(
 
     override suspend fun setAiTone(tone: com.example.translation_poc_app.bridge.AiTone) =
         repository.setAiTone(tone.toNative())
+
+    override suspend fun setSourceLanguage(languageCode: String) = repository.setSourceLanguage(languageCode)
+
+    override suspend fun setSaveHistory(enabled: Boolean) = repository.setSaveHistory(enabled)
+
+    override suspend fun setAiOrder(order: List<EngineType>) = repository.setAiOrder(order.map { it.toNative() })
+
+    override suspend fun getCacheBytes(): Long = withContext(Dispatchers.IO) {
+        cacheDir.walkBottomUp().filter { it.isFile }.sumOf { it.length() }
+    }
+
+    override suspend fun clearCache() = withContext(Dispatchers.IO) {
+        cacheDir.listFiles()?.forEach { it.deleteRecursively() }
+        Unit
+    }
 
     override suspend fun setGlossary(entries: List<GlossaryEntry>) =
         repository.setGlossary(entries.map { NativeGlossaryEntry(it.source, it.target) })

@@ -445,6 +445,11 @@ void main() {
       ('03_history', AppRoutes.history),
       ('04_settings', AppRoutes.settings),
       ('05_languages', AppRoutes.languages),
+      ('26_translate_settings', AppRoutes.translateSettings),
+      ('27_engines', AppRoutes.engines),
+      ('28_cache', AppRoutes.cache),
+      ('29_backup', AppRoutes.backup),
+      ('30_about', AppRoutes.about),
     ]) {
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(

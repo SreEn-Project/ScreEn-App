@@ -83,6 +83,11 @@ class SettingsRepository(context: Context) {
 
     suspend fun setSourceLanguage(code: String) = edit { it[Keys.SOURCE_LANGUAGE] = code }
 
+    suspend fun setSaveHistory(enabled: Boolean) = edit { it[Keys.SAVE_HISTORY] = enabled }
+
+    suspend fun setAiOrder(order: List<Engine>) =
+        edit { it[Keys.AI_ORDER] = Settings.normalizeAiOrder(order).joinToString(",") { e -> e.name } }
+
     suspend fun setWifiOnlyModelDownload(enabled: Boolean) = edit { it[Keys.WIFI_ONLY_MODEL_DOWNLOAD] = enabled }
 
     suspend fun setOnboardingCompleted(completed: Boolean) =
@@ -124,6 +129,12 @@ class SettingsRepository(context: Context) {
             ageConfirmed = ageConfirmed,
             aiTone = enumOrDefault(this[Keys.AI_TONE], defaults.aiTone),
             glossary = decodeGlossary(this[Keys.GLOSSARY]),
+            saveHistory = this[Keys.SAVE_HISTORY] ?: defaults.saveHistory,
+            aiOrder = Settings.normalizeAiOrder(
+                this[Keys.AI_ORDER]?.split(",")
+                    ?.mapNotNull { name -> Engine.entries.firstOrNull { it.name == name } }
+                    .orEmpty(),
+            ),
         )
     }
 
@@ -151,6 +162,8 @@ class SettingsRepository(context: Context) {
         val AGE_CONFIRMED = booleanPreferencesKey("age_confirmed")
         val AI_TONE = stringPreferencesKey("ai_tone")
         val GLOSSARY = stringPreferencesKey("glossary")
+        val SAVE_HISTORY = booleanPreferencesKey("save_history")
+        val AI_ORDER = stringPreferencesKey("ai_order")
     }
 }
 

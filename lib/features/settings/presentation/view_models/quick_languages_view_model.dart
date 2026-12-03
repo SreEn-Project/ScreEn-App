@@ -15,6 +15,14 @@ class QuickLanguagesViewModel extends _$QuickLanguagesViewModel {
     yield* ref.watch(watchSettingsProvider)().map((s) => s.quickLanguages);
   }
 
+  /// 여러 언어를 끝에 넣는다. 이미 있는 것은 건너뛰고 최대 개수까지만 담는다.
+  Future<void> addAll(List<String> codes) async {
+    final current = state.value ?? defaultQuickLanguages;
+    final next = {...current, ...codes}.take(maxQuickLanguages).toList();
+    if (next.length == current.length) return;
+    await ref.read(changeQuickLanguagesProvider)(next);
+  }
+
   /// 목록에 있으면 빼고 없으면 끝에 넣는다. 최소 · 최대 개수를 넘는 변경은 무시한다.
   Future<void> toggle(String code) async {
     final current = state.value ?? defaultQuickLanguages;

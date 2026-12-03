@@ -3353,7 +3353,7 @@ abstract class AppLocalizations {
   /// No description provided for @vocabViewHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap the hidden side to reveal it'**
+  /// **'Applies to every word list. Tap the hidden side to reveal it.'**
   String get vocabViewHint;
 
   /// No description provided for @vocabSortSheetTitle.
@@ -3395,7 +3395,7 @@ abstract class AppLocalizations {
   /// No description provided for @translateSettingsHint.
   ///
   /// In en, this message translates to:
-  /// **'Engine, capture, display, auto-translate'**
+  /// **'Engine · capture · display · auto translate'**
   String get translateSettingsHint;
 
   /// No description provided for @learnRange.
@@ -3733,6 +3733,390 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Meanings only'**
   String get vocabModeMeaningOnly;
+
+  /// No description provided for @sourceAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto detect'**
+  String get sourceAuto;
+
+  /// No description provided for @pairSource.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get pairSource;
+
+  /// No description provided for @pairTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get pairTarget;
+
+  /// No description provided for @pairSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap languages'**
+  String get pairSwap;
+
+  /// No description provided for @seeDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get seeDetail;
+
+  /// No description provided for @settingsGoalCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} goals'**
+  String settingsGoalCount(int count);
+
+  /// No description provided for @settingsWordAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Word of the day reminder'**
+  String get settingsWordAlarm;
+
+  /// No description provided for @settingsWordView.
+  ///
+  /// In en, this message translates to:
+  /// **'Word display'**
+  String get settingsWordView;
+
+  /// No description provided for @settingsSectionData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get settingsSectionData;
+
+  /// No description provided for @settingsSaveHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Save history'**
+  String get settingsSaveHistory;
+
+  /// No description provided for @cacheTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cache'**
+  String get cacheTitle;
+
+  /// No description provided for @cacheHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation cache'**
+  String get cacheHeadline;
+
+  /// No description provided for @cacheBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves time when the same text is translated again.'**
+  String get cacheBody;
+
+  /// No description provided for @cacheUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage'**
+  String get cacheUsage;
+
+  /// No description provided for @cacheCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current size'**
+  String get cacheCurrent;
+
+  /// No description provided for @cacheLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Size limit'**
+  String get cacheLimit;
+
+  /// No description provided for @cacheAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto cleanup'**
+  String get cacheAuto;
+
+  /// No description provided for @cacheAutoTrim.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete oldest when over the limit'**
+  String get cacheAutoTrim;
+
+  /// No description provided for @cacheClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cache'**
+  String get cacheClear;
+
+  /// No description provided for @cacheCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Cache cleared'**
+  String get cacheCleared;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & restore'**
+  String get backupTitle;
+
+  /// No description provided for @backupSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backupSection;
+
+  /// No description provided for @backupExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to file'**
+  String get backupExport;
+
+  /// No description provided for @backupExportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Wordbooks · study records · settings'**
+  String get backupExportHint;
+
+  /// No description provided for @backupImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from file'**
+  String get backupImport;
+
+  /// No description provided for @backupImportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from an exported file'**
+  String get backupImportHint;
+
+  /// No description provided for @backupKeyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'API keys are not included in backups.'**
+  String get backupKeyNote;
+
+  /// No description provided for @notReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available yet'**
+  String get notReady;
+
+  /// No description provided for @aboutTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate the text on your screen.'**
+  String get aboutTagline;
+
+  /// No description provided for @aboutSectionLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms & licenses'**
+  String get aboutSectionLegal;
+
+  /// No description provided for @aboutTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of service'**
+  String get aboutTerms;
+
+  /// No description provided for @aboutGemmaTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Gemma terms of use'**
+  String get aboutGemmaTerms;
+
+  /// No description provided for @quickLanguagesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown first in the floating button menu and the language menus. Add from downloaded languages, up to {max}.'**
+  String quickLanguagesNote(int max);
+
+  /// No description provided for @quickRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get quickRemove;
+
+  /// No description provided for @quickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add language'**
+  String get quickAdd;
+
+  /// No description provided for @quickAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add quick languages'**
+  String get quickAddTitle;
+
+  /// No description provided for @quickAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from downloaded languages. To use another language, download it first.'**
+  String get quickAddHint;
+
+  /// No description provided for @quickAddEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No downloaded languages to add. Download one first.'**
+  String get quickAddEmpty;
+
+  /// No description provided for @quickAddConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {count}'**
+  String quickAddConfirm(int count);
+
+  /// No description provided for @countItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String countItems(int count);
+
+  /// No description provided for @modelsBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get modelsBase;
+
+  /// No description provided for @modelsBaseLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Default language'**
+  String get modelsBaseLanguage;
+
+  /// No description provided for @modelsSizeShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{size}MB'**
+  String modelsSizeShort(int size);
+
+  /// No description provided for @modelsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded languages: {size}MB'**
+  String modelsTotal(int size);
+
+  /// No description provided for @modelsDownloadFailedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed'**
+  String get modelsDownloadFailedShort;
+
+  /// No description provided for @enginePickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine'**
+  String get enginePickTitle;
+
+  /// No description provided for @enginePickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Engines are tried from the top; on failure the next one is used. ML Kit is always last.'**
+  String get enginePickHint;
+
+  /// No description provided for @enginePriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get enginePriority;
+
+  /// No description provided for @engineLastResort.
+  ///
+  /// In en, this message translates to:
+  /// **'Final fallback'**
+  String get engineLastResort;
+
+  /// No description provided for @engineAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'Always on'**
+  String get engineAlways;
+
+  /// No description provided for @engineMlKitShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Default · free · offline'**
+  String get engineMlKitShort;
+
+  /// No description provided for @engineInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get engineInUse;
+
+  /// No description provided for @engineReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get engineReady;
+
+  /// No description provided for @engineNotDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not downloaded'**
+  String get engineNotDownloaded;
+
+  /// No description provided for @engineKeyNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Key needed'**
+  String get engineKeyNeeded;
+
+  /// No description provided for @enginePrivateAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation AI'**
+  String get enginePrivateAi;
+
+  /// No description provided for @enginePrivateAiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast on-device translation'**
+  String get enginePrivateAiHint;
+
+  /// No description provided for @externalKeysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'External AI keys'**
+  String get externalKeysTitle;
+
+  /// No description provided for @externalKeysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Gemini · Groq · age check'**
+  String get externalKeysHint;
+
+  /// No description provided for @vocabViewBothShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Word + meaning'**
+  String get vocabViewBothShort;
+
+  /// No description provided for @vocabViewBothHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Show both in one row'**
+  String get vocabViewBothHint;
+
+  /// No description provided for @vocabViewWordOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning is hidden. Tap to check'**
+  String get vocabViewWordOnlyHint;
+
+  /// No description provided for @vocabViewMeaningOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Word is hidden. Tap to check'**
+  String get vocabViewMeaningOnlyHint;
+
+  /// No description provided for @vocabSortSheetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to every word list. Accuracy comes from tests and games; unsolved words go last.'**
+  String get vocabSortSheetHint;
 }
 
 class _AppLocalizationsDelegate

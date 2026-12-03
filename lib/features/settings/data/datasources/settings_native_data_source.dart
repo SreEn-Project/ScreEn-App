@@ -52,6 +52,17 @@ class SettingsNativeDataSource {
 
   Future<void> setAiTone(pigeon.AiTone tone) => _api.setAiTone(tone);
 
+  Future<void> setSourceLanguage(String code) => _api.setSourceLanguage(code);
+
+  Future<void> setSaveHistory(bool enabled) => _api.setSaveHistory(enabled);
+
+  Future<void> setAiOrder(List<pigeon.EngineType> order) =>
+      _api.setAiOrder(order);
+
+  Future<int> getCacheBytes() => _api.getCacheBytes();
+
+  Future<void> clearCache() => _api.clearCache();
+
   Future<void> setGlossary(List<pigeon.GlossaryEntry> entries) =>
       _api.setGlossary(entries);
 

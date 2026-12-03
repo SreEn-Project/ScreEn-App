@@ -15,6 +15,7 @@ import '../view_models/wordbooks_view_model.dart';
 import '../widgets/vocabulary_sheets.dart';
 import '../widgets/word_card.dart';
 import '../widgets/word_edit_sheet.dart';
+import '../widgets/word_list_sheets.dart';
 import '../../../../app/theme/app_type.dart';
 
 /// 단어장 상세 (X-04, AD-05): 단어 검색 · 정렬 · 이동 · 삭제 · 외운 단어 체크, 탭하면 단어 상세.
@@ -246,13 +247,13 @@ class WordbookDetailScreen extends ConsumerWidget {
           value: _BookAction.sort,
           label: l10n.vocabMenuSort,
           icon: Symbols.swap_vert_rounded,
-          trailing: _sortLabel(l10n, sort),
+          trailing: wordSortLabel(l10n, sort),
         ),
         AppMenuItem(
           value: _BookAction.view,
           label: l10n.vocabMenuView,
           icon: Symbols.visibility_rounded,
-          trailing: _viewLabel(l10n, viewMode),
+          trailing: wordViewShortLabel(l10n, viewMode),
         ),
         AppMenuItem(
           value: _BookAction.delete,
@@ -268,9 +269,9 @@ class WordbookDetailScreen extends ConsumerWidget {
         await context.push(AppRoutes.wordbookEditPath(book.id));
         await books.refresh();
       case _BookAction.sort:
-        await _showSortSheet(context, ref);
+        await showWordSortSheet(context);
       case _BookAction.view:
-        await _showViewSheet(context, ref);
+        await showWordViewSheet(context);
       case _BookAction.delete:
         final confirmed = await showDeleteConfirmSheet(
           context,
@@ -283,163 +284,6 @@ class WordbookDetailScreen extends ConsumerWidget {
         await books.delete(book.id);
         if (context.mounted) context.pop();
     }
-  }
-
-  String _sortLabel(AppLocalizations l10n, WordSort sort) => switch (sort) {
-    WordSort.newest => l10n.vocabSortNewest,
-    WordSort.oldest => l10n.vocabSortOldest,
-    WordSort.alphabetical => l10n.vocabSortAlphabetical,
-    WordSort.accuracyHigh => l10n.vocabSortAccuracyHigh,
-    WordSort.accuracyLow => l10n.vocabSortAccuracyLow,
-  };
-
-  String _viewLabel(AppLocalizations l10n, WordViewMode mode) => switch (mode) {
-    WordViewMode.both => l10n.vocabViewBoth,
-    WordViewMode.wordOnly => l10n.vocabViewWordOnly,
-    WordViewMode.meaningOnly => l10n.vocabViewMeaningOnly,
-  };
-
-  /// 시안 "단어 정렬" 시트: 정렬 기준 + 필터.
-  Future<void> _showSortSheet(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final model = ref.read(
-      wordbookDetailViewModelProvider(wordbookId).notifier,
-    );
-    final state = ref.read(wordbookDetailViewModelProvider(wordbookId)).value;
-    final filters = {
-      WordFilter.all: l10n.vocabFilterAll,
-      WordFilter.notStudied: l10n.vocabFilterNotStudied,
-      WordFilter.low: l10n.vocabFilterLow,
-      WordFilter.mid: l10n.vocabFilterMid,
-      WordFilter.high: l10n.vocabFilterHigh,
-    };
-    return showModalBottomSheet<void>(
-      context: context,
-      useRootNavigator: true,
-      useSafeArea: true,
-      isScrollControlled: true,
-      builder: (sheetContext) => StatefulBuilder(
-        builder: (sheetContext, setState) {
-          final sort =
-              ref
-                  .read(wordbookDetailViewModelProvider(wordbookId))
-                  .value
-                  ?.sort ??
-              state?.sort ??
-              WordSort.newest;
-          final filter =
-              ref
-                  .read(wordbookDetailViewModelProvider(wordbookId))
-                  .value
-                  ?.filter ??
-              WordFilter.all;
-          return SafeArea(
-            top: false,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppTokens.pagePadding,
-                      0,
-                      AppTokens.pagePadding,
-                      AppTokens.space8,
-                    ),
-                    child: Text(
-                      l10n.vocabSortSheetTitle,
-                      style: Theme.of(sheetContext).textTheme.titleLarge,
-                    ),
-                  ),
-                  for (final v in WordSort.values)
-                    AppListTile(
-                      title: _sortLabel(l10n, v),
-                      selected: v == sort,
-                      trailing: v == sort ? null : const SizedBox.shrink(),
-                      onTap: () {
-                        model.setSort(v);
-                        setState(() {});
-                      },
-                    ),
-                  AppSectionBand(l10n.vocabFilterLabel),
-                  for (final entry in filters.entries)
-                    AppListTile(
-                      title: entry.value,
-                      selected: entry.key == filter,
-                      trailing: entry.key == filter
-                          ? null
-                          : const SizedBox.shrink(),
-                      onTap: () {
-                        model.setFilter(entry.key);
-                        setState(() {});
-                      },
-                    ),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-
-  /// 시안 "보기 방식" 시트: 단어와 뜻 모두 / 단어만 / 뜻만. 모든 단어 목록에 적용.
-  Future<void> _showViewSheet(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    return showModalBottomSheet<void>(
-      context: context,
-      useRootNavigator: true,
-      useSafeArea: true,
-      builder: (sheetContext) => Consumer(
-        builder: (sheetContext, ref, _) {
-          final current = ref.watch(wordViewModeProvider);
-          return SafeArea(
-            top: false,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppTokens.pagePadding,
-                    0,
-                    AppTokens.pagePadding,
-                    AppTokens.space4,
-                  ),
-                  child: Text(
-                    l10n.vocabMenuView,
-                    style: Theme.of(sheetContext).textTheme.titleLarge,
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppTokens.pagePadding,
-                    0,
-                    AppTokens.pagePadding,
-                    AppTokens.space8,
-                  ),
-                  child: Text(
-                    l10n.vocabViewHint,
-                    style: Theme.of(sheetContext).textTheme.bodySmall,
-                  ),
-                ),
-                for (final mode in WordViewMode.values)
-                  AppListTile(
-                    title: _viewLabel(l10n, mode),
-                    selected: mode == current,
-                    trailing: mode == current ? null : const SizedBox.shrink(),
-                    onTap: () {
-                      ref.read(wordViewModeProvider.notifier).set(mode);
-                      Navigator.of(sheetContext).pop();
-                    },
-                  ),
-              ],
-            ),
-          );
-        },
-      ),
-    );
   }
 
   /// 직접 단어 추가: 편집 시트에서 이 단어장에 저장한다.

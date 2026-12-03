@@ -23,6 +23,13 @@ abstract interface class SettingsRepository {
   /// 만 18세 이상 확인 (FL-09). 거두면 네이티브가 엔진을 ML Kit으로 되돌린다.
   Future<void> setAgeConfirmed(bool confirmed);
   Future<void> setAiTone(AiTone tone);
+  Future<void> setSourceLanguage(String languageCode);
+  Future<void> setSaveHistory(bool enabled);
+  Future<void> setAiOrder(List<EngineType> order);
+
+  /// 앱 캐시 용량(바이트) · 비우기.
+  Future<int> cacheBytes();
+  Future<void> clearCache();
   Future<void> setGlossary(List<GlossaryEntry> entries);
 
   /// AI 번역 API 키 (NA-13). 엔진마다 따로 보관한다. 없으면 null.

@@ -188,8 +188,8 @@ class TranslatorService : LifecycleService() {
         if (!first.isAi) return emptyList()
         // 설정이 연령 확인 전 클라우드 AI를 ML Kit으로 돌려주지만(FL-09), 서비스에서도 한 번 더 막는다.
         if (first.needsApiKey && !settings.ageConfirmed) return emptyList()
-        val others = Engine.entries.filter { e ->
-            e.isAi && e != first && when {
+        val others = settings.aiOrder.filter { e ->
+            e != first && when {
                 e.needsApiKey -> settings.ageConfirmed && hasKey(e)
                 else -> AppGraph.gemmaModelManager(this).isReady()
             }
@@ -261,6 +261,7 @@ class TranslatorService : LifecycleService() {
     private fun recordHistory(outcome: TranslationOutcome.Translated) {
         lifecycleScope.launch(Dispatchers.IO) {
             try {
+                if (!AppGraph.settingsRepository(this@TranslatorService).current().saveHistory) return@launch
                 AppGraph.historyRepository(this@TranslatorService).record(outcome)
             } catch (e: Exception) {
                 Log.w(TAG, "번역 기록 저장 실패", e)

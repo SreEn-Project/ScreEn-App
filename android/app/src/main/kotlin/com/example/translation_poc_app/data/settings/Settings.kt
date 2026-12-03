@@ -67,8 +67,18 @@ data class Settings(
     val aiTone: AiTone = AiTone.STANDARD,
     /** AI 번역 용어집 (FL-11). */
     val glossary: List<GlossaryEntry> = emptyList(),
+    /** 번역 기록 저장 (NA-23). 끄면 새 기록을 남기지 않는다. */
+    val saveHistory: Boolean = true,
+    /** AI 엔진 우선순위. 항상 AI 엔진 전부를 한 번씩 담는다 ([normalizeAiOrder]). */
+    val aiOrder: List<Engine> = DEFAULT_AI_ORDER,
 ) {
     companion object {
+        val DEFAULT_AI_ORDER = listOf(Engine.GEMMA, Engine.GEMINI, Engine.GROQ)
+
+        /** AI 엔진만 · 중복 없이, 빠진 엔진은 뒤에 붙인다. */
+        fun normalizeAiOrder(order: List<Engine>): List<Engine> =
+            (order.filter { it.isAi } + DEFAULT_AI_ORDER).distinct()
+
         const val DEFAULT_TARGET_LANGUAGE = "ko"
         const val SOURCE_LANGUAGE_AUTO = "auto"
         val DEFAULT_QUICK_LANGUAGES = listOf("ko", "en", "ja", "zh")

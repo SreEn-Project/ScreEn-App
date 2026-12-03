@@ -567,10 +567,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsHideOverlayOnly => '본문 위에 표시에서만';
 
   @override
-  String get settingsAutoShowDelay => '새 번역을 보여 줄 시점 (조작이 끝난 뒤)';
+  String get settingsAutoShowDelay => '새 번역을 보여 줄 시점';
 
   @override
-  String get settingsHideAfterInteraction => '화면을 조작하면 번역 결과를 닫기까지';
+  String get settingsHideAfterInteraction => '화면을 조작하면 결과 닫기';
 
   @override
   String get settingsAutoInstant => '바로';
@@ -649,7 +649,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get aboutVersion => '버전';
 
   @override
-  String get aboutPrivacy => '개인정보처리방침';
+  String get aboutPrivacy => '개인정보 처리방침';
 
   @override
   String get aboutLicenses => '오픈소스 라이선스';
@@ -1780,7 +1780,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get vocabViewMeaningOnly => '뜻만';
 
   @override
-  String get vocabViewHint => '가려진 쪽은 눌러서 확인해요';
+  String get vocabViewHint => '모든 단어 목록에 똑같이 적용돼요. 가려진 쪽은 눌러서 뒤집어 볼 수 있어요.';
 
   @override
   String get vocabSortSheetTitle => '단어 정렬';
@@ -1801,7 +1801,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get translateSettingsTitle => '번역 설정';
 
   @override
-  String get translateSettingsHint => '엔진 · 캡처 · 표시 · 자동 번역';
+  String get translateSettingsHint => '번역 엔진 · 캡처 · 표시 · 자동 번역';
 
   @override
   String get learnRange => '학습 범위';
@@ -1991,4 +1991,212 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get vocabModeMeaningOnly => '뜻만 보기';
+
+  @override
+  String get sourceAuto => '자동 감지';
+
+  @override
+  String get pairSource => '번역할 언어';
+
+  @override
+  String get pairTarget => '번역될 언어';
+
+  @override
+  String get pairSwap => '언어 바꾸기';
+
+  @override
+  String get seeDetail => '자세히 보기';
+
+  @override
+  String settingsGoalCount(int count) {
+    return '목표 $count개';
+  }
+
+  @override
+  String get settingsWordAlarm => '오늘의 단어 알림';
+
+  @override
+  String get settingsWordView => '단어 보기 방식';
+
+  @override
+  String get settingsSectionData => '데이터';
+
+  @override
+  String get settingsSaveHistory => '기록 저장';
+
+  @override
+  String get cacheTitle => '캐시 정리';
+
+  @override
+  String get cacheHeadline => '번역 캐시';
+
+  @override
+  String get cacheBody => '같은 문장을 다시 번역할 때 시간을 아껴 줘요.';
+
+  @override
+  String get cacheUsage => '사용량';
+
+  @override
+  String get cacheCurrent => '현재 용량';
+
+  @override
+  String get cacheLimit => '최대 용량';
+
+  @override
+  String get cacheAuto => '자동 정리';
+
+  @override
+  String get cacheAutoTrim => '한도를 넘으면 오래된 것부터 지우기';
+
+  @override
+  String get cacheClear => '캐시 비우기';
+
+  @override
+  String get cacheCleared => '캐시를 비웠어요';
+
+  @override
+  String get backupTitle => '백업 · 복원';
+
+  @override
+  String get backupSection => '백업';
+
+  @override
+  String get backupExport => '파일로 내보내기';
+
+  @override
+  String get backupExportHint => '단어장 · 학습 기록 · 설정';
+
+  @override
+  String get backupImport => '파일에서 가져오기';
+
+  @override
+  String get backupImportHint => '내보낸 파일로 복원해요';
+
+  @override
+  String get backupKeyNote => 'API 키는 백업에 포함되지 않아요.';
+
+  @override
+  String get notReady => '아직 준비 중이에요';
+
+  @override
+  String get aboutTagline => '화면 속 글자를 바로 번역해요.';
+
+  @override
+  String get aboutSectionLegal => '약관 · 라이선스';
+
+  @override
+  String get aboutTerms => '이용 약관';
+
+  @override
+  String get aboutGemmaTerms => 'Gemma 이용 약관';
+
+  @override
+  String quickLanguagesNote(int max) {
+    return '플로팅 버튼 메뉴와 설정의 언어 메뉴에 먼저 보여요. 받은 언어에서 골라 추가해요. 최대 $max개까지 고를 수 있어요.';
+  }
+
+  @override
+  String get quickRemove => '빼기';
+
+  @override
+  String get quickAdd => '언어 추가';
+
+  @override
+  String get quickAddTitle => '빠른 언어 추가';
+
+  @override
+  String get quickAddHint =>
+      '받은 언어 중에서 골라요. 여러 개를 고를 수 있어요. 다른 언어를 쓰려면 먼저 \"받을 수 있는 언어\"에서 받아 주세요.';
+
+  @override
+  String get quickAddEmpty =>
+      '추가할 수 있는 받은 언어가 없어요. 먼저 \"받을 수 있는 언어\"에서 받아 주세요.';
+
+  @override
+  String quickAddConfirm(int count) {
+    return '$count개 추가';
+  }
+
+  @override
+  String countItems(int count) {
+    return '$count개';
+  }
+
+  @override
+  String get modelsBase => '기본';
+
+  @override
+  String get modelsBaseLanguage => '기본 언어';
+
+  @override
+  String modelsSizeShort(int size) {
+    return '${size}MB';
+  }
+
+  @override
+  String modelsTotal(int size) {
+    return '받은 언어 용량 ${size}MB';
+  }
+
+  @override
+  String get modelsDownloadFailedShort => '받지 못했어요';
+
+  @override
+  String get enginePickTitle => '사용할 엔진';
+
+  @override
+  String get enginePickHint =>
+      '위에서부터 차례로 번역을 시도하고, 실패하면 다음 엔진으로 넘어가요. 마지막은 항상 ML Kit이에요.';
+
+  @override
+  String get enginePriority => '우선순위';
+
+  @override
+  String get engineLastResort => '마지막 대체';
+
+  @override
+  String get engineAlways => '항상 사용';
+
+  @override
+  String get engineMlKitShort => '기본 · 무료 · 오프라인';
+
+  @override
+  String get engineInUse => '사용 중';
+
+  @override
+  String get engineReady => '준비됨';
+
+  @override
+  String get engineNotDownloaded => '받기 전';
+
+  @override
+  String get engineKeyNeeded => '키 필요';
+
+  @override
+  String get enginePrivateAi => '전용 번역 AI';
+
+  @override
+  String get enginePrivateAiHint => '기기 안에서 빠르게 번역';
+
+  @override
+  String get externalKeysTitle => '외부 AI 키';
+
+  @override
+  String get externalKeysHint => 'Gemini · Groq · 연령 확인';
+
+  @override
+  String get vocabViewBothShort => '단어 + 뜻';
+
+  @override
+  String get vocabViewBothHint => '한 줄에 둘 다 보여요';
+
+  @override
+  String get vocabViewWordOnlyHint => '뜻은 가려져요. 눌러서 확인해요';
+
+  @override
+  String get vocabViewMeaningOnlyHint => '단어는 가려져요. 눌러서 확인해요';
+
+  @override
+  String get vocabSortSheetHint =>
+      '모든 단어 목록에 똑같이 적용돼요. 정답률은 테스트 · 게임에서 맞힌 비율이고, 아직 안 푼 단어는 맨 뒤로 가요.';
 }

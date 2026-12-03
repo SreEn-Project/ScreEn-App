@@ -93,6 +93,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
   /// 카드 사이 간격 (시안: 14).
   static const double cardGap = 14;
 
+  /// 설정 줄 최소 높이 (시안 `.st` 54).
+  static const double rowHeight = 54;
+
   /// 카드 안 목록 한 줄의 좌우 · 위아래 패딩, 카드 위아래 패딩, 구분선 들여쓰기.
   static const double rowPaddingH = pagePadding;
   static const double rowPaddingV = 14;

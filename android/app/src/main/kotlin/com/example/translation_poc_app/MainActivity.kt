@@ -32,7 +32,7 @@ class MainActivity : FlutterActivity() {
         val messenger = flutterEngine.dartExecutor.binaryMessenger
         val settingsRepository = AppGraph.settingsRepository(this)
 
-        SettingsHostApi.setUp(messenger, SettingsHostApiImpl(settingsRepository, AppGraph.apiKeyStore(this)))
+        SettingsHostApi.setUp(messenger, SettingsHostApiImpl(settingsRepository, AppGraph.apiKeyStore(this), cacheDir))
         ServiceHostApi.setUp(messenger, ServiceHostApiImpl(applicationContext))
         speech = SpeechHostApiImpl(applicationContext).also { SpeechHostApi.setUp(messenger, it) }
         ModelHostApi.setUp(messenger, ModelHostApiImpl())

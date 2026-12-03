@@ -6,6 +6,14 @@ import '../../l10n/app_localizations.dart';
 
 /// Pigeon 열거형 → 화면 문구 · 아이콘. 여러 화면에서 같은 이름을 쓰도록 한곳에 둔다.
 extension EnumLabels on AppLocalizations {
+  /// 설정 줄 · 우선순위 목록의 짧은 엔진 이름.
+  String engineShortName(EngineType engine) => switch (engine) {
+    EngineType.mlKit => 'ML Kit',
+    EngineType.gemma => enginePrivateAi,
+    EngineType.gemini => 'Gemini',
+    EngineType.groq => 'Groq',
+  };
+
   String engineName(EngineType engine) => switch (engine) {
     EngineType.mlKit => engineMlKit,
     EngineType.gemini => engineGemini,

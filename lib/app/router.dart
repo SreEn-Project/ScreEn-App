@@ -13,7 +13,8 @@ import '../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../features/permission/presentation/screens/permission_screen.dart';
 import '../features/settings/di.dart';
 import '../features/settings/presentation/screens/ai_setup_screen.dart';
-import '../features/settings/presentation/screens/quick_languages_screen.dart';
+import '../features/settings/presentation/screens/data_screens.dart';
+import '../features/settings/presentation/screens/engine_pick_screen.dart';
 import '../features/settings/presentation/screens/settings_screen.dart';
 import '../features/study_goal/presentation/screens/goal_settings_screen.dart';
 import '../features/study_goal/presentation/screens/study_record_screen.dart';
@@ -57,7 +58,9 @@ abstract final class AppRoutes {
   // 탭 위로 덮는 화면
   static const languages = '/languages';
   static const targetLanguage = '/target-language';
-  static const quickLanguages = '/quick-languages';
+  static const engines = '/engines';
+  static const cache = '/cache';
+  static const backup = '/backup';
   static const aiSetup = '/ai-setup';
   static const gemma = '/gemma';
   static const about = '/about';
@@ -215,8 +218,16 @@ GoRouter createRouter({String initialLocation = AppRoutes.onboarding}) {
         builder: (context, state) => const LanguagePickerScreen(),
       ),
       GoRoute(
-        path: AppRoutes.quickLanguages,
-        builder: (context, state) => const QuickLanguagesScreen(),
+        path: AppRoutes.engines,
+        builder: (context, state) => const EnginePickScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.cache,
+        builder: (context, state) => const CacheScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.backup,
+        builder: (context, state) => const BackupScreen(),
       ),
       GoRoute(
         path: AppRoutes.aiSetup,

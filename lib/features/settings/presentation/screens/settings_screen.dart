@@ -1,30 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_symbols_icons/symbols.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../app/router.dart';
 import '../../../../app/theme/app_tokens.dart';
+import '../../../../app/theme/app_type.dart';
 import '../../../../app/theme/theme_mode_provider.dart';
 import '../../../../core/l10n/labels.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../gemma/presentation/view_models/gemma_view_model.dart';
-import '../../../language/domain/entities/supported_language.dart';
+import '../../../language/presentation/widgets/language_pair_bar.dart';
+import '../../../study_goal/presentation/view_models/study_record_view_model.dart';
+import '../../../vocabulary/presentation/view_models/word_view_mode.dart';
+import '../../../vocabulary/presentation/widgets/word_list_sheets.dart';
 import '../../domain/entities/translator_settings.dart';
-import '../view_models/ai_options_view_model.dart';
-import '../view_models/api_key_view_model.dart';
+import '../view_models/app_prefs.dart';
 import '../view_models/auto_translate_view_model.dart';
 import '../view_models/capture_settings_view_model.dart';
+import '../view_models/data_view_model.dart';
 import '../view_models/display_settings_view_model.dart';
 import '../view_models/engine_view_model.dart';
 import '../view_models/hide_after_interaction_view_model.dart';
-import '../view_models/quick_languages_view_model.dart';
 import '../widgets/setting_sheets.dart';
 
-/// 설정 탭 (S-04, FL-06). FL-07 표시, FL-08 캡처 모드 항목도 여기 있다.
-/// 대상 언어 · 언어 모델은 "언어" 탭으로 옮겼다 (D-016).
-/// 값은 네이티브 설정(DataStore)에 바로 저장되고 실행 중인 오버레이에 반영된다.
+/// 설정 탭 (S-04, FL-06, 시안 "설정"): 테마 → 번역(언어 · 번역 설정) → 학습 → 데이터 → 기타.
+/// 번역에 관한 값은 "번역 설정"에 모은다.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -32,63 +34,182 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return AppPage(
-      title: l10n.settingsTitle,
+      header: const AppHeader.blank(),
+      topPadding: 0,
       withBottomNav: true,
       padding: EdgeInsets.zero,
       children: [
-        // 시안 "설정": 테마 → 번역(언어 · 번역 설정으로 들어가는 줄) → 학습 → 기타.
         const _ThemeSection(),
-        AppSection(
-          title: l10n.settingsSectionTranslate,
-          child: AppCard.flat(
-            padding: EdgeInsets.zero,
-            child: Column(
-              children: [
-                AppListTile(
-                  icon: Symbols.translate_rounded,
-                  title: l10n.languagesTitle,
-                  subtitle: l10n.modelsBody,
-                  onTap: () => context.push(AppRoutes.languages),
-                ),
-                const AppDivider(),
-                AppListTile(
-                  icon: Symbols.tune_rounded,
-                  title: l10n.translateSettingsTitle,
-                  subtitle: l10n.translateSettingsHint,
-                  onTap: () => context.push(AppRoutes.translateSettings),
-                ),
-              ],
-            ),
-          ),
-        ),
-        AppSection(
-          title: l10n.learnTitle,
-          child: AppCard.flat(
-            padding: EdgeInsets.zero,
-            child: AppListTile(
-              icon: Symbols.flag_rounded,
-              title: l10n.goalSettingsTitle,
-              onTap: () => context.push(AppRoutes.goals),
-            ),
-          ),
-        ),
-        AppSection(
+        const _TranslateSection(),
+        const _LearnSection(),
+        const _DataSection(),
+        AppRowSection(
           title: l10n.settingsSectionEtc,
-          child: AppCard.flat(
-            padding: EdgeInsets.zero,
-            child: AppListTile(
-              icon: Symbols.info_rounded,
+          children: [
+            AppSettingRow(
               title: l10n.settingsAbout,
               onTap: () => context.push(AppRoutes.about),
             ),
-          ),
+          ],
         ),
       ],
     );
   }
 }
 
-/// 번역 설정 (시안 "번역 설정"): 엔진 · 캡처 · 표시 · 빠른 언어 · 자동 번역. 설정 허브에서 들어온다.
+/// 번역: 언어 두 칸(+ 자세히 보기) · 번역 설정으로 들어가는 줄.
+class _TranslateSection extends StatelessWidget {
+  const _TranslateSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return AppRowSection(
+      title: l10n.settingsSectionTranslate,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(
+                left: AppTokens.pagePadding,
+                right: AppTokens.pagePadding,
+                top: AppTokens.space12,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    l10n.languagesTitle,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      fontSize: AppType.caption,
+                      fontWeight: FontWeight.w700,
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
+                  Pressable(
+                    onTap: () => context.push(AppRoutes.languages),
+                    child: Row(
+                      children: [
+                        Text(
+                          l10n.seeDetail,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            fontSize: AppType.body,
+                            fontWeight: FontWeight.w700,
+                            color: colors.primary,
+                          ),
+                        ),
+                        const SizedBox(width: 2),
+                        Icon(
+                          LucideIcons.chevronRight,
+                          size: 14,
+                          color: colors.primary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const LanguagePairBar(
+              padding: EdgeInsets.fromLTRB(
+                AppTokens.pagePadding,
+                AppTokens.space8,
+                AppTokens.pagePadding,
+                AppTokens.rowPaddingV,
+              ),
+            ),
+          ],
+        ),
+        AppSettingRow(
+          title: l10n.translateSettingsTitle,
+          subtitle: l10n.translateSettingsHint,
+          onTap: () => context.push(AppRoutes.translateSettings),
+        ),
+      ],
+    );
+  }
+}
+
+/// 학습: 학습 목표 · 오늘의 단어 알림 · 단어 정렬 · 단어 보기 방식.
+class _LearnSection extends ConsumerWidget {
+  const _LearnSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final goals = ref.watch(goalSettingsViewModelProvider).value;
+    final alarm = ref.watch(wordAlarmPrefProvider) == 1;
+    final sort = ref.watch(wordSortProvider);
+    final view = ref.watch(wordViewModeProvider);
+    void setAlarm(bool on) =>
+        ref.read(wordAlarmPrefProvider.notifier).set(on ? 1 : 0);
+
+    return AppRowSection(
+      title: l10n.learnTitle,
+      children: [
+        AppSettingRow(
+          title: l10n.goalSettingsTitle,
+          value: goals == null ? null : l10n.settingsGoalCount(goals.length),
+          onTap: () => context.push(AppRoutes.goals),
+        ),
+        AppSettingRow(
+          title: l10n.settingsWordAlarm,
+          onTap: () => setAlarm(!alarm),
+          trailing: AppSwitch(value: alarm, onChanged: setAlarm),
+        ),
+        AppSettingRow(
+          title: l10n.vocabMenuSort,
+          value: wordSortLabel(l10n, sort),
+          onTap: () => showWordSortSheet(context),
+        ),
+        AppSettingRow(
+          title: l10n.settingsWordView,
+          value: wordViewShortLabel(l10n, view),
+          onTap: () => showWordViewSheet(context),
+        ),
+      ],
+    );
+  }
+}
+
+/// 데이터: 기록 저장 · 캐시 정리 · 백업 · 복원.
+class _DataSection extends ConsumerWidget {
+  const _DataSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final save = ref.watch(saveHistoryViewModelProvider).value ?? true;
+    final model = ref.read(saveHistoryViewModelProvider.notifier);
+    final cache = ref.watch(cacheViewModelProvider).value;
+
+    return AppRowSection(
+      title: l10n.settingsSectionData,
+      children: [
+        AppSettingRow(
+          title: l10n.settingsSaveHistory,
+          onTap: () => model.setEnabled(!save),
+          trailing: AppSwitch(value: save, onChanged: model.setEnabled),
+        ),
+        AppSettingRow(
+          title: l10n.cacheTitle,
+          value: cache == null ? null : cacheSizeLabel(cache),
+          onTap: () => context.push(AppRoutes.cache),
+        ),
+        AppSettingRow(
+          title: l10n.backupTitle,
+          onTap: () => context.push(AppRoutes.backup),
+        ),
+      ],
+    );
+  }
+}
+
+/// 번역 설정 (시안 "번역 설정"): 언어 · 엔진 · 캡처 · 표시 · 자동 번역. 설정 허브와 플로팅 버튼에서 들어온다.
 /// 값은 네이티브 설정(DataStore)에 바로 저장되고 실행 중인 오버레이에 반영된다.
 class TranslateSettingsScreen extends StatelessWidget {
   const TranslateSettingsScreen({super.key});
@@ -99,125 +220,49 @@ class TranslateSettingsScreen extends StatelessWidget {
     return AppPage(
       title: l10n.translateSettingsTitle,
       padding: EdgeInsets.zero,
+      topPadding: 0,
       children: const [
+        LanguagePairBar(showChevron: false),
         _EngineSection(),
         _CaptureSection(),
         _DisplaySection(),
-        _QuickLanguagesSection(),
         _AutoTranslateSection(),
       ],
     );
   }
 }
 
+/// 번역 엔진: 사용할 엔진(우선순위) · 전용 번역 AI · 외부 AI 키.
 class _EngineSection extends ConsumerWidget {
   const _EngineSection();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final selected =
-        ref.watch(engineViewModelProvider).value ?? EngineType.mlKit;
-    final viewModel = ref.read(engineViewModelProvider.notifier);
-    final hasKey = {
-      for (final e in EngineType.values)
-        if (e.needsApiKey)
-          e: ref.watch(apiKeyViewModelProvider(e)).value != null,
-    };
-    final ageConfirmed =
-        ref.watch(aiOptionsViewModelProvider).value?.ageConfirmed ?? false;
+    final engine = ref.watch(engineViewModelProvider).value ?? EngineType.mlKit;
     final gemmaReady =
         ref.watch(gemmaViewModelProvider).value?.isReady ?? false;
-    return AppSection(
+
+    return AppRowSection(
       title: l10n.settingsSectionEngine,
-      child: AppCard.flat(
-        padding: EdgeInsets.zero,
-        child: Column(
-          children: [
-            for (final engine in EngineType.values) ...[
-              _EngineTile(
-                engine: engine,
-                selected: engine == selected,
-                // AI 엔진은 만 18세 확인(FL-09)과 그 엔진의 키가 있어야 고를 수 있다.
-                disabledReason: engine == EngineType.gemma
-                    ? (gemmaReady ? null : l10n.engineNeedsModel)
-                    : !engine.needsApiKey
-                    ? null
-                    : !ageConfirmed
-                    ? l10n.engineNeedsAge
-                    : (hasKey[engine]! ? null : l10n.engineNeedsKey),
-                onTap: () => viewModel.select(engine),
-              ),
-              const AppDivider(),
-            ],
-            AppListTile(
-              title: l10n.settingsGemma,
-              subtitle: l10n.settingsGemmaDetail,
-              onTap: () => context.push(AppRoutes.gemma),
-            ),
-            const AppDivider(),
-            AppListTile(
-              title: l10n.settingsAiSetup,
-              subtitle: l10n.settingsAiSetupDetail,
-              onTap: () => context.push(AppRoutes.aiSetup),
-            ),
-          ],
+      children: [
+        AppSettingRow(
+          title: l10n.enginePickTitle,
+          value: l10n.engineShortName(engine),
+          onTap: () => context.push(AppRoutes.engines),
         ),
-      ),
-    );
-  }
-}
-
-class _EngineTile extends StatelessWidget {
-  const _EngineTile({
-    required this.engine,
-    required this.selected,
-    required this.disabledReason,
-    required this.onTap,
-  });
-
-  final EngineType engine;
-  final bool selected;
-  final String? disabledReason;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-
-    return AppListTile(
-      title: l10n.engineName(engine),
-      subtitle: disabledReason ?? l10n.engineDetail(engine),
-      enabled: disabledReason == null,
-      onTap: onTap,
-      trailing: _RadioMark(selected: selected, color: colors.primary),
-    );
-  }
-}
-
-/// 원형 선택 표시 (Radio 대신).
-class _RadioMark extends StatelessWidget {
-  const _RadioMark({required this.selected, required this.color});
-
-  final bool selected;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final outline = Theme.of(context).colorScheme.outline;
-
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 150),
-      width: 22,
-      height: 22,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(
-          color: selected ? color : outline,
-          width: selected ? 6 : 2,
+        AppSettingRow(
+          title: l10n.enginePrivateAi,
+          subtitle: l10n.enginePrivateAiHint,
+          value: gemmaReady ? l10n.engineReady : l10n.engineNotDownloaded,
+          onTap: () => context.push(AppRoutes.gemma),
         ),
-      ),
+        AppSettingRow(
+          title: l10n.externalKeysTitle,
+          subtitle: l10n.externalKeysHint,
+          onTap: () => context.push(AppRoutes.aiSetup),
+        ),
+      ],
     );
   }
 }
@@ -234,54 +279,45 @@ class _CaptureSection extends ConsumerWidget {
         const CaptureSettings();
     final viewModel = ref.read(captureSettingsViewModelProvider.notifier);
 
-    return AppSection(
+    return AppRowSection(
       title: l10n.settingsSectionCapture,
-      child: AppCard.flat(
-        padding: EdgeInsets.zero,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AppListTile(
+      children: [
+        AppSettingRow(
+          title: l10n.settingsDefaultCaptureMode,
+          value: l10n.captureModeName(settings.mode),
+          onTap: () async {
+            final mode = await showSettingChoiceSheet<CaptureMode>(
+              context,
               title: l10n.settingsDefaultCaptureMode,
-              value: l10n.captureModeName(settings.mode),
-              onTap: () async {
-                final mode = await showSettingChoiceSheet<CaptureMode>(
-                  context,
-                  title: l10n.settingsDefaultCaptureMode,
-                  selected: settings.mode,
-                  choices: [
-                    SettingChoice(
-                      CaptureMode.fullScreen,
-                      l10n.captureModeFull,
-                      hint: l10n.captureHintFull,
-                    ),
-                    SettingChoice(
-                      CaptureMode.dragRegion,
-                      l10n.captureModeRegion,
-                      hint: l10n.captureHintRegion,
-                    ),
-                    SettingChoice(
-                      CaptureMode.fixedRegion,
-                      l10n.captureModeFixed,
-                      hint: l10n.captureHintFixed,
-                    ),
-                  ],
-                );
-                if (mode != null) await viewModel.setMode(mode);
-              },
-            ),
-            const AppDivider(),
-            AppListTile(
-              title: l10n.settingsResetFixedRegion,
-              subtitle: settings.hasFixedRegion
-                  ? null
-                  : l10n.settingsResetFixedRegionEmpty,
-              enabled: settings.hasFixedRegion,
-              onTap: viewModel.resetFixedRegion,
-            ),
-          ],
+              selected: settings.mode,
+              choices: [
+                SettingChoice(
+                  CaptureMode.fullScreen,
+                  l10n.captureModeFull,
+                  hint: l10n.captureHintFull,
+                ),
+                SettingChoice(
+                  CaptureMode.dragRegion,
+                  l10n.captureModeRegion,
+                  hint: l10n.captureHintRegion,
+                ),
+                SettingChoice(
+                  CaptureMode.fixedRegion,
+                  l10n.captureModeFixed,
+                  hint: l10n.captureHintFixed,
+                ),
+              ],
+            );
+            if (mode != null) await viewModel.setMode(mode);
+          },
         ),
-      ),
+        // 저장해 둔 고정 영역이 있을 때만: 지우면 다음 번역에서 영역을 새로 고른다.
+        if (settings.hasFixedRegion)
+          AppSettingRow(
+            title: l10n.settingsResetFixedRegion,
+            onTap: viewModel.resetFixedRegion,
+          ),
+      ],
     );
   }
 }
@@ -298,113 +334,71 @@ class _DisplaySection extends ConsumerWidget {
         const DisplaySettings();
     final viewModel = ref.read(displaySettingsViewModelProvider.notifier);
 
-    return AppSection(
+    return AppRowSection(
       title: l10n.settingsSectionDisplay,
-      child: AppCard.flat(
-        padding: EdgeInsets.zero,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AppListTile(
+      children: [
+        AppSettingRow(
+          title: l10n.settingsDisplayMode,
+          value: l10n.displayModeName(settings.mode),
+          onTap: () async {
+            final mode = await showSettingChoiceSheet<DisplayMode>(
+              context,
               title: l10n.settingsDisplayMode,
-              value: l10n.displayModeName(settings.mode),
-              onTap: () async {
-                final mode = await showSettingChoiceSheet<DisplayMode>(
-                  context,
-                  title: l10n.settingsDisplayMode,
-                  selected: settings.mode,
-                  choices: [
-                    SettingChoice(
-                      DisplayMode.list,
-                      l10n.displayModeList,
-                      hint: l10n.displayHintList,
-                    ),
-                    SettingChoice(
-                      DisplayMode.paragraph,
-                      l10n.displayModeParagraph,
-                      hint: l10n.displayHintParagraph,
-                    ),
-                    SettingChoice(
-                      DisplayMode.overlay,
-                      l10n.displayModeOverlay,
-                      hint: l10n.displayHintOverlay,
-                    ),
-                  ],
-                );
-                if (mode != null) await viewModel.setMode(mode);
-              },
-            ),
-            const AppDivider(),
-            const _HideAfterInteraction(),
-            const AppDivider(),
-            AppListTile(
+              selected: settings.mode,
+              choices: [
+                SettingChoice(
+                  DisplayMode.list,
+                  l10n.displayModeList,
+                  hint: l10n.displayHintList,
+                ),
+                SettingChoice(
+                  DisplayMode.paragraph,
+                  l10n.displayModeParagraph,
+                  hint: l10n.displayHintParagraph,
+                ),
+                SettingChoice(
+                  DisplayMode.overlay,
+                  l10n.displayModeOverlay,
+                  hint: l10n.displayHintOverlay,
+                ),
+              ],
+            );
+            if (mode != null) await viewModel.setMode(mode);
+          },
+        ),
+        AppSettingRow(
+          title: l10n.settingsButtonSize,
+          value: '${settings.buttonSizeDp}dp',
+          onTap: () async {
+            final v = await showSettingSliderSheet(
+              context,
               title: l10n.settingsButtonSize,
-              value: '${settings.buttonSizeDp}dp',
-              onTap: () async {
-                final v = await showSettingSliderSheet(
-                  context,
-                  title: l10n.settingsButtonSize,
-                  value: settings.buttonSizeDp,
-                  min: minButtonSizeDp,
-                  max: maxButtonSizeDp,
-                  step: buttonSizeStepDp,
-                  format: (v) => '${v}dp',
-                );
-                if (v != null) await viewModel.setButtonSize(v);
-              },
-            ),
-            const AppDivider(),
-            AppListTile(
+              value: settings.buttonSizeDp,
+              min: minButtonSizeDp,
+              max: maxButtonSizeDp,
+              step: buttonSizeStepDp,
+              format: (v) => '${v}dp',
+            );
+            if (v != null) await viewModel.setButtonSize(v);
+          },
+        ),
+        AppSettingRow(
+          title: l10n.settingsButtonOpacity,
+          value: '${settings.buttonOpacityPercent}%',
+          onTap: () async {
+            final v = await showSettingSliderSheet(
+              context,
               title: l10n.settingsButtonOpacity,
-              value: '${settings.buttonOpacityPercent}%',
-              onTap: () async {
-                final v = await showSettingSliderSheet(
-                  context,
-                  title: l10n.settingsButtonOpacity,
-                  value: settings.buttonOpacityPercent,
-                  min: minButtonOpacityPercent,
-                  max: maxButtonOpacityPercent,
-                  step: buttonOpacityStepPercent,
-                  format: (v) => '$v%',
-                );
-                if (v != null) await viewModel.setButtonOpacity(v);
-              },
-            ),
-          ],
+              value: settings.buttonOpacityPercent,
+              min: minButtonOpacityPercent,
+              max: maxButtonOpacityPercent,
+              step: buttonOpacityStepPercent,
+              format: (v) => '$v%',
+            );
+            if (v != null) await viewModel.setButtonOpacity(v);
+          },
         ),
-      ),
-    );
-  }
-}
-
-/// 빠른 언어 (FL-04): 플로팅 버튼 "빠른 언어" 버블에 나올 언어. 눌러서 편집 화면으로.
-class _QuickLanguagesSection extends ConsumerWidget {
-  const _QuickLanguagesSection();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final uiLanguage = Localizations.localeOf(context).languageCode;
-    final codes =
-        ref.watch(quickLanguagesViewModelProvider).value ??
-        defaultQuickLanguages;
-
-    return AppSection(
-      title: l10n.settingsQuickLanguages,
-      child: AppCard.flat(
-        padding: EdgeInsets.zero,
-        child: AppListTile(
-          icon: Symbols.translate_rounded,
-          title: l10n.settingsQuickLanguagesDetail,
-          subtitle: codes
-              .map(
-                (code) =>
-                    SupportedLanguage.byCode(code).displayName(uiLanguage),
-              )
-              .join(' · '),
-          onTap: () => context.push(AppRoutes.quickLanguages),
-        ),
-      ),
+      ],
     );
   }
 }
@@ -441,7 +435,7 @@ class _HideAfterInteraction extends ConsumerWidget {
     final shown = hideMs < 0 && !autoOn
         ? hideNever
         : nearestChoice(hideAfterInteractionChoicesMs.sublist(0, 4), hideMs);
-    return AppListTile(
+    return AppSettingRow(
       title: l10n.settingsHideAfterInteraction,
       value: overlay
           ? label(autoOn && hideMs < 0 ? 0 : hideMs)
@@ -477,56 +471,48 @@ class _AutoTranslateSection extends ConsumerWidget {
             (ms / 1000).toStringAsFixed(ms % 1000 == 0 ? 0 : 1),
           );
 
-    return AppSection(
+    return AppRowSection(
       title: l10n.settingsSectionAuto,
-      child: AppCard.flat(
-        padding: EdgeInsets.zero,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AppListTile(
-              icon: Symbols.autorenew_rounded,
-              title: l10n.settingsAutoTranslate,
-              subtitle: settings.available
-                  ? l10n.settingsAutoTranslateDetail
-                  : l10n.settingsAutoTranslateUnavailable,
-              enabled: settings.available,
-              onTap: () => viewModel.setEnabled(!settings.enabled),
-              trailing: AppSwitch(
-                value: settings.enabled && settings.available,
-                onChanged: settings.available ? viewModel.setEnabled : null,
-              ),
-            ),
-            if (settings.enabled && settings.available) ...[
-              const AppDivider(),
-              AppListTile(
-                title: l10n.settingsAutoShowDelay,
-                value: delayLabel(settings.showDelayMs),
-                onTap: () async {
-                  final ms = await showSettingChoiceSheet<int>(
-                    context,
-                    title: l10n.settingsAutoShowDelay,
-                    selected: nearestChoice(
-                      autoShowDelayChoicesMs,
-                      settings.showDelayMs,
-                    ),
-                    choices: [
-                      for (final c in autoShowDelayChoicesMs)
-                        SettingChoice(c, delayLabel(c)),
-                    ],
-                  );
-                  if (ms != null) await viewModel.setShowDelay(ms);
-                },
-              ),
-            ],
-          ],
+      children: [
+        AppSettingRow(
+          title: l10n.settingsAutoTranslate,
+          subtitle: settings.available
+              ? null
+              : l10n.settingsAutoTranslateUnavailable,
+          enabled: settings.available,
+          onTap: () => viewModel.setEnabled(!settings.enabled),
+          trailing: AppSwitch(
+            value: settings.enabled && settings.available,
+            onChanged: settings.available ? viewModel.setEnabled : null,
+          ),
         ),
-      ),
+        AppSettingRow(
+          title: l10n.settingsAutoShowDelay,
+          value: delayLabel(settings.showDelayMs),
+          enabled: settings.enabled && settings.available,
+          onTap: () async {
+            final ms = await showSettingChoiceSheet<int>(
+              context,
+              title: l10n.settingsAutoShowDelay,
+              selected: nearestChoice(
+                autoShowDelayChoicesMs,
+                settings.showDelayMs,
+              ),
+              choices: [
+                for (final c in autoShowDelayChoicesMs)
+                  SettingChoice(c, delayLabel(c)),
+              ],
+            );
+            if (ms != null) await viewModel.setShowDelay(ms);
+          },
+        ),
+        const _HideAfterInteraction(),
+      ],
     );
   }
 }
 
-/// 테마: 시스템 · 라이트 · 다크. 값은 기기에만 저장되고 바로 반영된다.
+/// 테마: 라이트 · 다크 · 시스템. 값은 기기에만 저장되고 바로 반영된다.
 class _ThemeSection extends ConsumerWidget {
   const _ThemeSection();
 
@@ -535,21 +521,26 @@ class _ThemeSection extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final mode = ref.watch(themeModeProvider);
 
-    return AppSection(
+    return AppRowSection(
       title: l10n.settingsSectionTheme,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppTokens.space12),
-        child: AppSegmented<ThemeMode>(
-          values: const [ThemeMode.light, ThemeMode.dark, ThemeMode.system],
-          selected: mode,
-          label: (m) => switch (m) {
-            ThemeMode.light => l10n.themeLight,
-            ThemeMode.dark => l10n.themeDark,
-            ThemeMode.system => l10n.themeSystem,
-          },
-          onChanged: ref.read(themeModeProvider.notifier).set,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppTokens.pagePadding,
+            vertical: AppTokens.space12,
+          ),
+          child: AppSegmented<ThemeMode>(
+            values: const [ThemeMode.light, ThemeMode.dark, ThemeMode.system],
+            selected: mode,
+            label: (m) => switch (m) {
+              ThemeMode.light => l10n.themeLight,
+              ThemeMode.dark => l10n.themeDark,
+              ThemeMode.system => l10n.themeSystem,
+            },
+            onChanged: ref.read(themeModeProvider.notifier).set,
+          ),
         ),
-      ),
+      ],
     );
   }
 }
