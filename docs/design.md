@@ -11,7 +11,7 @@ Flutter 앱 화면과 네이티브 오버레이(Compose)가 같은 토큰을 쓴
 - 화면 맨 위에 요약 카드 하나. 목록은 끝까지 닿는 흰 묶음(행 + 구분선, `AppTileGroup`) 또는 행마다 카드.
 - 섹션: 작은 초록 제목 + 오른쪽 "전체 보기"(`AppSectionBand` · `SectionTitle`).
 - 주요 버튼은 화면당 하나(높이 56), 보조는 선 버튼.
-- 간격: 화면 좌우 20, 카드 사이 14, 카드 안 14~18.
+- 간격: 화면 좌우 20, 카드 사이 14, 카드 안 14~18. 정확한 값은 아래 "수치 규격".
 - 원형은 진행 링 · 점 · 탭바 가운데 번역 버튼만. 나머지는 둥근 사각형.
 - 다크 모드는 그림자를 빼고 표면 색 차이와 구분선으로 층을 나눈다.
 
@@ -69,8 +69,72 @@ Flutter 앱 화면과 네이티브 오버레이(Compose)가 같은 토큰을 쓴
 | 다크 모드 | `cardShadow` · `barShadow`는 빈 목록 → 테두리로 층을 나눈다 (`tokens.usesBorders`) |
 
 ## 글자
-- 시스템 기본 글꼴. 제목은 **굵고 크게**, 제목 속 **한 단어만 primary 색**으로 강조한다.
-- 큰 제목 32 Bold, 화면 제목 24 Bold, 섹션 18 SemiBold, 본문 15 Regular, 보조 13 Regular.
+시스템 기본 글꼴, 자간 0. 화면 · 컴포넌트는 숫자를 쓰지 않고 `AppType`(`lib/app/theme/app_type.dart`) 이름만 쓴다.
+값은 시안 보드 CSS의 글자 크기에서 가져왔다. 읽어야 하는 글자는 11 이상, 10은 표시용.
+
+| AppType | 크기 | 굵기 | 쓰는 곳 |
+|---|---|---|---|
+| tiny | 10 | 700 | 링 안 숫자(작은 링) · 작은 표시("자동" · "매일") · 광고 표시 |
+| micro | 11 | 500 / 700 | 하단 탭 이름 · "N단어" · 작은 배지 |
+| caption | 12 | 400 / 700 | 파스텔 타일 설명 · 설정 묶음 제목 · 시트 설명 |
+| body | 13 | 400 / 700 | 줄 아래 설명 · 발음 · 초록 구역 띠 제목 · "전체 보기" |
+| bodyL | 14 | 700 | 단어장 줄 이름 · 검색칸 · 확인창 본문(400) |
+| title | 15 | 400 / 700 | 본문 · 입력칸 · 설정 줄 제목 · 큰 버튼 |
+| titleL | 16 | 700 | 단어 줄의 단어 · 학습 방식 타일 이름 · 시트 목록 제목 |
+| appBar | 17 | 700 | 상단 바 제목 · 아래 시트 제목(800) |
+| tile | 18 | 700 / 800 | 홈 바로가기 타일 · 확인창 제목 |
+| featureTitle | 19 | 800 | 기본 제공 단어장 · 전용 번역 AI 제목 |
+| heading | 20 | 800 | 학습 범위 개수 · 목록 큰 제목 |
+| h1 | 24 | 700 | 화면 큰 제목 |
+| headline | 28 | 800 | 온보딩 제목 · 단어 상세의 단어 |
+| display | 30 | 800 | 오늘의 단어 |
+| score | 38 | 700 / 800 | 테스트 문제 · 카드 뒷면 뜻 · 결과 점수 |
+| hero | 44 | 800 | 카드 앞면 단어 · 연속 일수 |
+
+## 수치 규격 (시안 보드)
+화면 폭 390 기준. 코드 이름이 있는 것은 그 이름만 쓴다.
+
+| 모서리 | 값 | 코드 |
+|---|---|---|
+| 작은 표시("자동") | 6 | `AppTag` |
+| 토스트 · 안내 띠 | 8 | `radiusXs` |
+| 칩 · 알약 버튼 | 10 | `radiusChip` |
+| 아이콘 네모(작음) · 단계 버튼 | 12 | `radiusS` · `radiusInput` |
+| 버튼 · 입력칸 · 단어장 네모 | 14 | `radiusButton` |
+| 카드 · 파스텔 타일 | 16 | `radiusM` · `radiusCard` |
+| 시트(예전) | 18 | `radiusSheet` |
+| 탭바 윗모서리 | 20 | `radiusL` |
+| 아래 시트 윗모서리 · 확인창 | 22 | `radiusBottomSheet` |
+
+| 여백 | 값 | 코드 |
+|---|---|---|
+| 화면 좌우 | 20 | `pagePadding` |
+| 입력 화면(단어 · 단어장 편집) 좌우 | 40 | `formInset` |
+| 기본 간격 | 4 · 8 · 12 · 16 · 24 | `space4`~`space24` |
+| 목록 줄 위아래 | 14 (단어장 선택 12, 학습 시작 10) | `rowPaddingV` |
+| 카드 사이 | 14 | `cardGap` |
+| 학습 방식 타일 사이 | 10 | — |
+
+| 높이 · 크기 | 값 | 코드 |
+|---|---|---|
+| 상단 바 | 64 | `headerHeight` |
+| 하단 탭바 | 72 | `bottomNavHeight` |
+| 구역 띠 | 44 | `bandHeight` |
+| 설정 줄 최소 | 54 | `rowHeight` |
+| 큰 버튼 | 56 (하단 고정 영역 52) | `largeButtonHeight` |
+| 입력칸 최소 | 48 | `AppTextField` |
+| 학습 방식 타일 | 80 | — |
+| 단어장 네모 / 링 | 52 / 42 (학습 시작 44 / 36) | `WordbookCard` |
+| 아래 시트 손잡이 | 36 × 4 | 테마 `bottomSheetTheme` |
+| 메뉴 | 폭 224, 줄 44, 모서리 14 | `AppMenu` |
+
+| 그림자 | 값 (rgb 30,60,45) |
+|---|---|
+| 상단 바 | 0 5 14 / .13 |
+| 흰 행 묶음 | 0 -2 6 / .05 + 0 8 20 / .14 |
+| 하단 고정 영역 | 0 -5 14 / .13 |
+| 입력칸 | 0 2 4 / .06 + 0 6 16 / .12 |
+| 파스텔 타일 | 0 2 3 / .18 + 0 14 30 2 / .45~.50 (색별) |
 
 ## 아이콘
 - Material Symbols **Rounded**, 선(채움 0) 아이콘. 패키지 `material_symbols_icons`, `Symbols.xxx_rounded`.
@@ -95,7 +159,12 @@ Material 느낌을 줄이려고 앱 자체 컴포넌트를 `lib/core/ui/`에 두
 | `AppSlider` · `AppProgressBar` | 가는 트랙(#E3EAE6) + 초록 채움 / 흰 원 손잡이(primary 테두리) |
 | `AppSearchField` | 흰 둥근 창 + 1dp 테두리(포커스 시 primary) |
 | `AppTextField` | 입력창 (흰 둥근 사각형 + 1dp 테두리). 기본 한 줄, `maxLines`로 여러 줄(예문). `obscure`로 API 키 등을 가린다. `onSubmitted`(완료 키) · `enabled`(false면 입력 불가) |
-| `AppBadge` · `AppStatusPill` · `StatusDot` | 작은 연두 배지 / 점 + 글자 알약 / 켜짐 점(accent) |
+| `AppBadge` · `AppTag` · `AppStatusPill` · `StatusDot` | 작은 연두 배지 / 제목 옆 아주 작은 표시(10, 모서리 6) / 점 + 글자 알약 / 켜짐 점(accent) |
+| `AppSettingRow` · `AppRowSection` · `AppPillButton` | 설정 줄(최소 54) / 띠 제목 + 흰 줄 묶음 / 줄 끝 알약 버튼 |
+| `AppSheetTitle` · `AppSheetChoices` · `AppRadioDot` | 아래 시트 제목 17 · 800 / 고르는 줄 묶음 / 동그란 고름 표시 |
+| `AppFormLabel` · `AppBottomBar` | 입력 화면 칸 이름 / 위 선 + 위로 그림자가 있는 하단 고정 영역 |
+| `AppMenu` · `showAppConfirm` | ⋮ 메뉴 / 가운데 확인창(모서리 22, 버튼 48) |
+| `AppCheckDot` | 고른 것 표시: 초록 동그라미 + 흰 체크 |
 | `IconBadge` · `AccentTitle` | 연한 초록 원 + 선 아이콘 / 한 단어 강조 제목 |
 | `AppToast` | 짧은 결과 한 줄: 어두운 면(모서리 8) + 흰 글자 + 성격별 색 네모 아이콘(성공 초록 · 실패 빨강 · 안내 파랑). 탭바 위에서 올라와 2.5초, 한 번에 하나. 되돌릴 수 있는 삭제는 `actionLabel: 되돌리기` + `onAction`. SnackBar 금지 |
 | `AppNotice` | 화면 안에 계속 보이는 안내 띠: 모서리 8, 연한 면 + 같은 계열 글자, (선택) 굵은 `title` + 설명. info(회녹색) · success(연한 초록) · warning(경고 면) · error(위험 면) |
