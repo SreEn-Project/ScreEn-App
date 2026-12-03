@@ -19,7 +19,7 @@ class AppSheetTitle extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppTokens.pagePadding,
-        AppTokens.space8,
+        0,
         AppTokens.pagePadding,
         AppTokens.space12,
       ),

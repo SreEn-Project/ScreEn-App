@@ -55,15 +55,15 @@ abstract class _$StudyRecordViewModel extends $AsyncNotifier<StudyRecordState> {
   }
 }
 
-/// 목표 설정 화면 (AD-23): 지금 쓰는 매일 목표.
+/// 목표 설정 화면 (AD-23): 날짜별 목표 · 매일 목표.
 
 @ProviderFor(GoalSettingsViewModel)
 final goalSettingsViewModelProvider = GoalSettingsViewModelProvider._();
 
-/// 목표 설정 화면 (AD-23): 지금 쓰는 매일 목표.
+/// 목표 설정 화면 (AD-23): 날짜별 목표 · 매일 목표.
 final class GoalSettingsViewModelProvider
-    extends $AsyncNotifierProvider<GoalSettingsViewModel, List<StudyGoal>> {
-  /// 목표 설정 화면 (AD-23): 지금 쓰는 매일 목표.
+    extends $AsyncNotifierProvider<GoalSettingsViewModel, GoalSettingsState> {
+  /// 목표 설정 화면 (AD-23): 날짜별 목표 · 매일 목표.
   GoalSettingsViewModelProvider._()
     : super(
         from: null,
@@ -84,21 +84,23 @@ final class GoalSettingsViewModelProvider
 }
 
 String _$goalSettingsViewModelHash() =>
-    r'51c5872c0506ee1fe1f03c37a5b3c9f192483be4';
+    r'5db4a4cfd711f8cbf73cd6129dce861c89a57b94';
 
-/// 목표 설정 화면 (AD-23): 지금 쓰는 매일 목표.
+/// 목표 설정 화면 (AD-23): 날짜별 목표 · 매일 목표.
 
-abstract class _$GoalSettingsViewModel extends $AsyncNotifier<List<StudyGoal>> {
-  FutureOr<List<StudyGoal>> build();
+abstract class _$GoalSettingsViewModel
+    extends $AsyncNotifier<GoalSettingsState> {
+  FutureOr<GoalSettingsState> build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<AsyncValue<List<StudyGoal>>, List<StudyGoal>>;
+    final ref =
+        this.ref as $Ref<AsyncValue<GoalSettingsState>, GoalSettingsState>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<AsyncValue<List<StudyGoal>>, List<StudyGoal>>,
-              AsyncValue<List<StudyGoal>>,
+              AnyNotifier<AsyncValue<GoalSettingsState>, GoalSettingsState>,
+              AsyncValue<GoalSettingsState>,
               Object?,
               Object?
             >;

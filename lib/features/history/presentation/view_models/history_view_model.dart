@@ -92,3 +92,9 @@ Future<List<HistoryEntry>> recentHistory(Ref ref, HistoryPeriod period) =>
     ref.watch(searchHistoryProvider)(
       SearchHistoryParams(period: period, limit: recentHistoryLimit),
     );
+
+/// 저장된 번역 기록 수 (기록 탭의 "총 n개").
+@riverpod
+Future<int> historyCount(Ref ref) async => (await ref.watch(
+  searchHistoryProvider,
+)(const SearchHistoryParams(limit: 100000))).length;

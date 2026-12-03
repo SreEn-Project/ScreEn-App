@@ -38,7 +38,8 @@ class AppButton extends StatelessWidget {
     this.trailingIcon,
     this.expand = true,
     this.height = AppTokens.largeButtonHeight,
-  }) : quietBorder = false;
+  }) : quietBorder = false,
+       mutedLabel = false;
 
   const AppButton.secondary({
     super.key,
@@ -49,6 +50,7 @@ class AppButton extends StatelessWidget {
     this.expand = true,
     this.height = AppTokens.largeButtonHeight,
     this.quietBorder = false,
+    this.mutedLabel = false,
   }) : variant = AppButtonVariant.secondary;
 
   const AppButton.danger({
@@ -60,7 +62,8 @@ class AppButton extends StatelessWidget {
     this.expand = true,
     this.height = AppTokens.largeButtonHeight,
   }) : variant = AppButtonVariant.danger,
-       quietBorder = false;
+       quietBorder = false,
+       mutedLabel = false;
 
   const AppButton.dangerOutline({
     super.key,
@@ -71,7 +74,8 @@ class AppButton extends StatelessWidget {
     this.expand = true,
     this.height = AppTokens.largeButtonHeight,
   }) : variant = AppButtonVariant.dangerOutline,
-       quietBorder = false;
+       quietBorder = false,
+       mutedLabel = false;
 
   const AppButton.tonal({
     super.key,
@@ -82,7 +86,8 @@ class AppButton extends StatelessWidget {
     this.expand = true,
     this.height = AppTokens.largeButtonHeight,
   }) : variant = AppButtonVariant.tonal,
-       quietBorder = false;
+       quietBorder = false,
+       mutedLabel = false;
 
   const AppButton.dangerTonal({
     super.key,
@@ -93,7 +98,8 @@ class AppButton extends StatelessWidget {
     this.expand = true,
     this.height = AppTokens.largeButtonHeight,
   }) : variant = AppButtonVariant.dangerTonal,
-       quietBorder = false;
+       quietBorder = false,
+       mutedLabel = false;
 
   const AppButton.text({
     super.key,
@@ -104,7 +110,8 @@ class AppButton extends StatelessWidget {
     this.expand = false,
     this.height = 40,
   }) : variant = AppButtonVariant.text,
-       quietBorder = false;
+       quietBorder = false,
+       mutedLabel = false;
 
   final String label;
   final VoidCallback? onPressed;
@@ -118,6 +125,9 @@ class AppButton extends StatelessWidget {
 
   /// secondary의 테두리를 회색 1dp로 (시안 "단어장 상세"의 단어 추가).
   final bool quietBorder;
+
+  /// secondary의 글자를 회색으로 (시트의 "취소").
+  final bool mutedLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -133,7 +143,11 @@ class AppButton extends StatelessWidget {
       ),
       AppButtonVariant.secondary => (
         colors.surface,
-        enabled ? colors.primary : tokens.mute,
+        !enabled
+            ? tokens.mute
+            : mutedLabel
+            ? colors.onSurfaceVariant
+            : colors.primary,
       ),
       AppButtonVariant.danger => (
         enabled ? colors.error : colors.surfaceContainerHighest,

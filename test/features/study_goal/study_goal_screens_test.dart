@@ -39,6 +39,7 @@ void main() {
     final repo = await pump(tester, AppRoutes.goals);
 
     // 학습 횟수 스위치 (세 번째 자동 목표).
+    await tester.ensureVisible(find.byType(AppSwitch).at(2));
     await tester.tap(find.byType(AppSwitch).at(2));
     await tester.pumpAndSettle();
     expect(
@@ -46,10 +47,15 @@ void main() {
       hasLength(1),
     );
 
+    await tester.scrollUntilVisible(
+      find.text('매일 목표 추가'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('매일 목표 추가'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, '예문 5개 읽기');
-    await tester.tap(find.text('저장'));
+    await tester.tap(find.text('추가'));
     await tester.pumpAndSettle();
     expect(find.text('예문 5개 읽기'), findsOneWidget);
   });

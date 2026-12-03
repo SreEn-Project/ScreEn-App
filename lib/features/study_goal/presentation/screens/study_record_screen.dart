@@ -11,7 +11,6 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../history/domain/entities/history_entry.dart';
 import '../../../history/presentation/view_models/history_view_model.dart';
 import '../../../history/presentation/widgets/history_card.dart';
-import '../../../history/presentation/widgets/history_detail_sheet.dart';
 import '../view_models/study_record_view_model.dart';
 import '../widgets/goal_widgets.dart';
 import '../../../../app/theme/app_type.dart';
@@ -25,139 +24,228 @@ class StudyRecordScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final locale = Localizations.localeOf(context).toString();
     final state = ref.watch(studyRecordViewModelProvider).value;
     final model = ref.read(studyRecordViewModelProvider.notifier);
     const side = EdgeInsets.symmetric(horizontal: AppTokens.pagePadding);
+    final total = ref.watch(historyCountProvider).value;
 
-    Widget sectionHead(String title, {String? note, Widget? trailing}) =>
-        Padding(
-          padding: side,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                title,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
+    Widget heading(String title, {String? note, Widget? trailing}) => Padding(
+      padding: side,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          Text(
+            title,
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontSize: AppType.featureTitle,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(width: AppTokens.space8),
+          Expanded(
+            child: Text(
+              note ?? '',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodySmall?.copyWith(
+                fontSize: AppType.caption,
               ),
-              if (note != null) ...[
-                const SizedBox(width: AppTokens.space8),
-                Flexible(
-                  child: Text(
-                    note,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.primary,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ],
-              const Spacer(),
-              ?trailing,
-            ],
+            ),
+          ),
+          ?trailing,
+        ],
+      ),
+    );
+
+    Widget link(String label, VoidCallback onTap, {bool bold = false}) =>
+        Pressable(
+          onTap: onTap,
+          semanticLabel: label,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppTokens.space4),
+            child: Text(
+              label,
+              style: theme.textTheme.bodySmall?.copyWith(
+                fontSize: AppType.caption,
+                color: colors.primary,
+                fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
+              ),
+            ),
           ),
         );
+
+    Future<void> openGoals() async {
+      await context.push(AppRoutes.goals);
+      await model.reload();
+    }
 
     final todayRatio = state?.today.ratio;
     final day = state?.dayGoals;
 
-    return AppPage(
-      title: l10n.navHistory,
-      withBottomNav: true,
-      padding: EdgeInsets.zero,
-      children: [
-        sectionHead(
-          l10n.recordStudy,
-          note: todayRatio == null
-              ? null
-              : l10n.recordTodayRatio((todayRatio * 100).round()),
-        ),
-        const SizedBox(height: AppTokens.space12),
-        if (state != null)
-          Padding(
-            padding: side,
-            child: GoalCalendar(
-              month: state.month,
-              selected: state.selected,
-              ratios: state.monthGoals.ratios,
-              dayGoalDates: state.monthGoals.dayGoalDates,
-              onSelect: model.select,
-              onMoveMonth: model.moveMonth,
-            ),
-          ),
-        const SizedBox(height: AppTokens.space24),
-        if (state != null && day != null) ...[
-          AppSectionBand(
-            l10n.goalDayTitle(DateFormat.MMMEd(locale).format(state.selected)),
-            trailing: AppButton.text(
-              label: day.items.isEmpty
-                  ? '${l10n.goalSettings} ›'
-                  : '${l10n.goalDoneCount(day.doneCount, day.items.length)} · ${l10n.goalSettings} ›',
-              onPressed: () async {
-                await context.push(AppRoutes.goals);
-                await model.reload();
-              },
-            ),
-          ),
-          AppTileGroup(
-            children: [
-              if (day.items.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.all(AppTokens.pagePadding),
-                  child: Text(l10n.goalNone, style: theme.textTheme.bodySmall),
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: AppHeaderColumn(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const AppHeader.blank(),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.only(
+                  top: 18,
+                  bottom: AppTokens.bottomNavSpace + AppTokens.space16,
                 ),
-              for (final item in day.items)
-                GoalProgressRow(
-                  item: item,
-                  onToggle: item.goal.isAuto
-                      ? null
-                      : (checked) =>
-                            model.toggleCheck(item.goal, checked: checked),
-                  onRemove: item.goal.isAuto || item.goal.isDaily
-                      ? null
-                      : () => model.removeGoal(item.goal.id),
-                ),
-              GoalAddRow(
-                label: l10n.goalAddForDay,
-                onTap: () async {
-                  final title = await showGoalTitleSheet(
-                    context,
-                    title: l10n.goalAddForDay,
-                  );
-                  if (title != null) await model.addDayGoal(title);
-                },
+                children: [
+                  heading(
+                    l10n.recordStudy,
+                    note: todayRatio == null
+                        ? null
+                        : l10n.recordTodayRatio((todayRatio * 100).round()),
+                  ),
+                  const SizedBox(height: 10),
+                  if (state != null)
+                    Padding(
+                      padding: side,
+                      child: GoalCalendar(
+                        month: state.month,
+                        selected: state.selected,
+                        ratios: state.monthGoals.ratios,
+                        dayGoalDates: state.monthGoals.dayGoalDates,
+                        onSelect: model.select,
+                        onMoveMonth: model.moveMonth,
+                      ),
+                    ),
+                  const Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      AppTokens.pagePadding,
+                      AppTokens.sectionGap,
+                      AppTokens.pagePadding,
+                      AppTokens.space16,
+                    ),
+                    child: AppAdSlot(),
+                  ),
+                  if (state != null && day != null)
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        border: Border.symmetric(
+                          horizontal: BorderSide(color: colors.outline),
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(
+                              AppTokens.pagePadding,
+                              10,
+                              AppTokens.pagePadding,
+                              4,
+                            ),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    l10n.goalDayTitle(
+                                      DateFormat.MMMd(locale)
+                                          .format(state.selected),
+                                    ),
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(
+                                          fontSize: AppType.bodyL,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                  ),
+                                ),
+                                link(
+                                  day.items.isEmpty
+                                      ? '${l10n.goalSettings} ›'
+                                      : '${l10n.goalDoneCount(day.doneCount, day.items.length)} · ${l10n.goalSettings} ›',
+                                  openGoals,
+                                  bold: true,
+                                ),
+                              ],
+                            ),
+                          ),
+                          if (day.items.isEmpty)
+                            Padding(
+                              padding: const EdgeInsets.all(
+                                AppTokens.pagePadding,
+                              ),
+                              child: Text(
+                                l10n.goalNone,
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ),
+                          for (final item in day.items) ...[
+                            Container(height: 1, color: colors.outlineVariant),
+                            GoalProgressRow(
+                              item: item,
+                              onToggle: item.goal.isAuto
+                                  ? null
+                                  : (checked) => model.toggleCheck(
+                                      item.goal,
+                                      checked: checked,
+                                    ),
+                            ),
+                          ],
+                          Container(height: 1, color: colors.outlineVariant),
+                          GoalAddRow(
+                            label: l10n.goalAddForDay,
+                            onTap: () async {
+                              final title = await showGoalTitleSheet(
+                                context,
+                                hint: l10n.goalAddHintDay,
+                              );
+                              if (title != null) await model.addDayGoal(title);
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  const Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      AppTokens.pagePadding,
+                      AppTokens.sectionGap,
+                      AppTokens.pagePadding,
+                      0,
+                    ),
+                    child: AppAdSlot(),
+                  ),
+                  const SizedBox(height: AppTokens.sectionGap),
+                  Container(height: 8, color: colors.surfaceContainer),
+                  const SizedBox(height: AppTokens.pagePadding),
+                  heading(
+                    l10n.recordTranslations,
+                    note: total == null || total == 0
+                        ? null
+                        : l10n.recordTotal(total),
+                    trailing: link(
+                      '${l10n.homeRecentSeeAll} ›',
+                      () => context.push(AppRoutes.translations),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  const _RecentTranslations(),
+                ],
               ),
-            ],
-          ),
-        ],
-        const SizedBox(height: AppTokens.space24),
-        sectionHead(
-          l10n.recordTranslations,
-          trailing: AppButton.text(
-            label: '${l10n.homeRecentSeeAll} ›',
-            onPressed: () => context.push(AppRoutes.translations),
-          ),
+            ),
+          ],
         ),
-        const SizedBox(height: AppTokens.space8),
-        const _RecentTranslations(),
-      ],
+      ),
     );
   }
 }
 
-/// 번역 기록 미리보기 (최근 5개): 원문(작게) · 번역 · 시간 · 언어 방향.
+/// 번역 기록 미리보기 (최근 5개).
 class _RecentTranslations extends ConsumerWidget {
   const _RecentTranslations();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final locale = Localizations.localeOf(context);
     final entries =
         ref.watch(recentHistoryProvider(HistoryPeriod.all)).value ??
         const <HistoryEntry>[];
@@ -168,60 +256,7 @@ class _RecentTranslations extends ConsumerWidget {
       );
     }
     return AppTileGroup(
-      children: [
-        for (final e in entries.take(5))
-          Pressable(
-            onTap: () => HistoryDetailSheet.show(context, e),
-            scale: 0.99,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppTokens.pagePadding,
-                vertical: 13,
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          e.original,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodySmall,
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          e.translated,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontSize: AppType.title,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: AppTokens.space12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        DateFormat.jm(locale.toString()).format(e.translatedAt),
-                        style: theme.textTheme.bodySmall,
-                      ),
-                      Text(
-                        '${historyLanguageName(e.sourceLanguage, locale.languageCode)} → '
-                        '${historyLanguageName(e.targetLanguage, locale.languageCode)}',
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-      ],
+      children: [for (final e in entries.take(5)) HistoryCard(entry: e)],
     );
   }
 }

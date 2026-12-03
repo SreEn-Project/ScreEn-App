@@ -141,7 +141,7 @@ class _LearnSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final goals = ref.watch(goalSettingsViewModelProvider).value;
+    final goals = ref.watch(goalSettingsViewModelProvider).value?.daily;
     final alarm = ref.watch(wordAlarmPrefProvider) == 1;
     final sort = ref.watch(wordSortProvider);
     final view = ref.watch(wordViewModeProvider);

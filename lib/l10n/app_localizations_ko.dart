@@ -1679,13 +1679,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get goalSettingsNote =>
-      '여기서 정한 목표는 매일 똑같이 적용돼요. 바꾼 값은 오늘부터 적용되고, 지난 기록은 그대로예요. 특정한 날만의 목표는 기록에서 그 날짜를 눌러 추가해요.';
+      '매일 목표는 바꾼 값이 오늘부터 적용되고 지난 기록은 그대로예요. 점이 있는 날은 그 날만의 목표가 있어요.';
 
   @override
   String get goalNone => '아직 목표가 없어요. 목표 설정에서 정해 보세요.';
 
   @override
-  String get goalTitleHint => '목표 (예: 예문 5개 읽기)';
+  String get goalTitleHint => '예) 단어 15개 외우기';
 
   @override
   String get goalTargetHintWords => '하루에 몇 개를 외우면 달성인지 정해요.';
@@ -2489,4 +2489,66 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get assembleTrap => '함정 조각이 섞여 있어요';
+
+  @override
+  String goalRemainWords(int n) {
+    return '$n단어 남음';
+  }
+
+  @override
+  String goalRemainMinutes(int n) {
+    return '$n분 남음';
+  }
+
+  @override
+  String goalRemainSessions(int n) {
+    return '$n회 남음';
+  }
+
+  @override
+  String goalDayOnlyTitle(String date) {
+    return '$date 목표 · 이 날만';
+  }
+
+  @override
+  String get goalAddTitle => '목표 추가';
+
+  @override
+  String get goalAddHintDaily => '오늘 하고 싶은 일을 자유롭게 적어요.';
+
+  @override
+  String get goalAddHintDay => '이 날 하고 싶은 일을 자유롭게 적어요.';
+
+  @override
+  String get goalAdd => '추가';
+
+  @override
+  String recordTotal(int n) {
+    return '총 $n개';
+  }
+
+  @override
+  String get historyPauseSave => '기록 저장 멈추기';
+
+  @override
+  String get historyResumeSave => '기록 저장 다시 하기';
+
+  @override
+  String get historyClearTitle => '번역 기록을 모두 지울까요?';
+
+  @override
+  String get historyClearBody => '지운 기록은 되돌릴 수 없어요.';
+
+  @override
+  String historyDayToday(String date) {
+    return '오늘 · $date';
+  }
+
+  @override
+  String historyDayYesterday(String date) {
+    return '어제 · $date';
+  }
+
+  @override
+  String get goalMemorizedToday => '오늘 외운 단어';
 }

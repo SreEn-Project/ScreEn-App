@@ -3161,7 +3161,7 @@ abstract class AppLocalizations {
   /// No description provided for @goalSettingsNote.
   ///
   /// In en, this message translates to:
-  /// **'These goals apply every day. Changes apply from today and past records stay the same. To add a goal for one day, tap that date in Records.'**
+  /// **'Changes to daily goals apply from today; past records stay. Days with a dot have their own goals.'**
   String get goalSettingsNote;
 
   /// No description provided for @goalNone.
@@ -3173,7 +3173,7 @@ abstract class AppLocalizations {
   /// No description provided for @goalTitleHint.
   ///
   /// In en, this message translates to:
-  /// **'Goal (e.g. read 5 example sentences)'**
+  /// **'e.g. Memorize 15 words'**
   String get goalTitleHint;
 
   /// No description provided for @goalTargetHintWords.
@@ -4627,6 +4627,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some pieces are traps'**
   String get assembleTrap;
+
+  /// No description provided for @goalRemainWords.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} words left'**
+  String goalRemainWords(int n);
+
+  /// No description provided for @goalRemainMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min left'**
+  String goalRemainMinutes(int n);
+
+  /// No description provided for @goalRemainSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} left'**
+  String goalRemainSessions(int n);
+
+  /// No description provided for @goalDayOnlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · this day only'**
+  String goalDayOnlyTitle(String date);
+
+  /// No description provided for @goalAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add goal'**
+  String get goalAddTitle;
+
+  /// No description provided for @goalAddHintDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what you want to do each day.'**
+  String get goalAddHintDaily;
+
+  /// No description provided for @goalAddHintDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what you want to do on this day.'**
+  String get goalAddHintDay;
+
+  /// No description provided for @goalAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get goalAdd;
+
+  /// No description provided for @recordTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} total'**
+  String recordTotal(int n);
+
+  /// No description provided for @historyPauseSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause saving history'**
+  String get historyPauseSave;
+
+  /// No description provided for @historyResumeSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume saving history'**
+  String get historyResumeSave;
+
+  /// No description provided for @historyClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all translation history?'**
+  String get historyClearTitle;
+
+  /// No description provided for @historyClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get historyClearBody;
+
+  /// No description provided for @historyDayToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today · {date}'**
+  String historyDayToday(String date);
+
+  /// No description provided for @historyDayYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday · {date}'**
+  String historyDayYesterday(String date);
+
+  /// No description provided for @goalMemorizedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Words memorized today'**
+  String get goalMemorizedToday;
 }
 
 class _AppLocalizationsDelegate

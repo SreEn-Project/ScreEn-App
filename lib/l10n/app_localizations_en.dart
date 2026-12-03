@@ -1715,13 +1715,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goalSettingsNote =>
-      'These goals apply every day. Changes apply from today and past records stay the same. To add a goal for one day, tap that date in Records.';
+      'Changes to daily goals apply from today; past records stay. Days with a dot have their own goals.';
 
   @override
   String get goalNone => 'No goals yet. Set them in goal settings.';
 
   @override
-  String get goalTitleHint => 'Goal (e.g. read 5 example sentences)';
+  String get goalTitleHint => 'e.g. Memorize 15 words';
 
   @override
   String get goalTargetHintWords => 'Set how many words to memorize per day.';
@@ -2534,4 +2534,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assembleTrap => 'Some pieces are traps';
+
+  @override
+  String goalRemainWords(int n) {
+    return '$n words left';
+  }
+
+  @override
+  String goalRemainMinutes(int n) {
+    return '$n min left';
+  }
+
+  @override
+  String goalRemainSessions(int n) {
+    return '$n left';
+  }
+
+  @override
+  String goalDayOnlyTitle(String date) {
+    return '$date · this day only';
+  }
+
+  @override
+  String get goalAddTitle => 'Add goal';
+
+  @override
+  String get goalAddHintDaily => 'Write what you want to do each day.';
+
+  @override
+  String get goalAddHintDay => 'Write what you want to do on this day.';
+
+  @override
+  String get goalAdd => 'Add';
+
+  @override
+  String recordTotal(int n) {
+    return '$n total';
+  }
+
+  @override
+  String get historyPauseSave => 'Pause saving history';
+
+  @override
+  String get historyResumeSave => 'Resume saving history';
+
+  @override
+  String get historyClearTitle => 'Delete all translation history?';
+
+  @override
+  String get historyClearBody => 'This cannot be undone.';
+
+  @override
+  String historyDayToday(String date) {
+    return 'Today · $date';
+  }
+
+  @override
+  String historyDayYesterday(String date) {
+    return 'Yesterday · $date';
+  }
+
+  @override
+  String get goalMemorizedToday => 'Words memorized today';
 }

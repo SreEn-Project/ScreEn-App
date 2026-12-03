@@ -46,7 +46,7 @@ void main() {
     final original = tester.widget<Text>(find.text(longOriginal));
     expect(translated.maxLines, 3);
     expect(translated.overflow, TextOverflow.ellipsis);
-    expect(original.maxLines, 2);
+    expect(original.maxLines, 1);
     expect(original.overflow, TextOverflow.ellipsis);
   });
 

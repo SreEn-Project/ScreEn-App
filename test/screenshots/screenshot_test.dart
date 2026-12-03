@@ -23,6 +23,7 @@ import 'package:translation_poc_app/l10n/app_localizations.dart';
 
 import 'package:translation_poc_app/features/vocabulary/domain/entities/vocabulary.dart';
 
+import 'package:translation_poc_app/features/study_goal/domain/entities/study_goal.dart';
 import 'package:translation_poc_app/features/study_log/di.dart';
 import 'package:translation_poc_app/features/study_log/domain/entities/study_streak.dart';
 import 'package:translation_poc_app/features/study_log/domain/usecases/study_log_usecases.dart';
@@ -129,6 +130,34 @@ FakeVocabularyRepository _studyRepository() => FakeVocabularyRepository(
   ],
 );
 
+Future<FakeStudyGoalRepository> _goalRepository() async {
+  final repo = FakeStudyGoalRepository();
+  await repo.setAutoGoal(GoalKind.memorized, 40, true);
+  await repo.setAutoGoal(GoalKind.minutes, 20, true);
+  await repo.setAutoGoal(GoalKind.sessions, 3, true);
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final daily = await repo.addCustomGoal('예문 5개 읽기');
+  await repo.addCustomGoal('어제 틀린 단어 복습', date: today);
+  repo.checks[today] = {daily!};
+  repo.dayData[today] = StudyDay(
+    date: today,
+    memorized: 38,
+    seconds: 18 * 60,
+    sessions: 3,
+  );
+  for (final (back, words) in [(1, 40), (2, 24), (4, 40), (5, 10), (8, 30)]) {
+    final d = DateTime(now.year, now.month, now.day - back);
+    repo.dayData[d] = StudyDay(
+      date: d,
+      memorized: words,
+      seconds: words * 30,
+      sessions: words ~/ 12,
+    );
+  }
+  return repo;
+}
+
 Widget _route(
   String location, {
   ThemeMode mode = ThemeMode.light,
@@ -138,9 +167,11 @@ Widget _route(
   StudyStreak? streak,
   FakeHistoryRepository? history,
   GemmaStatus? gemma,
+  FakeStudyGoalRepository? study,
 }) => ProviderScope(
   overrides: [
     ...fakeNativeOverrides(
+      study: study,
       service: service,
       settings: settings,
       vocabulary: vocabulary,
@@ -585,6 +616,67 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pump(const Duration(milliseconds: 300));
+    }
+
+    final records = FakeHistoryRepository([
+      for (final (i, t) in [
+        ('Where is the nearest station?', '가장 가까운 역이 어디예요?'),
+        ('Press any key to continue', '계속하려면 아무 키나 누르세요'),
+        ('Inventory full', '인벤토리가 가득 찼습니다'),
+        ('Quest completed', '퀘스트 완료'),
+        ('Save before you leave', '나가기 전 저장하세요'),
+        ('Welcome back', '돌아오신 것을 환영합니다'),
+      ].indexed)
+        HistoryEntry(
+          id: i + 1,
+          original: t.$1,
+          translated: t.$2,
+          sourceLanguage: 'en',
+          targetLanguage: 'ko',
+          translatedAt: DateTime.now().subtract(Duration(hours: i * 11)),
+        ),
+    ]);
+    Future<void> openRecord(String location) async {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        RepaintBoundary(
+          child: _route(
+            location,
+            history: records,
+            study: await _goalRepository(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await openRecord(AppRoutes.history);
+    await _shoot(tester, '57_record_top');
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -560));
+    await _shoot(tester, '58_record_scroll');
+    await openRecord(AppRoutes.translations);
+    await _shoot(tester, '59_history_all');
+    await openRecord(AppRoutes.goals);
+    await _shoot(tester, '60_goals');
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
+    await _shoot(tester, '61_goals_scroll');
+    for (final (name, label) in [
+      ('62_sheet_words', '오늘 외운 단어'),
+      ('63_sheet_time', '학습 시간'),
+      ('64_sheet_count', '학습 횟수'),
+      ('65_sheet_add', '매일 목표 추가'),
+    ]) {
+      await openRecord(AppRoutes.goals);
+      await tester.scrollUntilVisible(
+        find.text(label),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(find.text(label));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label));
+      await tester.pump(const Duration(seconds: 1));
+      await _shoot(tester, name);
     }
 
     await openStudy(AppRoutes.learning);
