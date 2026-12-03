@@ -1082,7 +1082,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get learnAssemble => '단어 조립';
 
   @override
-  String get matchTitle => '선 잇기';
+  String get matchTitle => '짝 맞추기';
 
   @override
   String matchScore(int score) {
@@ -1107,7 +1107,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get learnFallHint => '타이핑 게임';
 
   @override
-  String get fallTitle => '하강형 타이핑';
+  String get fallTitle => '떨어지는 단어';
 
   @override
   String get fallRules => '블록이 바닥에 닿으면 목숨이 줄어요. 목숨 3개, 점점 빨라져요';
@@ -2468,4 +2468,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get testSkip => '모르겠어요';
+
+  @override
+  String get gameMatchBand => '단어와 뜻을 끌어서 이어 주세요';
+
+  @override
+  String get gameRemaining => '남은';
+
+  @override
+  String get gameScoreLabel => '점수';
+
+  @override
+  String get gameFloor => '바닥';
+
+  @override
+  String get assemblePrompt => '뜻에 맞는 단어를 완성하세요';
+
+  @override
+  String get assemblePick => '조각 고르기';
+
+  @override
+  String get assembleTrap => '함정 조각이 섞여 있어요';
 }

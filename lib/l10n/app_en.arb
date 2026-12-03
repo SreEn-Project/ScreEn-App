@@ -385,7 +385,7 @@
   "learnMatchHint": "Draw lines",
   "learnFall": "Falling words",
   "learnAssemble": "Word assembly",
-  "matchTitle": "Line match",
+  "matchTitle": "Matching",
   "matchScore": "Score {score}",
   "@matchScore": { "placeholders": { "score": { "type": "int" } } },
   "matchRemaining": "{count} words left",
@@ -873,5 +873,12 @@
   "@testChoiceCorrect": {"placeholders": {"text": {"type": "String"}}},
   "testLetterHint": "{count} letters · starts with {first}",
   "@testLetterHint": {"placeholders": {"count": {"type": "int"}, "first": {"type": "String"}}},
-  "testSkip": "I don't know"
+  "testSkip": "I don't know",
+  "gameMatchBand": "Drag from word to meaning",
+  "gameRemaining": "Left",
+  "gameScoreLabel": "Score",
+  "gameFloor": "Floor",
+  "assemblePrompt": "Complete the word",
+  "assemblePick": "Pick pieces",
+  "assembleTrap": "Some pieces are traps"
 }

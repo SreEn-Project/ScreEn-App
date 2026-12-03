@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -86,12 +88,143 @@ class StudySessionHeader extends StatelessWidget {
   }
 }
 
+/// 게임 상단 바: × + 제목 + 지난 시간 알약 + [trailing].
+class StudyGameHeader extends StatelessWidget {
+  const StudyGameHeader({super.key, required this.title, this.trailing});
+
+  final String title;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) => AppHeader(
+    title: title,
+    leading: const Padding(
+      padding: EdgeInsets.only(left: AppTokens.space12),
+      child: StudyCloseButton(),
+    ),
+    trailing: Padding(
+      padding: const EdgeInsets.only(right: AppTokens.space12),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const _StudyTimer(),
+          if (trailing != null) ...[
+            const SizedBox(width: AppTokens.space12),
+            trailing!,
+          ],
+        ],
+      ),
+    ),
+  );
+}
+
+/// 화면에 들어온 뒤 지난 시간 "0:48".
+class _StudyTimer extends StatefulWidget {
+  const _StudyTimer();
+
+  @override
+  State<_StudyTimer> createState() => _StudyTimerState();
+}
+
+class _StudyTimerState extends State<_StudyTimer> {
+  late final Timer _timer;
+  int _seconds = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(
+      const Duration(seconds: 1),
+      (_) => setState(() => _seconds++),
+    );
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Container(
+      height: 30,
+      padding: const EdgeInsets.symmetric(horizontal: 11),
+      decoration: ShapeDecoration(
+        shape: const StadiumBorder(),
+        color: colors.primaryContainer,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(LucideIcons.clock, size: 14, color: colors.primary),
+          const SizedBox(width: 5),
+          Text(
+            '${_seconds ~/ 60}:${(_seconds % 60).toString().padLeft(2, '0')}',
+            style: theme.textTheme.labelLarge?.copyWith(
+              fontSize: AppType.bodyL,
+              fontWeight: FontWeight.w700,
+              color: colors.primary,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// "남은 4" · "3 / 10": 회색 글 + 굵은 초록 숫자.
+class StudyStat extends StatelessWidget {
+  const StudyStat({
+    super.key,
+    this.before = '',
+    required this.value,
+    this.after = '',
+  });
+
+  final String before;
+  final String value;
+  final String after;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.textTheme.bodySmall?.copyWith(fontSize: AppType.body);
+    return Text.rich(
+      TextSpan(
+        text: before,
+        style: style,
+        children: [
+          TextSpan(
+            text: value,
+            style: style?.copyWith(
+              fontSize: AppType.title,
+              fontWeight: FontWeight.w700,
+              color: theme.colorScheme.primary,
+            ),
+          ),
+          TextSpan(text: after),
+        ],
+      ),
+    );
+  }
+}
+
 /// 문제 띠 (시안 `.qb`): 화면 끝까지 민트 면 + 초록 안내 12 + 문제 38.
 class StudyQuestionBand extends StatelessWidget {
-  const StudyQuestionBand({super.key, required this.label, required this.text});
+  const StudyQuestionBand({
+    super.key,
+    required this.label,
+    required this.text,
+    this.verticalPadding = 42,
+  });
 
   final String label;
   final String text;
+  final double verticalPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -99,9 +232,9 @@ class StudyQuestionBand extends StatelessWidget {
     final mint = context.tokens.pastel(AppPastel.mint);
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(
+      padding: EdgeInsets.symmetric(
         horizontal: AppTokens.pagePadding,
-        vertical: 42,
+        vertical: verticalPadding,
       ),
       decoration: BoxDecoration(gradient: mint.surface),
       child: Column(

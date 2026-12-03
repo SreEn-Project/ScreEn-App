@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/theme/app_tokens.dart';
+import '../../../../app/theme/app_type.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/falling_game.dart';
@@ -140,8 +142,14 @@ class _Playing extends ConsumerStatefulWidget {
 
 class _PlayingState extends ConsumerState<_Playing>
     with SingleTickerProviderStateMixin {
-  static const _blockHeight = 48.0;
+  static const _blockHeight = 44.0;
   static const _blockMaxWidth = 150.0;
+  static const _hudHeight = 56.0;
+  static const _floorHeight = 56.0;
+
+  /// 블록의 위쪽 좌표: 점수 줄 아래에서 시작해 바닥 선에 닿는다.
+  static double _top(double y, double height) =>
+      _hudHeight + y * (height - _hudHeight - _floorHeight - _blockHeight);
 
   late final Ticker _ticker;
   final _input = TextEditingController();
@@ -197,7 +205,7 @@ class _PlayingState extends ConsumerState<_Playing>
     final width = (_area.width / 2.2).clamp(0.0, _blockMaxWidth);
     final center = Offset(
       b.lane * (_area.width - width) + width / 2,
-      b.y.clamp(0.0, 1.0) * (_area.height - _blockHeight) + _blockHeight / 2,
+      _top(b.y.clamp(0.0, 1.0), _area.height) + _blockHeight / 2,
     );
     _burst.currentState?.burst(center, color: color, count: count);
   }
@@ -242,57 +250,118 @@ class _PlayingState extends ConsumerState<_Playing>
     final colors = theme.colorScheme;
     final game = widget.game;
 
+    final typed = _input.text.trim().toLowerCase();
+    final scoreStyle = theme.textTheme.bodySmall?.copyWith(
+      fontSize: AppType.body,
+    );
+
+    final hud = Row(
+      children: [
+        PopEffect(
+          trigger: game.score,
+          child: Text.rich(
+            TextSpan(
+              text: '${l10n.gameScoreLabel} ',
+              style: scoreStyle,
+              children: [
+                TextSpan(
+                  text: '${game.score}',
+                  style: scoreStyle?.copyWith(
+                    fontSize: AppType.heading,
+                    fontWeight: FontWeight.w800,
+                    color: colors.primary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        Expanded(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var i = 0; i < game.maxLives; i++)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 1),
+                  child: Icon(
+                    Symbols.favorite_rounded,
+                    fill: i < game.lives ? 1 : 0,
+                    size: 22,
+                    color: i < game.lives
+                        ? colors.error.withValues(alpha: 0.82)
+                        : context.tokens.mute,
+                  ),
+                ),
+            ],
+          ),
+        ),
+        Visibility(
+          visible: game.combo >= 2,
+          maintainSize: true,
+          maintainAnimation: true,
+          maintainState: true,
+          child: PopEffect(
+            trigger: game.combo,
+            scale: 1.3,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: context.tokens.pastel(AppPastel.butter).solid,
+                borderRadius: BorderRadius.circular(AppTokens.radiusChip),
+              ),
+              child: Text(
+                l10n.fallCombo(game.combo),
+                style: theme.textTheme.labelSmall?.copyWith(
+                  fontSize: AppType.caption,
+                  fontWeight: FontWeight.w700,
+                  color: context.tokens.pastel(AppPastel.butter).text,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+
+    final floor = Container(
+      height: _floorHeight,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            colors.error.withValues(alpha: 0.10),
+            colors.error.withValues(alpha: 0.02),
+          ],
+        ),
+      ),
+      child: Text(
+        l10n.gameFloor,
+        style: theme.textTheme.bodySmall?.copyWith(
+          fontSize: AppType.caption,
+          color: colors.error,
+        ),
+      ),
+    );
+
     return Scaffold(
       body: SafeArea(
         child: AppHeaderColumn(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AppHeader(title: l10n.fallTitle),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppTokens.pagePadding,
-              ),
-              child: Row(
-                children: [
-                  PopEffect(
-                    trigger: game.score,
-                    child: Text(
-                      l10n.matchScore(game.score),
-                      style: theme.textTheme.titleMedium,
-                    ),
-                  ),
-                  const SizedBox(width: AppTokens.space12),
-                  if (game.combo >= 2)
-                    PopEffect(
-                      trigger: game.combo,
-                      scale: 1.5,
-                      child: AppBadge(label: l10n.fallCombo(game.combo)),
-                    ),
-                  const Spacer(),
-                  for (var i = 0; i < game.maxLives; i++)
-                    Padding(
-                      padding: const EdgeInsets.only(left: AppTokens.space4),
-                      child: AnimatedScale(
-                        duration: const Duration(milliseconds: 220),
-                        curve: Curves.easeOutBack,
-                        scale: i < game.lives ? 1 : 0.8,
-                        child: Icon(
-                          Symbols.favorite_rounded,
-                          fill: i < game.lives ? 1 : 0,
-                          size: 22,
-                          color: i < game.lives
-                              ? colors.error
-                              : colors.outlineVariant,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(height: AppTokens.space8),
+            StudyGameHeader(title: l10n.fallTitle),
             Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppTokens.pagePadding,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      colors.primaryContainer.withValues(alpha: 0.3),
+                      colors.primaryContainer.withValues(alpha: 0.55),
+                    ],
+                  ),
                 ),
                 child: LayoutBuilder(
                   builder: (context, box) {
@@ -307,46 +376,59 @@ class _PlayingState extends ConsumerState<_Playing>
                       child: Stack(
                         clipBehavior: Clip.hardEdge,
                         children: [
-                          // 목숨을 잃으면 바닥이 붉게 번쩍인다.
                           Positioned(
                             left: 0,
                             right: 0,
                             bottom: 0,
-                            child: TweenAnimationBuilder<double>(
-                              key: ValueKey(_shake),
-                              tween: Tween(begin: 1, end: 0),
-                              duration: const Duration(milliseconds: 500),
-                              builder: (context, t, _) => Container(
-                                height: 3 + 22 * t,
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.bottomCenter,
-                                    end: Alignment.topCenter,
-                                    colors: [
-                                      colors.error.withValues(
-                                        alpha: 0.4 + 0.4 * t,
-                                      ),
-                                      colors.error.withValues(alpha: 0),
-                                    ],
-                                  ),
-                                ),
+                            child: floor,
+                          ),
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            bottom: _floorHeight,
+                            height: 2,
+                            child: CustomPaint(
+                              painter: _DashLine(
+                                colors.error.withValues(alpha: 0.6),
                               ),
                             ),
                           ),
                           for (final b in game.blocks)
                             Positioned(
                               key: ValueKey(b.id),
-                              left: b.lane * (box.maxWidth - blockWidth),
-                              top: b.y * (box.maxHeight - _blockHeight),
+                              left:
+                                  AppTokens.pagePadding +
+                                  b.lane *
+                                      (box.maxWidth -
+                                          blockWidth -
+                                          AppTokens.pagePadding * 2),
+                              top: _top(b.y, box.maxHeight),
                               width: blockWidth,
                               height: _blockHeight,
-                              child: _BlockCard(
-                                text: b.text,
-                                // 바닥에 가까워질수록 붉게 달아오른다.
-                                danger: ((b.y - 0.6) / 0.35).clamp(0.0, 1.0),
+                              child: Center(
+                                child: _BlockCard(
+                                  text: b.text,
+                                  pastel: AppPastels.cycle(b.id),
+                                  // 입력 중인 글과 앞부분이 맞는 블록에 초록 테두리.
+                                  hit:
+                                      typed.isNotEmpty &&
+                                      b.answers.any((a) => a.startsWith(typed)),
+                                  // 바닥에 가까워질수록 붉게 달아오른다.
+                                  danger: ((b.y - 0.6) / 0.35).clamp(0.0, 1.0),
+                                ),
                               ),
                             ),
-                          Positioned.fill(child: BurstLayer(key: _burst)),
+                          Positioned(
+                            left: AppTokens.pagePadding,
+                            right: AppTokens.pagePadding,
+                            top: 14,
+                            child: hud,
+                          ),
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: BurstLayer(key: _burst),
+                            ),
+                          ),
                         ],
                       ),
                     );
@@ -354,13 +436,7 @@ class _PlayingState extends ConsumerState<_Playing>
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppTokens.pagePadding,
-                AppTokens.space8,
-                AppTokens.pagePadding,
-                AppTokens.space16,
-              ),
+            AppBottomBar(
               child: Row(
                 children: [
                   Expanded(
@@ -374,17 +450,36 @@ class _PlayingState extends ConsumerState<_Playing>
                             ? l10n.fallInputMeaning
                             : l10n.fallInputSpelling,
                         autofocus: true,
+                        highlighted: true,
+                        textStyle: theme.textTheme.titleMedium?.copyWith(
+                          fontSize: AppType.appBar,
+                          fontWeight: FontWeight.w700,
+                          color: colors.primary,
+                        ),
                         onChanged: _onChanged,
                         onSubmitted: (t) => _submit(t, explicit: true),
                       ),
                     ),
                   ),
-                  const SizedBox(width: AppTokens.space8),
-                  AppIconButton(
-                    icon: Symbols.send_rounded,
-                    tooltip: l10n.fallSend,
-                    filled: true,
-                    onPressed: () => _submit(_input.text, explicit: true),
+                  const SizedBox(width: 10),
+                  Pressable(
+                    onTap: () => _submit(_input.text, explicit: true),
+                    semanticLabel: l10n.fallSend,
+                    child: Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        color: context.tokens.accentFill,
+                        borderRadius: BorderRadius.circular(
+                          AppTokens.radiusButton,
+                        ),
+                      ),
+                      child: Icon(
+                        LucideIcons.arrowRight,
+                        size: 22,
+                        color: colors.onTertiary,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -396,17 +491,25 @@ class _PlayingState extends ConsumerState<_Playing>
   }
 }
 
-/// 떨어지는 블록 하나. 나타날 때 커지며 등장하고, 바닥에 가까우면 붉어진다.
+/// 떨어지는 블록 하나 (파스텔 칩). 나타날 때 커지며 등장하고, 바닥에 가까우면 붉어진다.
 class _BlockCard extends StatelessWidget {
-  const _BlockCard({required this.text, required this.danger});
+  const _BlockCard({
+    required this.text,
+    required this.pastel,
+    required this.danger,
+    required this.hit,
+  });
 
   final String text;
+  final AppPastel pastel;
   final double danger;
+  final bool hit;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final style = context.tokens.pastel(pastel);
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
       duration: const Duration(milliseconds: 260),
@@ -415,19 +518,27 @@ class _BlockCard extends StatelessWidget {
         opacity: t.clamp(0.0, 1.0),
         child: Transform.scale(scale: 0.6 + 0.4 * t, child: child),
       ),
-      child: AppCard(
-        radius: AppTokens.radiusInput,
-        color: Color.alphaBlend(
-          colors.error.withValues(alpha: 0.22 * danger),
-          colors.surface,
+      child: Container(
+        height: 44,
+        padding: const EdgeInsets.symmetric(horizontal: 18),
+        decoration: BoxDecoration(
+          gradient: style.surface,
+          borderRadius: BorderRadius.circular(AppTokens.radiusButton),
+          border: Border.all(
+            width: 2,
+            color: hit ? colors.primary : Colors.transparent,
+          ),
+          boxShadow: context.tokens.cardShadow,
         ),
-        padding: const EdgeInsets.symmetric(horizontal: AppTokens.space8),
         child: Center(
+          widthFactor: 1,
           child: Text(
             text,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.titleMedium?.copyWith(
+              fontSize: AppType.titleL,
+              fontWeight: FontWeight.w700,
               color: Color.lerp(colors.onSurface, colors.error, danger * 0.8),
             ),
           ),
@@ -435,6 +546,26 @@ class _BlockCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 바닥 위의 붉은 점선.
+class _DashLine extends CustomPainter {
+  const _DashLine(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 2;
+    for (var x = 0.0; x < size.width; x += 10) {
+      canvas.drawLine(Offset(x, 1), Offset(x + 6, 1), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashLine old) => old.color != color;
 }
 
 class _Result extends ConsumerWidget {

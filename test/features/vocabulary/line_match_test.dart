@@ -111,7 +111,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('남은 단어 2개'), findsOneWidget);
+    expect(find.text('남은 2'), findsOneWidget);
 
     Future<void> connect(String word, String meaning) async {
       final gesture = await tester.startGesture(
@@ -125,9 +125,9 @@ void main() {
 
     // 틀리게 한 번, 그다음 제대로.
     await connect('apple', '배');
-    expect(find.text('남은 단어 2개'), findsOneWidget);
+    expect(find.text('남은 2'), findsOneWidget);
     await connect('apple', '사과');
-    expect(find.text('남은 단어 1개'), findsOneWidget);
+    expect(find.text('남은 1'), findsOneWidget);
     await connect('pear', '배');
 
     expect(find.text('학습 결과'), findsOneWidget);

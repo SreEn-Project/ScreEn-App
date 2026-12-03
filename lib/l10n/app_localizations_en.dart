@@ -1104,7 +1104,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get learnAssemble => 'Word assembly';
 
   @override
-  String get matchTitle => 'Line match';
+  String get matchTitle => 'Matching';
 
   @override
   String matchScore(int score) {
@@ -2513,4 +2513,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get testSkip => 'I don\'t know';
+
+  @override
+  String get gameMatchBand => 'Drag from word to meaning';
+
+  @override
+  String get gameRemaining => 'Left';
+
+  @override
+  String get gameScoreLabel => 'Score';
+
+  @override
+  String get gameFloor => 'Floor';
+
+  @override
+  String get assemblePrompt => 'Complete the word';
+
+  @override
+  String get assemblePick => 'Pick pieces';
+
+  @override
+  String get assembleTrap => 'Some pieces are traps';
 }

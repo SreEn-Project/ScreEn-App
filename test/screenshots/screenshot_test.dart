@@ -175,8 +175,10 @@ Future<void> _shoot(
   WidgetTester tester,
   String name, {
   String dir = _outDir,
+  bool settle = true,
 }) async {
-  await tester.pumpAndSettle(const Duration(milliseconds: 100));
+  // 게임처럼 끝없이 움직이는 화면은 settle: false.
+  if (settle) await tester.pumpAndSettle(const Duration(milliseconds: 100));
   final boundary = tester.renderObject(
     find.byType(RepaintBoundary).first,
   ) as RenderRepaintBoundary;
@@ -625,8 +627,17 @@ void main() {
     await _shoot(tester, '52_match');
     await openStudy(AppRoutes.fallingPath([1]));
     await _shoot(tester, '53_falling_setup');
+    await tester.tap(find.text('시작하기'));
+    for (var i = 0; i < 45; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await _shoot(tester, '55_falling_play', settle: false);
+    await tester.pumpWidget(const SizedBox());
     await openStudy(AppRoutes.assemblyPath([1]));
     await _shoot(tester, '54_assemble_setup');
+    await tester.tap(find.text('시작하기'));
+    await tester.pump(const Duration(milliseconds: 600));
+    await _shoot(tester, '56_assemble_play');
     await tester.pumpWidget(const SizedBox());
 
     // 단어장 상세의 메뉴 · 삭제 확인.

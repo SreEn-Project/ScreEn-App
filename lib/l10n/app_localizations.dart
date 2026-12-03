@@ -2123,7 +2123,7 @@ abstract class AppLocalizations {
   /// No description provided for @matchTitle.
   ///
   /// In en, this message translates to:
-  /// **'Line match'**
+  /// **'Matching'**
   String get matchTitle;
 
   /// No description provided for @matchScore.
@@ -4585,6 +4585,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I don\'t know'**
   String get testSkip;
+
+  /// No description provided for @gameMatchBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag from word to meaning'**
+  String get gameMatchBand;
+
+  /// No description provided for @gameRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get gameRemaining;
+
+  /// No description provided for @gameScoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get gameScoreLabel;
+
+  /// No description provided for @gameFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor'**
+  String get gameFloor;
+
+  /// No description provided for @assemblePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the word'**
+  String get assemblePrompt;
+
+  /// No description provided for @assemblePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick pieces'**
+  String get assemblePick;
+
+  /// No description provided for @assembleTrap.
+  ///
+  /// In en, this message translates to:
+  /// **'Some pieces are traps'**
+  String get assembleTrap;
 }
 
 class _AppLocalizationsDelegate

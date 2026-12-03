@@ -222,7 +222,7 @@ void main() {
     await tester.tap(find.text('시작하기'));
     await tester.pumpAndSettle();
 
-    final slot = tester.getCenter(find.text('카드를 여기로 끌어 넣어요'));
+    final slot = tester.getCenter(find.byKey(const ValueKey('assembly-slots')));
     Future<void> dragToSlot(String text) async {
       final gesture = await tester.startGesture(
         tester.getCenter(find.text(text)),
@@ -237,7 +237,6 @@ void main() {
     }
 
     await dragToSlot('t');
-    expect(find.text('카드를 여기로 끌어 넣어요'), findsNothing);
     final container = ProviderScope.containerOf(
       tester.element(find.byType(Scaffold).first),
     );

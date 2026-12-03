@@ -376,7 +376,7 @@
   "learnMatchHint": "선 잇기",
   "learnFall": "떨어지는 단어",
   "learnAssemble": "단어 조립",
-  "matchTitle": "선 잇기",
+  "matchTitle": "짝 맞추기",
   "matchScore": "점수 {score}",
   "@matchScore": { "placeholders": { "score": { "type": "int" } } },
   "matchRemaining": "남은 단어 {count}개",
@@ -385,7 +385,7 @@
   "matchResultTitle": "선 잇기 결과",
   "matchRetry": "다시 하기",
   "learnFallHint": "타이핑 게임",
-  "fallTitle": "하강형 타이핑",
+  "fallTitle": "떨어지는 단어",
   "fallRules": "블록이 바닥에 닿으면 목숨이 줄어요. 목숨 3개, 점점 빨라져요",
   "fallModeMeaning": "단어 → 뜻",
   "fallModeSpelling": "뜻 → 철자",
@@ -835,5 +835,12 @@
   "@testChoiceCorrect": {"placeholders": {"text": {"type": "String"}}},
   "testLetterHint": "{count}글자 · 첫 글자 {first}",
   "@testLetterHint": {"placeholders": {"count": {"type": "int"}, "first": {"type": "String"}}},
-  "testSkip": "모르겠어요"
+  "testSkip": "모르겠어요",
+  "gameMatchBand": "단어와 뜻을 끌어서 이어 주세요",
+  "gameRemaining": "남은",
+  "gameScoreLabel": "점수",
+  "gameFloor": "바닥",
+  "assemblePrompt": "뜻에 맞는 단어를 완성하세요",
+  "assemblePick": "조각 고르기",
+  "assembleTrap": "함정 조각이 섞여 있어요"
 }

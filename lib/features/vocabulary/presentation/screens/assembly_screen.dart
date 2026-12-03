@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/theme/app_tokens.dart';
+import '../../../../app/theme/app_type.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/vocabulary.dart';
@@ -92,34 +94,64 @@ class _DragTile {
   final bool fromSlot;
 }
 
-/// 카드 한 장 (모양만).
+/// 카드 한 장 (모양만). [slot]이면 완성 칸에 놓인 초록 칸, 아니면 아래 조각 칸.
 class _TileCard extends StatelessWidget {
   const _TileCard({
     required this.text,
+    required this.slot,
     this.color,
-    this.minWidth = 48,
+    this.width,
     this.lifted = false,
+    this.used = false,
   });
 
   final String text;
+  final bool slot;
   final Color? color;
-  final double minWidth;
+  final double? width;
 
   /// 끄는 중 손가락 위에 뜬 모양.
   final bool lifted;
 
+  /// 이미 완성 칸에 올라간 조각 (흐리게).
+  final bool used;
+
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return AppCard(
-      color: color ?? (lifted ? colors.primaryContainer : null),
-      radius: AppTokens.radiusInput,
-      padding: const EdgeInsets.symmetric(horizontal: AppTokens.space12),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(minWidth: minWidth, minHeight: 48),
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final face = slot || lifted
+        ? color ?? colors.primaryContainer
+        : used
+        ? colors.surfaceContainerHigh
+        : colors.surface;
+    return Opacity(
+      opacity: used ? 0.35 : 1,
+      child: Container(
+        width: width,
+        height: slot ? 62 : 58,
+        constraints: const BoxConstraints(minWidth: 48),
+        padding: const EdgeInsets.symmetric(horizontal: AppTokens.space8),
+        decoration: BoxDecoration(
+          color: face,
+          borderRadius: BorderRadius.circular(AppTokens.radiusButton),
+          border: slot
+              ? Border.all(color: colors.tertiary, width: 2)
+              : context.tokens.usesBorders
+              ? Border.all(color: colors.outline)
+              : null,
+          boxShadow: slot || used ? null : context.tokens.cardShadow,
+        ),
         child: Center(
-          widthFactor: 1,
-          child: Text(text, style: Theme.of(context).textTheme.titleMedium),
+          widthFactor: width == null ? 1 : null,
+          child: Text(
+            text,
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontSize: slot ? AppType.heading : AppType.featureTitle,
+              fontWeight: FontWeight.w700,
+              color: slot ? colors.onPrimaryContainer : colors.onSurface,
+            ),
+          ),
         ),
       ),
     );
@@ -132,22 +164,24 @@ class _DraggableTile extends StatelessWidget {
     super.key,
     required this.data,
     required this.text,
+    required this.slot,
     required this.onTap,
     this.color,
-    this.minWidth = 48,
+    this.width,
     this.enabled = true,
   });
 
   final _DragTile data;
   final String text;
+  final bool slot;
   final VoidCallback? onTap;
   final Color? color;
-  final double minWidth;
+  final double? width;
   final bool enabled;
 
   @override
   Widget build(BuildContext context) {
-    final card = _TileCard(text: text, color: color, minWidth: minWidth);
+    final card = _TileCard(text: text, slot: slot, color: color, width: width);
     if (!enabled) return card;
     return Draggable<_DragTile>(
       data: data,
@@ -159,7 +193,7 @@ class _DraggableTile extends StatelessWidget {
         type: MaterialType.transparency,
         child: Transform.scale(
           scale: 1.12,
-          child: _TileCard(text: text, minWidth: minWidth, lifted: true),
+          child: _TileCard(text: text, slot: slot, width: 62, lifted: true),
         ),
       ),
       childWhenDragging: Opacity(opacity: 0.25, child: card),
@@ -179,19 +213,12 @@ class _Running extends ConsumerStatefulWidget {
 }
 
 class _RunningState extends ConsumerState<_Running> {
-  final _slotScroll = ScrollController();
   final _burst = GlobalKey<BurstLayerState>();
   final _slotKey = GlobalKey();
   int _shake = 0;
 
   /// 글자 정렬형에서 눌러 고른 카드 (다음에 누른 자리로 옮긴다).
   int? _selected;
-
-  @override
-  void dispose() {
-    _slotScroll.dispose();
-    super.dispose();
-  }
 
   @override
   void didUpdateWidget(_Running old) {
@@ -256,6 +283,8 @@ class _RunningState extends ConsumerState<_Running> {
         ? studyFill(colors, correct: true)
         : studyFill(colors, correct: false);
 
+    final slotWidth = letters ? 48.0 : 62.0;
+
     Widget placedChip(int i) {
       final id = state.placed[i];
       return DragTarget<_DragTile>(
@@ -266,16 +295,15 @@ class _RunningState extends ConsumerState<_Running> {
           duration: const Duration(milliseconds: 140),
           curve: Curves.easeOut,
           // 끌어 온 카드가 이 앞에 들어갈 자리를 벌려 보여 준다.
-          padding: EdgeInsets.only(
-            left: candidates.isEmpty ? 0 : 28,
-            right: AppTokens.space8,
-          ),
+          padding: EdgeInsets.only(left: candidates.isEmpty ? 0 : 24),
           child: _DraggableTile(
             data: _DragTile(id, fromSlot: true),
             text: question.tile(id).text,
+            slot: true,
             color:
-                slotColor ?? (_selected == id ? colors.primaryContainer : null),
-            minWidth: letters ? 44 : 48,
+                slotColor ??
+                (_selected == id ? colors.surfaceContainerHigh : null),
+            width: question.tile(id).text.length > 3 ? null : slotWidth,
             enabled: !revealed,
             onTap: revealed
                 ? null
@@ -287,164 +315,236 @@ class _RunningState extends ConsumerState<_Running> {
       );
     }
 
-    // 완성 칸: 한 줄로 늘어놓고 넘치면 옆으로 민다 (아래 스크롤 막대로도 이동).
-    final slot = ShakeEffect(
+    final empty = question.slotCount - state.placed.length;
+    // 완성 칸: 놓은 카드 + 남은 자리(점선).
+    final slots = ShakeEffect(
       trigger: _shake,
       child: DragTarget<_DragTile>(
         onWillAcceptWithDetails: (_) => !revealed,
-        // 글자 정렬형에서 칸 빈 곳에 놓으면 맨 뒤로 보낸다.
+        // 칸 빈 곳에 놓으면 맨 뒤로 보낸다.
         onAcceptWithDetails: (d) =>
             _drop(d.data, at: letters ? state.placed.length : null),
-        builder: (context, candidates, _) => AnimatedContainer(
-          key: _slotKey,
-          duration: const Duration(milliseconds: 160),
+        builder: (context, candidates, _) => Container(
+          key: const ValueKey('assembly-slots'),
           width: double.infinity,
-          constraints: const BoxConstraints(minHeight: 80),
-          padding: const EdgeInsets.all(AppTokens.space12),
-          decoration: BoxDecoration(
-            color: candidates.isEmpty
-                ? colors.surface
-                : colors.primaryContainer.withValues(alpha: 0.5),
-            borderRadius: BorderRadius.circular(AppTokens.radiusCard),
-            border: Border.all(
-              color: candidates.isEmpty
-                  ? colors.outlineVariant.withValues(alpha: 0.6)
-                  : colors.primary,
-              width: 1.5,
-            ),
+          color: candidates.isEmpty
+              ? Colors.transparent
+              : colors.primaryContainer.withValues(alpha: 0.4),
+          padding: const EdgeInsets.fromLTRB(
+            AppTokens.pagePadding,
+            26,
+            AppTokens.pagePadding,
+            22,
           ),
-          child: Column(
+          child: Wrap(
+            key: _slotKey,
+            alignment: WrapAlignment.center,
+            spacing: 10,
+            runSpacing: 10,
             children: [
-              SingleChildScrollView(
-                controller: _slotScroll,
-                scrollDirection: Axis.horizontal,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 56),
-                  child: Row(
-                    children: [
-                      for (var i = 0; i < state.placed.length; i++)
-                        placedChip(i),
-                      if (state.placed.isEmpty && !letters)
-                        Text(
-                          l10n.assembleSlotHint,
-                          style: theme.textTheme.bodySmall,
-                        ),
-                    ],
-                  ),
+              for (var i = 0; i < state.placed.length; i++) placedChip(i),
+              for (var i = 0; i < empty; i++)
+                CustomPaint(
+                  painter: _DashedSlot(quietLineColor(colors)),
+                  child: SizedBox(width: slotWidth, height: 62),
                 ),
-              ),
-              AppScrollBar(controller: _slotScroll),
             ],
           ),
         ),
       ),
     );
 
-    // 카드 더미: 눌러서 채우거나 끌어서 넣는다. 완성 칸의 카드를 여기로 끌어오면 빠진다.
+    // 조각 칸 3열: 눌러서 채우거나 끌어서 넣는다. 완성 칸의 카드를 여기로 끌어오면 빠진다.
     final pool = DragTarget<_DragTile>(
       onWillAcceptWithDetails: (d) => !revealed && d.data.fromSlot,
       onAcceptWithDetails: (d) {
         HapticFeedback.selectionClick();
         model.remove(d.data.id);
       },
-      builder: (context, candidates, _) => AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
-        width: double.infinity,
-        constraints: const BoxConstraints(minHeight: 72),
-        padding: const EdgeInsets.all(AppTokens.space12),
-        decoration: BoxDecoration(
-          color: candidates.isEmpty
-              ? Colors.transparent
-              : colors.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(AppTokens.radiusCard),
+      builder: (context, candidates, _) => Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppTokens.pagePadding,
+          vertical: 18,
         ),
-        child: Wrap(
-          spacing: AppTokens.space8,
-          runSpacing: AppTokens.space8,
-          children: [
-            for (final tile in question.tiles)
-              if (!state.placed.contains(tile.id))
-                _DraggableTile(
-                  key: ValueKey('tile-${tile.id}'),
-                  data: _DragTile(tile.id, fromSlot: false),
-                  text: tile.text,
-                  enabled: !revealed,
-                  onTap: revealed
-                      ? null
-                      : () {
-                          HapticFeedback.selectionClick();
-                          model.place(tile.id);
-                        },
-                ),
-          ],
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final width = (box.maxWidth - AppTokens.space12 * 2) / 3;
+            return Wrap(
+              spacing: AppTokens.space12,
+              runSpacing: AppTokens.space12,
+              children: [
+                for (final tile in question.tiles)
+                  if (state.placed.contains(tile.id))
+                    ExcludeSemantics(
+                      child: _TileCard(
+                        text: tile.text,
+                        slot: false,
+                        used: true,
+                        width: width,
+                      ),
+                    )
+                  else
+                    _DraggableTile(
+                      key: ValueKey('tile-${tile.id}'),
+                      data: _DragTile(tile.id, fromSlot: false),
+                      text: tile.text,
+                      slot: false,
+                      width: width,
+                      enabled: !revealed,
+                      onTap: revealed
+                          ? null
+                          : () {
+                              HapticFeedback.selectionClick();
+                              model.place(tile.id);
+                            },
+                    ),
+              ],
+            );
+          },
         ),
       ),
     );
 
-    return Stack(
-      children: [
-        AppPage(
-          title: l10n.assembleTitle,
-          bottom: revealed
-              ? AppButton(
-                  label: isLast ? l10n.testSeeResult : l10n.testNext,
-                  onPressed: model.next,
-                )
-              : AppButton(
-                  label: l10n.testSubmit,
-                  onPressed: state.placed.isEmpty ? null : model.check,
-                ),
+    final main = AppButton(
+      label: !revealed
+          ? l10n.testSubmit
+          : isLast
+          ? l10n.testSeeResult
+          : l10n.testNext,
+      onPressed: revealed
+          ? model.next
+          : state.placed.isEmpty
+          ? null
+          : model.check,
+    );
+
+    return Scaffold(
+      body: SafeArea(
+        child: Stack(
           children: [
-            StudyProgress(
-              index: state.index,
-              total: state.questions.length,
-              correct: state.correctCount,
-              revealed: revealed,
+            AppHeaderColumn(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                StudyGameHeader(
+                  title: l10n.assembleTitle,
+                  trailing: StudyStat(
+                    value: '${state.index + 1}',
+                    after: ' / ${state.questions.length}',
+                  ),
+                ),
+                Expanded(
+                  child: ListView(
+                    padding: EdgeInsets.zero,
+                    children: [
+                      StudyQuestionBand(
+                        label: l10n.assemblePrompt,
+                        text: question.meaning,
+                        verticalPadding: 36,
+                      ),
+                      slots,
+                      if (revealed)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 18),
+                          child: Text(
+                            correct
+                                ? l10n.testCorrect
+                                : l10n.testWrong(question.word),
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              fontSize: AppType.body,
+                              fontWeight: FontWeight.w700,
+                              color: correct ? colors.primary : colors.error,
+                            ),
+                          ),
+                        ),
+                      AppSectionBand(
+                        letters ? l10n.assembleSortTitle : l10n.assemblePick,
+                        trailing: letters
+                            ? null
+                            : Text(
+                                l10n.assembleTrap,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  fontSize: AppType.body,
+                                  color: colors.primary,
+                                ),
+                              ),
+                      ),
+                      if (letters)
+                        Padding(
+                          padding: const EdgeInsets.all(AppTokens.pagePadding),
+                          child: Text(
+                            l10n.assembleSortHint,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        )
+                      else
+                        pool,
+                    ],
+                  ),
+                ),
+                StudyBottom(
+                  child: letters
+                      ? main
+                      : Row(
+                          children: [
+                            AppButton.secondary(
+                              label: l10n.assembleUndo,
+                              expand: false,
+                              leading: Icon(
+                                LucideIcons.undo2,
+                                size: 18,
+                                color: colors.primary,
+                              ),
+                              onPressed: revealed || state.placed.isEmpty
+                                  ? null
+                                  : model.undo,
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(child: main),
+                          ],
+                        ),
+                ),
+              ],
             ),
-            const SizedBox(height: AppTokens.sectionGap),
-            StudyPrompt(label: l10n.testPromptMeaning, text: question.meaning),
-            const SizedBox(height: AppTokens.sectionGap),
-            SectionTitle(letters ? l10n.assembleSortTitle : l10n.assembleSlot),
-            const SizedBox(height: AppTokens.sectionTitleGap),
-            slot,
-            if (!letters) ...[
-              const SizedBox(height: AppTokens.sectionGap),
-              SectionTitle(l10n.assembleCards),
-              const SizedBox(height: AppTokens.sectionTitleGap),
-              pool,
-            ],
-            if (!revealed) ...[
-              const SizedBox(height: AppTokens.space8),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppTokens.sectionTitleIndent,
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        letters ? l10n.assembleSortHint : l10n.assembleDragHint,
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ),
-                    if (!letters && state.placed.isNotEmpty)
-                      AppButton.text(
-                        label: l10n.assembleUndo,
-                        onPressed: model.undo,
-                      ),
-                  ],
-                ),
-              ),
-            ] else ...[
-              const SizedBox(height: AppTokens.sectionGap),
-              StudyFeedback(correct: correct, expected: question.word),
-            ],
+            Positioned.fill(
+              child: IgnorePointer(child: BurstLayer(key: _burst)),
+            ),
           ],
         ),
-        Positioned.fill(child: BurstLayer(key: _burst)),
-      ],
+      ),
     );
   }
+}
+
+/// 빈 완성 칸의 점선 테두리.
+class _DashedSlot extends CustomPainter {
+  const _DashedSlot(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          (Offset.zero & size).deflate(1),
+          const Radius.circular(AppTokens.radiusButton),
+        ),
+      );
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    for (final metric in path.computeMetrics()) {
+      for (var d = 0.0; d < metric.length; d += 10) {
+        canvas.drawPath(metric.extractPath(d, d + 6), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedSlot old) => old.color != color;
 }
 
 class _Result extends ConsumerWidget {
