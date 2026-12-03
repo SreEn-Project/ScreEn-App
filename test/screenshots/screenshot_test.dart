@@ -687,6 +687,44 @@ void main() {
       await _shoot(tester, name);
     }
 
+    // 번역 설정의 선택 · 슬라이더 시트.
+    for (final (name, label) in [
+      ('66_sheet_capture', '기본 캡처 모드'),
+      ('67_sheet_display', '결과 표시 방식'),
+      ('68_sheet_size', '플로팅 버튼 크기'),
+      ('69_sheet_opacity', '플로팅 버튼 투명도'),
+      ('70_sheet_show_delay', '새 번역을 보여 줄 시점'),
+      ('71_sheet_close_delay', '화면을 조작하면 결과 닫기'),
+    ]) {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        RepaintBoundary(
+          child: _route(
+            AppRoutes.translateSettings,
+            settings: FakeSettingsRepository(
+              const TranslatorSettings(
+                onboardingCompleted: true,
+                displayMode: DisplayMode.overlay,
+                captureMode: CaptureMode.fixedRegion,
+                autoTranslate: true,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text(label),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(find.text(label));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label));
+      await tester.pump(const Duration(seconds: 1));
+      await _shoot(tester, name);
+    }
+
     await openStudy(AppRoutes.learning);
     await tester.tap(find.text('일부만'));
     await _shoot(tester, '45_learn_start');
@@ -773,6 +811,13 @@ void main() {
     await tester.tap(find.text('journey'));
     await tester.pumpAndSettle();
     await _shoot(tester, '39_word_only');
+
+    await openBook();
+    await tester.tap(find.byTooltip('단어장 메뉴').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('단어 정렬'));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '72_sheet_word_sort');
 
     debugDisableShadows = true;
   });

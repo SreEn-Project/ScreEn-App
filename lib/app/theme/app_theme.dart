@@ -62,6 +62,7 @@ abstract final class AppTheme {
         backgroundColor: colors.surfaceContainer,
         elevation: 0,
         showDragHandle: true,
+        modalBarrierColor: AppColors.scrim,
         dragHandleColor: colors.surfaceContainerHighest,
         dragHandleSize: const Size(36, 4),
         shape: const RoundedRectangleBorder(

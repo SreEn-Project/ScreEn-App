@@ -34,6 +34,11 @@ abstract final class AppColors {
   static const lightFieldLine = Color(0xFFCFDCD4);
   static const lightQuietLine = Color(0xFFC9D6CE);
 
+  // 플로팅 버튼 미리보기 (시안 `.pv`): 다른 앱 화면 · 버튼 면 · 버튼 아이콘 (라이트 · 다크 공통).
+  static const hostScreen = Color(0xFF2B2F2D);
+  static const floatingFill = Color(0xFFFFFFFF);
+  static const floatingInk = Color(0xFF044B39);
+
   // 확인창 뒤 어둡게 덮는 막 rgba(15,31,26,.45).
   static const scrim = Color(0x730F1F1A);
 

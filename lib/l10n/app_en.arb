@@ -917,5 +917,14 @@
   "permissionCaptureAction": "Info",
   "permissionNote": "You allow screen capture in the Android dialog when translation starts. Accessibility permission is not used.",
   "onboardingSource": "From",
-  "onboardingTarget": "To"
+  "onboardingTarget": "To",
+  "captureModeRegionLong": "Drag to select",
+  "secondsAfter": "After {value}s",
+  "@secondsAfter": {"placeholders": {"value": {"type": "String"}}},
+  "secondsLater": "After {value}s",
+  "@secondsLater": {"placeholders": {"value": {"type": "String"}}},
+  "settingsShowDelayInstantHint": "As soon as the screen changes",
+  "settingsShowDelayHint": "{value}s after you stop",
+  "@settingsShowDelayHint": {"placeholders": {"value": {"type": "String"}}},
+  "settingsCloseManualHint": "Blocks the screen until you close it"
 }

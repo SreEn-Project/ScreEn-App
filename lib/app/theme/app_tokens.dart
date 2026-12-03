@@ -83,6 +83,11 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const double radiusInput = 12;
   static const double pagePadding = 20;
 
+  /// 플로팅 버튼 미리보기 색 (라이트 · 다크 공통).
+  static const hostScreen = AppColors.hostScreen;
+  static const floatingFill = AppColors.floatingFill;
+  static const floatingInk = AppColors.floatingInk;
+
   /// 입력 화면(단어장 · 단어 편집)의 칸 · 버튼 좌우 여백 (시안: 40).
   static const double formInset = 40;
 

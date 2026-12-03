@@ -119,3 +119,44 @@ class AppRadioDot extends StatelessWidget {
     );
   }
 }
+
+/// 플로팅 버튼 미리보기 (시안 `.pv`): 어두운 다른 앱 화면 위 오른쪽에 [size] 지름 · [opacity] 불투명도의 버튼.
+class AppFloatingPreview extends StatelessWidget {
+  const AppFloatingPreview({
+    super.key,
+    required this.size,
+    required this.opacity,
+  });
+
+  final double size;
+  final double opacity;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 110,
+      alignment: Alignment.centerRight,
+      padding: const EdgeInsets.only(right: AppTokens.pagePadding),
+      decoration: BoxDecoration(
+        color: AppTokens.hostScreen,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Opacity(
+        opacity: opacity,
+        child: Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            color: AppTokens.floatingFill,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            LucideIcons.scanText,
+            size: size * 0.46,
+            color: AppTokens.floatingInk,
+          ),
+        ),
+      ),
+    );
+  }
+}

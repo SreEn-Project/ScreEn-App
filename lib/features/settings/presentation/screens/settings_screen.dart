@@ -298,7 +298,7 @@ class _CaptureSection extends ConsumerWidget {
                 ),
                 SettingChoice(
                   CaptureMode.dragRegion,
-                  l10n.captureModeRegion,
+                  l10n.captureModeRegionLong,
                   hint: l10n.captureHintRegion,
                 ),
                 SettingChoice(
@@ -378,6 +378,8 @@ class _DisplaySection extends ConsumerWidget {
               max: maxButtonSizeDp,
               step: buttonSizeStepDp,
               format: (v) => '${v}dp',
+              preview: (v) =>
+                  (v.toDouble(), settings.buttonOpacityPercent / 100),
             );
             if (v != null) await viewModel.setButtonSize(v);
           },
@@ -394,6 +396,7 @@ class _DisplaySection extends ConsumerWidget {
               max: maxButtonOpacityPercent,
               step: buttonOpacityStepPercent,
               format: (v) => '$v%',
+              preview: (v) => (settings.buttonSizeDp.toDouble(), v / 100),
             );
             if (v != null) await viewModel.setButtonOpacity(v);
           },
@@ -424,13 +427,11 @@ class _HideAfterInteraction extends ConsumerWidget {
     final choices = autoOn
         ? hideAfterInteractionChoicesMs.sublist(0, 4)
         : hideAfterInteractionChoicesMs;
-    String label(int ms) => ms == hideNever
+    String label(int ms, String Function(String) seconds) => ms == hideNever
         ? l10n.settingsAutoNever
         : ms == 0
         ? l10n.settingsAutoInstant
-        : l10n.secondsShort(
-            (ms / 1000).toStringAsFixed(ms % 1000 == 0 ? 0 : 1),
-          );
+        : seconds((ms / 1000).toStringAsFixed(ms % 1000 == 0 ? 0 : 1));
 
     final shown = hideMs < 0 && !autoOn
         ? hideNever
@@ -438,7 +439,7 @@ class _HideAfterInteraction extends ConsumerWidget {
     return AppSettingRow(
       title: l10n.settingsHideAfterInteraction,
       value: overlay
-          ? label(autoOn && hideMs < 0 ? 0 : hideMs)
+          ? label(autoOn && hideMs < 0 ? 0 : hideMs, l10n.secondsLater)
           : l10n.settingsHideOverlayOnly,
       enabled: overlay,
       onTap: () async {
@@ -446,7 +447,14 @@ class _HideAfterInteraction extends ConsumerWidget {
           context,
           title: l10n.settingsHideAfterInteraction,
           selected: shown,
-          choices: [for (final c in choices) SettingChoice(c, label(c))],
+          choices: [
+            for (final c in choices)
+              SettingChoice(
+                c,
+                label(c, l10n.secondsAfter),
+                hint: c == hideNever ? l10n.settingsCloseManualHint : null,
+              ),
+          ],
         );
         if (ms != null) await viewModel.setHide(ms);
       },
@@ -500,7 +508,17 @@ class _AutoTranslateSection extends ConsumerWidget {
               ),
               choices: [
                 for (final c in autoShowDelayChoicesMs)
-                  SettingChoice(c, delayLabel(c)),
+                  SettingChoice(
+                    c,
+                    c == 0
+                        ? l10n.settingsAutoInstant
+                        : l10n.secondsAfter('${c ~/ 1000}'),
+                    hint: switch (c) {
+                      0 => l10n.settingsShowDelayInstantHint,
+                      1000 => l10n.settingsShowDelayHint('1'),
+                      _ => null,
+                    },
+                  ),
               ],
             );
             if (ms != null) await viewModel.setShowDelay(ms);

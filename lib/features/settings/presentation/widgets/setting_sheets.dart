@@ -48,7 +48,8 @@ Future<T?> showSettingChoiceSheet<T>(
   );
 }
 
-/// 숫자 하나를 슬라이더로 고르는 시트 (시안 "플로팅 버튼 크기" · "투명도"): 큰 값 + 슬라이더 + 양 끝 값 + 확인.
+/// 숫자 하나를 슬라이더로 고르는 시트 (시안 "플로팅 버튼 크기" · "투명도"): 버튼 미리보기 + 큰 값 + 슬라이더 +
+/// 양 끝 값 + 확인. [preview]는 고른 값에서 미리 보일 버튼의 (지름, 불투명도)를 정한다.
 Future<int?> showSettingSliderSheet(
   BuildContext context, {
   required String title,
@@ -57,6 +58,7 @@ Future<int?> showSettingSliderSheet(
   required int max,
   required int step,
   required String Function(int) format,
+  required (double, double) Function(int) preview,
 }) {
   return showModalBottomSheet<int>(
     context: context,
@@ -68,24 +70,16 @@ Future<int?> showSettingSliderSheet(
         builder: (context, setState) {
           final l10n = AppLocalizations.of(context);
           final theme = Theme.of(context);
+          final (size, opacity) = preview(current);
           return Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppTokens.pagePadding,
-              0,
-              AppTokens.pagePadding,
-              AppTokens.pagePadding,
-            ),
+            padding: const EdgeInsets.only(bottom: AppTokens.pagePadding),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  title,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: AppTokens.space16),
+                AppSheetTitle(title),
+                _Padded(AppFloatingPreview(size: size, opacity: opacity)),
+                const SizedBox(height: AppTokens.space12),
                 Center(
                   child: Text(
                     format(current),
@@ -95,24 +89,30 @@ Future<int?> showSettingSliderSheet(
                     ),
                   ),
                 ),
-                AppSlider(
-                  value: current.toDouble(),
-                  min: min.toDouble(),
-                  max: max.toDouble(),
-                  divisions: (max - min) ~/ step,
-                  onChanged: (v) => setState(() => current = v.round()),
+                _Padded(
+                  AppSlider(
+                    value: current.toDouble(),
+                    min: min.toDouble(),
+                    max: max.toDouble(),
+                    divisions: (max - min) ~/ step,
+                    onChanged: (v) => setState(() => current = v.round()),
+                  ),
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(format(min), style: theme.textTheme.bodySmall),
-                    Text(format(max), style: theme.textTheme.bodySmall),
-                  ],
+                _Padded(
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(format(min), style: theme.textTheme.bodySmall),
+                      Text(format(max), style: theme.textTheme.bodySmall),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: AppTokens.space16),
-                AppButton(
-                  label: l10n.settingsSheetConfirm,
-                  onPressed: () => Navigator.of(sheetContext).pop(current),
+                _Padded(
+                  AppButton(
+                    label: l10n.settingsSheetConfirm,
+                    onPressed: () => Navigator.of(sheetContext).pop(current),
+                  ),
                 ),
               ],
             ),
@@ -120,5 +120,17 @@ Future<int?> showSettingSliderSheet(
         },
       );
     },
+  );
+}
+
+class _Padded extends StatelessWidget {
+  const _Padded(this.child);
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: AppTokens.pagePadding),
+    child: child,
   );
 }

@@ -4807,6 +4807,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To'**
   String get onboardingTarget;
+
+  /// No description provided for @captureModeRegionLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to select'**
+  String get captureModeRegionLong;
+
+  /// No description provided for @secondsAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After {value}s'**
+  String secondsAfter(String value);
+
+  /// No description provided for @secondsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'After {value}s'**
+  String secondsLater(String value);
+
+  /// No description provided for @settingsShowDelayInstantHint.
+  ///
+  /// In en, this message translates to:
+  /// **'As soon as the screen changes'**
+  String get settingsShowDelayInstantHint;
+
+  /// No description provided for @settingsShowDelayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}s after you stop'**
+  String settingsShowDelayHint(String value);
+
+  /// No description provided for @settingsCloseManualHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocks the screen until you close it'**
+  String get settingsCloseManualHint;
 }
 
 class _AppLocalizationsDelegate

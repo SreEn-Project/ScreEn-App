@@ -2639,4 +2639,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingTarget => 'To';
+
+  @override
+  String get captureModeRegionLong => 'Drag to select';
+
+  @override
+  String secondsAfter(String value) {
+    return 'After ${value}s';
+  }
+
+  @override
+  String secondsLater(String value) {
+    return 'After ${value}s';
+  }
+
+  @override
+  String get settingsShowDelayInstantHint => 'As soon as the screen changes';
+
+  @override
+  String settingsShowDelayHint(String value) {
+    return '${value}s after you stop';
+  }
+
+  @override
+  String get settingsCloseManualHint => 'Blocks the screen until you close it';
 }

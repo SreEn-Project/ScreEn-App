@@ -93,7 +93,7 @@
   "historyCopied": "복사됨",
 
   "captureModeFull": "전체 화면",
-  "captureModeRegion": "영역 선택",
+  "captureModeRegion": "드래그",
   "captureModeFixed": "고정 영역",
 
   "engineMlKit": "기기 내 번역",
@@ -190,8 +190,8 @@
   "settingsSectionAuto": "자동 번역",
   "settingsAutoTranslate": "화면이 바뀌면 자동으로 번역",
   "settingsAutoTranslateDetail": "번역한 뒤 화면을 가볍게 지켜보다가, 글자가 바뀌거나 스크롤이 멈추면 바로 번역을 준비해요. 안 바뀐 글자는 건너뛰어요. 켜 두면 배터리를 더 쓰고 기기가 따뜻해질 수 있어요.",
-  "settingsAutoTranslateUnavailable": "결과 표시가 '본문 위에 표시'이고 캡처 영역이 전체 화면이나 고정 영역일 때만 쓸 수 있어요.",
-  "settingsHideOverlayOnly": "본문 위에 표시에서만",
+  "settingsAutoTranslateUnavailable": "결과 표시가 '원문 위에 덮기'이고 캡처 영역이 전체 화면이나 고정 영역일 때만 쓸 수 있어요.",
+  "settingsHideOverlayOnly": "원문 위에 덮기에서만",
   "settingsAutoShowDelay": "새 번역을 보여 줄 시점",
   "settingsHideAfterInteraction": "화면을 조작하면 결과 닫기",
   "settingsAutoInstant": "바로",
@@ -879,5 +879,11 @@
   "permissionCaptureAction": "안내",
   "permissionNote": "화면 캡처는 번역을 시작할 때 Android 안내 창에서 허용해요. 접근성 권한은 쓰지 않아요.",
   "onboardingSource": "원문",
-  "onboardingTarget": "번역"
+  "onboardingTarget": "번역",
+  "captureModeRegionLong": "드래그로 지정",
+  "secondsAfter": "{value}초 뒤",
+  "secondsLater": "{value}초 후",
+  "settingsShowDelayInstantHint": "화면이 바뀌면 곧바로",
+  "settingsShowDelayHint": "조작이 끝나고 {value}초 뒤",
+  "settingsCloseManualHint": "닫을 때까지 화면을 막아요"
 }

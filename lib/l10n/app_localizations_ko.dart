@@ -266,7 +266,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get captureModeFull => '전체 화면';
 
   @override
-  String get captureModeRegion => '영역 선택';
+  String get captureModeRegion => '드래그';
 
   @override
   String get captureModeFixed => '고정 영역';
@@ -560,10 +560,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAutoTranslateUnavailable =>
-      '결과 표시가 \'본문 위에 표시\'이고 캡처 영역이 전체 화면이나 고정 영역일 때만 쓸 수 있어요.';
+      '결과 표시가 \'원문 위에 덮기\'이고 캡처 영역이 전체 화면이나 고정 영역일 때만 쓸 수 있어요.';
 
   @override
-  String get settingsHideOverlayOnly => '본문 위에 표시에서만';
+  String get settingsHideOverlayOnly => '원문 위에 덮기에서만';
 
   @override
   String get settingsAutoShowDelay => '새 번역을 보여 줄 시점';
@@ -2593,4 +2593,28 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingTarget => '번역';
+
+  @override
+  String get captureModeRegionLong => '드래그로 지정';
+
+  @override
+  String secondsAfter(String value) {
+    return '$value초 뒤';
+  }
+
+  @override
+  String secondsLater(String value) {
+    return '$value초 후';
+  }
+
+  @override
+  String get settingsShowDelayInstantHint => '화면이 바뀌면 곧바로';
+
+  @override
+  String settingsShowDelayHint(String value) {
+    return '조작이 끝나고 $value초 뒤';
+  }
+
+  @override
+  String get settingsCloseManualHint => '닫을 때까지 화면을 막아요';
 }
