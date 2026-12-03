@@ -34,7 +34,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingStart => '시작하기';
 
   @override
-  String get onboardingIntro1Title => '화면의 글자를 바로 번역해요';
+  String get onboardingIntro1Title => '화면의 글자를\n바로 번역해요';
 
   @override
   String get onboardingIntro1Highlight => '바로 번역';
@@ -43,7 +43,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingIntro1Body => '다른 앱 위에서 영역을 고르면 그 자리에서 번역 결과를 보여줘요.';
 
   @override
-  String get onboardingIntro2Title => '번역할 곳만 골라서 번역해요';
+  String get onboardingIntro2Title => '번역할 곳만\n골라서 번역해요';
 
   @override
   String get onboardingIntro2Highlight => '골라서';
@@ -52,7 +52,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingIntro2Body => '끌어서 영역을 고르거나, 화면 전체를 한 번에 번역할 수 있어요.';
 
   @override
-  String get onboardingIntro3Title => '모르는 단어는 단어장에 담아요';
+  String get onboardingIntro3Title => '모르는 단어는\n단어장에 담아요';
 
   @override
   String get onboardingIntro3Highlight => '단어장';
@@ -61,7 +61,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingIntro3Body => '번역한 단어를 단어장에 저장하고, 뜻과 예문을 함께 모아 둘 수 있어요.';
 
   @override
-  String get onboardingLanguageTitle => '어떤 언어로 번역할까요?';
+  String get onboardingLanguageTitle => '어떤 언어로\n번역할까요?';
 
   @override
   String get onboardingLanguageHighlight => '번역';
@@ -82,35 +82,34 @@ class AppLocalizationsKo extends AppLocalizations {
   String get languagePickerTitle => '대상 언어';
 
   @override
-  String get permissionTitle => '두 가지만 허용해 주세요';
+  String get permissionTitle => '번역을 위해\n권한이 필요해요';
 
   @override
-  String get permissionHighlight => '허용';
+  String get permissionHighlight => '권한';
 
   @override
-  String get permissionBody => '번역 버튼을 띄우고 실행 중임을 알리는 데 필요해요.';
+  String get permissionBody => '번역 중에만 쓰고, 화면 내용은 기기 밖으로 보내지 않아요.';
 
   @override
   String get permissionOverlayTitle => '다른 앱 위에 표시';
 
   @override
-  String get permissionOverlayBody => '어떤 앱을 쓰든 번역 버튼과 결과를 화면 위에 띄워요.';
+  String get permissionOverlayBody => '번역 결과를 앱 위에 띄워요 (필수)';
 
   @override
   String get permissionNotificationTitle => '알림';
 
   @override
-  String get permissionNotificationBody =>
-      '번역 서비스가 켜져 있는 동안 알림으로 알려 주고, 거기서 바로 끌 수 있어요.';
+  String get permissionNotificationBody => '번역 서비스가 실행 중임을 알려요';
 
   @override
-  String get permissionAllow => '허용하기';
+  String get permissionAllow => '허용';
 
   @override
-  String get permissionContinue => '계속하기';
+  String get permissionContinue => '다음';
 
   @override
-  String get permissionPending => '모두 허용하면 계속할 수 있어요';
+  String get permissionPending => '다른 앱 위에 표시를 허용하면 계속할 수 있어요';
 
   @override
   String get homeGreeting => '안녕하세요';
@@ -1855,7 +1854,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get displayHintOverlay => '화면 글자 위치에 번역을 덮어요';
 
   @override
-  String get onboardingIntro4Title => '카드와 게임으로 꾸준히 외워요';
+  String get onboardingIntro4Title => '카드와 게임으로\n꾸준히 외워요';
 
   @override
   String get onboardingIntro4Highlight => '꾸준히';
@@ -1864,7 +1863,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingIntro4Body => '카드, 테스트, 게임으로 외우고 목표를 달성해 매일 기록을 이어가요.';
 
   @override
-  String get onboardingGoalTitle => '하루 학습 목표를 정해요';
+  String get onboardingGoalTitle => '하루 학습 목표를\n정해요';
 
   @override
   String get onboardingGoalHighlight => '학습 목표';
@@ -2551,4 +2550,47 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get goalMemorizedToday => '오늘 외운 단어';
+
+  @override
+  String get onboardingArtLangs => 'English → 한국어';
+
+  @override
+  String get onboardingArtTranslated => '가장 가까운 역이 어디예요?';
+
+  @override
+  String get onboardingArtDrag => '드래그';
+
+  @override
+  String get onboardingArtFull => '전체 화면';
+
+  @override
+  String get onboardingArtWordHint => '빌리다 · 동사';
+
+  @override
+  String get onboardingSessionsHint => '카드 · 테스트 · 게임을 끝낸 횟수';
+
+  @override
+  String get onboardingMemorizedHint => '외움으로 표시하면 세어져요';
+
+  @override
+  String get onboardingLanguageSection => '번역 언어';
+
+  @override
+  String get permissionCaptureTitle => '화면 캡처';
+
+  @override
+  String get permissionCaptureBody => '번역할 때마다 시스템 안내가 떠요';
+
+  @override
+  String get permissionCaptureAction => '안내';
+
+  @override
+  String get permissionNote =>
+      '화면 캡처는 번역을 시작할 때 Android 안내 창에서 허용해요. 접근성 권한은 쓰지 않아요.';
+
+  @override
+  String get onboardingSource => '원문';
+
+  @override
+  String get onboardingTarget => '번역';
 }

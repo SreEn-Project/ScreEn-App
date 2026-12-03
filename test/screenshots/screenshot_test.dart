@@ -267,14 +267,22 @@ void main() {
     await _setSize(tester, _phone);
     await tester.pumpWidget(_route(AppRoutes.onboarding));
     await _shoot(tester, '01_onboarding_intro');
+    for (var i = 2; i <= 4; i++) {
+      await tester.tap(find.text('다음'));
+      await _shoot(tester, '01_onboarding_intro$i');
+    }
 
     await tester.tap(find.text('건너뛰기'));
     await _shoot(tester, '02_onboarding_language');
 
     await tester.pumpWidget(_route(AppRoutes.permission));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('설정 열기'));
+    await tester.tap(find.text('허용').first);
     await _shoot(tester, '03_permission');
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(_route(AppRoutes.onboardingGoal));
+    await _shoot(tester, '03_onboarding_goal');
 
     await _setSize(tester, const Size(412, 1100));
     await tester.pumpWidget(_route(AppRoutes.home));

@@ -86,37 +86,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languagePickerTitle => 'Target language';
 
   @override
-  String get permissionTitle => 'Just two permissions';
+  String get permissionTitle => 'Permissions\nfor translation';
 
   @override
-  String get permissionHighlight => 'permissions';
+  String get permissionHighlight => 'Permissions';
 
   @override
   String get permissionBody =>
-      'Needed to show the translate button and let you know it\'s running.';
+      'Used only while translating. Screen content never leaves your device.';
 
   @override
   String get permissionOverlayTitle => 'Display over other apps';
 
   @override
   String get permissionOverlayBody =>
-      'Shows the translate button and results on top of any app.';
+      'Shows results over other apps (required)';
 
   @override
   String get permissionNotificationTitle => 'Notifications';
 
   @override
   String get permissionNotificationBody =>
-      'Lets you know while the service is on, and lets you stop it from there.';
+      'Tells you the translation service is running';
 
   @override
   String get permissionAllow => 'Allow';
 
   @override
-  String get permissionContinue => 'Continue';
+  String get permissionContinue => 'Next';
 
   @override
-  String get permissionPending => 'Allow both to continue';
+  String get permissionPending => 'Allow display over other apps to continue';
 
   @override
   String get homeGreeting => 'Hello';
@@ -2596,4 +2596,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goalMemorizedToday => 'Words memorized today';
+
+  @override
+  String get onboardingArtLangs => 'English → Korean';
+
+  @override
+  String get onboardingArtTranslated => 'Where is the nearest station?';
+
+  @override
+  String get onboardingArtDrag => 'Drag';
+
+  @override
+  String get onboardingArtFull => 'Full screen';
+
+  @override
+  String get onboardingArtWordHint => 'verb';
+
+  @override
+  String get onboardingSessionsHint => 'Cards, tests and games finished';
+
+  @override
+  String get onboardingMemorizedHint => 'Counted when marked memorized';
+
+  @override
+  String get onboardingLanguageSection => 'Translate into';
+
+  @override
+  String get permissionCaptureTitle => 'Screen capture';
+
+  @override
+  String get permissionCaptureBody => 'Android asks each time you translate';
+
+  @override
+  String get permissionCaptureAction => 'Info';
+
+  @override
+  String get permissionNote =>
+      'You allow screen capture in the Android dialog when translation starts. Accessibility permission is not used.';
+
+  @override
+  String get onboardingSource => 'From';
+
+  @override
+  String get onboardingTarget => 'To';
 }

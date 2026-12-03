@@ -10,6 +10,7 @@ import '../../../study_goal/domain/entities/study_goal.dart';
 import '../../../study_goal/presentation/view_models/study_record_view_model.dart';
 import '../../../study_goal/presentation/widgets/goal_widgets.dart';
 import '../../../../app/theme/app_type.dart';
+import '../widgets/onboarding_parts.dart';
 
 /// 온보딩 마지막 단계 (새 시안 "온보딩 · 학습 목표"): 자동 집계 목표 3개의 켜고 끔 · 목표치와
 /// 직접 체크할 추천 목표 하나를 정하고 시작한다. "나중에 하기"는 아무것도 저장하지 않고 홈으로 간다.
@@ -34,7 +35,9 @@ class _OnboardingGoalScreenState extends ConsumerState<OnboardingGoalScreen> {
     GoalKind.minutes: 10,
     GoalKind.sessions: 1,
   };
-  final _enabled = {for (final k in _kinds) k: true};
+
+  /// 추천: 외운 단어 · 학습 시간은 켜고 학습 횟수는 끈 채로 시작한다 (시안).
+  final _enabled = {for (final k in _kinds) k: k != GoalKind.sessions};
   bool _sample = false;
   bool _saving = false;
 
@@ -60,6 +63,11 @@ class _OnboardingGoalScreenState extends ConsumerState<OnboardingGoalScreen> {
 
     Widget row(GoalKind kind) {
       final on = _enabled[kind]!;
+      final hint = switch (kind) {
+        GoalKind.memorized => l10n.onboardingMemorizedHint,
+        GoalKind.sessions => l10n.onboardingSessionsHint,
+        _ => l10n.goalHint(kind),
+      };
       return Pressable(
         onTap: () async {
           final value = await showGoalTargetSheet(
@@ -72,8 +80,8 @@ class _OnboardingGoalScreenState extends ConsumerState<OnboardingGoalScreen> {
         scale: 0.99,
         child: Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: AppTokens.pagePadding,
-            vertical: AppTokens.space12,
+            horizontal: AppTokens.space24,
+            vertical: 14,
           ),
           child: Row(
             children: [
@@ -82,14 +90,20 @@ class _OnboardingGoalScreenState extends ConsumerState<OnboardingGoalScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      l10n.goalName(kind),
+                      l10n.goalSettingName(kind),
                       style: theme.textTheme.titleMedium?.copyWith(
-                        fontSize: AppType.title,
+                        fontSize: AppType.titleL,
+                        fontWeight: FontWeight.w700,
                         color: on ? null : theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
                     const SizedBox(height: 3),
-                    Text(l10n.goalHint(kind), style: theme.textTheme.bodySmall),
+                    Text(
+                      hint,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontSize: AppType.body,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -111,65 +125,94 @@ class _OnboardingGoalScreenState extends ConsumerState<OnboardingGoalScreen> {
       );
     }
 
-    return AppPage(
-      padding: EdgeInsets.zero,
-      bottom: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AppButton(
-            label: l10n.onboardingStart,
-            height: AppTokens.largeButtonHeight,
-            onPressed: _saving ? null : _start,
-          ),
-          const SizedBox(height: AppTokens.space8),
-          AppButton.text(
-            label: l10n.onboardingGoalLater,
-            onPressed: () => context.go(AppRoutes.home),
-          ),
-        ],
-      ),
-      children: [
-        const SizedBox(height: 40),
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppTokens.pagePadding,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AccentTitle(
-                text: l10n.onboardingGoalTitle,
-                highlight: l10n.onboardingGoalHighlight,
-                style: theme.textTheme.headlineLarge,
-              ),
-              const SizedBox(height: AppTokens.space12),
-              Text(
-                l10n.onboardingGoalBody,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: AppTokens.space24),
-        AppSectionBand(l10n.onboardingGoalAuto),
-        AppTileGroup(children: [for (final k in _kinds) row(k)]),
-        const SizedBox(height: 18),
-        AppSectionBand(l10n.onboardingGoalManual),
-        AppTileGroup(
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AppListTile(
-              title: l10n.onboardingGoalSample,
-              onTap: () => setState(() => _sample = !_sample),
-              trailing: AppSwitch(
-                value: _sample,
-                onChanged: (v) => setState(() => _sample = v),
+            OnboardingTop(onBack: () => context.go(AppRoutes.permission)),
+            Expanded(
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  OnboardingHeading(
+                    title: l10n.onboardingGoalTitle,
+                    highlight: l10n.onboardingGoalHighlight,
+                    body: l10n.onboardingGoalBody,
+                  ),
+                  const SizedBox(height: 18),
+                  AppSectionBand(l10n.onboardingGoalAuto),
+                  AppTileGroup(children: [for (final k in _kinds) row(k)]),
+                  const SizedBox(height: 14),
+                  AppSectionBand(l10n.onboardingGoalManual),
+                  AppTileGroup(
+                    children: [
+                      Semantics(
+                        selected: _sample,
+                        child: Pressable(
+                          onTap: () => setState(() => _sample = !_sample),
+                          scale: 0.99,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppTokens.space24,
+                              vertical: AppTokens.space16,
+                            ),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    l10n.onboardingGoalSample,
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(
+                                          fontSize: AppType.titleL,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                  ),
+                                ),
+                                AppRadioDot(selected: _sample),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            OnboardingBottom(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: Pressable(
+                      onTap: () => context.go(AppRoutes.home),
+                      semanticLabel: l10n.onboardingGoalLater,
+                      child: Padding(
+                        padding: const EdgeInsets.only(
+                          top: AppTokens.space4,
+                          bottom: 14,
+                        ),
+                        child: Text(
+                          l10n.onboardingGoalLater,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            fontSize: AppType.bodyL,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  AppButton(
+                    label: l10n.onboardingStart,
+                    height: AppTokens.largeButtonHeight,
+                    onPressed: _saving ? null : _start,
+                  ),
+                ],
               ),
             ),
           ],
         ),
-      ],
+      ),
     );
   }
 }

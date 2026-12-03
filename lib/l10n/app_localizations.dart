@@ -245,19 +245,19 @@ abstract class AppLocalizations {
   /// No description provided for @permissionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Just two permissions'**
+  /// **'Permissions\nfor translation'**
   String get permissionTitle;
 
   /// No description provided for @permissionHighlight.
   ///
   /// In en, this message translates to:
-  /// **'permissions'**
+  /// **'Permissions'**
   String get permissionHighlight;
 
   /// No description provided for @permissionBody.
   ///
   /// In en, this message translates to:
-  /// **'Needed to show the translate button and let you know it\'s running.'**
+  /// **'Used only while translating. Screen content never leaves your device.'**
   String get permissionBody;
 
   /// No description provided for @permissionOverlayTitle.
@@ -269,7 +269,7 @@ abstract class AppLocalizations {
   /// No description provided for @permissionOverlayBody.
   ///
   /// In en, this message translates to:
-  /// **'Shows the translate button and results on top of any app.'**
+  /// **'Shows results over other apps (required)'**
   String get permissionOverlayBody;
 
   /// No description provided for @permissionNotificationTitle.
@@ -281,7 +281,7 @@ abstract class AppLocalizations {
   /// No description provided for @permissionNotificationBody.
   ///
   /// In en, this message translates to:
-  /// **'Lets you know while the service is on, and lets you stop it from there.'**
+  /// **'Tells you the translation service is running'**
   String get permissionNotificationBody;
 
   /// No description provided for @permissionAllow.
@@ -293,13 +293,13 @@ abstract class AppLocalizations {
   /// No description provided for @permissionContinue.
   ///
   /// In en, this message translates to:
-  /// **'Continue'**
+  /// **'Next'**
   String get permissionContinue;
 
   /// No description provided for @permissionPending.
   ///
   /// In en, this message translates to:
-  /// **'Allow both to continue'**
+  /// **'Allow display over other apps to continue'**
   String get permissionPending;
 
   /// No description provided for @homeGreeting.
@@ -4723,6 +4723,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Words memorized today'**
   String get goalMemorizedToday;
+
+  /// No description provided for @onboardingArtLangs.
+  ///
+  /// In en, this message translates to:
+  /// **'English → Korean'**
+  String get onboardingArtLangs;
+
+  /// No description provided for @onboardingArtTranslated.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the nearest station?'**
+  String get onboardingArtTranslated;
+
+  /// No description provided for @onboardingArtDrag.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag'**
+  String get onboardingArtDrag;
+
+  /// No description provided for @onboardingArtFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get onboardingArtFull;
+
+  /// No description provided for @onboardingArtWordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'verb'**
+  String get onboardingArtWordHint;
+
+  /// No description provided for @onboardingSessionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards, tests and games finished'**
+  String get onboardingSessionsHint;
+
+  /// No description provided for @onboardingMemorizedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted when marked memorized'**
+  String get onboardingMemorizedHint;
+
+  /// No description provided for @onboardingLanguageSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate into'**
+  String get onboardingLanguageSection;
+
+  /// No description provided for @permissionCaptureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen capture'**
+  String get permissionCaptureTitle;
+
+  /// No description provided for @permissionCaptureBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Android asks each time you translate'**
+  String get permissionCaptureBody;
+
+  /// No description provided for @permissionCaptureAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get permissionCaptureAction;
+
+  /// No description provided for @permissionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You allow screen capture in the Android dialog when translation starts. Accessibility permission is not used.'**
+  String get permissionNote;
+
+  /// No description provided for @onboardingSource.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get onboardingSource;
+
+  /// No description provided for @onboardingTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get onboardingTarget;
 }
 
 class _AppLocalizationsDelegate

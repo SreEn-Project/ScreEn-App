@@ -124,7 +124,9 @@ GoRouter createRouter({String initialLocation = AppRoutes.onboarding}) {
     routes: [
       GoRoute(
         path: AppRoutes.onboarding,
-        builder: (context, state) => const OnboardingScreen(),
+        builder: (context, state) => OnboardingScreen(
+          startAtLanguage: state.uri.queryParameters['step'] == 'language',
+        ),
       ),
       GoRoute(
         path: AppRoutes.permission,

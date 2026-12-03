@@ -26,12 +26,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(PermissionScreen), findsOneWidget);
 
-    // 권한 두 개를 허용해야 계속하기가 켜진다.
-    await tester.tap(find.text('Open settings'));
+    // 다른 앱 위에 표시 · 알림을 차례로 허용하고 다음으로.
+    await tester.tap(find.text('Allow').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Allow'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Continue'));
+    await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
 
     // 학습 목표 단계: 추천 값으로 시작한다.
