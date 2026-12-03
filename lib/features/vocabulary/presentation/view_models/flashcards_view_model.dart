@@ -82,6 +82,11 @@ class FlashcardsViewModel extends _$FlashcardsViewModel {
     );
   }
 
+  /// 카드의 단어를 읽어 준다.
+  Future<void> speak(VocabularyWord word) => ref.read(speakTextProvider)(
+    SpeakTextParams(word.word, word.sourceLanguage),
+  );
+
   /// 못 외운 단어만 다시 본다.
   void reviewUnknown() {
     final current = state.value;

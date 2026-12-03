@@ -227,6 +227,7 @@ class AppTextField extends StatelessWidget {
     this.minLines = 1,
     this.suffix,
     this.highlighted = false,
+    this.textStyle,
   });
 
   final TextEditingController controller;
@@ -250,6 +251,9 @@ class AppTextField extends StatelessWidget {
 
   /// 시트 안의 키 입력칸 (시안 `.fld`): 회녹색 면 + 초록 테두리.
   final bool highlighted;
+
+  /// 입력 글자를 다르게 (테스트 답칸의 크고 굵은 글자).
+  final TextStyle? textStyle;
 
   /// 키보드의 완료 키를 눌렀다.
   final ValueChanged<String>? onSubmitted;
@@ -297,7 +301,7 @@ class AppTextField extends StatelessWidget {
         maxLines: maxLines < minLines ? minLines : maxLines,
         autocorrect: false,
         enableSuggestions: false,
-        style: style,
+        style: textStyle ?? style,
         cursorColor: colors.primary,
         decoration: InputDecoration(
           hintText: hint,

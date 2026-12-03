@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/theme/app_tokens.dart';
@@ -12,6 +11,7 @@ import '../../domain/entities/word_assembly.dart';
 import '../../domain/usecases/vocabulary_usecases.dart';
 import '../view_models/assembly_view_model.dart';
 import '../widgets/study_widgets.dart';
+import '../widgets/study_session.dart';
 
 /// 단어 조립 (L-07, AD-13): 뜻을 보고 조각 · 글자 카드를 끌어 넣어(또는 눌러서) 단어를 완성한다.
 class AssemblyScreen extends ConsumerWidget {
@@ -456,82 +456,25 @@ class _Result extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final model = ref.read(assemblyViewModelProvider(selection).notifier);
+    StudyResultWord item(AssemblyResult r) => StudyResultWord(
+      wordId: r.question.wordId,
+      wordbookId: r.question.wordbookId,
+      word: r.question.word,
+      meaning: r.question.meaning,
+      note: r.correct || r.given.isEmpty ? null : l10n.testYourAnswer(r.given),
+    );
     final wrong = state.wrongResults;
-    final total = state.questions.length;
-
-    return AppPage(
-      title: l10n.assembleResultTitle,
-      bottom: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          AppButton(label: l10n.testRetry, onPressed: model.retry),
-          const SizedBox(height: AppTokens.space8),
-          AppButton.secondary(
-            label: l10n.testDone,
-            onPressed: () => context.pop(),
-          ),
-        ],
-      ),
-      children: [
-        StudyResultHero(
-          score: l10n.testScore(state.correctCount, total),
-          caption: wrong.isEmpty
-              ? l10n.testPerfect
-              : l10n.testWrongCount(wrong.length),
-          celebrate: total > 0 && state.correctCount * 2 >= total,
-        ),
-        if (wrong.isNotEmpty) ...[
-          const SizedBox(height: AppTokens.sectionGap),
-          SectionTitle(l10n.testWrongWords),
-          const SizedBox(height: AppTokens.sectionTitleGap),
-          AppCard.flat(
-            padding: const EdgeInsets.symmetric(
-              vertical: AppTokens.cardListPaddingV,
-            ),
-            child: Column(
-              children: [
-                for (var i = 0; i < wrong.length; i++) ...[
-                  if (i > 0) const AppDivider(),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppTokens.rowPaddingH,
-                      vertical: AppTokens.space12,
-                    ),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            wrong[i].question.word,
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: AppTokens.space4),
-                          Text(
-                            wrong[i].question.meaning,
-                            style: theme.textTheme.bodyMedium,
-                          ),
-                          if (wrong[i].given.isNotEmpty) ...[
-                            const SizedBox(height: AppTokens.space4),
-                            Text(
-                              l10n.testYourAnswer(wrong[i].given),
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.error,
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ],
+    return StudyResultView(
+      score: state.correctCount,
+      total: state.questions.length,
+      correct: [
+        for (final r in state.results)
+          if (r.correct) item(r),
       ],
+      wrong: [for (final r in wrong) item(r)],
+      retryLabel: l10n.testRetry,
+      onRetry: model.retry,
     );
   }
 }

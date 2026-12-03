@@ -69,7 +69,7 @@ void main() {
 
     await tester.tap(find.text('결과 보기'));
     await tester.pumpAndSettle();
-    expect(find.text('1 / 1'), findsOneWidget);
-    expect(find.text('모두 맞혔어요!'), findsOneWidget);
+    expect(find.text('1/1'), findsOneWidget);
+    expect(find.textContaining('모두 맞혔어요!'), findsOneWidget);
   });
 }

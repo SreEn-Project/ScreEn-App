@@ -168,15 +168,11 @@ void main() {
     expect(find.text('점수 10'), findsOneWidget);
 
     // 더는 입력하지 않으면 블록이 바닥에 닿아 목숨을 잃고 끝난다.
-    for (
-      var i = 0;
-      i < 400 && find.text('하강형 타이핑 결과').evaluate().isEmpty;
-      i++
-    ) {
+    for (var i = 0; i < 400 && find.text('학습 결과').evaluate().isEmpty; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
     await tester.pumpAndSettle();
-    expect(find.text('하강형 타이핑 결과'), findsOneWidget);
-    expect(find.text('놓친 단어'), findsOneWidget);
+    expect(find.text('학습 결과'), findsOneWidget);
+    expect(find.text('틀린 단어 1'), findsOneWidget);
   });
 }

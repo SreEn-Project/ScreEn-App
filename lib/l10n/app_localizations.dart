@@ -2039,7 +2039,7 @@ abstract class AppLocalizations {
   /// No description provided for @cardsFlipHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap the card to flip it'**
+  /// **'Tap to flip'**
   String get cardsFlipHint;
 
   /// No description provided for @cardsSwipeHint.
@@ -2051,7 +2051,7 @@ abstract class AppLocalizations {
   /// No description provided for @cardsKnown.
   ///
   /// In en, this message translates to:
-  /// **'I know it'**
+  /// **'Got it'**
   String get cardsKnown;
 
   /// No description provided for @cardsUnknown.
@@ -2453,13 +2453,13 @@ abstract class AppLocalizations {
   /// No description provided for @testPromptMeaning.
   ///
   /// In en, this message translates to:
-  /// **'Which word means this?'**
+  /// **'Type the matching word'**
   String get testPromptMeaning;
 
   /// No description provided for @testPromptWord.
   ///
   /// In en, this message translates to:
-  /// **'What does this word mean?'**
+  /// **'What does it mean?'**
   String get testPromptWord;
 
   /// No description provided for @testAnswerHint.
@@ -2477,7 +2477,7 @@ abstract class AppLocalizations {
   /// No description provided for @testNext.
   ///
   /// In en, this message translates to:
-  /// **'Next question'**
+  /// **'Next'**
   String get testNext;
 
   /// No description provided for @testSeeResult.
@@ -4483,6 +4483,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'words'**
   String get learnWordsUnit;
+
+  /// No description provided for @resultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get resultTitle;
+
+  /// No description provided for @resultPerfect.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect!'**
+  String get resultPerfect;
+
+  /// No description provided for @resultGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done!'**
+  String get resultGood;
+
+  /// No description provided for @resultKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it another go'**
+  String get resultKeepGoing;
+
+  /// No description provided for @resultStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {days} in a row'**
+  String resultStreak(int days);
+
+  /// No description provided for @resultCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct {count}'**
+  String resultCorrect(int count);
+
+  /// No description provided for @resultWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed {count}'**
+  String resultWrong(int count);
+
+  /// No description provided for @resultMemorizeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all memorized'**
+  String get resultMemorizeAll;
+
+  /// No description provided for @resultMemorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorized'**
+  String get resultMemorized;
+
+  /// No description provided for @cardsFlipBackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to flip back'**
+  String get cardsFlipBackHint;
+
+  /// No description provided for @cardsKnownLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorized'**
+  String get cardsKnownLabel;
+
+  /// No description provided for @cardsSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Play pronunciation'**
+  String get cardsSpeak;
+
+  /// No description provided for @testCorrectLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get testCorrectLabel;
+
+  /// No description provided for @testPickAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the answer'**
+  String get testPickAnswer;
+
+  /// No description provided for @testChoiceCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'{text} · Correct'**
+  String testChoiceCorrect(String text);
+
+  /// No description provided for @testLetterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} letters · starts with {first}'**
+  String testLetterHint(int count, String first);
+
+  /// No description provided for @testSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t know'**
+  String get testSkip;
 }
 
 class _AppLocalizationsDelegate

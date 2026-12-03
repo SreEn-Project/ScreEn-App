@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/theme/app_tokens.dart';
@@ -12,6 +11,7 @@ import '../../domain/entities/falling_game.dart';
 import '../../domain/entities/vocabulary.dart';
 import '../view_models/falling_view_model.dart';
 import '../widgets/study_widgets.dart';
+import '../widgets/study_session.dart';
 
 /// 하강형 타이핑 (L-06, AD-12): 방식 고르기 → 떨어지는 블록을 입력으로 파괴 → 결과.
 class FallingScreen extends ConsumerWidget {
@@ -446,71 +446,27 @@ class _Result extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final model = ref.read(fallingViewModelProvider(selection).notifier);
     final game = state.game!;
     final missed = game.missedWords;
-
-    return AppPage(
-      title: l10n.fallResultTitle,
-      bottom: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          AppButton(label: l10n.matchRetry, onPressed: model.start),
-          const SizedBox(height: AppTokens.space8),
-          AppButton.secondary(
-            label: l10n.testDone,
-            onPressed: () => context.pop(),
+    return StudyResultView(
+      score: game.destroyed,
+      total: game.destroyed + missed.length,
+      caption:
+          '${l10n.matchScore(game.score)} · '
+          '${l10n.fallDestroyed(game.destroyed)}',
+      correct: const [],
+      wrong: [
+        for (final w in missed)
+          StudyResultWord(
+            wordId: w.id,
+            wordbookId: w.wordbookId,
+            word: w.word,
+            meaning: w.meaning,
           ),
-        ],
-      ),
-      children: [
-        StudyResultHero(
-          score: l10n.matchScore(game.score),
-          caption: l10n.fallDestroyed(game.destroyed),
-          celebrate: game.destroyed >= 5,
-        ),
-        if (missed.isNotEmpty) ...[
-          const SizedBox(height: AppTokens.sectionGap),
-          SectionTitle(l10n.fallMissedWords),
-          const SizedBox(height: AppTokens.sectionTitleGap),
-          AppCard.flat(
-            padding: const EdgeInsets.symmetric(
-              vertical: AppTokens.cardListPaddingV,
-            ),
-            child: Column(
-              children: [
-                for (var i = 0; i < missed.length; i++) ...[
-                  if (i > 0) const AppDivider(),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppTokens.rowPaddingH,
-                      vertical: AppTokens.space12,
-                    ),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            missed[i].word,
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: AppTokens.space4),
-                          Text(
-                            missed[i].meaning,
-                            style: theme.textTheme.bodyMedium,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ],
       ],
+      retryLabel: l10n.matchRetry,
+      onRetry: model.start,
     );
   }
 }

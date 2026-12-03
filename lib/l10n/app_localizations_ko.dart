@@ -1038,7 +1038,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get cardsFlipHint => '카드를 탭하면 뒤집혀요';
+  String get cardsFlipHint => '탭하면 뒤집혀요';
 
   @override
   String get cardsSwipeHint => '왼쪽으로 밀면 못 외움, 오른쪽으로 밀면 외움';
@@ -1047,7 +1047,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardsKnown => '외웠어요';
 
   @override
-  String get cardsUnknown => '못 외웠어요';
+  String get cardsUnknown => '아직 몰라요';
 
   @override
   String get cardsResultTitle => '카드 학습 결과';
@@ -1267,10 +1267,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get testPromptMeaning => '이 뜻의 단어는?';
+  String get testPromptMeaning => '뜻에 맞는 단어를 입력하세요';
 
   @override
-  String get testPromptWord => '이 단어의 뜻은?';
+  String get testPromptWord => '단어의 뜻은?';
 
   @override
   String get testAnswerHint => '단어를 입력하세요';
@@ -1279,7 +1279,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get testSubmit => '확인';
 
   @override
-  String get testNext => '다음 문제';
+  String get testNext => '다음';
 
   @override
   String get testSeeResult => '결과 보기';
@@ -2407,4 +2407,65 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get learnWordsUnit => '단어';
+
+  @override
+  String get resultTitle => '학습 결과';
+
+  @override
+  String get resultPerfect => '완벽해요!';
+
+  @override
+  String get resultGood => '잘했어요!';
+
+  @override
+  String get resultKeepGoing => '다시 도전해 봐요';
+
+  @override
+  String resultStreak(int days) {
+    return '연속 $days일째';
+  }
+
+  @override
+  String resultCorrect(int count) {
+    return '맞힌 단어 $count';
+  }
+
+  @override
+  String resultWrong(int count) {
+    return '틀린 단어 $count';
+  }
+
+  @override
+  String get resultMemorizeAll => '전체 외움 표시';
+
+  @override
+  String get resultMemorized => '외움';
+
+  @override
+  String get cardsFlipBackHint => '탭하면 앞면으로';
+
+  @override
+  String get cardsKnownLabel => '외움';
+
+  @override
+  String get cardsSpeak => '발음 듣기';
+
+  @override
+  String get testCorrectLabel => '정답';
+
+  @override
+  String get testPickAnswer => '정답을 골라 주세요';
+
+  @override
+  String testChoiceCorrect(String text) {
+    return '$text · 정답';
+  }
+
+  @override
+  String testLetterHint(int count, String first) {
+    return '$count글자 · 첫 글자 $first';
+  }
+
+  @override
+  String get testSkip => '모르겠어요';
 }

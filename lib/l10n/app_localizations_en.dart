@@ -1060,13 +1060,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get cardsFlipHint => 'Tap the card to flip it';
+  String get cardsFlipHint => 'Tap to flip';
 
   @override
   String get cardsSwipeHint => 'Swipe left if not yet, right if you know it';
 
   @override
-  String get cardsKnown => 'I know it';
+  String get cardsKnown => 'Got it';
 
   @override
   String get cardsUnknown => 'Not yet';
@@ -1297,10 +1297,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get testPromptMeaning => 'Which word means this?';
+  String get testPromptMeaning => 'Type the matching word';
 
   @override
-  String get testPromptWord => 'What does this word mean?';
+  String get testPromptWord => 'What does it mean?';
 
   @override
   String get testAnswerHint => 'Type the word';
@@ -1309,7 +1309,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get testSubmit => 'Check';
 
   @override
-  String get testNext => 'Next question';
+  String get testNext => 'Next';
 
   @override
   String get testSeeResult => 'See result';
@@ -2452,4 +2452,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get learnWordsUnit => 'words';
+
+  @override
+  String get resultTitle => 'Results';
+
+  @override
+  String get resultPerfect => 'Perfect!';
+
+  @override
+  String get resultGood => 'Well done!';
+
+  @override
+  String get resultKeepGoing => 'Give it another go';
+
+  @override
+  String resultStreak(int days) {
+    return 'Day $days in a row';
+  }
+
+  @override
+  String resultCorrect(int count) {
+    return 'Correct $count';
+  }
+
+  @override
+  String resultWrong(int count) {
+    return 'Missed $count';
+  }
+
+  @override
+  String get resultMemorizeAll => 'Mark all memorized';
+
+  @override
+  String get resultMemorized => 'Memorized';
+
+  @override
+  String get cardsFlipBackHint => 'Tap to flip back';
+
+  @override
+  String get cardsKnownLabel => 'Memorized';
+
+  @override
+  String get cardsSpeak => 'Play pronunciation';
+
+  @override
+  String get testCorrectLabel => 'Correct';
+
+  @override
+  String get testPickAnswer => 'Pick the answer';
+
+  @override
+  String testChoiceCorrect(String text) {
+    return '$text · Correct';
+  }
+
+  @override
+  String testLetterHint(int count, String first) {
+    return '$count letters · starts with $first';
+  }
+
+  @override
+  String get testSkip => 'I don\'t know';
 }

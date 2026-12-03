@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/theme/app_tokens.dart';
@@ -10,6 +10,7 @@ import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/vocabulary.dart';
 import '../view_models/flashcards_view_model.dart';
+import '../widgets/study_session.dart';
 import '../../../../app/theme/app_type.dart';
 
 /// 카드 학습 (L-02, AD-08): 카드를 탭해 뒤집고, 좌우로 밀어 외움 · 못 외움을 기록한다.
@@ -49,6 +50,7 @@ class _DeckState extends ConsumerState<_Deck> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final state = widget.state;
     final model = ref.read(
       flashcardsViewModelProvider(widget.selection).notifier,
@@ -60,29 +62,10 @@ class _DeckState extends ConsumerState<_Deck> {
       _cardKey = GlobalKey<_SwipeCardState>();
     }
 
-    return AppPage(
-      title: l10n.cardsTitle,
-      bottom: word == null
-          ? null
-          : Row(
-              children: [
-                Expanded(
-                  child: AppButton.dangerTonal(
-                    label: l10n.cardsUnknown,
-                    onPressed: () => _cardKey.currentState?.fling(false),
-                  ),
-                ),
-                const SizedBox(width: AppTokens.space12),
-                Expanded(
-                  child: AppButton(
-                    label: l10n.cardsKnown,
-                    onPressed: () => _cardKey.currentState?.fling(true),
-                  ),
-                ),
-              ],
-            ),
-      children: [
-        if (word == null)
+    if (word == null) {
+      return AppPage(
+        title: l10n.cardsTitle,
+        children: [
           Padding(
             padding: const EdgeInsets.only(top: AppTokens.sectionGap),
             child: Column(
@@ -95,60 +78,148 @@ class _DeckState extends ConsumerState<_Deck> {
                 ),
               ],
             ),
-          )
-        else ...[
-          Row(
-            children: [
-              Text(
-                l10n.cardsProgress(state.doneCount + 1, state.deck.length),
-                style: theme.textTheme.labelLarge,
-              ),
-              const Spacer(),
-              Text(
-                '${l10n.cardsUnknownCount(state.unknown.length)} · '
-                '${l10n.cardsKnownCount(state.known.length)}',
-                style: theme.textTheme.bodySmall,
-              ),
-            ],
           ),
-          const SizedBox(height: AppTokens.space8),
-          AppProgressBar(value: state.doneCount / state.deck.length),
-          // 남은 공간의 세로 가운데에 카드와 안내를 둔다.
-          SizedBox(
-            height: (MediaQuery.sizeOf(context).height - 320).clamp(
-              360.0,
-              760.0,
+        ],
+      );
+    }
+
+    final swipeStyle = theme.textTheme.bodySmall?.copyWith(
+      fontSize: AppType.caption,
+      fontWeight: FontWeight.w700,
+    );
+
+    // 뒤에 겹쳐 보이는 빈 카드 (시안 `.back1` · `.back2`).
+    Widget behind(double top, double scale, double opacity) => Positioned(
+      left: 0,
+      right: 0,
+      top: top,
+      bottom: 0,
+      child: Opacity(
+        opacity: opacity,
+        child: Transform.scale(
+          scale: scale,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: colors.surface,
+              borderRadius: BorderRadius.circular(AppTokens.space24),
+              border: context.tokens.usesBorders
+                  ? Border.all(color: colors.outline)
+                  : null,
+              boxShadow: context.tokens.cardShadow,
             ),
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
+          ),
+        ),
+      ),
+    );
+
+    return Scaffold(
+      body: SafeArea(
+        child: AppHeaderColumn(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            StudySessionHeader(
+              progress: state.doneCount / state.deck.length,
+              position: l10n.cardsProgress(
+                state.doneCount + 1,
+                state.deck.length,
+              ),
+              countLabel: l10n.cardsKnownLabel,
+              count: state.known.length,
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppTokens.pagePadding,
+                  22,
+                  AppTokens.pagePadding,
+                  0,
+                ),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    behind(26, 0.90, 0.55),
+                    behind(14, 0.95, 0.8),
+                    Positioned.fill(
+                      bottom: 28,
+                      child: _SwipeCard(
+                        key: _cardKey,
+                        word: word,
+                        bookName: widget.selection.isWrongBook
+                            ? l10n.learnWrongBook
+                            : state.bookName,
+                        onSpeak: () => model.speak(word),
+                        onSwiped: (known) => model.mark(memorized: known),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 6, 24, 2),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _SwipeCard(
-                    key: _cardKey,
-                    word: word,
-                    onSwiped: (known) => model.mark(memorized: known),
-                  ),
-                  const SizedBox(height: AppTokens.sectionGap),
                   Text(
-                    l10n.cardsSwipeHint,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodySmall,
+                    '‹ ${l10n.cardsUnknown}',
+                    style: swipeStyle?.copyWith(color: colors.error),
+                  ),
+                  Text(
+                    '${l10n.cardsKnown} ›',
+                    style: swipeStyle?.copyWith(color: colors.primary),
                   ),
                 ],
               ),
             ),
-          ),
-        ],
-      ],
+            StudyBottom(
+              child: Row(
+                children: [
+                  Expanded(
+                    child: AppButton.dangerTonal(
+                      label: l10n.cardsUnknown,
+                      leading: Icon(
+                        LucideIcons.x,
+                        size: 20,
+                        color: colors.onErrorContainer,
+                      ),
+                      onPressed: () => _cardKey.currentState?.fling(false),
+                    ),
+                  ),
+                  const SizedBox(width: AppTokens.space12),
+                  Expanded(
+                    child: AppButton(
+                      label: l10n.cardsKnown,
+                      leading: Icon(
+                        LucideIcons.check,
+                        size: 20,
+                        color: colors.onTertiary,
+                      ),
+                      onPressed: () => _cardKey.currentState?.fling(true),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
 
 /// 탭하면 뒤집히고, 좌우로 밀면 넘어가는 카드 한 장.
 class _SwipeCard extends StatefulWidget {
-  const _SwipeCard({super.key, required this.word, required this.onSwiped});
+  const _SwipeCard({
+    super.key,
+    required this.word,
+    required this.bookName,
+    required this.onSpeak,
+    required this.onSwiped,
+  });
 
   final VocabularyWord word;
+  final String bookName;
+  final VoidCallback onSpeak;
 
   /// true = 오른쪽(외움), false = 왼쪽(못 외움).
   final ValueChanged<bool> onSwiped;
@@ -217,11 +288,6 @@ class _SwipeCardState extends State<_SwipeCard> with TickerProviderStateMixin {
     final colors = theme.colorScheme;
     final l10n = AppLocalizations.of(context);
     final width = MediaQuery.sizeOf(context).width;
-    // 화면 높이의 절반 이상을 카드가 차지한다.
-    final cardHeight = (MediaQuery.sizeOf(context).height * 0.46).clamp(
-      300.0,
-      560.0,
-    );
     final tilt = (_dx / width) * 0.35;
     final progress = (_dx.abs() / (width * _commitFraction)).clamp(0.0, 1.0);
     final known = _dx > 0;
@@ -236,9 +302,9 @@ class _SwipeCardState extends State<_SwipeCard> with TickerProviderStateMixin {
         offset: Offset(_dx, 0),
         child: Transform.rotate(
           angle: tilt,
-          child: SizedBox(
-            height: cardHeight,
+          child: SizedBox.expand(
             child: Stack(
+              fit: StackFit.expand,
               children: [
                 AnimatedBuilder(
                   animation: _flip,
@@ -254,7 +320,12 @@ class _SwipeCardState extends State<_SwipeCard> with TickerProviderStateMixin {
                         // 뒷면은 거울상으로 보이지 않게 한 번 더 뒤집는다.
                         alignment: Alignment.center,
                         transform: Matrix4.rotationY(showBack ? math.pi : 0),
-                        child: _Face(word: widget.word, back: showBack),
+                        child: _Face(
+                          word: widget.word,
+                          bookName: widget.bookName,
+                          onSpeak: widget.onSpeak,
+                          back: showBack,
+                        ),
                       ),
                     );
                   },
@@ -281,11 +352,18 @@ class _SwipeCardState extends State<_SwipeCard> with TickerProviderStateMixin {
   }
 }
 
-/// 카드 앞면(단어) · 뒷면(뜻과 부가 정보).
+/// 카드 앞면(단어, 민트) · 뒷면(뜻 · 품사 · 예문, 버터). 모서리 24.
 class _Face extends StatelessWidget {
-  const _Face({required this.word, required this.back});
+  const _Face({
+    required this.word,
+    required this.bookName,
+    required this.onSpeak,
+    required this.back,
+  });
 
   final VocabularyWord word;
+  final String bookName;
+  final VoidCallback onSpeak;
   final bool back;
 
   @override
@@ -293,56 +371,146 @@ class _Face extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final extra = [
-      if (word.pronunciation?.isNotEmpty ?? false) word.pronunciation!,
-      if (word.partOfSpeech?.isNotEmpty ?? false) word.partOfSpeech!,
-    ].join(' · ');
-
-    // 새 시안 "카드 학습": 앞면은 민트 파스텔 + 번짐 그림자, 뒷면은 떠 있는 흰 카드. 모서리 24.
     final mint = context.tokens.pastel(AppPastel.mint);
+    final butter = context.tokens.pastel(AppPastel.butter);
+    final style = back ? butter : mint;
+    final pronunciation = word.pronunciation ?? '';
+    final part = word.partOfSpeech ?? '';
+    final extra = back
+        ? part
+        : [
+            if (pronunciation.isNotEmpty) pronunciation,
+            if (part.isNotEmpty) part,
+          ].join(' · ');
+    final sub = theme.textTheme.bodyMedium?.copyWith(
+      fontSize: AppType.title,
+      color: style.sub,
+    );
+    final chip = colors.surface.withValues(alpha: 0.8);
+
     return Container(
-      padding: const EdgeInsets.all(AppTokens.pagePadding),
       decoration: BoxDecoration(
-        gradient: back ? null : mint.surface,
-        color: back ? colors.surface : null,
+        gradient: back
+            ? LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  (butter.surface as LinearGradient).colors.first,
+                  (butter.surface as LinearGradient).colors.last,
+                  (mint.surface as LinearGradient).colors.last,
+                ],
+                stops: const [0, 0.6, 1],
+              )
+            : mint.surface,
         borderRadius: BorderRadius.circular(AppTokens.space24),
-        border: back ? Border.all(color: floatEdgeColor(colors)) : null,
-        boxShadow: back ? context.tokens.cardShadow : mint.shadow,
+        boxShadow: style.shadow,
       ),
-      child: SizedBox(
-        width: double.infinity,
-        height: double.infinity,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              back ? word.meaning : word.word,
-              textAlign: TextAlign.center,
-              style: back
-                  ? theme.textTheme.headlineMedium
-                  : theme.textTheme.displaySmall?.copyWith(
-                      fontSize: AppType.hero,
+      child: Stack(
+        children: [
+          Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppTokens.space24,
+                vertical: 64,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    back ? word.meaning : word.word,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.displaySmall?.copyWith(
+                      fontSize: back ? AppType.score : AppType.hero,
                       fontWeight: FontWeight.w800,
                     ),
-            ),
-            if (back && extra.isNotEmpty) ...[
-              const SizedBox(height: AppTokens.space8),
-              Text(extra, style: theme.textTheme.bodyMedium),
-            ],
-            if (back && (word.contextMeaning?.isNotEmpty ?? false)) ...[
-              const SizedBox(height: AppTokens.space12),
-              Text(
-                word.contextMeaning!,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall,
+                  ),
+                  if (extra.isNotEmpty) ...[
+                    const SizedBox(height: AppTokens.space12),
+                    Text(extra, textAlign: TextAlign.center, style: sub),
+                  ],
+                  if (back && (word.sentence?.isNotEmpty ?? false)) ...[
+                    const SizedBox(height: 26),
+                    Text(
+                      word.sentence!,
+                      textAlign: TextAlign.center,
+                      style: sub?.copyWith(color: colors.onSurface),
+                    ),
+                  ],
+                  if (back && (word.contextMeaning?.isNotEmpty ?? false)) ...[
+                    const SizedBox(height: AppTokens.space12),
+                    Text(
+                      word.contextMeaning!,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontSize: AppType.body,
+                      ),
+                    ),
+                  ],
+                ],
               ),
-            ],
-            if (!back) ...[
-              const SizedBox(height: AppTokens.space16),
-              Text(l10n.cardsFlipHint, style: theme.textTheme.bodySmall),
-            ],
-          ],
-        ),
+            ),
+          ),
+          if (bookName.isNotEmpty)
+            Positioned(
+              top: 22,
+              left: 22,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+                decoration: BoxDecoration(
+                  color: chip,
+                  borderRadius: BorderRadius.circular(AppTokens.radiusChip),
+                ),
+                child: Text(
+                  bookName,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontSize: AppType.caption,
+                    fontWeight: FontWeight.w700,
+                    color: colors.primary,
+                  ),
+                ),
+              ),
+            ),
+          Positioned(
+            top: 16,
+            right: 16,
+            child: Pressable(
+              onTap: onSpeak,
+              semanticLabel: l10n.cardsSpeak,
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(shape: BoxShape.circle, color: chip),
+                child: Icon(
+                  LucideIcons.volume2,
+                  size: 20,
+                  color: colors.primary,
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 18,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(LucideIcons.refreshCw, size: 18, color: style.sub),
+                const SizedBox(width: 6),
+                Text(
+                  back ? l10n.cardsFlipBackHint : l10n.cardsFlipHint,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    fontSize: AppType.body,
+                    color: style.sub,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -357,99 +525,21 @@ class _Result extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final model = ref.read(flashcardsViewModelProvider(selection).notifier);
+    StudyResultWord item(VocabularyWord w) => StudyResultWord(
+      wordId: w.id,
+      wordbookId: w.wordbookId,
+      word: w.word,
+      meaning: w.meaning,
+    );
     final unknown = state.unknown;
-
-    return AppPage(
-      title: l10n.cardsResultTitle,
-      bottom: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (unknown.isNotEmpty) ...[
-            AppButton(
-              label: l10n.cardsReviewUnknown,
-              onPressed: model.reviewUnknown,
-            ),
-            const SizedBox(height: AppTokens.space8),
-            AppButton.secondary(
-              label: l10n.cardsRestart,
-              onPressed: model.restart,
-            ),
-          ] else ...[
-            AppButton(label: l10n.cardsRestart, onPressed: model.restart),
-          ],
-          const SizedBox(height: AppTokens.space8),
-          AppButton.text(
-            label: l10n.cardsDone,
-            expand: true,
-            onPressed: () => context.pop(),
-          ),
-        ],
-      ),
-      children: [
-        AppCard.flat(
-          child: SizedBox(
-            width: double.infinity,
-            child: Column(
-              children: [
-                const IconBadge(icon: Symbols.emoji_events_rounded, size: 56),
-                const SizedBox(height: AppTokens.space16),
-                Text(
-                  unknown.isEmpty
-                      ? l10n.cardsAllKnown
-                      : l10n.cardsResultSummary(
-                          state.known.length,
-                          unknown.length,
-                        ),
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.titleLarge,
-                ),
-              ],
-            ),
-          ),
-        ),
-        if (unknown.isNotEmpty) ...[
-          const SizedBox(height: AppTokens.sectionGap),
-          SectionTitle(l10n.cardsUnknownWords),
-          const SizedBox(height: AppTokens.sectionTitleGap),
-          AppCard.flat(
-            padding: const EdgeInsets.symmetric(
-              vertical: AppTokens.cardListPaddingV,
-            ),
-            child: Column(
-              children: [
-                for (var i = 0; i < unknown.length; i++) ...[
-                  if (i > 0) const AppDivider(),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppTokens.rowPaddingH,
-                      vertical: AppTokens.space12,
-                    ),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            unknown[i].word,
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: AppTokens.space4),
-                          Text(
-                            unknown[i].meaning,
-                            style: theme.textTheme.bodyMedium,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ],
-      ],
+    return StudyResultView(
+      score: state.known.length,
+      total: state.deck.length,
+      correct: [for (final w in state.known) item(w)],
+      wrong: [for (final w in unknown) item(w)],
+      retryLabel: unknown.isEmpty ? l10n.cardsRestart : l10n.testRetryWrong,
+      onRetry: unknown.isEmpty ? model.restart : model.reviewUnknown,
     );
   }
 }

@@ -130,8 +130,8 @@ void main() {
     expect(find.text('남은 단어 1개'), findsOneWidget);
     await connect('pear', '배');
 
-    expect(find.text('선 잇기 결과'), findsOneWidget);
-    expect(find.text('1 / 2'), findsOneWidget); // apple은 틀렸으니 점수 없음
+    expect(find.text('학습 결과'), findsOneWidget);
+    expect(find.text('1/2'), findsOneWidget); // apple은 틀렸으니 점수 없음
     expect(find.text('apple'), findsOneWidget);
   });
 }

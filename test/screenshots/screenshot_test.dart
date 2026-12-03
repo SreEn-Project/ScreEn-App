@@ -4,6 +4,8 @@
 @Tags(['screenshot'])
 library;
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -588,6 +590,43 @@ void main() {
     await _shoot(tester, '45_learn_start');
     await tester.tap(find.text('변경 ›'));
     await _shoot(tester, '46_learn_pick');
+    await tester.pumpWidget(const SizedBox());
+    await openStudy(AppRoutes.flashcardsPath([1]));
+    await _shoot(tester, '47_card_front');
+    await tester.tap(find.byIcon(LucideIcons.refreshCw));
+    await _shoot(tester, '48_card_back');
+    await openStudy(AppRoutes.wordTestPath([1]));
+    await tester.tap(find.text('시작하기'));
+    await _shoot(tester, '49_test_choice');
+    for (var i = 0; i < 20; i++) {
+      if (find.text('결과 보기').evaluate().isNotEmpty) break;
+      if (find.text('다음').evaluate().isNotEmpty) {
+        await tester.tap(find.text('다음'));
+      } else {
+        // 첫 번째 보기를 고른다.
+        await tester.tapAt(const Offset(60, 400));
+      }
+      await tester.pumpAndSettle();
+      if (i == 0) await _shoot(tester, '49b_test_revealed');
+    }
+    if (find.text('결과 보기').evaluate().isNotEmpty) {
+      await tester.tap(find.text('결과 보기'));
+      await tester.pumpAndSettle();
+      await _shoot(tester, '51_result');
+    }
+    await openStudy(AppRoutes.wordTestPath([1]));
+    await tester.tap(find.text('직접 입력'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('시작하기'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'bor');
+    await _shoot(tester, '50_test_typing');
+    await openStudy(AppRoutes.lineMatchPath([1]));
+    await _shoot(tester, '52_match');
+    await openStudy(AppRoutes.fallingPath([1]));
+    await _shoot(tester, '53_falling_setup');
+    await openStudy(AppRoutes.assemblyPath([1]));
+    await _shoot(tester, '54_assemble_setup');
     await tester.pumpWidget(const SizedBox());
 
     // 단어장 상세의 메뉴 · 삭제 확인.

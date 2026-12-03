@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/theme/app_tokens.dart';
+import '../../../../app/theme/app_type.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/vocabulary.dart';
 import '../../domain/entities/word_test.dart';
 import '../../domain/usecases/vocabulary_usecases.dart';
 import '../view_models/word_test_view_model.dart';
+import '../widgets/study_session.dart';
 import '../widgets/study_widgets.dart';
 
 /// 암기 테스트 (L-03, AD-09): 방식 고르기 → 한 문제씩 풀고 바로 정답 확인 → 점수와 틀린 단어.
@@ -171,113 +173,245 @@ class _RunningState extends ConsumerState<_Running> {
     final typing = question.mode == WordTestMode.typing;
 
     Widget choice(String text) {
-      final isAnswer = text == question.meaning;
-      final isPicked = revealed && text == given;
-      final Color? fill = !revealed
-          ? null
-          : isAnswer
-          ? studyFill(colors, correct: true)
-          : isPicked
-          ? studyFill(colors, correct: false)
-          : null;
-      return Padding(
-        padding: const EdgeInsets.only(bottom: AppTokens.space12),
-        child: ShakeEffect(
-          trigger: isPicked && !isAnswer ? _shake : 0,
-          child: PopEffect(
-            trigger: revealed && isAnswer ? 1 : 0,
-            scale: 1.04,
-            child: AppCard(
-              onTap: revealed ? null : () => model.submit(text),
-              color: fill,
-              radius: AppTokens.radiusButton,
-              bordered: fill == null,
-              shadow: fill == null,
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppTokens.rowPaddingH,
-                vertical: AppTokens.space16,
-              ),
-              child: Row(
-                children: [
-                  Expanded(child: Text(text, style: theme.textTheme.bodyLarge)),
-                  if (revealed && isAnswer) ...[
-                    AppBadge(label: l10n.testAnswerLabel),
-                    const SizedBox(width: AppTokens.space8),
-                    Icon(
-                      Symbols.check_circle_rounded,
-                      fill: 1,
-                      color: colors.primary,
-                      size: 22,
+      final isAnswer = revealed && text == question.meaning;
+      final isWrong = revealed && text == given && !isAnswer;
+      return ShakeEffect(
+        trigger: isWrong ? _shake : 0,
+        child: Pressable(
+          onTap: revealed ? null : () => model.submit(text),
+          scale: 0.99,
+          child: Container(
+            color: revealed && (isAnswer || isWrong)
+                ? studyFill(colors, correct: isAnswer)
+                : null,
+            constraints: const BoxConstraints(minHeight: 50),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppTokens.pagePadding,
+              vertical: 14,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    isAnswer ? l10n.testChoiceCorrect(text) : text,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontSize: AppType.title,
+                      fontWeight: FontWeight.w700,
+                      color: isAnswer
+                          ? colors.onPrimaryContainer
+                          : isWrong
+                          ? colors.error
+                          : colors.onSurface,
                     ),
-                  ] else if (isPicked)
-                    Icon(
-                      Symbols.cancel_rounded,
-                      fill: 1,
+                  ),
+                ),
+                if (isAnswer)
+                  const AppCheckDot(size: 22)
+                else if (isWrong)
+                  Container(
+                    width: 22,
+                    height: 22,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
                       color: colors.error,
-                      size: 22,
                     ),
-                ],
-              ),
+                    child: Icon(LucideIcons.x, size: 14, color: colors.onError),
+                  ),
+              ],
             ),
           ),
         ),
       );
     }
 
-    return AppPage(
-      title: l10n.testTitle,
-      bottom: revealed
-          ? _BottomBar(
-              children: [
-                AppButton(
-                  label: isLast ? l10n.testSeeResult : l10n.testNext,
-                  onPressed: model.next,
-                ),
-              ],
-            )
-          : typing
-          ? _BottomBar(
-              children: [
-                AppButton(
-                  label: l10n.testSubmit,
-                  onPressed: () => model.submit(_input.text),
-                ),
-              ],
-            )
-          : null,
-      children: [
-        StudyProgress(
-          index: state.index,
-          total: state.questions.length,
-          correct: state.correctCount,
-          revealed: revealed,
-        ),
-        const SizedBox(height: AppTokens.sectionGap),
-        StudyPrompt(
-          label: typing ? l10n.testPromptMeaning : l10n.testPromptWord,
-          text: question.prompt,
-        ),
-        const SizedBox(height: AppTokens.sectionGap),
-        // 답을 낸 뒤 결과(정답이에요 / 오답이에요 + 정답)를 문제 바로 아래 맨 위에 보여 준다.
-        if (revealed) ...[
-          StudyFeedback(correct: correct, expected: question.expected),
-          const SizedBox(height: AppTokens.sectionGap),
-        ],
-        if (typing) ...[
-          ShakeEffect(
-            trigger: _shake,
-            child: AppTextField(
-              controller: _input,
-              hint: l10n.testAnswerHint,
-              autofocus: true,
-              enabled: !revealed,
-              onSubmitted: model.submit,
+    final expected = question.expected;
+    final note = theme.textTheme.bodySmall?.copyWith(fontSize: AppType.body);
+
+    return Scaffold(
+      body: SafeArea(
+        child: AppHeaderColumn(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            StudySessionHeader(
+              progress:
+                  (state.index + (revealed ? 1 : 0)) / state.questions.length,
+              position: l10n.testProgress(
+                state.index + 1,
+                state.questions.length,
+              ),
+              countLabel: l10n.testCorrectLabel,
+              count: state.correctCount,
             ),
-          ),
-        ] else ...[
-          for (final text in question.choices) choice(text),
-        ],
-      ],
+            Expanded(
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  StudyQuestionBand(
+                    label: typing
+                        ? l10n.testPromptMeaning
+                        : l10n.testPromptWord,
+                    text: question.prompt,
+                  ),
+                  if (typing) ...[
+                    ValueListenableBuilder(
+                      valueListenable: _input,
+                      builder: (context, value, _) => _LetterBoxes(
+                        expected: expected,
+                        typed: revealed ? expected : value.text,
+                        wrong: revealed && !correct,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6, bottom: 18),
+                      child: Text(
+                        !revealed
+                            ? l10n.testLetterHint(
+                                expected.characters.length,
+                                expected.characters.first,
+                              )
+                            : correct
+                            ? l10n.testCorrect
+                            : l10n.testWrong(expected),
+                        textAlign: TextAlign.center,
+                        style: !revealed
+                            ? note
+                            : note?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: correct ? colors.primary : colors.error,
+                              ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppTokens.pagePadding,
+                      ),
+                      child: ShakeEffect(
+                        trigger: _shake,
+                        child: AppTextField(
+                          controller: _input,
+                          hint: l10n.testAnswerHint,
+                          autofocus: true,
+                          enabled: !revealed,
+                          highlighted: true,
+                          textStyle: theme.textTheme.titleLarge?.copyWith(
+                            fontSize: AppType.tile,
+                            fontWeight: FontWeight.w700,
+                            color: colors.primary,
+                          ),
+                          onSubmitted: model.submit,
+                        ),
+                      ),
+                    ),
+                    if (!revealed)
+                      Center(
+                        child: Pressable(
+                          onTap: () => model.submit(''),
+                          child: Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Text(l10n.testSkip, style: note),
+                          ),
+                        ),
+                      ),
+                  ] else ...[
+                    const SizedBox(height: 14),
+                    AppRowSection(
+                      title: l10n.testPickAnswer,
+                      children: [
+                        for (final text in question.choices) choice(text),
+                      ],
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (revealed || typing)
+              StudyBottom(
+                child: AppButton(
+                  label: !revealed
+                      ? l10n.testSubmit
+                      : isLast
+                      ? l10n.testSeeResult
+                      : l10n.testNext,
+                  onPressed: revealed
+                      ? model.next
+                      : () => model.submit(_input.text),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 답 글자 칸 (시안 `.letters`): 글자 수만큼의 칸에 입력이 채워지고 다음 칸이 빛난다.
+class _LetterBoxes extends StatelessWidget {
+  const _LetterBoxes({
+    required this.expected,
+    required this.typed,
+    required this.wrong,
+  });
+
+  final String expected;
+  final String typed;
+  final bool wrong;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final letters = expected.characters.toList();
+    final input = typed.characters.toList();
+    // 긴 표현은 칸 대신 아래 입력칸만 쓴다.
+    if (letters.length > 14) return const SizedBox(height: 28);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppTokens.pagePadding,
+        28,
+        AppTokens.pagePadding,
+        8,
+      ),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (i, letter) in letters.indexed) ...[
+              if (i > 0) const SizedBox(width: AppTokens.space8),
+              if (letter == ' ')
+                const SizedBox(width: AppTokens.space12)
+              else
+                Container(
+                  width: 42,
+                  height: 50,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: i < input.length
+                        ? studyFill(colors, correct: !wrong)
+                        : null,
+                    borderRadius: BorderRadius.circular(AppTokens.radiusS),
+                    border: Border.all(
+                      width: 2,
+                      color: wrong
+                          ? colors.error
+                          : i <= input.length
+                          ? colors.tertiary
+                          : quietLineColor(colors),
+                    ),
+                  ),
+                  child: Text(
+                    i < input.length ? input[i] : '',
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontSize: AppType.heading,
+                      fontWeight: FontWeight.w700,
+                      color: wrong ? colors.error : colors.onPrimaryContainer,
+                    ),
+                  ),
+                ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }
@@ -291,83 +425,27 @@ class _Result extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final model = ref.read(wordTestViewModelProvider(selection).notifier);
+    StudyResultWord item(WordTestAnswer a) => StudyResultWord(
+      wordId: a.question.wordId,
+      wordbookId: a.question.wordbookId,
+      word: a.question.word,
+      meaning: a.question.meaning,
+      note: a.correct || a.answer.trim().isEmpty
+          ? null
+          : l10n.testYourAnswer(a.answer.trim()),
+    );
     final wrong = state.wrongAnswers;
-    final total = state.questions.length;
-
-    return AppPage(
-      title: l10n.testResultTitle,
-      bottom: _BottomBar(
-        children: [
-          if (wrong.isNotEmpty) ...[
-            AppButton(label: l10n.testRetryWrong, onPressed: model.retryWrong),
-            const SizedBox(height: AppTokens.space8),
-          ],
-          AppButton.secondary(
-            label: l10n.testDone,
-            onPressed: () => context.pop(),
-          ),
-        ],
-      ),
-      children: [
-        StudyResultHero(
-          score: l10n.testScore(state.correctCount, total),
-          caption: wrong.isEmpty
-              ? l10n.testPerfect
-              : l10n.testWrongCount(wrong.length),
-          celebrate: total > 0 && state.correctCount * 2 >= total,
-        ),
-        if (wrong.isNotEmpty) ...[
-          const SizedBox(height: AppTokens.sectionGap),
-          SectionTitle(l10n.testWrongWords),
-          const SizedBox(height: AppTokens.sectionTitleGap),
-          AppCard.flat(
-            padding: const EdgeInsets.symmetric(
-              vertical: AppTokens.cardListPaddingV,
-            ),
-            child: Column(
-              children: [
-                for (var i = 0; i < wrong.length; i++) ...[
-                  if (i > 0) const AppDivider(),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppTokens.rowPaddingH,
-                      vertical: AppTokens.space12,
-                    ),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            wrong[i].question.word,
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: AppTokens.space4),
-                          Text(
-                            wrong[i].question.meaning,
-                            style: theme.textTheme.bodyMedium,
-                          ),
-                          if (wrong[i].answer.trim().isNotEmpty) ...[
-                            const SizedBox(height: AppTokens.space4),
-                            Text(
-                              l10n.testYourAnswer(wrong[i].answer.trim()),
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.error,
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ],
+    return StudyResultView(
+      score: state.correctCount,
+      total: state.questions.length,
+      correct: [
+        for (final a in state.answers)
+          if (a.correct) item(a),
       ],
+      wrong: [for (final a in wrong) item(a)],
+      retryLabel: wrong.isEmpty ? l10n.testRetry : l10n.testRetryWrong,
+      onRetry: wrong.isEmpty ? model.retry : model.retryWrong,
     );
   }
 }

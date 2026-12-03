@@ -192,8 +192,8 @@ void main() {
 
     await tester.tap(find.text('결과 보기'));
     await tester.pumpAndSettle();
-    expect(find.text('단어 조립 결과'), findsOneWidget);
-    expect(find.text('모두 맞혔어요!'), findsOneWidget);
+    expect(find.text('학습 결과'), findsOneWidget);
+    expect(find.textContaining('모두 맞혔어요!'), findsOneWidget);
   });
 
   testWidgets('카드를 완성 칸으로 끌어 넣고, 끌어서 순서를 바꾼다', (tester) async {
