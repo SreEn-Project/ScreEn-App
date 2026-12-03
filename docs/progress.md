@@ -711,4 +711,4 @@
 - 홈 주간 칸의 "주 고르기" 시트가 주 목록 대신 기록 탭의 `GoalCalendar`를 그대로 쓴다. 날짜를 누르면 그 날이 속한 주로 넘어간다 (D-080).
 - 변경: `goal_widgets.dart`(`highlighted` · `enabled` · `firstWeekday` 인자 추가, 기본값은 전과 같음), `week_strip.dart`, ARB `homeWeekPickHint`.
 - 확인: analyze 0 · flutter test 통과(`week_pick_test.dart` 추가) · 스크린샷 `73_sheet_week`.
-- 남은 일: 기기 화면 확인.
+- 기기(R3CR200X50V, USB) 업데이트 설치 후 확인: 시트의 달력 표시, 11월 18일을 누르면 11월 16–22일 주로 이동.
