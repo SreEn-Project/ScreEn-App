@@ -714,7 +714,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get vocabSearchHint => '단어 · 뜻 검색';
+  String get vocabSearchHint => '단어 검색';
 
   @override
   String get vocabSortNewest => '최신순';
@@ -1458,7 +1458,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String homeStudySummary(int books, int words) {
-    return '단어장 $books권 · 단어 $words개';
+    return '단어장 $books개 · $words개';
   }
 
   @override
@@ -1910,4 +1910,85 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get homeWrongEmpty => '아직 틀린 단어가 없어요';
+
+  @override
+  String adLargeBanner(String size) {
+    return '대형 배너 · $size';
+  }
+
+  @override
+  String vocabWordsShort(int count) {
+    return '$count단어';
+  }
+
+  @override
+  String get vocabBuiltIn => '기본 제공';
+
+  @override
+  String get vocabBuiltInEmpty => '아직 기본 제공 단어장이 없어요';
+
+  @override
+  String get vocabBuiltInEmptyHint => '준비되면 여기에서 바로 외울 수 있어요';
+
+  @override
+  String get vocabSeeAll => '전체 보기';
+
+  @override
+  String vocabBuiltInMemorized(int memorized, int words) {
+    return '외움 $memorized / $words';
+  }
+
+  @override
+  String get vocabNoSample => '아직 단어가 없어요';
+
+  @override
+  String get vocabGroupByBook => '단어장별';
+
+  @override
+  String get vocabMineRecent => '최근 학습순';
+
+  @override
+  String get vocabMineName => '이름순';
+
+  @override
+  String get vocabMineCount => '단어 많은 순';
+
+  @override
+  String get searchHint => '단어 · 단어장 검색';
+
+  @override
+  String searchLanguages(int count) {
+    return '언어 · 인기순 $count개';
+  }
+
+  @override
+  String get searchAll => '전체';
+
+  @override
+  String get searchRecent => '최근 검색';
+
+  @override
+  String get searchClearAll => '전체 삭제';
+
+  @override
+  String get searchRecentEmpty => '최근 검색어가 없어요';
+
+  @override
+  String searchBooksBand(int count) {
+    return '단어장 $count';
+  }
+
+  @override
+  String searchWordsBand(int count) {
+    return '단어 $count';
+  }
+
+  @override
+  String get searchRemove => '지우기';
+
+  @override
+  String get vocabModeWordOnly => '단어만 보기';
+
+  @override
+  String get vocabModeMeaningOnly => '뜻만 보기';
 }

@@ -15,6 +15,9 @@ extension WordbookMapper on pigeon.Wordbook {
     color: color,
     icon: icon,
     language: language,
+    lastStudiedAt: lastStudiedAtMs == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(lastStudiedAtMs!),
   );
 }
 

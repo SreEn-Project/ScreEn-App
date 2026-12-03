@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../app/theme/app_tokens.dart';
+import '../../app/theme/app_type.dart';
+import 'app_icon_button.dart';
 
 /// 검색 입력창: 흰 둥근 창 + 1dp 테두리(포커스 시 primary).
 class AppSearchField extends StatelessWidget {
@@ -296,6 +298,81 @@ class AppTextField extends StatelessWidget {
             vertical: 16,
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// 상단 바 안의 검색 칸 (시안 `.bar2 .qf`): 높이 44 · 회녹색 면 + 초록 테두리, 글이 있으면 × 지우기.
+class AppBarSearchField extends StatelessWidget {
+  const AppBarSearchField({
+    super.key,
+    required this.controller,
+    required this.hint,
+    required this.clearLabel,
+    required this.onChanged,
+    this.onSubmitted,
+  });
+
+  final TextEditingController controller;
+  final String hint;
+  final String clearLabel;
+  final ValueChanged<String> onChanged;
+  final ValueChanged<String>? onSubmitted;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final style = theme.textTheme.bodyMedium?.copyWith(fontSize: AppType.bodyL);
+    return Container(
+      height: 44,
+      decoration: BoxDecoration(
+        color: colors.surfaceContainer,
+        border: Border.all(color: colors.primary, width: 1.5),
+        borderRadius: BorderRadius.circular(AppTokens.radiusS),
+      ),
+      padding: const EdgeInsets.only(left: 14),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextField(
+              controller: controller,
+              autofocus: true,
+              onChanged: onChanged,
+              onSubmitted: onSubmitted,
+              textInputAction: TextInputAction.search,
+              cursorColor: colors.primary,
+              style: style,
+              decoration: InputDecoration(
+                isCollapsed: true,
+                filled: false,
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                contentPadding: EdgeInsets.zero,
+                hintText: hint,
+                hintStyle: style?.copyWith(color: colors.onSurfaceVariant),
+              ),
+            ),
+          ),
+          ValueListenableBuilder(
+            valueListenable: controller,
+            builder: (context, value, _) => value.text.isEmpty
+                ? const SizedBox(width: 14)
+                : AppIconButton(
+                    icon: Symbols.close_rounded,
+                    tooltip: clearLabel,
+                    plain: true,
+                    size: 40,
+                    iconSize: 18,
+                    onPressed: () {
+                      controller.clear();
+                      onChanged('');
+                    },
+                  ),
+          ),
+        ],
       ),
     );
   }

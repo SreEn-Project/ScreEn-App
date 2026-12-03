@@ -352,6 +352,7 @@ class Wordbook {
     this.color,
     this.icon,
     this.language,
+    this.lastStudiedAtMs,
   });
 
   int id;
@@ -368,6 +369,9 @@ class Wordbook {
   int? color;
   String? icon;
   String? language;
+
+  /// 마지막으로 외우거나 틀린 시각 (내 단어장 "최근 학습순"). 학습한 적 없으면 null.
+  int? lastStudiedAtMs;
 }
 
 /// 최근 틀린 단어 (AD-23, 홈 "모르는 단어").

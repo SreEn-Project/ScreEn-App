@@ -1445,7 +1445,7 @@ abstract class AppLocalizations {
   /// No description provided for @vocabSearchHint.
   ///
   /// In en, this message translates to:
-  /// **'Search words or meanings'**
+  /// **'Search words'**
   String get vocabSearchHint;
 
   /// No description provided for @vocabSortNewest.
@@ -3595,6 +3595,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No missed words yet'**
   String get homeWrongEmpty;
+
+  /// No description provided for @adLargeBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Large banner · {size}'**
+  String adLargeBanner(String size);
+
+  /// No description provided for @vocabWordsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} words'**
+  String vocabWordsShort(int count);
+
+  /// No description provided for @vocabBuiltIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in'**
+  String get vocabBuiltIn;
+
+  /// No description provided for @vocabBuiltInEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No built-in wordbooks yet'**
+  String get vocabBuiltInEmpty;
+
+  /// No description provided for @vocabBuiltInEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They will show up here when ready'**
+  String get vocabBuiltInEmptyHint;
+
+  /// No description provided for @vocabSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get vocabSeeAll;
+
+  /// No description provided for @vocabBuiltInMemorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorized {memorized} / {words}'**
+  String vocabBuiltInMemorized(int memorized, int words);
+
+  /// No description provided for @vocabNoSample.
+  ///
+  /// In en, this message translates to:
+  /// **'No words yet'**
+  String get vocabNoSample;
+
+  /// No description provided for @vocabGroupByBook.
+  ///
+  /// In en, this message translates to:
+  /// **'By wordbook'**
+  String get vocabGroupByBook;
+
+  /// No description provided for @vocabMineRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently studied'**
+  String get vocabMineRecent;
+
+  /// No description provided for @vocabMineName.
+  ///
+  /// In en, this message translates to:
+  /// **'By name'**
+  String get vocabMineName;
+
+  /// No description provided for @vocabMineCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Most words'**
+  String get vocabMineCount;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search words and wordbooks'**
+  String get searchHint;
+
+  /// No description provided for @searchLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages · {count} by popularity'**
+  String searchLanguages(int count);
+
+  /// No description provided for @searchAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get searchAll;
+
+  /// No description provided for @searchRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent searches'**
+  String get searchRecent;
+
+  /// No description provided for @searchClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get searchClearAll;
+
+  /// No description provided for @searchRecentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent searches'**
+  String get searchRecentEmpty;
+
+  /// No description provided for @searchBooksBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Wordbooks {count}'**
+  String searchBooksBand(int count);
+
+  /// No description provided for @searchWordsBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Words {count}'**
+  String searchWordsBand(int count);
+
+  /// No description provided for @searchRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get searchRemove;
+
+  /// No description provided for @vocabModeWordOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Words only'**
+  String get vocabModeWordOnly;
+
+  /// No description provided for @vocabModeMeaningOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Meanings only'**
+  String get vocabModeMeaningOnly;
 }
 
 class _AppLocalizationsDelegate

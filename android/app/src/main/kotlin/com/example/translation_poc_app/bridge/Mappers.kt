@@ -106,6 +106,7 @@ fun com.example.translation_poc_app.data.vocabulary.WordbookRow.toPigeon() = Wor
     color = color?.toLong(),
     icon = icon,
     language = language,
+    lastStudiedAtMs = lastStudiedAt?.takeIf { it > 0 },
 )
 
 fun com.example.translation_poc_app.data.vocabulary.WordMeaningEntity.toPigeon() = WordMeaning(

@@ -81,7 +81,7 @@ void main() {
 
     expect(repository.books.map((b) => b.name), ['일본어']);
     expect(find.text('일본어'), findsOneWidget);
-    expect(find.text('단어 0개'), findsOneWidget);
+    expect(find.text('0단어'), findsOneWidget);
   });
 
   testWidgets('겹치는 이름으로 바꾸면 시트가 열린 채 안내한다', (tester) async {
@@ -120,7 +120,7 @@ void main() {
       books: [_book],
       words: [_word(1, 'apple', '사과')],
     );
-    expect(find.text('단어 1개'), findsOneWidget);
+    expect(find.text('1단어'), findsOneWidget);
 
     await tester.tap(find.text('영어'));
     await tester.pumpAndSettle();

@@ -516,6 +516,7 @@ class Wordbook {
     this.color,
     this.icon,
     this.language,
+    this.lastStudiedAtMs,
   });
 
   int id;
@@ -540,6 +541,9 @@ class Wordbook {
 
   String? language;
 
+  /// 마지막으로 외우거나 틀린 시각 (내 단어장 "최근 학습순"). 학습한 적 없으면 null.
+  int? lastStudiedAtMs;
+
   List<Object?> _toList() {
     return <Object?>[
       id,
@@ -552,6 +556,7 @@ class Wordbook {
       color,
       icon,
       language,
+      lastStudiedAtMs,
     ];
   }
 
@@ -572,6 +577,7 @@ class Wordbook {
       color: result[7] as int?,
       icon: result[8] as String?,
       language: result[9] as String?,
+      lastStudiedAtMs: result[10] as int?,
     );
   }
 
@@ -593,7 +599,8 @@ class Wordbook {
         _deepEquals(createdAtMs, other.createdAtMs) &&
         _deepEquals(color, other.color) &&
         _deepEquals(icon, other.icon) &&
-        _deepEquals(language, other.language);
+        _deepEquals(language, other.language) &&
+        _deepEquals(lastStudiedAtMs, other.lastStudiedAtMs);
   }
 
   @override
@@ -602,7 +609,7 @@ class Wordbook {
 
   @override
   String toString() {
-    return 'Wordbook(id: $id, name: $name, wordCount: $wordCount, memorizedCount: $memorizedCount, correctCount: $correctCount, attemptCount: $attemptCount, createdAtMs: $createdAtMs, color: $color, icon: $icon, language: $language)';
+    return 'Wordbook(id: $id, name: $name, wordCount: $wordCount, memorizedCount: $memorizedCount, correctCount: $correctCount, attemptCount: $attemptCount, createdAtMs: $createdAtMs, color: $color, icon: $icon, language: $language, lastStudiedAtMs: $lastStudiedAtMs)';
   }
 }
 

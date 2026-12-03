@@ -7,6 +7,7 @@ import '../../../../app/router.dart';
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../history/presentation/widgets/history_card.dart';
 import '../../domain/entities/vocabulary.dart';
 import '../view_models/word_view_mode.dart';
 import '../view_models/wordbook_detail_view_model.dart';
@@ -45,11 +46,8 @@ class WordbookDetailScreen extends ConsumerWidget {
     final memorized = book?.memorizedCount ?? 0;
     final total = book?.wordCount ?? 0;
     final ratio = total == 0 ? 0.0 : memorized / total;
-    final mint = context.tokens.pastel(
-      book?.color == null
-          ? AppPastel.mint
-          : AppPastel.values[book!.color!.clamp(0, 5)],
-    );
+    final colors = theme.colorScheme;
+    final locale = Localizations.localeOf(context).languageCode;
     final viewMode = ref.watch(wordViewModeProvider);
 
     return Scaffold(
@@ -73,14 +71,13 @@ class WordbookDetailScreen extends ConsumerWidget {
             Expanded(
               child: CustomScrollView(
                 slivers: [
-                  // 요약: 민트 면 + 외운 비율 링.
+                  // 요약: 흰 면 + 외운 비율 링 + 언어 방향 · 외운 단어.
                   SliverToBoxAdapter(
-                    child: Container(
+                    child: Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: AppTokens.pagePadding,
                         vertical: AppTokens.space16,
                       ),
-                      decoration: BoxDecoration(gradient: mint.surface),
                       child: Row(
                         children: [
                           AppProgressRing(
@@ -94,23 +91,20 @@ class WordbookDetailScreen extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                if (book != null && book.accuracy != null)
+                                if (_direction(words, locale) case final text?)
                                   Text(
-                                    l10n.vocabBookAccuracy(
-                                      (book.accuracy! * 100).round(),
-                                      book.correctCount,
-                                      book.attemptCount,
-                                    ),
+                                    text,
                                     style: theme.textTheme.labelLarge?.copyWith(
                                       fontSize: AppType.caption,
                                       fontWeight: FontWeight.w700,
-                                      color: mint.text,
+                                      color: colors.primary,
                                     ),
                                   ),
                                 const SizedBox(height: 2),
                                 Text(
                                   l10n.homeMemorizedRatio(memorized, total),
                                   style: theme.textTheme.titleMedium?.copyWith(
+                                    fontSize: AppType.titleL,
                                     fontWeight: FontWeight.w800,
                                   ),
                                 ),
@@ -122,7 +116,20 @@ class WordbookDetailScreen extends ConsumerWidget {
                     ),
                   ),
                   SliverToBoxAdapter(
-                    child: AppSectionBand(l10n.vocabWordsBand(words.length)),
+                    child: AppSectionBand(
+                      l10n.vocabWordsBand(words.length),
+                      trailing: switch (viewMode) {
+                        WordViewMode.both => null,
+                        WordViewMode.wordOnly => Text(
+                          l10n.vocabModeWordOnly,
+                          style: theme.textTheme.bodySmall,
+                        ),
+                        WordViewMode.meaningOnly => Text(
+                          l10n.vocabModeMeaningOnly,
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      },
+                    ),
                   ),
                   if (words.isEmpty)
                     SliverToBoxAdapter(
@@ -162,9 +169,9 @@ class WordbookDetailScreen extends ConsumerWidget {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                AppTokens.pagePadding,
+                40,
                 AppTokens.space12,
-                AppTokens.pagePadding,
+                40,
                 AppTokens.space16,
               ),
               child: Row(
@@ -172,7 +179,8 @@ class WordbookDetailScreen extends ConsumerWidget {
                   Expanded(
                     child: AppButton.secondary(
                       label: l10n.vocabAddWord,
-                      height: 52,
+                      quietBorder: true,
+                      height: 54,
                       onPressed: () => _addWord(context, model),
                     ),
                   ),
@@ -180,7 +188,7 @@ class WordbookDetailScreen extends ConsumerWidget {
                   Expanded(
                     child: AppButton(
                       label: l10n.vocabTakeTest,
-                      height: 52,
+                      height: 54,
                       onPressed: total == 0
                           ? null
                           : () => context.push(
@@ -195,6 +203,22 @@ class WordbookDetailScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// 단어들에 가장 많은 원문 → 번역 언어 ("영어 → 한국어"). 알 수 없으면 null.
+  String? _direction(List<VocabularyWord> words, String locale) {
+    final counts = <(String, String), int>{};
+    for (final w in words) {
+      if (w.sourceLanguage == 'und') continue;
+      final key = (w.sourceLanguage, w.targetLanguage);
+      counts[key] = (counts[key] ?? 0) + 1;
+    }
+    if (counts.isEmpty) return null;
+    final (from, to) = counts.entries
+        .reduce((a, b) => b.value > a.value ? b : a)
+        .key;
+    return '${historyLanguageName(from, locale)} → '
+        '${historyLanguageName(to, locale)}';
   }
 
   /// ⋮ 메뉴 (시안 "단어장 메뉴" 팝업): 이름 · 색 · 아이콘 편집 / 단어 정렬 / 보기 방식 / 단어장 삭제(확인창).

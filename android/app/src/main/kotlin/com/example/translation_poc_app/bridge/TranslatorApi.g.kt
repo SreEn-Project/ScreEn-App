@@ -628,7 +628,9 @@ data class Wordbook (
   /** 파스텔 색 번호 0~5 · 아이콘 이름 · 언어 코드 (AD-23). 정하지 않았으면 null. */
   val color: Long? = null,
   val icon: String? = null,
-  val language: String? = null
+  val language: String? = null,
+  /** 마지막으로 외우거나 틀린 시각 (내 단어장 "최근 학습순"). 학습한 적 없으면 null. */
+  val lastStudiedAtMs: Long? = null
 )
  {
   companion object {
@@ -643,7 +645,8 @@ data class Wordbook (
       val color = pigeonVar_list[7] as Long?
       val icon = pigeonVar_list[8] as String?
       val language = pigeonVar_list[9] as String?
-      return Wordbook(id, name, wordCount, memorizedCount, correctCount, attemptCount, createdAtMs, color, icon, language)
+      val lastStudiedAtMs = pigeonVar_list[10] as Long?
+      return Wordbook(id, name, wordCount, memorizedCount, correctCount, attemptCount, createdAtMs, color, icon, language, lastStudiedAtMs)
     }
   }
   fun toList(): List<Any?> {
@@ -658,6 +661,7 @@ data class Wordbook (
       color,
       icon,
       language,
+      lastStudiedAtMs,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -668,7 +672,7 @@ data class Wordbook (
       return true
     }
     val other = other as Wordbook
-    return TranslatorApiPigeonUtils.deepEquals(this.id, other.id) && TranslatorApiPigeonUtils.deepEquals(this.name, other.name) && TranslatorApiPigeonUtils.deepEquals(this.wordCount, other.wordCount) && TranslatorApiPigeonUtils.deepEquals(this.memorizedCount, other.memorizedCount) && TranslatorApiPigeonUtils.deepEquals(this.correctCount, other.correctCount) && TranslatorApiPigeonUtils.deepEquals(this.attemptCount, other.attemptCount) && TranslatorApiPigeonUtils.deepEquals(this.createdAtMs, other.createdAtMs) && TranslatorApiPigeonUtils.deepEquals(this.color, other.color) && TranslatorApiPigeonUtils.deepEquals(this.icon, other.icon) && TranslatorApiPigeonUtils.deepEquals(this.language, other.language)
+    return TranslatorApiPigeonUtils.deepEquals(this.id, other.id) && TranslatorApiPigeonUtils.deepEquals(this.name, other.name) && TranslatorApiPigeonUtils.deepEquals(this.wordCount, other.wordCount) && TranslatorApiPigeonUtils.deepEquals(this.memorizedCount, other.memorizedCount) && TranslatorApiPigeonUtils.deepEquals(this.correctCount, other.correctCount) && TranslatorApiPigeonUtils.deepEquals(this.attemptCount, other.attemptCount) && TranslatorApiPigeonUtils.deepEquals(this.createdAtMs, other.createdAtMs) && TranslatorApiPigeonUtils.deepEquals(this.color, other.color) && TranslatorApiPigeonUtils.deepEquals(this.icon, other.icon) && TranslatorApiPigeonUtils.deepEquals(this.language, other.language) && TranslatorApiPigeonUtils.deepEquals(this.lastStudiedAtMs, other.lastStudiedAtMs)
   }
 
   override fun hashCode(): Int {
@@ -683,10 +687,11 @@ data class Wordbook (
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.color)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.icon)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.language)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.lastStudiedAtMs)
     return result
   }
   override fun toString(): String {
-    return "Wordbook(id=$id, name=$name, wordCount=$wordCount, memorizedCount=$memorizedCount, correctCount=$correctCount, attemptCount=$attemptCount, createdAtMs=$createdAtMs, color=$color, icon=$icon, language=$language)"
+    return "Wordbook(id=$id, name=$name, wordCount=$wordCount, memorizedCount=$memorizedCount, correctCount=$correctCount, attemptCount=$attemptCount, createdAtMs=$createdAtMs, color=$color, icon=$icon, language=$language, lastStudiedAtMs=$lastStudiedAtMs)"
   }
 }
 

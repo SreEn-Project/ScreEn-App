@@ -9,7 +9,7 @@ import '../../app/theme/app_type.dart';
 class AppPopupMenu<T> extends StatelessWidget {
   const AppPopupMenu({
     super.key,
-    required this.icon,
+    this.icon,
     required this.label,
     required this.values,
     required this.selected,
@@ -18,7 +18,8 @@ class AppPopupMenu<T> extends StatelessWidget {
     this.active = false,
   });
 
-  final IconData icon;
+  /// 없으면 테두리 알약 (시안 `.pill2`: 상단 바의 정렬 선택).
+  final IconData? icon;
   final String label;
   final List<T> values;
   final T selected;
@@ -76,41 +77,58 @@ class AppPopupMenu<T> extends StatelessWidget {
           ),
         ],
       ],
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
-        decoration: ShapeDecoration(
-          shape: const StadiumBorder(),
-          color: active ? colors.primaryContainer : colors.surface,
+      child: icon == null ? _pill(theme) : _chip(theme),
+    );
+  }
+
+  Widget _pill(ThemeData theme) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+    margin: const EdgeInsets.only(right: AppTokens.space12),
+    decoration: BoxDecoration(
+      color: theme.colorScheme.surface,
+      border: Border.all(color: theme.colorScheme.outline),
+      borderRadius: BorderRadius.circular(AppTokens.radiusChip),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          label,
+          style: theme.textTheme.labelLarge?.copyWith(
+            fontSize: AppType.caption,
+            fontWeight: FontWeight.w500,
+            color: theme.colorScheme.onSurface,
+          ),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              icon,
-              size: 18,
-              color: active
-                  ? colors.onPrimaryContainer
-                  : colors.onSurfaceVariant,
+        const SizedBox(width: AppTokens.space4),
+        const Icon(Symbols.keyboard_arrow_down_rounded, size: 16),
+      ],
+    ),
+  );
+
+  Widget _chip(ThemeData theme) {
+    final colors = theme.colorScheme;
+    final color = active ? colors.onPrimaryContainer : colors.onSurfaceVariant;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+      decoration: ShapeDecoration(
+        shape: const StadiumBorder(),
+        color: active ? colors.primaryContainer : colors.surface,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 18, color: color),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: theme.textTheme.labelLarge?.copyWith(
+              fontSize: AppType.body,
+              color: color,
             ),
-            const SizedBox(width: 6),
-            Text(
-              label,
-              style: theme.textTheme.labelLarge?.copyWith(
-                fontSize: AppType.body,
-                color: active
-                    ? colors.onPrimaryContainer
-                    : colors.onSurfaceVariant,
-              ),
-            ),
-            Icon(
-              Symbols.arrow_drop_down_rounded,
-              size: 20,
-              color: active
-                  ? colors.onPrimaryContainer
-                  : colors.onSurfaceVariant,
-            ),
-          ],
-        ),
+          ),
+          Icon(Symbols.arrow_drop_down_rounded, size: 20, color: color),
+        ],
       ),
     );
   }

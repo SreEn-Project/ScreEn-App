@@ -28,6 +28,9 @@ abstract final class AppType {
   /// 바로가기 타일 · 카드 제목.
   static const double tile = 18;
 
+  /// 기본 제공 단어장 카드 제목.
+  static const double featureTitle = 19;
+
   /// 시트 · 목록 큰 제목.
   static const double heading = 20;
 

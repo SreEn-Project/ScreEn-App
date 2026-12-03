@@ -7,7 +7,16 @@ import '../../l10n/app_localizations.dart';
 /// 광고 자리 (시안 `.adb`): 점선 상자 + 왼쪽 위 "광고" + 가운데 크기 표시.
 /// 광고 연동은 아직 없다 (자리만, UI 전용).
 class AppAdSlot extends StatelessWidget {
-  const AppAdSlot({super.key, this.size = '320×50', this.height = 56});
+  const AppAdSlot({super.key, this.size = '320×50', this.height = 56})
+    : large = false;
+
+  /// 대형 배너 자리 (시안 "단어장 검색").
+  const AppAdSlot.large({super.key})
+    : size = '300×250',
+      height = 250,
+      large = true;
+
+  final bool large;
 
   final String size;
   final double height;
@@ -33,7 +42,7 @@ class AppAdSlot extends StatelessWidget {
               ),
               child: Center(
                 child: Text(
-                  l10n.adBanner(size),
+                  large ? l10n.adLargeBanner(size) : l10n.adBanner(size),
                   style: text?.copyWith(fontSize: AppType.caption),
                 ),
               ),

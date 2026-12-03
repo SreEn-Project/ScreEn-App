@@ -117,6 +117,7 @@ class AppProgressRing extends StatelessWidget {
     required this.label,
     this.size = 84,
     this.strokeWidth = 10,
+    this.labelSize = AppType.title,
   });
 
   /// 0~1.
@@ -124,6 +125,7 @@ class AppProgressRing extends StatelessWidget {
   final String label;
   final double size;
   final double strokeWidth;
+  final double labelSize;
 
   @override
   Widget build(BuildContext context) {
@@ -145,7 +147,7 @@ class AppProgressRing extends StatelessWidget {
             child: Text(
               label,
               style: theme.textTheme.titleMedium?.copyWith(
-                fontSize: size * 0.18,
+                fontSize: labelSize,
                 fontWeight: FontWeight.w700,
               ),
             ),

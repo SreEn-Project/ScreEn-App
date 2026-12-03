@@ -24,6 +24,9 @@ import '../features/vocabulary/presentation/screens/falling_screen.dart';
 import '../features/vocabulary/presentation/screens/flashcards_screen.dart';
 import '../features/vocabulary/presentation/screens/learning_start_screen.dart';
 import '../features/vocabulary/presentation/screens/line_match_screen.dart';
+import '../features/vocabulary/presentation/screens/built_in_wordbooks_screen.dart';
+import '../features/vocabulary/presentation/screens/my_wordbooks_screen.dart';
+import '../features/vocabulary/presentation/screens/word_search_screen.dart';
 import '../features/vocabulary/presentation/screens/word_detail_screen.dart';
 import '../features/vocabulary/presentation/screens/word_test_screen.dart';
 import '../features/vocabulary/presentation/screens/wordbook_detail_screen.dart';
@@ -60,6 +63,9 @@ abstract final class AppRoutes {
   static const about = '/about';
 
   static const allWords = '/vocabulary/words';
+  static const wordSearch = '/vocabulary/search';
+  static const myWordbooks = '/vocabulary/mine';
+  static const builtInWordbooks = '/vocabulary/builtin';
   static String wordbookPath(int id) => '/vocabulary/book/$id';
   static const wordbookNew = '/vocabulary/new';
   static String wordbookEditPath(int id) => '/vocabulary/book/$id/edit';
@@ -152,6 +158,21 @@ GoRouter createRouter({String initialLocation = AppRoutes.onboarding}) {
                         ),
                       ),
                     ],
+                  ),
+                  GoRoute(
+                    path: 'search',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => const WordSearchScreen(),
+                  ),
+                  GoRoute(
+                    path: 'mine',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => const MyWordbooksScreen(),
+                  ),
+                  GoRoute(
+                    path: 'builtin',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => const BuiltInWordbooksScreen(),
                   ),
                   GoRoute(
                     path: 'words',

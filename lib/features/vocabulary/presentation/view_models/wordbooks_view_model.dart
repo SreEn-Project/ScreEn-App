@@ -55,3 +55,19 @@ class WordbooksViewModel extends _$WordbooksViewModel {
     await ref.read(deleteWordbookProvider)(id);
   }
 }
+
+/// 단어장 줄에서 넘겨 보여 줄 "단어 · 뜻" (단어장마다 최근 것 3개).
+@riverpod
+Future<Map<int, List<String>>> wordbookSamples(Ref ref) async {
+  // 단어장 목록이 바뀌면 다시 고른다.
+  ref.watch(wordbooksViewModelProvider);
+  final words = await ref.read(getAllWordsProvider)(const GetAllWordsParams());
+  final samples = <int, List<String>>{};
+  for (final w in words) {
+    for (final id in w.wordbookIds) {
+      final list = samples.putIfAbsent(id, () => []);
+      if (list.length < 3) list.add('${w.word} · ${w.meaning}');
+    }
+  }
+  return samples;
+}

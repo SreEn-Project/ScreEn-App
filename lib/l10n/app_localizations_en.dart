@@ -733,7 +733,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get vocabSearchHint => 'Search words or meanings';
+  String get vocabSearchHint => 'Search words';
 
   @override
   String get vocabSortNewest => 'Newest';
@@ -1955,4 +1955,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeWrongEmpty => 'No missed words yet';
+
+  @override
+  String adLargeBanner(String size) {
+    return 'Large banner · $size';
+  }
+
+  @override
+  String vocabWordsShort(int count) {
+    return '$count words';
+  }
+
+  @override
+  String get vocabBuiltIn => 'Built-in';
+
+  @override
+  String get vocabBuiltInEmpty => 'No built-in wordbooks yet';
+
+  @override
+  String get vocabBuiltInEmptyHint => 'They will show up here when ready';
+
+  @override
+  String get vocabSeeAll => 'See all';
+
+  @override
+  String vocabBuiltInMemorized(int memorized, int words) {
+    return 'Memorized $memorized / $words';
+  }
+
+  @override
+  String get vocabNoSample => 'No words yet';
+
+  @override
+  String get vocabGroupByBook => 'By wordbook';
+
+  @override
+  String get vocabMineRecent => 'Recently studied';
+
+  @override
+  String get vocabMineName => 'By name';
+
+  @override
+  String get vocabMineCount => 'Most words';
+
+  @override
+  String get searchHint => 'Search words and wordbooks';
+
+  @override
+  String searchLanguages(int count) {
+    return 'Languages · $count by popularity';
+  }
+
+  @override
+  String get searchAll => 'All';
+
+  @override
+  String get searchRecent => 'Recent searches';
+
+  @override
+  String get searchClearAll => 'Clear all';
+
+  @override
+  String get searchRecentEmpty => 'No recent searches';
+
+  @override
+  String searchBooksBand(int count) {
+    return 'Wordbooks $count';
+  }
+
+  @override
+  String searchWordsBand(int count) {
+    return 'Words $count';
+  }
+
+  @override
+  String get searchRemove => 'Remove';
+
+  @override
+  String get vocabModeWordOnly => 'Words only';
+
+  @override
+  String get vocabModeMeaningOnly => 'Meanings only';
 }

@@ -12,6 +12,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:translation_poc_app/app/router.dart';
 import 'package:translation_poc_app/features/settings/domain/entities/translator_settings.dart';
 import 'package:translation_poc_app/features/service/domain/entities/service_status.dart';
@@ -147,6 +148,9 @@ Future<void> _setSize(WidgetTester tester, Size size) async {
 
 void main() {
   setUpAll(() async {
+    SharedPreferences.setMockInitialValues({
+      'recent_searches': ['borrow', '冒険', '여행 회화'],
+    });
     const fonts = 'C:/Windows/Fonts';
     const korean = ['$fonts/malgun.ttf', '$fonts/malgunbd.ttf'];
     await _loadFont('Roboto', korean);
@@ -300,6 +304,19 @@ void main() {
       _route(AppRoutes.wordPath(1), vocabulary: vocabulary),
     );
     await _shoot(tester, '15_word_detail');
+
+    await _setSize(tester, _phone);
+    for (final (name, path) in [
+      ('22_all_words', AppRoutes.allWords),
+      ('23_my_wordbooks', AppRoutes.myWordbooks),
+      ('24_search', AppRoutes.wordSearch),
+    ]) {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(_route(path, vocabulary: vocabulary));
+      await _shoot(tester, name);
+    }
+    await tester.enterText(find.byType(TextField), 'a');
+    await _shoot(tester, '25_search_results');
 
     // 홈 학습 기록 달력 칸 (오늘 학습 전 / 후)
     await _setSize(tester, const Size(412, 2000));
