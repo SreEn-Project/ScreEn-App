@@ -1006,7 +1006,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String learnPickBookDone(int count) {
-    return 'Study $count selected';
+    return 'Done · $count selected';
   }
 
   @override
@@ -1021,27 +1021,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get learnTypes => 'Study type';
 
   @override
-  String get learnTest => 'Word test';
+  String get learnTest => 'Test';
 
   @override
-  String get learnTestHint =>
-      'Type the word from its meaning, or pick from choices';
+  String get learnTestHint => 'Choices · typing';
 
   @override
   String get learnTestNeedWords => 'Save at least one word to take it';
 
   @override
-  String get learnCards => 'Flashcards';
+  String get learnCards => 'Cards';
 
   @override
   String get learnGames => 'Mini games';
 
   @override
-  String get learnMatch => 'Line match';
+  String get learnMatch => 'Matching';
 
   @override
-  String get learnCardsHint =>
-      'Flip cards to see meanings and swipe to sort what you know';
+  String get learnCardsHint => 'Flip to memorize';
 
   @override
   String get cardsTitle => 'Flashcards';
@@ -1097,7 +1095,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardsUnknownWords => 'Words to review';
 
   @override
-  String get learnMatchHint => 'Drag lines from words to meanings';
+  String get learnMatchHint => 'Draw lines';
 
   @override
   String get learnFall => 'Falling words';
@@ -1128,7 +1126,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get matchRetry => 'Play again';
 
   @override
-  String get learnFallHint => 'Type to destroy the falling words';
+  String get learnFallHint => 'Typing game';
 
   @override
   String get fallTitle => 'Falling words';
@@ -1191,7 +1189,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fallMissedWords => 'Missed words';
 
   @override
-  String get learnAssembleHint => 'Build words from pieces or letter cards';
+  String get learnAssembleHint => 'Put pieces together';
 
   @override
   String get assembleTitle => 'Word assembly';
@@ -1869,7 +1867,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get learnWrongBookHint =>
-      'Auto · only words you got wrong · drops out once memorized';
+      'Only words you got wrong · drops out once memorized';
 
   @override
   String get learnMakeWord => 'Make a word';
@@ -2428,4 +2426,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gemmaDeleteRowSub => 'You can download it again later';
+
+  @override
+  String get learnStartTitle => 'Start studying';
+
+  @override
+  String get learnBooksHeader => 'Wordbooks';
+
+  @override
+  String learnBooksSummary(int books, int words) {
+    return '· $books books · $words words';
+  }
+
+  @override
+  String get learnChange => 'Change ›';
+
+  @override
+  String get learnPickSheetTitle => 'Choose wordbooks';
+
+  @override
+  String get learnSelectAll => 'Select all';
+
+  @override
+  String get learnAuto => 'Auto';
+
+  @override
+  String get learnWordsUnit => 'words';
 }

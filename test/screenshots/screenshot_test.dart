@@ -88,6 +88,45 @@ class _FakeGemma implements GemmaRepository {
   dynamic noSuchMethod(Invocation invocation) => Future<void>.value();
 }
 
+FakeVocabularyRepository _studyRepository() => FakeVocabularyRepository(
+  books: [
+    for (final (i, name) in ['영어 회화', '일본어 기초'].indexed)
+      Wordbook(
+        id: i + 1,
+        name: name,
+        wordCount: i == 0 ? 8 : 4,
+        memorizedCount: i == 0 ? 5 : 2,
+        createdAt: DateTime(2026, 10, 1),
+      ),
+  ],
+  words: [
+    for (final (i, w) in [
+      ('borrow', '빌리다'),
+      ('lend', '빌려주다'),
+      ('return', '돌려주다'),
+      ('purchase', '구매하다'),
+      ('reluctant', '꺼리는'),
+      ('sustain', '유지하다'),
+      ('agenda', '안건'),
+      ('invoice', '청구서'),
+    ].indexed)
+      VocabularyWord(
+        id: i + 1,
+        wordbookId: i < 6 ? 1 : 2,
+        word: w.$1,
+        meaning: w.$2,
+        pronunciation: 'ˈbɒrəʊ',
+        partOfSpeech: '동사',
+        sentence: 'Can I borrow your pen?',
+        contextMeaning: '펜 좀 빌려도 될까요?',
+        sourceLanguage: 'en',
+        targetLanguage: 'ko',
+        memorized: i.isEven,
+        savedAt: DateTime(2026, 10, 6, 9, 30 + i),
+      ),
+  ],
+);
+
 Widget _route(
   String location, {
   ThemeMode mode = ThemeMode.light,
@@ -529,6 +568,26 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       await _shoot(tester, name);
     }
+    await tester.pumpWidget(const SizedBox());
+
+    // 학습: 시작 · 단어장 고르기 · 카드 · 테스트 · 게임.
+    await _setSize(tester, _phone);
+    Future<void> openStudy(String location) async {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        RepaintBoundary(
+          child: _route(location, vocabulary: _studyRepository()),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+
+    await openStudy(AppRoutes.learning);
+    await tester.tap(find.text('일부만'));
+    await _shoot(tester, '45_learn_start');
+    await tester.tap(find.text('변경 ›'));
+    await _shoot(tester, '46_learn_pick');
     await tester.pumpWidget(const SizedBox());
 
     // 단어장 상세의 메뉴 · 삭제 확인.

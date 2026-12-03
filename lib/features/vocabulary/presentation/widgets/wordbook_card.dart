@@ -26,6 +26,10 @@ class WordbookCard extends StatelessWidget {
     required this.onTap,
     this.samples = const [],
     this.query = '',
+    this.swatchSize = 52,
+    this.ringSize = 42,
+    this.verticalPadding = 14,
+    this.selected,
   });
 
   final Wordbook book;
@@ -38,6 +42,14 @@ class WordbookCard extends StatelessWidget {
   /// 이름에서 강조할 검색어.
   final String query;
 
+  /// 파스텔 네모 · 링 크기 (학습 시작은 44 · 36).
+  final double swatchSize;
+  final double ringSize;
+  final double verticalPadding;
+
+  /// 고르기 목록에서: true면 연한 초록 바탕 + 네모에 체크. null이면 고르는 목록이 아니다.
+  final bool? selected;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -48,28 +60,42 @@ class WordbookCard extends StatelessWidget {
         ? 0.0
         : book.memorizedCount / book.wordCount;
 
+    final small = ringSize < 42;
+    final on = selected ?? false;
+
+    Widget swatch = Container(
+      width: swatchSize,
+      height: swatchSize,
+      decoration: BoxDecoration(
+        gradient: style.surface,
+        borderRadius: BorderRadius.circular(AppTokens.radiusButton),
+      ),
+      child: icon == null ? null : Icon(icon, size: 22, color: style.text),
+    );
+    if (on) {
+      swatch = Stack(
+        clipBehavior: Clip.none,
+        children: [
+          swatch,
+          const Positioned(right: -5, bottom: -5, child: AppCheckDot()),
+        ],
+      );
+    }
+
     return Pressable(
       onTap: onTap,
       scale: 0.99,
       semanticLabel: book.name,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
+      selected: selected,
+      child: Container(
+        color: on ? theme.colorScheme.primaryContainer : null,
+        padding: EdgeInsets.symmetric(
           horizontal: AppTokens.pagePadding,
-          vertical: 14,
+          vertical: verticalPadding,
         ),
         child: Row(
           children: [
-            Container(
-              width: 52,
-              height: 52,
-              decoration: BoxDecoration(
-                gradient: style.surface,
-                borderRadius: BorderRadius.circular(AppTokens.radiusButton),
-              ),
-              child: icon == null
-                  ? null
-                  : Icon(icon, size: 24, color: style.text),
-            ),
+            swatch,
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -97,9 +123,9 @@ class WordbookCard extends StatelessWidget {
                 AppProgressRing(
                   value: ratio,
                   label: '${book.memorizedCount}',
-                  size: 42,
+                  size: ringSize,
                   strokeWidth: 4,
-                  labelSize: AppType.body,
+                  labelSize: small ? AppType.tiny : AppType.body,
                 ),
                 const SizedBox(height: AppTokens.space4),
                 Text(

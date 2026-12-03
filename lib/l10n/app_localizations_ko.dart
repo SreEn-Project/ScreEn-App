@@ -984,7 +984,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String learnPickBookDone(int count) {
-    return '$count개 선택해 학습';
+    return '$count개 선택 완료';
   }
 
   @override
@@ -999,25 +999,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String get learnTypes => '학습 유형';
 
   @override
-  String get learnTest => '암기 테스트';
+  String get learnTest => '테스트';
 
   @override
-  String get learnTestHint => '뜻을 보고 단어를 쓰거나, 보기에서 고르기';
+  String get learnTestHint => '객관식 · 입력';
 
   @override
   String get learnTestNeedWords => '단어를 하나 이상 저장하면 볼 수 있어요';
 
   @override
-  String get learnCards => '카드 학습';
+  String get learnCards => '카드';
 
   @override
   String get learnGames => '미니게임';
 
   @override
-  String get learnMatch => '선 잇기';
+  String get learnMatch => '짝 맞추기';
 
   @override
-  String get learnCardsHint => '카드를 뒤집어 뜻을 보고, 밀어서 외웠는지 나눠요';
+  String get learnCardsHint => '뒤집어서 외우기';
 
   @override
   String get cardsTitle => '카드 학습';
@@ -1073,10 +1073,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardsUnknownWords => '못 외운 단어';
 
   @override
-  String get learnMatchHint => '단어에서 뜻으로 선을 이어요';
+  String get learnMatchHint => '선 잇기';
 
   @override
-  String get learnFall => '하강형 타이핑';
+  String get learnFall => '떨어지는 단어';
 
   @override
   String get learnAssemble => '단어 조립';
@@ -1104,7 +1104,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get matchRetry => '다시 하기';
 
   @override
-  String get learnFallHint => '떨어지는 단어를 입력해서 없애요';
+  String get learnFallHint => '타이핑 게임';
 
   @override
   String get fallTitle => '하강형 타이핑';
@@ -1164,7 +1164,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fallMissedWords => '놓친 단어';
 
   @override
-  String get learnAssembleHint => '조각이나 글자 카드로 단어를 완성해요';
+  String get learnAssembleHint => '조각 맞추기';
 
   @override
   String get assembleTitle => '단어 조립';
@@ -1825,7 +1825,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get learnWrongBook => '오답 단어장';
 
   @override
-  String get learnWrongBookHint => '자동 · 틀린 적 있는 단어만 · 외우면 빠져요';
+  String get learnWrongBookHint => '틀린 적 있는 단어만 · 외우면 빠져요';
 
   @override
   String get learnMakeWord => '단어 만들기';
@@ -2381,4 +2381,30 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get gemmaDeleteRowSub => '다시 받으면 또 사용할 수 있어요';
+
+  @override
+  String get learnStartTitle => '학습 시작';
+
+  @override
+  String get learnBooksHeader => '학습할 단어장';
+
+  @override
+  String learnBooksSummary(int books, int words) {
+    return '· $books개 · $words단어';
+  }
+
+  @override
+  String get learnChange => '변경 ›';
+
+  @override
+  String get learnPickSheetTitle => '학습할 단어장 선택';
+
+  @override
+  String get learnSelectAll => '전체 선택';
+
+  @override
+  String get learnAuto => '자동';
+
+  @override
+  String get learnWordsUnit => '단어';
 }

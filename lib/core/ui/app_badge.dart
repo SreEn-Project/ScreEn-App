@@ -32,6 +32,36 @@ class AppBadge extends StatelessWidget {
   }
 }
 
+/// 제목 옆 아주 작은 표시 (시안 "자동" · "매일"): 연초록 면 + 초록 10, 모서리 6.
+/// [muted]면 회색.
+class AppTag extends StatelessWidget {
+  const AppTag({super.key, required this.label, this.muted = false});
+
+  final String label;
+  final bool muted;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: muted ? colors.surfaceContainerHigh : colors.primaryContainer,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        label,
+        style: theme.textTheme.labelSmall?.copyWith(
+          fontSize: AppType.tiny,
+          fontWeight: FontWeight.w700,
+          color: muted ? colors.onSurfaceVariant : colors.primary,
+        ),
+      ),
+    );
+  }
+}
+
 /// 상태 점 + 글자 알약. [active]면 accent 점 + primaryContainer 배경.
 class AppStatusPill extends StatelessWidget {
   const AppStatusPill({super.key, required this.label, required this.active});

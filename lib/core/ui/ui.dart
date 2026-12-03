@@ -8,6 +8,7 @@ export 'app_badge.dart';
 export 'app_bottom_nav.dart';
 export 'app_button.dart';
 export 'app_card.dart';
+export 'app_check_dot.dart';
 export 'app_confirm_sheet.dart';
 export 'app_empty_state.dart';
 export 'app_form.dart';

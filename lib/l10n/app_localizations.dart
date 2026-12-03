@@ -1949,7 +1949,7 @@ abstract class AppLocalizations {
   /// No description provided for @learnPickBookDone.
   ///
   /// In en, this message translates to:
-  /// **'Study {count} selected'**
+  /// **'Done · {count} selected'**
   String learnPickBookDone(int count);
 
   /// No description provided for @learnBook.
@@ -1973,13 +1973,13 @@ abstract class AppLocalizations {
   /// No description provided for @learnTest.
   ///
   /// In en, this message translates to:
-  /// **'Word test'**
+  /// **'Test'**
   String get learnTest;
 
   /// No description provided for @learnTestHint.
   ///
   /// In en, this message translates to:
-  /// **'Type the word from its meaning, or pick from choices'**
+  /// **'Choices · typing'**
   String get learnTestHint;
 
   /// No description provided for @learnTestNeedWords.
@@ -1991,7 +1991,7 @@ abstract class AppLocalizations {
   /// No description provided for @learnCards.
   ///
   /// In en, this message translates to:
-  /// **'Flashcards'**
+  /// **'Cards'**
   String get learnCards;
 
   /// No description provided for @learnGames.
@@ -2003,13 +2003,13 @@ abstract class AppLocalizations {
   /// No description provided for @learnMatch.
   ///
   /// In en, this message translates to:
-  /// **'Line match'**
+  /// **'Matching'**
   String get learnMatch;
 
   /// No description provided for @learnCardsHint.
   ///
   /// In en, this message translates to:
-  /// **'Flip cards to see meanings and swipe to sort what you know'**
+  /// **'Flip to memorize'**
   String get learnCardsHint;
 
   /// No description provided for @cardsTitle.
@@ -2105,7 +2105,7 @@ abstract class AppLocalizations {
   /// No description provided for @learnMatchHint.
   ///
   /// In en, this message translates to:
-  /// **'Drag lines from words to meanings'**
+  /// **'Draw lines'**
   String get learnMatchHint;
 
   /// No description provided for @learnFall.
@@ -2159,7 +2159,7 @@ abstract class AppLocalizations {
   /// No description provided for @learnFallHint.
   ///
   /// In en, this message translates to:
-  /// **'Type to destroy the falling words'**
+  /// **'Typing game'**
   String get learnFallHint;
 
   /// No description provided for @fallTitle.
@@ -2267,7 +2267,7 @@ abstract class AppLocalizations {
   /// No description provided for @learnAssembleHint.
   ///
   /// In en, this message translates to:
-  /// **'Build words from pieces or letter cards'**
+  /// **'Put pieces together'**
   String get learnAssembleHint;
 
   /// No description provided for @assembleTitle.
@@ -3437,7 +3437,7 @@ abstract class AppLocalizations {
   /// No description provided for @learnWrongBookHint.
   ///
   /// In en, this message translates to:
-  /// **'Auto · only words you got wrong · drops out once memorized'**
+  /// **'Only words you got wrong · drops out once memorized'**
   String get learnWrongBookHint;
 
   /// No description provided for @learnMakeWord.
@@ -4435,6 +4435,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can download it again later'**
   String get gemmaDeleteRowSub;
+
+  /// No description provided for @learnStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start studying'**
+  String get learnStartTitle;
+
+  /// No description provided for @learnBooksHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Wordbooks'**
+  String get learnBooksHeader;
+
+  /// No description provided for @learnBooksSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'· {books} books · {words} words'**
+  String learnBooksSummary(int books, int words);
+
+  /// No description provided for @learnChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change ›'**
+  String get learnChange;
+
+  /// No description provided for @learnPickSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose wordbooks'**
+  String get learnPickSheetTitle;
+
+  /// No description provided for @learnSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get learnSelectAll;
+
+  /// No description provided for @learnAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get learnAuto;
+
+  /// No description provided for @learnWordsUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'words'**
+  String get learnWordsUnit;
 }
 
 class _AppLocalizationsDelegate
