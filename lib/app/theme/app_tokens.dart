@@ -23,6 +23,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     required this.barShadow,
     required this.glowShadow,
     required this.pastels,
+    required this.week,
   });
 
   /// 화면 배경 (--bg).
@@ -62,6 +63,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
   final Map<AppPastel, PastelStyle> pastels;
 
   PastelStyle pastel(AppPastel p) => pastels[p]!;
+
+  /// 홈 주간 칸 색.
+  final WeekCellColors week;
 
   /// 모서리: XS 8(토스트 · 안내 띠 · 작은 배지) · S 12(입력 · 아이콘 네모 · 확인창)
   /// · 버튼 14 · M 16(카드) · 시트 18 · L 20(하단 탭바).
@@ -145,6 +149,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     ],
     glowShadow: const [],
     pastels: AppPastels.light,
+    week: WeekCellColors.light,
   );
 
   static final dark = AppTokens(
@@ -164,6 +169,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     barShadow: const [],
     glowShadow: const [],
     pastels: AppPastels.dark,
+    week: WeekCellColors.dark,
   );
 
   /// 다크 모드면 그림자 대신 테두리를 그린다.
@@ -184,6 +190,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     List<BoxShadow>? barShadow,
     List<BoxShadow>? glowShadow,
     Map<AppPastel, PastelStyle>? pastels,
+    WeekCellColors? week,
   }) {
     return AppTokens(
       background: background ?? this.background,
@@ -199,6 +206,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
       barShadow: barShadow ?? this.barShadow,
       glowShadow: glowShadow ?? this.glowShadow,
       pastels: pastels ?? this.pastels,
+      week: week ?? this.week,
     );
   }
 
@@ -220,6 +228,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
       barShadow: BoxShadow.lerpList(barShadow, other.barShadow, t)!,
       glowShadow: BoxShadow.lerpList(glowShadow, other.glowShadow, t)!,
       pastels: near.pastels,
+      week: near.week,
     );
   }
 }

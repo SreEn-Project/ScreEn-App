@@ -3,6 +3,7 @@
 library;
 
 export 'accent_title.dart';
+export 'app_ad_slot.dart';
 export 'app_badge.dart';
 export 'app_bottom_nav.dart';
 export 'app_button.dart';
@@ -26,4 +27,5 @@ export 'app_toast.dart';
 export 'game_effects.dart';
 export 'icon_badge.dart';
 export 'pressable.dart';
+export 'section_label.dart';
 export 'section_title.dart';

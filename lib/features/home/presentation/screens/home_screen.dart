@@ -23,10 +23,12 @@ import '../../../vocabulary/domain/entities/vocabulary.dart';
 import '../../../vocabulary/presentation/view_models/wordbooks_view_model.dart';
 import '../../../vocabulary/presentation/view_models/wrong_words_view_model.dart';
 import '../../../vocabulary/presentation/widgets/word_of_the_day_card.dart';
+import '../widgets/week_strip.dart';
 import '../../../../app/theme/app_type.dart';
 
 /// 홈 (S-03, 새 시안 "홈").
-/// 맨 위 학습 기록(연속 일수 · 외운 비율 링 · 주간 칸) → 오늘의 단어 → 파스텔 바로가기 4칸 → 최근 기록.
+/// 빈 상단 바 → 학습 기록(연속 일수 · 외운 비율 링 · 주간 칸) → 광고 자리 → 오늘의 단어 → 파스텔 바로가기
+/// 4칸 → 광고 자리 → 모르는 단어 → 최근 기록.
 /// 번역 시작/중지는 하단 탭바 가운데 "번역" 버튼에서 한다 (AppShell).
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -69,7 +71,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         const CaptureSettings();
 
     final books = ref.watch(wordbooksViewModelProvider).value;
-    final bookCount = books?.length ?? 0;
     final wordCount = books?.fold<int>(0, (sum, b) => sum + b.wordCount) ?? 0;
     final memorizedCount =
         books?.fold<int>(0, (sum, b) => sum + b.memorizedCount) ?? 0;
@@ -80,35 +81,47 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               .first;
 
     const side = EdgeInsets.symmetric(horizontal: AppTokens.pagePadding);
+    const gap = SizedBox(height: AppTokens.space16);
     final goals = ref.watch(todayGoalsProvider).value;
     final wrong = ref.watch(recentWrongWordsProvider).value ?? const [];
 
+    Future<void> openThenRefresh(String path) async {
+      await context.push(path);
+      ref.invalidate(todayGoalsProvider);
+      ref.invalidate(recentGoalRatiosProvider);
+    }
+
     return AppPage(
-      title: l10n.navHome,
+      header: const AppHeader.blank(),
       withBottomNav: true,
       padding: EdgeInsets.zero,
+      topPadding: 28,
       children: [
         _StudyRecord(
           streak:
               ref.watch(studyStreakViewModelProvider).value ??
               StudyStreak.empty,
+          ratios:
+              ref.watch(recentGoalRatiosProvider(homeWeeks)).value ?? const {},
           words: wordCount,
           memorized: memorizedCount,
           topBook: top != null && top.memorizedCount > 0 ? top : null,
-          empty: bookCount == 0,
           onOpen: () => context.go(AppRoutes.vocabulary),
         ),
-        const SizedBox(height: AppTokens.space16),
+        gap,
+        const Padding(padding: side, child: AppAdSlot()),
+        gap,
         const Padding(padding: side, child: WordOfTheDayCard()),
+        const SizedBox(height: 20),
         Padding(
-          padding: side,
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.space12),
           child: _ShortcutGrid(
             tiles: [
               _Shortcut(
                 pastel: AppPastel.peach,
                 title: l10n.homeStudyStart,
                 subtitle: l10n.homeLearnModes,
-                onTap: () => context.push(AppRoutes.learning),
+                onTap: () => openThenRefresh(AppRoutes.learning),
               ),
               _Shortcut(
                 pastel: AppPastel.butter,
@@ -116,21 +129,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 subtitle: goals == null || goals.items.isEmpty
                     ? l10n.homeGoalNone
                     : l10n.homeGoalToday(goals.doneCount, goals.items.length),
-                progress: goals?.ratio,
-                onTap: () async {
-                  await context.push(
-                    goals == null || goals.items.isEmpty
-                        ? AppRoutes.goals
-                        : AppRoutes.history,
-                  );
-                  ref.invalidate(todayGoalsProvider);
-                },
+                emphasis: goals == null || goals.items.isEmpty
+                    ? null
+                    : '${goals.doneCount} / ${goals.items.length}',
+                segments: [for (final g in goals?.items ?? const []) g.ratio],
+                onTap: () => openThenRefresh(
+                  goals == null || goals.items.isEmpty
+                      ? AppRoutes.goals
+                      : AppRoutes.history,
+                ),
               ),
               _Shortcut(
                 pastel: AppPastel.mint,
                 title: l10n.homeCaptureMode,
                 subtitle: l10n.captureModeName(capture.mode),
-                onTap: () => context.go(AppRoutes.settings),
+                onTap: () => context.push(AppRoutes.translateSettings),
               ),
               _Shortcut(
                 pastel: AppPastel.lilac,
@@ -141,32 +154,37 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ],
           ),
         ),
-        if (wrong.isNotEmpty) ...[
-          const SizedBox(height: AppTokens.space24),
-          Padding(
-            padding: side,
-            child: SectionTitle(
-              l10n.homeWrongWords,
-              action: AppButton.text(
-                label: '${l10n.homeReview} ›',
-                onPressed: () => context.push(AppRoutes.learning),
-              ),
-            ),
-          ),
-          _WrongWords(words: wrong),
-        ],
+        gap,
+        const Padding(padding: side, child: AppAdSlot()),
         const SizedBox(height: AppTokens.space24),
         Padding(
           padding: side,
-          child: SectionTitle(
-            l10n.homeRecent,
-            action: AppButton.text(
-              label: l10n.homeRecentSeeAll,
-              onPressed: () => context.push(AppRoutes.translations),
+          child: SectionLabel(
+            l10n.homeWrongWords,
+            actionLabel: '${l10n.homeReview} ›',
+            onAction: () => openThenRefresh(
+              wrong.isEmpty
+                  ? AppRoutes.learning
+                  : '${AppRoutes.learning}?book=${WordbookSelection.wrongBookId}',
             ),
           ),
         ),
-        const SizedBox(height: AppTokens.space8),
+        if (wrong.isEmpty)
+          AppEmptyState(
+            icon: Symbols.task_alt_rounded,
+            title: l10n.homeWrongEmpty,
+          )
+        else
+          _WrongWords(words: wrong),
+        Padding(
+          padding: side,
+          child: SectionLabel(
+            l10n.homeRecent,
+            actionLabel: l10n.homeRecentSeeAll,
+            onAction: () => context.push(AppRoutes.translations),
+          ),
+        ),
+        const SizedBox(height: AppTokens.space4),
         const _RecentSection(),
       ],
     );
@@ -178,18 +196,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 class _StudyRecord extends StatelessWidget {
   const _StudyRecord({
     required this.streak,
+    required this.ratios,
     required this.words,
     required this.memorized,
     required this.topBook,
-    required this.empty,
     required this.onOpen,
   });
 
   final StudyStreak streak;
+  final Map<DateTime, double?> ratios;
   final int words;
   final int memorized;
   final Wordbook? topBook;
-  final bool empty;
   final VoidCallback onOpen;
 
   @override
@@ -198,6 +216,9 @@ class _StudyRecord extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final ratio = words == 0 ? 0.0 : memorized / words;
+    const side = EdgeInsets.symmetric(horizontal: AppTokens.pagePadding);
+    const gap = SizedBox(height: AppTokens.space12);
+    final sub = theme.textTheme.bodySmall?.copyWith(fontSize: AppType.caption);
 
     final streakHint = streak.studiedToday
         ? l10n.homeStreakDone
@@ -205,47 +226,31 @@ class _StudyRecord extends StatelessWidget {
         ? l10n.homeStreakKeep
         : l10n.homeStreakStart;
 
+    // "외운 단어 128 / 460"에서 외운 수만 진하게.
+    final summary = l10n.homeMemorizedRatio(memorized, words);
+    final at = summary.indexOf('$memorized');
+
     return DecoratedBox(
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: colors.outlineVariant)),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppTokens.pagePadding,
-          AppTokens.space8,
-          AppTokens.pagePadding,
-          AppTokens.space16,
-        ),
+        padding: const EdgeInsets.only(bottom: 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.homeStudyRecord,
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      color: colors.primary,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                AppButton.text(
-                  label: '${l10n.vocabTitle} ›',
-                  onPressed: onOpen,
-                ),
-              ],
+            Padding(
+              padding: side,
+              child: SectionLabel(
+                l10n.homeStudyRecord,
+                actionLabel: '${l10n.vocabTitle} ›',
+                onAction: onOpen,
+              ),
             ),
-            if (empty)
-              Padding(
-                padding: const EdgeInsets.only(top: AppTokens.space8),
-                child: Text(
-                  l10n.homeStudyEmpty,
-                  style: theme.textTheme.bodySmall,
-                ),
-              )
-            else ...[
-              Row(
+            const SizedBox(height: AppTokens.space8),
+            Padding(
+              padding: side,
+              child: Row(
                 children: [
                   Expanded(
                     child: Column(
@@ -258,7 +263,7 @@ class _StudyRecord extends StatelessWidget {
                                 text: '${streak.current}',
                                 style: theme.textTheme.displaySmall?.copyWith(
                                   fontSize: AppType.hero,
-                                  height: 1,
+                                  height: 1.1,
                                   fontWeight: FontWeight.w700,
                                   color: colors.onPrimaryContainer,
                                 ),
@@ -266,14 +271,14 @@ class _StudyRecord extends StatelessWidget {
                               TextSpan(
                                 text: ' ${l10n.homeStreakUnit}',
                                 style: theme.textTheme.titleMedium?.copyWith(
+                                  fontSize: AppType.titleL,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        const SizedBox(height: AppTokens.space4),
-                        Text(streakHint, style: theme.textTheme.bodySmall),
+                        Text(streakHint, style: sub),
                       ],
                     ),
                   ),
@@ -283,13 +288,34 @@ class _StudyRecord extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: AppTokens.space12),
-              Row(
+            ),
+            gap,
+            Padding(
+              padding: side,
+              child: Row(
                 children: [
                   Expanded(
-                    child: Text(
-                      l10n.homeMemorizedRatio(memorized, words),
-                      style: theme.textTheme.bodySmall,
+                    child: Text.rich(
+                      TextSpan(
+                        children: [
+                          if (at < 0)
+                            TextSpan(text: summary)
+                          else ...[
+                            TextSpan(text: summary.substring(0, at)),
+                            TextSpan(
+                              text: '$memorized',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: colors.onSurface,
+                              ),
+                            ),
+                            TextSpan(
+                              text: summary.substring(at + '$memorized'.length),
+                            ),
+                          ],
+                        ],
+                      ),
+                      style: sub,
                     ),
                   ),
                   if (topBook != null)
@@ -298,120 +324,15 @@ class _StudyRecord extends StatelessWidget {
                         l10n.homeTopBook(topBook!.name),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall,
+                        style: sub,
                       ),
                     ),
                 ],
               ),
-              const SizedBox(height: AppTokens.space12),
-              _WeekCells(streak: streak),
-            ],
+            ),
+            gap,
+            WeekStrip(streak: streak, ratios: ratios),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// 주간 칸: 한 번에 한 주(7칸), 옆으로 넘기면 이전 주(8주 전까지). 칸이 반쯤 잘리지 않게 주 단위로 멈춘다.
-/// 공부한 날은 민트 면, 오늘은 경고색 테두리 + 불꽃 + "오늘".
-class _WeekCells extends StatelessWidget {
-  const _WeekCells({required this.streak});
-
-  final StudyStreak streak;
-
-  static const double _height = 58;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final tokens = context.tokens;
-    final mint = tokens.pastel(AppPastel.mint);
-    final locale = Localizations.localeOf(context).languageCode;
-    final now = DateTime.now();
-
-    Widget cell(int back) {
-      final date = DateTime(now.year, now.month, now.day - back);
-      final done = streak.studiedBack(back);
-      final isToday = back == 0;
-      final fg = isToday
-          ? tokens.warn
-          : done
-          ? mint.text
-          : colors.onSurfaceVariant;
-      return Expanded(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 3),
-          child: Container(
-            height: _height,
-            decoration: BoxDecoration(
-              gradient: done && !isToday ? mint.surface : null,
-              color: isToday
-                  ? (done ? tokens.warnBg : colors.surface)
-                  : done
-                  ? null
-                  : colors.surface,
-              borderRadius: BorderRadius.circular(AppTokens.radiusButton),
-              border: Border.all(
-                width: 1.5,
-                color: isToday
-                    ? tokens.warn
-                    : done
-                    ? mint.text.withValues(alpha: 0.55)
-                    : colors.primary.withValues(alpha: 0.25),
-              ),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  DateFormat.E(locale).format(date),
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    fontSize: AppType.micro,
-                    color: fg,
-                  ),
-                ),
-                if (isToday) ...[
-                  Icon(
-                    Symbols.local_fire_department_rounded,
-                    size: 18,
-                    fill: done ? 1 : 0,
-                    color: fg,
-                  ),
-                  Text(
-                    l10n.homeToday,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      fontSize: AppType.micro,
-                      height: 1,
-                      fontWeight: FontWeight.w700,
-                      color: fg,
-                    ),
-                  ),
-                ] else
-                  Text(
-                    '${date.day}',
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontSize: AppType.title,
-                      fontWeight: FontWeight.w700,
-                      color: fg,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
-    return SizedBox(
-      height: _height,
-      child: PageView.builder(
-        reverse: true,
-        itemCount: 8,
-        itemBuilder: (_, week) => Row(
-          children: [for (var i = 0; i < 7; i++) cell(week * 7 + (6 - i))],
         ),
       ),
     );
@@ -424,7 +345,8 @@ class _Shortcut {
     required this.title,
     required this.subtitle,
     required this.onTap,
-    this.progress,
+    this.emphasis,
+    this.segments = const [],
   });
 
   final AppPastel pastel;
@@ -432,8 +354,11 @@ class _Shortcut {
   final String subtitle;
   final VoidCallback onTap;
 
-  /// 있으면 아래에 가는 진행 막대 (학습 목표 타일).
-  final double? progress;
+  /// [subtitle] 안에서 진하게 보일 부분 (학습 목표 "1 / 2").
+  final String? emphasis;
+
+  /// 목표별 달성률. 있으면 타일 아래에 칸을 나눈 막대를 그린다.
+  final List<double> segments;
 }
 
 /// 최근 틀린 단어 가로 카드 (새 시안 "모르는 단어"): 장미 배지 "n번 틀림" + 단어 · 발음 · 뜻.
@@ -447,8 +372,9 @@ class _WrongWords extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final scale = MediaQuery.textScalerOf(context).scale(1);
     return SizedBox(
-      height: 160,
+      height: 128 * (scale > 1 ? scale : 1) + 32,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.fromLTRB(
@@ -481,7 +407,7 @@ class _WrongWords extends StatelessWidget {
                     child: Text(
                       l10n.homeWrongCount(w.wrongCount),
                       style: theme.textTheme.labelSmall?.copyWith(
-                        fontSize: AppType.micro,
+                        fontSize: AppType.tiny,
                         fontWeight: FontWeight.w700,
                         color: colors.onErrorContainer,
                       ),
@@ -493,6 +419,8 @@ class _WrongWords extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.titleLarge?.copyWith(
+                      fontSize: AppType.tile,
+                      height: 1.25,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -511,6 +439,7 @@ class _WrongWords extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodyMedium?.copyWith(
+                      fontSize: AppType.bodyL,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -524,7 +453,7 @@ class _WrongWords extends StatelessWidget {
   }
 }
 
-/// 파스텔 바로가기 2×2 (모서리 16, 높이 96, 제목 위 · 보조 글자 아래).
+/// 파스텔 바로가기 2×2 (시안: 모서리 20 · 높이 96 · 제목 위 18 · 보조 글자 12 회색).
 class _ShortcutGrid extends StatelessWidget {
   const _ShortcutGrid({required this.tiles});
 
@@ -533,15 +462,19 @@ class _ShortcutGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final scale = MediaQuery.textScalerOf(context).scale(1);
     Widget tile(_Shortcut s) {
       final style = context.tokens.pastel(s.pastel);
+      final at = s.emphasis == null ? -1 : s.subtitle.indexOf(s.emphasis!);
       return Expanded(
         child: AppPastelCard(
           pastel: s.pastel,
+          radius: AppTokens.radiusL,
           onTap: s.onTap,
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
           child: SizedBox(
-            height: 62,
+            height: 64 * (scale > 1 ? scale : 1),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -550,19 +483,42 @@ class _ShortcutGrid extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.titleLarge?.copyWith(
+                    fontSize: AppType.tile,
+                    height: 1.3,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: AppTokens.space4),
-                Text(
-                  s.subtitle,
-                  maxLines: s.progress == null ? 2 : 1,
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      if (at < 0)
+                        TextSpan(text: s.subtitle)
+                      else ...[
+                        TextSpan(text: s.subtitle.substring(0, at)),
+                        TextSpan(
+                          text: s.emphasis,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: colors.onSurface,
+                          ),
+                        ),
+                        TextSpan(
+                          text: s.subtitle.substring(at + s.emphasis!.length),
+                        ),
+                      ],
+                    ],
+                  ),
+                  maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(color: style.text),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    fontSize: AppType.caption,
+                    color: style.sub,
+                  ),
                 ),
-                if (s.progress != null) ...[
+                if (s.segments.isNotEmpty) ...[
                   const Spacer(),
-                  AppProgressBar(value: s.progress, height: 5),
+                  _Segments(ratios: s.segments),
                 ],
               ],
             ),
@@ -581,6 +537,43 @@ class _ShortcutGrid extends StatelessWidget {
               const SizedBox(width: AppTokens.space12),
               if (r + 1 < tiles.length) tile(tiles[r + 1]) else const Spacer(),
             ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// 목표마다 한 칸 (시안 `.gseg`): 달성률만큼 초록으로 채운다.
+class _Segments extends StatelessWidget {
+  const _Segments({required this.ratios});
+
+  final List<double> ratios;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Row(
+      children: [
+        for (var i = 0; i < ratios.length; i++) ...[
+          if (i > 0) const SizedBox(width: AppTokens.space4),
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: ColoredBox(
+                color: colors.surface.withValues(alpha: 0.85),
+                child: SizedBox(
+                  height: 6,
+                  child: FractionallySizedBox(
+                    alignment: Alignment.centerLeft,
+                    widthFactor: ratios[i].clamp(0, 1),
+                    child: ColoredBox(
+                      color: colors.primary.withValues(alpha: 0.6),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ),
         ],
       ],
@@ -665,7 +658,8 @@ class _RecentSectionState extends ConsumerState<_RecentSection>
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.titleMedium?.copyWith(
-                            fontSize: AppType.title,
+                            fontSize: AppType.bodyL,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                         const SizedBox(height: 2),

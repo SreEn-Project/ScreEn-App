@@ -1754,7 +1754,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String homeGoalToday(int done, int total) {
-    return 'Today $done/$total done';
+    return '$done / $total done today';
   }
 
   @override
@@ -1930,4 +1930,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingGoalLater => 'Maybe later';
+
+  @override
+  String get adLabel => 'Ad';
+
+  @override
+  String adBanner(String size) {
+    return 'Banner ad · $size';
+  }
+
+  @override
+  String homeWeekRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get homeWeekPick => 'Pick a week';
+
+  @override
+  String get homeWeekPrev => 'Previous week';
+
+  @override
+  String get homeWeekNext => 'Next week';
+
+  @override
+  String get homeWrongEmpty => 'No missed words yet';
 }

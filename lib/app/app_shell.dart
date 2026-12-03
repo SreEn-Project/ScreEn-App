@@ -12,9 +12,6 @@ import 'router.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_tokens.dart';
 
-/// 설정 탭 순번 (홈 · 단어장 · 기록 · 설정).
-const _settingsTab = 3;
-
 /// 하단 탭(홈 · 단어장 · [번역] · 기록 · 설정) 틀.
 /// 가운데 번역 버튼을 누르면 화면이 어두워지고 버블 두 개가 뜬다 (시안 "홈 · 번역 탭 누르면 실행 · 설정 버블"):
 /// 번역 실행(실행 중이면 번역 끄기) · 번역 설정. 권한이 빠져 있으면 실행 대신 권한 안내로 보낸다 (FL-02).
@@ -48,7 +45,7 @@ class _AppShellState extends ConsumerState<AppShell> {
 
   void _openSettings() {
     _close();
-    widget.shell.goBranch(_settingsTab);
+    context.push(AppRoutes.translateSettings);
   }
 
   @override

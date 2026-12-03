@@ -21,6 +21,15 @@ class AppHeader extends StatelessWidget {
     this.large = false,
   }) : content = null;
 
+  /// 제목 없이 흰 바만 (시안 "홈" · "설정"의 맨 위).
+  const AppHeader.blank({super.key})
+    : title = '',
+      leading = null,
+      trailing = null,
+      showBack = false,
+      large = false,
+      content = const SizedBox.shrink();
+
   /// 제목 대신 [content](예: 검색 칸)를 바 안에 넣는다 (시안 "단어장": 검색 칸이 바).
   const AppHeader.custom({super.key, required Widget this.content})
     : title = '',

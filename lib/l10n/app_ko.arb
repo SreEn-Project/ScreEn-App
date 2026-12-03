@@ -595,7 +595,7 @@
   "goalTimeWheelHint": "시간과 분을 각각 돌려서 골라요 · 분은 5분 단위",
   "goalTargetHint": "하루에 얼마나 하면 달성인지 정해요.",
   "goalRemove": "목표 빼기",
-  "homeGoalToday": "오늘 {done}/{total} 달성",
+  "homeGoalToday": "오늘 {done} / {total} 달성",
   "homeGoalNone": "목표를 정해 보세요",
   "homeWrongWords": "모르는 단어",
   "homeReview": "복습하기",
@@ -651,5 +651,14 @@
   "onboardingGoalAuto": "자동 집계 · 추천",
   "onboardingGoalManual": "직접 체크 · 추천",
   "onboardingGoalSample": "예문 5개 읽기",
-  "onboardingGoalLater": "나중에 하기"
+  "onboardingGoalLater": "나중에 하기",
+  "adLabel": "광고",
+  "adBanner": "배너 광고 · {size}",
+  "@adBanner": {"placeholders": {"size": {"type": "String"}}},
+  "homeWeekRange": "{from} – {to}",
+  "@homeWeekRange": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "homeWeekPick": "주 고르기",
+  "homeWeekPrev": "이전 주",
+  "homeWeekNext": "다음 주",
+  "homeWrongEmpty": "아직 틀린 단어가 없어요"
 }

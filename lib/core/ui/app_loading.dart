@@ -137,7 +137,7 @@ class AppProgressRing extends StatelessWidget {
           CircularProgressIndicator(
             value: value.clamp(0.0, 1.0),
             strokeWidth: strokeWidth,
-            strokeCap: StrokeCap.round,
+            strokeCap: StrokeCap.butt,
             color: context.tokens.accentFill,
             backgroundColor: colors.surfaceContainerHighest,
           ),

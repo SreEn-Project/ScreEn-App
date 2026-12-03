@@ -168,3 +168,19 @@ int defaultGoalTarget(GoalKind kind) => switch (kind) {
 @riverpod
 Future<DayGoals> todayGoals(Ref ref) =>
     ref.read(getDayGoalsProvider)(DateTime.now());
+
+/// 홈 주간 칸: 최근 [weeks]주의 날짜별 목표 달성률 (목표가 없는 날은 null).
+@riverpod
+Future<Map<DateTime, double?>> recentGoalRatios(Ref ref, int weeks) async {
+  final now = DateTime.now();
+  final from = DateTime(now.year, now.month, now.day - weeks * 7);
+  final ratios = <DateTime, double?>{};
+  for (
+    var month = DateTime(from.year, from.month);
+    !month.isAfter(now);
+    month = DateTime(month.year, month.month + 1)
+  ) {
+    ratios.addAll((await ref.read(getMonthGoalsProvider)(month)).ratios);
+  }
+  return ratios;
+}

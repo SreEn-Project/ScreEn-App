@@ -1,6 +1,9 @@
 /// 글자 크기 규격 (docs/design.md "글자 크기"). 시안 CSS의 크기를 단계로 묶었다.
-/// 화면 · 컴포넌트는 숫자를 직접 쓰지 않고 이 이름을 쓴다. 가장 작은 글자는 [micro] 11.
+/// 화면 · 컴포넌트는 숫자를 직접 쓰지 않고 이 이름을 쓴다. 읽어야 하는 글자는 [micro] 11 이상, [tiny]는 표시용.
 abstract final class AppType {
+  /// 시안에서 10px인 곳만: 광고 표시 · 틀린 횟수 배지 · 주간 칸 "오늘".
+  static const double tiny = 10;
+
   /// 하단 탭 이름 · 작은 배지.
   static const double micro = 11;
 

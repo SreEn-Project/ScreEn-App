@@ -3227,7 +3227,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeGoalToday.
   ///
   /// In en, this message translates to:
-  /// **'Today {done}/{total} done'**
+  /// **'{done} / {total} done today'**
   String homeGoalToday(int done, int total);
 
   /// No description provided for @homeGoalNone.
@@ -3553,6 +3553,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Maybe later'**
   String get onboardingGoalLater;
+
+  /// No description provided for @adLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad'**
+  String get adLabel;
+
+  /// No description provided for @adBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Banner ad · {size}'**
+  String adBanner(String size);
+
+  /// No description provided for @homeWeekRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String homeWeekRange(String from, String to);
+
+  /// No description provided for @homeWeekPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a week'**
+  String get homeWeekPick;
+
+  /// No description provided for @homeWeekPrev.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get homeWeekPrev;
+
+  /// No description provided for @homeWeekNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get homeWeekNext;
+
+  /// No description provided for @homeWrongEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No missed words yet'**
+  String get homeWrongEmpty;
 }
 
 class _AppLocalizationsDelegate

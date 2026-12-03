@@ -44,25 +44,27 @@ class _WordOfTheDayCardState extends ConsumerState<WordOfTheDayCard> {
     final scale = MediaQuery.textScalerOf(context).scale(1);
 
     Widget action(IconData icon, String tooltip, VoidCallback onTap) => Padding(
-      padding: const EdgeInsets.only(left: 2),
+      padding: const EdgeInsets.only(left: AppTokens.space4),
       child: AppIconButton(
         icon: icon,
         tooltip: tooltip,
-        size: 36,
+        size: 30,
+        iconSize: 18,
+        soft: true,
         onPressed: onTap,
       ),
     );
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppTokens.space12),
+      padding: const EdgeInsets.only(top: 2, bottom: AppTokens.space4),
       child: AppCard.elevated(
         radius: AppTokens.radiusS,
-        padding: const EdgeInsets.fromLTRB(0, 10, 0, 14),
+        padding: const EdgeInsets.fromLTRB(0, 16, 0, 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(18, 0, 12, 0),
+              padding: const EdgeInsets.fromLTRB(18, 0, 18, 0),
               child: Row(
                 children: [
                   Expanded(
@@ -98,7 +100,7 @@ class _WordOfTheDayCardState extends ConsumerState<WordOfTheDayCard> {
             ),
             if (state.words.length > 1)
               Padding(
-                padding: const EdgeInsets.fromLTRB(18, AppTokens.space8, 18, 0),
+                padding: const EdgeInsets.fromLTRB(18, 10, 18, 0),
                 child: Row(
                   children: [
                     for (var i = 0; i < state.words.length; i++)

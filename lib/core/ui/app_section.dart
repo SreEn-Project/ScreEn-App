@@ -92,9 +92,11 @@ class AppPastelCard extends StatelessWidget {
     this.onTap,
     this.padding = const EdgeInsets.all(AppTokens.space16),
     this.selected = false,
+    this.radius = AppTokens.radiusCard,
   });
 
   final AppPastel pastel;
+  final double radius;
   final Widget child;
   final VoidCallback? onTap;
   final EdgeInsetsGeometry padding;
@@ -110,11 +112,8 @@ class AppPastelCard extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         gradient: style.surface,
-        borderRadius: BorderRadius.circular(AppTokens.radiusCard),
-        border: Border.all(
-          color: selected ? colors.primary : Colors.transparent,
-          width: 2,
-        ),
+        borderRadius: BorderRadius.circular(radius),
+        border: selected ? Border.all(color: colors.primary, width: 2) : null,
         boxShadow: style.shadow,
       ),
       child: child,

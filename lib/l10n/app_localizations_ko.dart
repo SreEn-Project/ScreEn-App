@@ -1714,7 +1714,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String homeGoalToday(int done, int total) {
-    return '오늘 $done/$total 달성';
+    return '오늘 $done / $total 달성';
   }
 
   @override
@@ -1885,4 +1885,29 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingGoalLater => '나중에 하기';
+
+  @override
+  String get adLabel => '광고';
+
+  @override
+  String adBanner(String size) {
+    return '배너 광고 · $size';
+  }
+
+  @override
+  String homeWeekRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get homeWeekPick => '주 고르기';
+
+  @override
+  String get homeWeekPrev => '이전 주';
+
+  @override
+  String get homeWeekNext => '다음 주';
+
+  @override
+  String get homeWrongEmpty => '아직 틀린 단어가 없어요';
 }

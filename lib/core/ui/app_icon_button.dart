@@ -5,6 +5,7 @@ import 'pressable.dart';
 
 /// 원형 아이콘 버튼.
 /// [filled] false(기본): 흰 원 + 1dp 테두리. true: 초록 원 (재생 버튼 같은 강조용).
+/// [soft] true: 연한 초록 원.
 /// [plain] true: 배경 없이 아이콘만 (헤더의 닫기 · 뒤로가기).
 class AppIconButton extends StatelessWidget {
   const AppIconButton({
@@ -14,7 +15,9 @@ class AppIconButton extends StatelessWidget {
     required this.onPressed,
     this.filled = false,
     this.plain = false,
+    this.soft = false,
     this.size = 48,
+    this.iconSize,
   });
 
   final IconData icon;
@@ -22,7 +25,11 @@ class AppIconButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final bool filled;
   final bool plain;
+
+  /// 연한 초록 원 + 초록 아이콘 (시안 `.spk` · `.addb`).
+  final bool soft;
   final double size;
+  final double? iconSize;
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +40,8 @@ class AppIconButton extends StatelessWidget {
         ? null
         : filled
         ? tokens.accentFill
+        : soft
+        ? colors.primaryContainer
         : colors.surface;
     final Color foreground = filled
         ? colors.onTertiary
@@ -52,9 +61,11 @@ class AppIconButton extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: background,
-            border: plain || filled ? null : Border.all(color: colors.outline),
+            border: plain || filled || soft
+                ? null
+                : Border.all(color: colors.outline),
           ),
-          child: Icon(icon, size: size * 0.46, color: foreground),
+          child: Icon(icon, size: iconSize ?? size * 0.46, color: foreground),
         ),
       ),
     );

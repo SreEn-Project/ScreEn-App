@@ -144,3 +144,89 @@ final class TodayGoalsProvider
 }
 
 String _$todayGoalsHash() => r'65dd26109d8f266dc8babcd7e60293d5ed7e4dd2';
+
+/// 홈 주간 칸: 최근 [weeks]주의 날짜별 목표 달성률 (목표가 없는 날은 null).
+
+@ProviderFor(recentGoalRatios)
+final recentGoalRatiosProvider = RecentGoalRatiosFamily._();
+
+/// 홈 주간 칸: 최근 [weeks]주의 날짜별 목표 달성률 (목표가 없는 날은 null).
+
+final class RecentGoalRatiosProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Map<DateTime, double?>>,
+          Map<DateTime, double?>,
+          FutureOr<Map<DateTime, double?>>
+        >
+    with
+        $FutureModifier<Map<DateTime, double?>>,
+        $FutureProvider<Map<DateTime, double?>> {
+  /// 홈 주간 칸: 최근 [weeks]주의 날짜별 목표 달성률 (목표가 없는 날은 null).
+  RecentGoalRatiosProvider._({
+    required RecentGoalRatiosFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: null,
+         name: r'recentGoalRatiosProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$recentGoalRatiosHash();
+
+  @override
+  String toString() {
+    return r'recentGoalRatiosProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<Map<DateTime, double?>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Map<DateTime, double?>> create(Ref ref) {
+    final argument = this.argument as int;
+    return recentGoalRatios(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is RecentGoalRatiosProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$recentGoalRatiosHash() => r'ed99b555e38bcfe445bee82efa7966656b2547ad';
+
+/// 홈 주간 칸: 최근 [weeks]주의 날짜별 목표 달성률 (목표가 없는 날은 null).
+
+final class RecentGoalRatiosFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<Map<DateTime, double?>>, int> {
+  RecentGoalRatiosFamily._()
+    : super(
+        retry: null,
+        name: r'recentGoalRatiosProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// 홈 주간 칸: 최근 [weeks]주의 날짜별 목표 달성률 (목표가 없는 날은 null).
+
+  RecentGoalRatiosProvider call(int weeks) =>
+      RecentGoalRatiosProvider._(argument: weeks, from: this);
+
+  @override
+  String toString() => r'recentGoalRatiosProvider';
+}

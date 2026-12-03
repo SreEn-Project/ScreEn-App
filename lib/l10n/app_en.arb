@@ -613,7 +613,7 @@
   "goalTimeWheelHint": "Spin hours and minutes · minutes step by 5",
   "goalTargetHint": "Choose how much counts as done each day.",
   "goalRemove": "Remove goal",
-  "homeGoalToday": "Today {done}/{total} done",
+  "homeGoalToday": "{done} / {total} done today",
   "@homeGoalToday": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
   "homeGoalNone": "Set a goal",
   "homeWrongWords": "Words to review",
@@ -671,5 +671,14 @@
   "onboardingGoalAuto": "Auto-counted · Recommended",
   "onboardingGoalManual": "Check yourself · Recommended",
   "onboardingGoalSample": "Read 5 example sentences",
-  "onboardingGoalLater": "Maybe later"
+  "onboardingGoalLater": "Maybe later",
+  "adLabel": "Ad",
+  "adBanner": "Banner ad · {size}",
+  "@adBanner": {"placeholders": {"size": {"type": "String"}}},
+  "homeWeekRange": "{from} – {to}",
+  "@homeWeekRange": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "homeWeekPick": "Pick a week",
+  "homeWeekPrev": "Previous week",
+  "homeWeekNext": "Next week",
+  "homeWrongEmpty": "No missed words yet"
 }
