@@ -699,3 +699,11 @@
 ## redesign/188-overall: 오늘의 단어 (AD-14, 시안 "홈")
 - 퀴즈형 카드 → 아이콘 버튼 둘(다른 단어 · 발음 듣기) + 가로로 넘기는 단어 3개 + 쪽 점. 외우지 않은 단어 먼저.
 - 발음 듣기: Pigeon `SpeechHostApi` 추가(Android TextToSpeech, Manifest에 TTS_SERVICE queries). 글자 크기 규격 `AppType` 추가.
+
+## redesign/188-overall: 시안 보드 1:1 재작업 (FL-01 ~ FL-13 · AD-04 ~ AD-23 · NA-13 · NA-17 · NA-19, PR #205)
+- 보드 HTML/CSS를 화면마다 대조해 홈 · 단어장 · 설정 · AI · 학습 · 게임 · 기록 · 학습 목표 · 온보딩 · 설정 시트 · 오버레이 결과 시트 · 플로팅 메뉴를 다시 맞췄다. 보드별 결과는 [design-audit.md](design-audit.md), 모양만 있는 항목은 [ui-only.md](ui-only.md), 결정은 D-078 · D-079.
+- 코드 변경: Flutter 화면 · core/ui · ARB, Pigeon(`SpeechHostApi` 등), Manifest(TTS queries), 네이티브 오버레이(Compose) · `colors.xml`. 앞 커밋별 내용은 PR 커밋 목록.
+- 확인: `flutter analyze` 0, `flutter test` 통과, `flutter build apk --debug` 성공, 네이티브 단위 테스트 234개 중 233개 통과.
+- 알려진 문제(이번 변경 전부터): `GemmaModelManagerTest.kt`가 `com.sun.net.httpserver`를 못 찾아 테스트 소스가 컴파일되지 않는다(그 파일을 빼고 실행). `CancellableHttpTest` 1개가 "Socket closed"로 실패.
+- 남은 일: 기기에서 오버레이(결과 시트 · 플로팅 메뉴) 화면 확인, 위 네이티브 테스트 2건 수정, 외부 AI 키의 "고급 설정" 유지 여부 결정.
+

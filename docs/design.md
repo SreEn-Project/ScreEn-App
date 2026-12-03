@@ -30,6 +30,8 @@ Flutter 앱 화면과 네이티브 오버레이(Compose)가 같은 토큰을 쓴
 | --accent-bg (연한 초록 면) | `primaryContainer` | `#E3F4E8` | `#1F3A2B` |
 | --danger / --danger-bg | `error` / `errorContainer` | `#B0473F` / `#FBE6E3` | `#F19A91` / `#3A2220` |
 | --warn / --warn-bg | `tokens.warn` / `tokens.warnBg` | `#C4651A` / `#FBE6D6` | `#F2B27A` / `#3A2B1C` |
+| --line2 (옅은 줄 구분) | `outlineVariant` · 네이티브 `brand_divider` | `#EEF1EF` | `#262F2A` |
+| 고른 줄 면 (번역 결과 시트) | 네이티브 `brand_selected_row` (`--surface2`는 `brand_surface_muted`) | `#EBF6EF` | `#1D3025` |
 | 헤더 · 탭바 선 | `barLineColor()` | `#DFE7E2` | outline |
 
 ## 파스텔 6색 (시안 "파스텔 색 지정", `context.tokens.pastel(AppPastel.x)`)
@@ -149,7 +151,7 @@ Material 느낌을 줄이려고 앱 자체 컴포넌트를 `lib/core/ui/`에 두
 | `Pressable` | 누르면 97% 크기 + 살짝 흐려짐. 물결(ripple) 효과는 테마에서 끔 |
 | `AppPage` · `AppHeader` | 배경 + 가운데 제목 헤더(왼쪽 뒤로가기, 오른쪽 동작 하나) + 스크롤 본문 |
 | `AppBottomNav` | 아래에 붙은 흰 탭바(위 모서리 20, 높이 72) + 아이콘 · 글자, 고른 탭은 초록 + 위쪽 짧은 막대. `center`로 가운데 초록 원 버튼(번역 실행)이 바 위로 튀어나온다 |
-| `AppButton` | 모서리 14 · 높이 56. primary: 초록 면 + 흰 글자 / secondary: 1.5dp 초록 선 + 초록 글자 / danger: 빨간 면(지우기 확인) / tonal: 연한 회녹색 면(확인창 취소) / text |
+| `AppButton` | `mutedLabel`은 확인창식 취소의 회색 글자. 모서리 14 · 높이 56. primary: 초록 면 + 흰 글자 / secondary: 1.5dp 초록 선 + 초록 글자 / danger: 빨간 면(지우기 확인) / tonal: 연한 회녹색 면(확인창 취소) / text |
 | `AppIconButton` | 흰 원 + 1dp 테두리(기본), 초록 원(filled), 배경 없음(plain) |
 | `AppCard` · `AppSection` | 16dp 흰 카드 + 1dp 옅은 테두리 / `.elevated` 떠 있는 카드(짧은 그림자) / `.flat` 평평한 구역 · 작은 섹션 제목 + 카드 |
 | `AppSectionBand` · `AppTileGroup` · `AppPastelCard` | 화면 끝까지 닿는 회녹색 띠 + 초록 작은 제목 / 끝까지 닿는 흰 행 묶음(구분선, 짧은 그림자) / 파스텔 면 카드 |
@@ -162,6 +164,7 @@ Material 느낌을 줄이려고 앱 자체 컴포넌트를 `lib/core/ui/`에 두
 | `AppBadge` · `AppTag` · `AppStatusPill` · `StatusDot` | 작은 연두 배지 / 제목 옆 아주 작은 표시(10, 모서리 6) / 점 + 글자 알약 / 켜짐 점(accent) |
 | `AppSettingRow` · `AppRowSection` · `AppPillButton` | 설정 줄(최소 54) / 띠 제목 + 흰 줄 묶음 / 줄 끝 알약 버튼 |
 | `AppSheetTitle` · `AppSheetChoices` · `AppRadioDot` | 아래 시트 제목 17 · 800 / 고르는 줄 묶음 / 동그란 고름 표시 |
+| `AppFloatingPreview` | 플로팅 버튼 크기 · 투명도 시트의 미리보기: 높이 110, 모서리 16, 어두운 면 오른쪽에 흰 원 버튼 |
 | `AppFormLabel` · `AppBottomBar` | 입력 화면 칸 이름 / 위 선 + 위로 그림자가 있는 하단 고정 영역 |
 | `AppMenu` · `showAppConfirm` | ⋮ 메뉴 / 가운데 확인창(모서리 22, 버튼 48) |
 | `AppCheckDot` | 고른 것 표시: 초록 동그라미 + 흰 체크 |
@@ -222,7 +225,8 @@ Material 느낌을 줄이려고 앱 자체 컴포넌트를 `lib/core/ui/`에 두
 
 ## 오버레이 새 시안 (#188)
 - 색은 `res/values*/colors.xml`(`brand_*`)이 Flutter 토큰과 같은 값. 다크 주색은 오버레이가 면 · 글자에 함께 쓰므로 버튼 면 색(#3E9B5F).
-- 번역 결과: 아래 시트(위 모서리 22) · 언어 방향 알약 · "번역 결과 N" · 번역문 17 굵게 + 원문 13 회색.
+- 번역 결과(Overlay · OverlayPara): 아래 시트(위 모서리 22) · 머리 52(언어 방향 알약 / 전체 복사 36 · ×) · "번역 결과 N" 띠(`brand_surface_muted`) · 줄(좌우 20 · 위아래 14, 고름 원 22, 번역문 17 굵게 + 원문 12 회색, 고른 줄 `brand_selected_row`) · 아래 "단어 저장"(선) · "다시 번역"(채움) 높이 48 모서리 14.
+- 플로팅 메뉴(Float*): 흰 카드(24) · 줄(아이콘 원 36 + 이름 15, 설정 메뉴는 오른쪽에 지금 값 13 초록 굵게).
 - 오류 · 안내: 시트 대신 아래에 떠 있는 카드(좌우 12 · 아래 20 · 모서리 20 · 그림자): 색 네모 아이콘 44(경고 · 위험 · 하늘 · 버터 · 연한 초록) + 제목 15 굵게 + 설명 12.5 + 닫기.
 
 ## 오버레이 (네이티브, Compose — D-024)
@@ -230,7 +234,7 @@ Material 느낌을 줄이려고 앱 자체 컴포넌트를 `lib/core/ui/`에 두
 - 플로팅 버튼: 흰 원 52dp + 초록 그림자, 현재 모드 아이콘 primary. 번역 중에는 둘레에 도는 호(primary, 바탕 링 primaryContainer). 끄는 동안 108%.
 - 닫기 영역: 아래 가운데 흰 원 60dp + ×, 버튼이 들어오면 primary로 채워지고 120%.
 - 모드 메뉴: 버튼 옆 흰 카드(24dp) + 그림자, 줄마다 아이콘 원 + 이름. 고른 모드는 primaryContainer 줄, 준비 중인 모드는 흐리게 + "준비 중".
-- 결과 시트: 어두운 막(scrim) 위 흰 하단 시트(상단 28dp, 화면 75%까지) · 손잡이. 머리: "번역 결과" + 엔진 배지 + "자동 감지 → 대상 언어" + 닫기. 항목마다(카드 없이 평면 행 + 구분선) 번역문(16) 먼저 · 원문(회색 13) 아래 · 복사. 아래 primary "전체 복사" + secondary "AI로 다시 번역". 결과가 없으면 같은 시트에 아이콘 원 + 제목 + 설명 + "닫기".
+- 결과 시트는 위 "오버레이 새 시안"을 따른다. 어두운 막(scrim) 위에 화면 75%까지. 결과가 없으면 시트 대신 떠 있는 안내 카드.
 
 | 오버레이 컴포넌트 (`overlay/OverlayComponents.kt`) | 모양 |
 |---|---|
