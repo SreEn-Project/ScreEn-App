@@ -59,12 +59,14 @@ abstract final class AppTheme {
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: colors.surface,
+        backgroundColor: colors.surfaceContainer,
         elevation: 0,
         showDragHandle: true,
+        dragHandleColor: colors.surfaceContainerHighest,
+        dragHandleSize: const Size(36, 4),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(
-            top: Radius.circular(AppTokens.radiusSheet),
+            top: Radius.circular(AppTokens.radiusBottomSheet),
           ),
         ),
       ),

@@ -20,6 +20,7 @@ class GemmaStatus {
     this.hasToken = false,
     this.deviceRamMb = 0,
     this.minRamMb = 0,
+    this.freeBytes = 0,
   });
 
   final GemmaModelState state;
@@ -31,6 +32,9 @@ class GemmaStatus {
   final bool hasToken;
   final int deviceRamMb;
   final int minRamMb;
+
+  /// 모델을 둘 저장공간의 남은 크기 (바이트). 모르면 0.
+  final int freeBytes;
 
   bool get isReady => state == GemmaModelState.ready;
   bool get isDownloading => state == GemmaModelState.downloading;

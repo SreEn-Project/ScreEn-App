@@ -731,7 +731,7 @@ abstract class AppLocalizations {
   /// No description provided for @apiKeyTitle.
   ///
   /// In en, this message translates to:
-  /// **'AI translation setup'**
+  /// **'External AI keys'**
   String get apiKeyTitle;
 
   /// No description provided for @apiKeyHint.
@@ -2609,7 +2609,7 @@ abstract class AppLocalizations {
   /// No description provided for @gemmaTitle.
   ///
   /// In en, this message translates to:
-  /// **'Gemma (on-device AI)'**
+  /// **'On-device AI'**
   String get gemmaTitle;
 
   /// No description provided for @gemmaIntro.
@@ -2645,7 +2645,7 @@ abstract class AppLocalizations {
   /// No description provided for @gemmaCancel.
   ///
   /// In en, this message translates to:
-  /// **'Stop download'**
+  /// **'Cancel download'**
   String get gemmaCancel;
 
   /// No description provided for @gemmaResume.
@@ -2765,7 +2765,7 @@ abstract class AppLocalizations {
   /// No description provided for @gemmaFootnote.
   ///
   /// In en, this message translates to:
-  /// **'Gemma is Google\'s open model. It is small, so quality can be lower than Gemini or Groq, and the first translation takes a few seconds while the model loads.'**
+  /// **'The model stays on this device and translates offline. The Gemma Terms of Use apply.'**
   String get gemmaFootnote;
 
   /// No description provided for @navVocabulary.
@@ -4159,6 +4159,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A word must stay in at least one wordbook'**
   String get vocabKeepOneBook;
+
+  /// No description provided for @aiAgeBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Age check'**
+  String get aiAgeBand;
+
+  /// No description provided for @aiAgeRow.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m 18 or older'**
+  String get aiAgeRow;
+
+  /// No description provided for @aiAgeRowSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Required by the Gemini · Groq terms'**
+  String get aiAgeRowSub;
+
+  /// No description provided for @apiKeyRow.
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get apiKeyRow;
+
+  /// No description provided for @apiKeyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get apiKeyNone;
+
+  /// No description provided for @apiKeySet.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get apiKeySet;
+
+  /// No description provided for @apiKeyFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Keys are encrypted and stored only on this device. They are never sent to our servers.'**
+  String get apiKeyFootnote;
+
+  /// No description provided for @aiAgeNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on the age check first'**
+  String get aiAgeNeeded;
+
+  /// No description provided for @aiAdvancedBand.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get aiAdvancedBand;
+
+  /// No description provided for @aiAdvancedRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get aiAdvancedRow;
+
+  /// No description provided for @aiAdvancedRowSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tone · glossary · key PIN'**
+  String get aiAdvancedRowSub;
+
+  /// No description provided for @apiKeySheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{brand} API key'**
+  String apiKeySheetTitle(String brand);
+
+  /// No description provided for @apiKeySheetHintGemini.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a key from Google AI Studio. Text to translate is sent to Google.'**
+  String get apiKeySheetHintGemini;
+
+  /// No description provided for @apiKeySheetHintGroq.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a key from the Groq Console. Text to translate is sent to Groq.'**
+  String get apiKeySheetHintGroq;
+
+  /// No description provided for @apiKeyDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete key'**
+  String get apiKeyDelete;
+
+  /// No description provided for @apiKeyDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the {brand} API key?'**
+  String apiKeyDeleteTitle(String brand);
+
+  /// No description provided for @apiKeyDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The key stored on this device is erased. Enter it again to use {brand}.'**
+  String apiKeyDeleteBody(String brand);
+
+  /// No description provided for @apiKeySavedTested.
+  ///
+  /// In en, this message translates to:
+  /// **'Key saved and verified'**
+  String get apiKeySavedTested;
+
+  /// No description provided for @apiKeySavedUntested.
+  ///
+  /// In en, this message translates to:
+  /// **'Key saved, but the check failed: {reason}'**
+  String apiKeySavedUntested(String reason);
+
+  /// No description provided for @gemmaHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'ScreEn Translation AI'**
+  String get gemmaHeading;
+
+  /// No description provided for @gemmaTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'An on-device model tuned for game and UI text.'**
+  String get gemmaTagline;
+
+  /// No description provided for @gemmaBadgeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not downloaded'**
+  String get gemmaBadgeNone;
+
+  /// No description provided for @gemmaBadgeLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading'**
+  String get gemmaBadgeLoading;
+
+  /// No description provided for @gemmaBadgeReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get gemmaBadgeReady;
+
+  /// No description provided for @gemmaBadgeInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get gemmaBadgeInUse;
+
+  /// No description provided for @gemmaDeviceBand.
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get gemmaDeviceBand;
+
+  /// No description provided for @gemmaRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended model'**
+  String get gemmaRecommended;
+
+  /// No description provided for @gemmaRamBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on {gb}GB RAM'**
+  String gemmaRamBasis(String gb);
+
+  /// No description provided for @gemmaTierStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get gemmaTierStandard;
+
+  /// No description provided for @gemmaTierUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough RAM'**
+  String get gemmaTierUnsupported;
+
+  /// No description provided for @gemmaSizeRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Model size'**
+  String get gemmaSizeRow;
+
+  /// No description provided for @gemmaAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About {size}'**
+  String gemmaAbout(String size);
+
+  /// No description provided for @gemmaFreeRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Free storage'**
+  String get gemmaFreeRow;
+
+  /// No description provided for @gemmaDownloadBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get gemmaDownloadBand;
+
+  /// No description provided for @gemmaWifiOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Download on Wi-Fi only'**
+  String get gemmaWifiOnly;
+
+  /// No description provided for @gemmaDownloadButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Download model · about {size}'**
+  String gemmaDownloadButton(String size);
+
+  /// No description provided for @gemmaProgressRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading model'**
+  String get gemmaProgressRow;
+
+  /// No description provided for @gemmaModelBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get gemmaModelBand;
+
+  /// No description provided for @gemmaVersionRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get gemmaVersionRow;
+
+  /// No description provided for @gemmaVersionValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Gemma 3 1B · Standard'**
+  String get gemmaVersionValue;
+
+  /// No description provided for @gemmaUsedRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Space used'**
+  String get gemmaUsedRow;
+
+  /// No description provided for @gemmaUpdateRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get gemmaUpdateRow;
+
+  /// No description provided for @gemmaUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get gemmaUpToDate;
+
+  /// No description provided for @gemmaManageBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get gemmaManageBand;
+
+  /// No description provided for @gemmaDeleteRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete model'**
+  String get gemmaDeleteRow;
+
+  /// No description provided for @gemmaDeleteRowSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You can download it again later'**
+  String get gemmaDeleteRowSub;
 }
 
 class _AppLocalizationsDelegate

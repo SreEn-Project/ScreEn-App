@@ -226,6 +226,7 @@ class AppTextField extends StatelessWidget {
     this.textInputAction,
     this.minLines = 1,
     this.suffix,
+    this.highlighted = false,
   });
 
   final TextEditingController controller;
@@ -246,6 +247,9 @@ class AppTextField extends StatelessWidget {
 
   /// 칸 오른쪽 끝에 두는 버튼 (× 등).
   final Widget? suffix;
+
+  /// 시트 안의 키 입력칸 (시안 `.fld`): 회녹색 면 + 초록 테두리.
+  final bool highlighted;
 
   /// 키보드의 완료 키를 눌렀다.
   final ValueChanged<String>? onSubmitted;
@@ -268,7 +272,7 @@ class AppTextField extends StatelessWidget {
           borderSide: BorderSide(color: color, width: width),
         );
 
-    final line = fieldLineColor(colors);
+    final line = highlighted ? colors.tertiary : fieldLineColor(colors);
     final style = theme.textTheme.bodyLarge?.copyWith(fontSize: AppType.title);
 
     return DecoratedBox(
@@ -302,7 +306,7 @@ class AppTextField extends StatelessWidget {
           isDense: true,
           suffixIcon: suffix,
           filled: true,
-          fillColor: colors.surface,
+          fillColor: highlighted ? colors.surfaceContainer : colors.surface,
           border: border(line),
           enabledBorder: border(line),
           disabledBorder: border(line),

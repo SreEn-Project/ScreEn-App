@@ -14,6 +14,9 @@ enum AppButtonVariant {
   /// 빨간 면 + 흰 글자. 되돌릴 수 없는 삭제 확인에만.
   danger,
 
+  /// 흰 면 + 회녹색 선 + 빨간 글자 ("키 삭제" · "받기 취소").
+  dangerOutline,
+
   /// 연한 회녹색 면 + 회색 글자. 확인창의 취소처럼 가벼운 동작.
   tonal,
 
@@ -57,6 +60,17 @@ class AppButton extends StatelessWidget {
     this.expand = true,
     this.height = AppTokens.largeButtonHeight,
   }) : variant = AppButtonVariant.danger,
+       quietBorder = false;
+
+  const AppButton.dangerOutline({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.leading,
+    this.trailingIcon,
+    this.expand = true,
+    this.height = AppTokens.largeButtonHeight,
+  }) : variant = AppButtonVariant.dangerOutline,
        quietBorder = false;
 
   const AppButton.tonal({
@@ -129,6 +143,10 @@ class AppButton extends StatelessWidget {
         colors.surfaceContainerHigh,
         enabled ? colors.onSurfaceVariant : tokens.mute,
       ),
+      AppButtonVariant.dangerOutline => (
+        colors.surface,
+        enabled ? colors.error : tokens.mute,
+      ),
       AppButtonVariant.dangerTonal => (
         colors.errorContainer,
         enabled ? colors.onErrorContainer : tokens.mute,
@@ -175,7 +193,9 @@ class AppButton extends StatelessWidget {
                   ? AppTokens.radiusS
                   : AppTokens.radiusButton,
             ),
-            side: variant == AppButtonVariant.secondary && quietBorder
+            side:
+                variant == AppButtonVariant.dangerOutline ||
+                    variant == AppButtonVariant.secondary && quietBorder
                 ? BorderSide(color: quietLineColor(colors), width: 1.5)
                 : variant == AppButtonVariant.secondary
                 ? BorderSide(

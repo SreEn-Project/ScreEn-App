@@ -68,7 +68,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
   final WeekCellColors week;
 
   /// 모서리: XS 8(토스트 · 안내 띠 · 작은 배지) · S 12(입력 · 아이콘 네모 · 확인창)
-  /// · 버튼 14 · M 16(카드) · 시트 18 · L 20(하단 탭바).
+  /// · 버튼 14 · M 16(카드) · 시트 18(아래 시트 22) · L 20(하단 탭바).
   static const double radiusXs = 8;
   static const double radiusChip = 10;
   static const double radiusS = 12;
@@ -77,6 +77,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const double radiusL = 20;
   static const double radiusCard = 16;
   static const double radiusSheet = 18;
+
+  /// 아래 시트의 윗모서리 (시안 `.sh` 22).
+  static const double radiusBottomSheet = 22;
   static const double radiusInput = 12;
   static const double pagePadding = 20;
 

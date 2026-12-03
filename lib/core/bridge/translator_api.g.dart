@@ -363,6 +363,7 @@ class GemmaStatus {
     required this.hasToken,
     required this.deviceRamMb,
     required this.minRamMb,
+    required this.freeBytes,
   });
 
   GemmaState state;
@@ -383,6 +384,9 @@ class GemmaStatus {
 
   int minRamMb;
 
+  /// 모델을 둘 저장공간의 남은 크기 (바이트).
+  int freeBytes;
+
   List<Object?> _toList() {
     return <Object?>[
       state,
@@ -392,6 +396,7 @@ class GemmaStatus {
       hasToken,
       deviceRamMb,
       minRamMb,
+      freeBytes,
     ];
   }
 
@@ -409,6 +414,7 @@ class GemmaStatus {
       hasToken: result[4]! as bool,
       deviceRamMb: result[5]! as int,
       minRamMb: result[6]! as int,
+      freeBytes: result[7]! as int,
     );
   }
 
@@ -427,7 +433,8 @@ class GemmaStatus {
         _deepEquals(error, other.error) &&
         _deepEquals(hasToken, other.hasToken) &&
         _deepEquals(deviceRamMb, other.deviceRamMb) &&
-        _deepEquals(minRamMb, other.minRamMb);
+        _deepEquals(minRamMb, other.minRamMb) &&
+        _deepEquals(freeBytes, other.freeBytes);
   }
 
   @override
@@ -436,7 +443,7 @@ class GemmaStatus {
 
   @override
   String toString() {
-    return 'GemmaStatus(state: $state, downloadedBytes: $downloadedBytes, totalBytes: $totalBytes, error: $error, hasToken: $hasToken, deviceRamMb: $deviceRamMb, minRamMb: $minRamMb)';
+    return 'GemmaStatus(state: $state, downloadedBytes: $downloadedBytes, totalBytes: $totalBytes, error: $error, hasToken: $hasToken, deviceRamMb: $deviceRamMb, minRamMb: $minRamMb, freeBytes: $freeBytes)';
   }
 }
 

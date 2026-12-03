@@ -9,32 +9,6 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/translator_settings.dart';
 import '../view_models/ai_options_view_model.dart';
 
-/// 만 18세 이상 확인 (FL-09). 확인해야 AI 번역 설정과 AI 엔진을 쓸 수 있다.
-class AiAgeCard extends ConsumerWidget {
-  const AiAgeCard({super.key, required this.confirmed});
-
-  final bool confirmed;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    return AppCard(
-      padding: const EdgeInsets.symmetric(vertical: AppTokens.cardListPaddingV),
-      child: AppListTile(
-        icon: Symbols.verified_user_rounded,
-        title: l10n.aiAgeTitle,
-        subtitle: l10n.aiAgeDetail,
-        trailing: AppSwitch(
-          value: confirmed,
-          onChanged: (value) => ref
-              .read(aiOptionsViewModelProvider.notifier)
-              .setAgeConfirmed(value),
-        ),
-      ),
-    );
-  }
-}
-
 /// 데이터 전송 고지 (FL-11): 화면 글자가 AI 제공자로 가고, 무료 등급은 구글이 검토에 쓸 수 있다.
 class AiNoticeCard extends StatelessWidget {
   const AiNoticeCard({super.key});

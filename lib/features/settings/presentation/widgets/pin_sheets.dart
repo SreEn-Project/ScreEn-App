@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../view_models/api_key_pin_view_model.dart';
 
 const pinLength = 4;
 
@@ -121,4 +123,72 @@ Future<bool> showPinResetSheet(BuildContext context) {
     cancelLabel: l10n.pinCancel,
     destructive: true,
   );
+}
+
+ApiKeyPinViewModel _pinModel(WidgetRef ref) =>
+    ref.read(apiKeyPinViewModelProvider.notifier);
+
+/// PIN을 받아 잠금을 푼다. 닫으면 null.
+Future<String?> showPinUnlockSheet(BuildContext context, WidgetRef ref) {
+  final l10n = AppLocalizations.of(context);
+  final model = _pinModel(ref);
+  return showPinSheet(
+    context,
+    title: l10n.pinEnterTitle,
+    body: l10n.pinEnterBody,
+    validate: (pin) async => await model.unlock(pin) ? null : l10n.pinWrong,
+  );
+}
+
+/// 새 PIN을 두 번 받아 돌려준다. 취소하면 null.
+Future<String?> _askNewPin(BuildContext context) async {
+  final l10n = AppLocalizations.of(context);
+  final first = await showPinSheet(
+    context,
+    title: l10n.pinNewTitle,
+    body: l10n.pinNewBody,
+  );
+  if (first == null || !context.mounted) return null;
+  return showPinSheet(
+    context,
+    title: l10n.pinConfirmTitle,
+    validate: (pin) async => pin == first ? null : l10n.pinMismatch,
+  );
+}
+
+Future<void> enablePin(BuildContext context, WidgetRef ref) async {
+  final model = _pinModel(ref);
+  final pin = await _askNewPin(context);
+  if (pin != null) await model.enable(pin);
+}
+
+Future<void> disablePin(BuildContext context, WidgetRef ref) async {
+  final l10n = AppLocalizations.of(context);
+  final model = _pinModel(ref);
+  await showPinSheet(
+    context,
+    title: l10n.pinCurrentTitle,
+    body: l10n.pinEnterBody,
+    validate: (pin) async => await model.disable(pin) ? null : l10n.pinWrong,
+  );
+}
+
+Future<void> changePin(BuildContext context, WidgetRef ref) async {
+  final l10n = AppLocalizations.of(context);
+  final model = _pinModel(ref);
+  final current = await showPinSheet(
+    context,
+    title: l10n.pinCurrentTitle,
+    body: l10n.pinEnterBody,
+    validate: (pin) async => await model.verify(pin) ? null : l10n.pinWrong,
+  );
+  if (current == null || !context.mounted) return;
+  final next = await _askNewPin(context);
+  if (next != null) await model.change(current, next);
+}
+
+/// PIN 분실: 확인을 받고 키와 PIN을 지운다.
+Future<void> forgotPin(BuildContext context, WidgetRef ref) async {
+  final model = _pinModel(ref);
+  if (await showPinResetSheet(context)) await model.reset();
 }

@@ -267,6 +267,7 @@ class GemmaStatus {
     required this.hasToken,
     required this.deviceRamMb,
     required this.minRamMb,
+    required this.freeBytes,
   });
 
   GemmaState state;
@@ -284,6 +285,9 @@ class GemmaStatus {
   /// 기기 전체 메모리와 모델을 돌리는 데 필요한 최소 메모리 (MB). 모자라면 받기를 막는다.
   int deviceRamMb;
   int minRamMb;
+
+  /// 모델을 둘 저장공간의 남은 크기 (바이트).
+  int freeBytes;
 }
 
 /// Gemma 온디바이스 번역 모델 관리 (#174): 받기 · 취소 · 삭제 · Hugging Face 토큰.

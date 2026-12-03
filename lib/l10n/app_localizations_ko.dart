@@ -331,7 +331,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsAiSetupDetail => 'Gemini · Groq API 키 등록';
 
   @override
-  String get apiKeyTitle => 'AI 번역 설정';
+  String get apiKeyTitle => '외부 AI 키';
 
   @override
   String get apiKeyHint => 'Gemini API 키를 붙여 넣으세요';
@@ -1353,7 +1353,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsGemmaDetail => '기기 안 AI 번역 모델 받기 · 삭제';
 
   @override
-  String get gemmaTitle => 'Gemma (기기 안 AI)';
+  String get gemmaTitle => '전용 번역 AI';
 
   @override
   String get gemmaIntro =>
@@ -1376,7 +1376,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get gemmaCancel => '받기 멈추기';
+  String get gemmaCancel => '받기 취소';
 
   @override
   String get gemmaResume => '이어서 받기';
@@ -1444,7 +1444,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get gemmaFootnote =>
-      'Gemma는 Google의 오픈 모델이에요. 작은 모델이라 번역 품질은 Gemini · Groq보다 낮을 수 있고, 처음 번역할 때 모델을 불러오느라 몇 초 걸려요.';
+      '모델 파일은 기기 안에만 저장되고, 번역은 인터넷 없이 기기에서 처리돼요. 모델에는 Gemma 이용 약관이 적용돼요.';
 
   @override
   String get navVocabulary => '단어장';
@@ -2227,4 +2227,158 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get vocabKeepOneBook => '단어장 하나에는 들어 있어야 해요';
+
+  @override
+  String get aiAgeBand => '연령 확인';
+
+  @override
+  String get aiAgeRow => '만 18세 이상이에요';
+
+  @override
+  String get aiAgeRowSub => 'Gemini · Groq 이용 약관 때문에 필요해요';
+
+  @override
+  String get apiKeyRow => 'API 키';
+
+  @override
+  String get apiKeyNone => '등록 안 됨';
+
+  @override
+  String get apiKeySet => '등록됨';
+
+  @override
+  String get apiKeyFootnote => '키는 이 기기에만 암호화해서 저장돼요. 서버로 보내지 않아요.';
+
+  @override
+  String get aiAgeNeeded => '연령 확인을 먼저 켜 주세요';
+
+  @override
+  String get aiAdvancedBand => '추가 설정';
+
+  @override
+  String get aiAdvancedRow => '고급 설정';
+
+  @override
+  String get aiAdvancedRowSub => '말투 · 용어집 · 키 PIN';
+
+  @override
+  String apiKeySheetTitle(String brand) {
+    return '$brand API 키';
+  }
+
+  @override
+  String get apiKeySheetHintGemini =>
+      'Google AI Studio에서 발급한 키를 붙여 넣어 주세요. 번역할 글은 Google 서버로 보내져요.';
+
+  @override
+  String get apiKeySheetHintGroq =>
+      'Groq Console에서 발급한 키를 붙여 넣어 주세요. 번역할 글은 Groq 서버로 보내져요.';
+
+  @override
+  String get apiKeyDelete => '키 삭제';
+
+  @override
+  String apiKeyDeleteTitle(String brand) {
+    return '$brand API 키를 삭제할까요?';
+  }
+
+  @override
+  String apiKeyDeleteBody(String brand) {
+    return '이 기기에 저장된 키가 지워져요. $brand 번역을 쓰려면 키를 다시 넣어야 해요.';
+  }
+
+  @override
+  String get apiKeySavedTested => '키를 저장했고 연결도 확인했어요';
+
+  @override
+  String apiKeySavedUntested(String reason) {
+    return '키를 저장했지만 연결 확인에 실패했어요: $reason';
+  }
+
+  @override
+  String get gemmaHeading => 'ScreEn 번역 AI';
+
+  @override
+  String get gemmaTagline => '게임 · UI 문장에 맞춘 기기 내 번역 모델이에요.';
+
+  @override
+  String get gemmaBadgeNone => '받기 전';
+
+  @override
+  String get gemmaBadgeLoading => '받는 중';
+
+  @override
+  String get gemmaBadgeReady => '받음';
+
+  @override
+  String get gemmaBadgeInUse => '사용 중';
+
+  @override
+  String get gemmaDeviceBand => '내 기기';
+
+  @override
+  String get gemmaRecommended => '추천 모델';
+
+  @override
+  String gemmaRamBasis(String gb) {
+    return 'RAM ${gb}GB 기준';
+  }
+
+  @override
+  String get gemmaTierStandard => '표준';
+
+  @override
+  String get gemmaTierUnsupported => '메모리 부족';
+
+  @override
+  String get gemmaSizeRow => '모델 크기';
+
+  @override
+  String gemmaAbout(String size) {
+    return '약 $size';
+  }
+
+  @override
+  String get gemmaFreeRow => '남은 저장공간';
+
+  @override
+  String get gemmaDownloadBand => '받기';
+
+  @override
+  String get gemmaWifiOnly => 'Wi-Fi에서만 받기';
+
+  @override
+  String gemmaDownloadButton(String size) {
+    return '모델 받기 · 약 $size';
+  }
+
+  @override
+  String get gemmaProgressRow => '모델 받는 중';
+
+  @override
+  String get gemmaModelBand => '모델';
+
+  @override
+  String get gemmaVersionRow => '버전';
+
+  @override
+  String get gemmaVersionValue => 'Gemma 3 1B · 표준';
+
+  @override
+  String get gemmaUsedRow => '사용 용량';
+
+  @override
+  String get gemmaUpdateRow => '업데이트 확인';
+
+  @override
+  String get gemmaUpToDate => '최신 버전';
+
+  @override
+  String get gemmaManageBand => '관리';
+
+  @override
+  String get gemmaDeleteRow => '모델 삭제';
+
+  @override
+  String get gemmaDeleteRowSub => '다시 받으면 또 사용할 수 있어요';
 }

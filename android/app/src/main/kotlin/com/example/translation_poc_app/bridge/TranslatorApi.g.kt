@@ -507,7 +507,9 @@ data class GemmaStatus (
   val hasToken: Boolean,
   /** 기기 전체 메모리와 모델을 돌리는 데 필요한 최소 메모리 (MB). 모자라면 받기를 막는다. */
   val deviceRamMb: Long,
-  val minRamMb: Long
+  val minRamMb: Long,
+  /** 모델을 둘 저장공간의 남은 크기 (바이트). */
+  val freeBytes: Long
 )
  {
   companion object {
@@ -519,7 +521,8 @@ data class GemmaStatus (
       val hasToken = pigeonVar_list[4] as Boolean
       val deviceRamMb = pigeonVar_list[5] as Long
       val minRamMb = pigeonVar_list[6] as Long
-      return GemmaStatus(state, downloadedBytes, totalBytes, error, hasToken, deviceRamMb, minRamMb)
+      val freeBytes = pigeonVar_list[7] as Long
+      return GemmaStatus(state, downloadedBytes, totalBytes, error, hasToken, deviceRamMb, minRamMb, freeBytes)
     }
   }
   fun toList(): List<Any?> {
@@ -531,6 +534,7 @@ data class GemmaStatus (
       hasToken,
       deviceRamMb,
       minRamMb,
+      freeBytes,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -541,7 +545,7 @@ data class GemmaStatus (
       return true
     }
     val other = other as GemmaStatus
-    return TranslatorApiPigeonUtils.deepEquals(this.state, other.state) && TranslatorApiPigeonUtils.deepEquals(this.downloadedBytes, other.downloadedBytes) && TranslatorApiPigeonUtils.deepEquals(this.totalBytes, other.totalBytes) && TranslatorApiPigeonUtils.deepEquals(this.error, other.error) && TranslatorApiPigeonUtils.deepEquals(this.hasToken, other.hasToken) && TranslatorApiPigeonUtils.deepEquals(this.deviceRamMb, other.deviceRamMb) && TranslatorApiPigeonUtils.deepEquals(this.minRamMb, other.minRamMb)
+    return TranslatorApiPigeonUtils.deepEquals(this.state, other.state) && TranslatorApiPigeonUtils.deepEquals(this.downloadedBytes, other.downloadedBytes) && TranslatorApiPigeonUtils.deepEquals(this.totalBytes, other.totalBytes) && TranslatorApiPigeonUtils.deepEquals(this.error, other.error) && TranslatorApiPigeonUtils.deepEquals(this.hasToken, other.hasToken) && TranslatorApiPigeonUtils.deepEquals(this.deviceRamMb, other.deviceRamMb) && TranslatorApiPigeonUtils.deepEquals(this.minRamMb, other.minRamMb) && TranslatorApiPigeonUtils.deepEquals(this.freeBytes, other.freeBytes)
   }
 
   override fun hashCode(): Int {
@@ -553,10 +557,11 @@ data class GemmaStatus (
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.hasToken)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.deviceRamMb)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.minRamMb)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.freeBytes)
     return result
   }
   override fun toString(): String {
-    return "GemmaStatus(state=$state, downloadedBytes=$downloadedBytes, totalBytes=$totalBytes, error=$error, hasToken=$hasToken, deviceRamMb=$deviceRamMb, minRamMb=$minRamMb)"
+    return "GemmaStatus(state=$state, downloadedBytes=$downloadedBytes, totalBytes=$totalBytes, error=$error, hasToken=$hasToken, deviceRamMb=$deviceRamMb, minRamMb=$minRamMb, freeBytes=$freeBytes)"
   }
 }
 

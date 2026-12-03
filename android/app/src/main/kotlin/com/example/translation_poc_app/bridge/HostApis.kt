@@ -148,6 +148,7 @@ class GemmaHostApiImpl(
             hasToken = apiKeys.huggingFaceToken() != null,
             deviceRamMb = models.deviceRamMb().toLong(),
             minRamMb = models.minRamMb.toLong(),
+            freeBytes = models.freeBytes(),
         )
     }
 

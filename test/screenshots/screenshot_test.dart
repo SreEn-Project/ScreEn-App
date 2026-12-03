@@ -27,6 +27,10 @@ import 'package:translation_poc_app/features/study_log/domain/usecases/study_log
 
 import 'package:translation_poc_app/features/history/domain/entities/history_entry.dart';
 
+import 'package:translation_poc_app/features/gemma/di.dart';
+import 'package:translation_poc_app/features/gemma/domain/entities/gemma_status.dart';
+import 'package:translation_poc_app/features/gemma/domain/repositories/gemma_repository.dart';
+
 import '../fakes.dart';
 
 const _outDir = 'build/screenshots';
@@ -72,6 +76,18 @@ String _pubCacheFont(String packagePrefix, String file) {
 }
 
 /// 실제 라우터(하단 탭 포함)로 [location] 화면을 연다.
+class _FakeGemma implements GemmaRepository {
+  const _FakeGemma(this.value);
+
+  final GemmaStatus value;
+
+  @override
+  Future<GemmaStatus> status() async => value;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => Future<void>.value();
+}
+
 Widget _route(
   String location, {
   ThemeMode mode = ThemeMode.light,
@@ -80,6 +96,7 @@ Widget _route(
   FakeVocabularyRepository? vocabulary,
   StudyStreak? streak,
   FakeHistoryRepository? history,
+  GemmaStatus? gemma,
 }) => ProviderScope(
   overrides: [
     ...fakeNativeOverrides(
@@ -89,6 +106,8 @@ Widget _route(
       history: history,
       permissionsGranted: location != AppRoutes.permission,
     ),
+    if (gemma != null)
+      gemmaRepositoryProvider.overrideWithValue(_FakeGemma(gemma)),
     if (streak != null)
       getStudyStreakProvider.overrideWithValue(_FakeStreak(streak)),
   ],
@@ -471,6 +490,46 @@ void main() {
         await tester.pump(const Duration(seconds: 10));
       }
     }
+
+    // AI: 외부 AI 키 · 키 입력 시트 · 전용 번역 AI (받기 전 · 받는 중 · 받음).
+    final adult = FakeSettingsRepository(
+      const TranslatorSettings(onboardingCompleted: true, ageConfirmed: true),
+    );
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(
+      RepaintBoundary(child: _route(AppRoutes.aiSetup, settings: adult)),
+    );
+    await _shoot(tester, '40_ext_keys');
+    await tester.tap(find.text('API 키').first);
+    await tester.pumpAndSettle();
+    await _shoot(tester, '41_ext_key_input');
+    const giga = 1024 * 1024 * 1024;
+    for (final (name, state, got) in [
+      ('42_gemma', GemmaModelState.notDownloaded, 0),
+      ('43_gemma_loading', GemmaModelState.downloading, 420 * 1024 * 1024),
+      ('44_gemma_ready', GemmaModelState.ready, giga),
+    ]) {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        RepaintBoundary(
+          child: _route(
+            AppRoutes.gemma,
+            gemma: GemmaStatus(
+              state: state,
+              downloadedBytes: got,
+              totalBytes: giga,
+              deviceRamMb: 8192,
+              minRamMb: 3500,
+              freeBytes: 24 * giga,
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 300));
+      await _shoot(tester, name);
+    }
+    await tester.pumpWidget(const SizedBox());
 
     // 단어장 상세의 메뉴 · 삭제 확인.
     Future<void> openBook() async {

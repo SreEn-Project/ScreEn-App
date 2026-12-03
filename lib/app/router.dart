@@ -13,6 +13,7 @@ import '../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../features/permission/presentation/screens/permission_screen.dart';
 import '../features/settings/di.dart';
 import '../features/settings/presentation/screens/ai_setup_screen.dart';
+import '../features/settings/presentation/screens/ai_advanced_screen.dart';
 import '../features/settings/presentation/screens/data_screens.dart';
 import '../features/settings/presentation/screens/engine_pick_screen.dart';
 import '../features/settings/presentation/screens/settings_screen.dart';
@@ -63,6 +64,7 @@ abstract final class AppRoutes {
   static const cache = '/cache';
   static const backup = '/backup';
   static const aiSetup = '/ai-setup';
+  static const aiAdvanced = '/ai-advanced';
   static const gemma = '/gemma';
   static const about = '/about';
 
@@ -243,6 +245,10 @@ GoRouter createRouter({String initialLocation = AppRoutes.onboarding}) {
       GoRoute(
         path: AppRoutes.aiSetup,
         builder: (context, state) => const AiSetupScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiAdvanced,
+        builder: (context, state) => const AiAdvancedScreen(),
       ),
       GoRoute(
         path: AppRoutes.gemma,

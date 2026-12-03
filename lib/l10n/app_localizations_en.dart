@@ -343,7 +343,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAiSetupDetail => 'Gemini · Groq API keys';
 
   @override
-  String get apiKeyTitle => 'AI translation setup';
+  String get apiKeyTitle => 'External AI keys';
 
   @override
   String get apiKeyHint => 'Paste your Gemini API key';
@@ -1386,7 +1386,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsGemmaDetail => 'Download or delete the on-device AI model';
 
   @override
-  String get gemmaTitle => 'Gemma (on-device AI)';
+  String get gemmaTitle => 'On-device AI';
 
   @override
   String get gemmaIntro =>
@@ -1409,7 +1409,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get gemmaCancel => 'Stop download';
+  String get gemmaCancel => 'Cancel download';
 
   @override
   String get gemmaResume => 'Resume download';
@@ -1481,7 +1481,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gemmaFootnote =>
-      'Gemma is Google\'s open model. It is small, so quality can be lower than Gemini or Groq, and the first translation takes a few seconds while the model loads.';
+      'The model stays on this device and translates offline. The Gemma Terms of Use apply.';
 
   @override
   String get navVocabulary => 'Words';
@@ -2273,4 +2273,159 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vocabKeepOneBook => 'A word must stay in at least one wordbook';
+
+  @override
+  String get aiAgeBand => 'Age check';
+
+  @override
+  String get aiAgeRow => 'I\'m 18 or older';
+
+  @override
+  String get aiAgeRowSub => 'Required by the Gemini · Groq terms';
+
+  @override
+  String get apiKeyRow => 'API key';
+
+  @override
+  String get apiKeyNone => 'Not set';
+
+  @override
+  String get apiKeySet => 'Saved';
+
+  @override
+  String get apiKeyFootnote =>
+      'Keys are encrypted and stored only on this device. They are never sent to our servers.';
+
+  @override
+  String get aiAgeNeeded => 'Turn on the age check first';
+
+  @override
+  String get aiAdvancedBand => 'More';
+
+  @override
+  String get aiAdvancedRow => 'Advanced';
+
+  @override
+  String get aiAdvancedRowSub => 'Tone · glossary · key PIN';
+
+  @override
+  String apiKeySheetTitle(String brand) {
+    return '$brand API key';
+  }
+
+  @override
+  String get apiKeySheetHintGemini =>
+      'Paste a key from Google AI Studio. Text to translate is sent to Google.';
+
+  @override
+  String get apiKeySheetHintGroq =>
+      'Paste a key from the Groq Console. Text to translate is sent to Groq.';
+
+  @override
+  String get apiKeyDelete => 'Delete key';
+
+  @override
+  String apiKeyDeleteTitle(String brand) {
+    return 'Delete the $brand API key?';
+  }
+
+  @override
+  String apiKeyDeleteBody(String brand) {
+    return 'The key stored on this device is erased. Enter it again to use $brand.';
+  }
+
+  @override
+  String get apiKeySavedTested => 'Key saved and verified';
+
+  @override
+  String apiKeySavedUntested(String reason) {
+    return 'Key saved, but the check failed: $reason';
+  }
+
+  @override
+  String get gemmaHeading => 'ScreEn Translation AI';
+
+  @override
+  String get gemmaTagline => 'An on-device model tuned for game and UI text.';
+
+  @override
+  String get gemmaBadgeNone => 'Not downloaded';
+
+  @override
+  String get gemmaBadgeLoading => 'Downloading';
+
+  @override
+  String get gemmaBadgeReady => 'Ready';
+
+  @override
+  String get gemmaBadgeInUse => 'In use';
+
+  @override
+  String get gemmaDeviceBand => 'This device';
+
+  @override
+  String get gemmaRecommended => 'Recommended model';
+
+  @override
+  String gemmaRamBasis(String gb) {
+    return 'Based on ${gb}GB RAM';
+  }
+
+  @override
+  String get gemmaTierStandard => 'Standard';
+
+  @override
+  String get gemmaTierUnsupported => 'Not enough RAM';
+
+  @override
+  String get gemmaSizeRow => 'Model size';
+
+  @override
+  String gemmaAbout(String size) {
+    return 'About $size';
+  }
+
+  @override
+  String get gemmaFreeRow => 'Free storage';
+
+  @override
+  String get gemmaDownloadBand => 'Download';
+
+  @override
+  String get gemmaWifiOnly => 'Download on Wi-Fi only';
+
+  @override
+  String gemmaDownloadButton(String size) {
+    return 'Download model · about $size';
+  }
+
+  @override
+  String get gemmaProgressRow => 'Downloading model';
+
+  @override
+  String get gemmaModelBand => 'Model';
+
+  @override
+  String get gemmaVersionRow => 'Version';
+
+  @override
+  String get gemmaVersionValue => 'Gemma 3 1B · Standard';
+
+  @override
+  String get gemmaUsedRow => 'Space used';
+
+  @override
+  String get gemmaUpdateRow => 'Check for updates';
+
+  @override
+  String get gemmaUpToDate => 'Up to date';
+
+  @override
+  String get gemmaManageBand => 'Manage';
+
+  @override
+  String get gemmaDeleteRow => 'Delete model';
+
+  @override
+  String get gemmaDeleteRowSub => 'You can download it again later';
 }
