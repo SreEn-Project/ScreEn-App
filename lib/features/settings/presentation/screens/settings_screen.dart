@@ -367,7 +367,11 @@ class _DisplaySection extends ConsumerWidget {
                 ),
               ],
             );
-            if (mode != null) await viewModel.setMode(mode);
+            if (mode == null) return;
+            final turnedOff = await viewModel.setMode(mode);
+            if (turnedOff && context.mounted) {
+              AppToast.show(context, l10n.settingsAutoTranslateTurnedOff);
+            }
           },
         ),
         AppSettingRow(
@@ -490,7 +494,9 @@ class _AutoTranslateSection extends ConsumerWidget {
           title: l10n.settingsAutoTranslate,
           subtitle: settings.available
               ? null
-              : l10n.settingsAutoTranslateUnavailable,
+              : settings.overlay
+              ? l10n.settingsAutoTranslateUnavailable
+              : l10n.settingsAutoTranslateOverlayOnly,
           enabled: settings.available,
           onTap: () => viewModel.setEnabled(!settings.enabled),
           trailing: AppSwitch(

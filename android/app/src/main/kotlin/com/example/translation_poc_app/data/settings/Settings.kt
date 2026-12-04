@@ -24,6 +24,13 @@ enum class CaptureRange { FULL_SCREEN, DRAG_REGION, FIXED_REGION }
 /** 결과 표시 방식 (FL-07). PARAGRAPH = 블록 · 문장으로 나누지 않고 번역문을 한 문단으로 잇는다. */
 enum class ResultDisplay { LIST, PARAGRAPH, OVERLAY }
 
+/**
+ * 자동 번역을 쓸 수 있는 설정인가: 원문 위에 덮기에서만 (목록 · 문단 시트는 화면을 가려 계속 다시 뜬다, D-092),
+ * 드래그 영역은 번역마다 영역을 새로 고르므로 제외 (D-042).
+ */
+fun autoTranslateAllowed(range: CaptureRange, display: ResultDisplay): Boolean =
+    display == ResultDisplay.OVERLAY && range != CaptureRange.DRAG_REGION
+
 /** 앱 테마. 네이티브 화면(플로팅 버튼 · 오버레이 · 선택 번역 팝업)도 앱에서 고른 테마를 따른다. */
 enum class ThemeChoice { SYSTEM, LIGHT, DARK }
 

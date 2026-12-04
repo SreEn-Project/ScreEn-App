@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.example.translation_poc_app.autotranslate.autoWatchAllowed
 import com.example.translation_poc_app.autotranslate.AutoTranslateConfig
 import com.example.translation_poc_app.autotranslate.AutoTranslateWatcher
 import com.example.translation_poc_app.autotranslate.FrameSignature
@@ -32,6 +33,7 @@ import com.example.translation_poc_app.data.settings.Engine
 import com.example.translation_poc_app.data.settings.NormalizedRegion
 import com.example.translation_poc_app.data.settings.ResultDisplay
 import com.example.translation_poc_app.data.settings.Settings as AppSettings
+import com.example.translation_poc_app.data.settings.autoTranslateAllowed
 import com.example.translation_poc_app.data.settings.SettingsRepository
 import com.example.translation_poc_app.data.vocabulary.VocabularyRepository
 import com.example.translation_poc_app.translate.EngineId
@@ -75,6 +77,8 @@ class OverlayController(
     private val vocabulary: VocabularyRepository? = null,
     /** 고른 단어의 사전 카드 내용을 만든다 (AD-02). 두 번째 값은 대상 언어. */
     private val lookupWord: suspend (WordTarget, String) -> WordLookupOutcome = { _, _ -> WordLookupOutcome.Failed(null) },
+    /** 짧은 안내 한 줄 (오버레이 토스트). */
+    private val onNotice: (Int) -> Unit = {},
 ) {
     private val windowManager = context.getSystemService(WindowManager::class.java)
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -430,7 +434,7 @@ class OverlayController(
      * 번역은 바로 하되, 화면에 올리는 것은 [showNotBefore](조작이 끝난 시각 + 표시 시점 설정)까지 기다린다 (#35).
      */
     private suspend fun autoTranslateOnce(showNotBefore: Long): Boolean {
-        if (busy || menu != null || picker != null || dragging) {
+        if (busy || menu != null || picker != null || dragging || forceList || listSheetShown || wordWindow != null) {
             Log.i(TAG, "자동 번역 보류: busy=$busy menu=${menu != null} picker=${picker != null} dragging=$dragging")
             return false
         }
@@ -473,6 +477,8 @@ class OverlayController(
             // 보안 화면 · 실패: 있던 결과를 그대로 둔다.
             else -> Unit
         }
+        // 자리를 몰라 목록 시트로 보였다: 닫을 때까지 지켜보지 않는다. 지금 도는 감시 작업 안이라 다음 차례에 멈춘다.
+        if (sheetIsList) post { if (sheetIsList) watcher.stop() }
         return true
     }
 
@@ -487,8 +493,13 @@ class OverlayController(
      * 번역한 화면의 변화를 지켜볼지: 자동 번역은 절전 모드가 아닐 때만 (배터리), 닫힘 시간만 쓰는 덮기는 절전이어도 지켜본다
      * (지켜보지 않으면 결과가 닫히지 않는다).
      */
-    private fun shouldWatch(): Boolean =
-        (autoTranslate && !powerManager.isPowerSaveMode) || (passthrough && autoConfig.hideMs >= 0)
+    private fun shouldWatch(): Boolean = autoWatching() || (passthrough && autoConfig.hideMs >= 0)
+
+    /** 목록 · 문단 시트(덮어쓰기 막을 길게 눌러 연 것 포함)가 떠 있다. */
+    private val listSheetShown get() = sheetIsList || blockWindow != null
+
+    private fun autoWatching(): Boolean =
+        autoWatchAllowed(autoTranslate, powerManager.isPowerSaveMode, forceList, listSheetShown)
 
     /** 자동 번역 감시가 부른다: 화면이 바뀌어 낡은 결과를 숨기거나(true), 바뀐 화면이 번역한 화면으로 돌아와 다시 보인다(false). */
     private fun setStaleHidden(hidden: Boolean) {
@@ -673,6 +684,8 @@ class OverlayController(
             }
             OptionKind.DISPLAY -> DisplayMenuItem.entries.map { item ->
                 MenuOption(item.symbol, context.getString(item.label), item.display == display) {
+                    // 자동 번역은 덮어쓰기에서만 쓴다: 다른 표시로 바꾸면 설정 저장소가 끄고, 여기서 알린다 (D-092).
+                    if (autoTranslate && item.display != ResultDisplay.OVERLAY) onNotice(R.string.auto_translate_turned_off)
                     scope.launch { settingsRepository.setResultDisplay(item.display) }
                     post(::dismissMenu)
                 }
@@ -688,10 +701,11 @@ class OverlayController(
 
     /** '설정' 버블: 지금은 자동 번역 켜기 · 끄기만. 항목은 나중에 늘린다. 저장은 앱 설정과 같은 DataStore. */
     private fun settingsOptions(): List<MenuOption> {
-        // 드래그 영역이나 덮어쓰기가 아닌 표시에서는 자동 번역을 쓸 수 없다: 끈 채로 비활성으로 보인다 (#71).
-        val available = mode != CaptureRange.DRAG_REGION && display == ResultDisplay.OVERLAY
+        // 드래그 영역이나 덮어쓰기가 아닌 표시에서는 자동 번역을 쓸 수 없다: 끈 채로 비활성으로 보인다 (#71, D-092).
+        val available = autoTranslateAllowed(mode, display)
         val autoValue = context.getString(
             when {
+                display != ResultDisplay.OVERLAY -> R.string.overlay_overlay_only
                 !available -> R.string.overlay_unavailable
                 autoTranslate -> R.string.overlay_on
                 else -> R.string.overlay_off
@@ -1221,7 +1235,7 @@ class OverlayController(
      */
     private fun closeByUser() {
         removeSheet()
-        val resume = autoTranslate && !powerManager.isPowerSaveMode
+        val resume = autoWatching()
         Log.i(TAG, "결과를 닫음: 자동 번역=$autoTranslate 절전=${powerManager.isPowerSaveMode} → ${if (resume) "감시 이어감" else "감시 중지"}")
         if (resume) watcher.arm() else watcher.stop()
     }

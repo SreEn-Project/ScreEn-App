@@ -124,4 +124,5 @@
     <string name="word_meaning_n">Meaning %1$d</string>
     <string name="word_remove">Remove</string>
     <string name="word_new_book_badge">New list</string>
+    <string name="auto_translate_turned_off">Auto translate was turned off for this display</string>
 </resources>

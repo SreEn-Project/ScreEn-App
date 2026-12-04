@@ -52,14 +52,19 @@ final class ChangeCaptureMode implements UseCase<void, CaptureMode> {
   Future<void> call(CaptureMode mode) => _repository.setCaptureMode(mode);
 }
 
-/// 결과 표시 방식 변경 (FL-07).
-final class ChangeDisplayMode implements UseCase<void, DisplayMode> {
+/// 결과 표시 방식 변경 (FL-07). 자동 번역은 덮어쓰기에서만 쓰므로 다른 표시로 바꾸면 꺼진다 (D-092):
+/// 켜져 있던 자동 번역이 이 변경으로 꺼지면 true.
+final class ChangeDisplayMode implements UseCase<bool, DisplayMode> {
   const ChangeDisplayMode(this._repository);
 
   final SettingsRepository _repository;
 
   @override
-  Future<void> call(DisplayMode mode) => _repository.setDisplayMode(mode);
+  Future<bool> call(DisplayMode mode) async {
+    final before = await _repository.load();
+    await _repository.setDisplayMode(mode);
+    return before.autoTranslate && mode != DisplayMode.overlay;
+  }
 }
 
 /// 빠른 언어 목록 변경 (FL-04). 최소 [minQuickLanguages]개, 최대 [maxQuickLanguages]개로 맞추고 중복은 없앤다.

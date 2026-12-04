@@ -560,7 +560,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAutoTranslateUnavailable =>
-      '결과 표시가 \'원문 위에 덮기\'이고 캡처 영역이 전체 화면이나 고정 영역일 때만 쓸 수 있어요.';
+      '캡처 영역이 전체 화면이나 고정 영역일 때만 쓸 수 있어요.';
+
+  @override
+  String get settingsAutoTranslateOverlayOnly =>
+      '원문 위에 덮기(오버레이) 표시에서만 사용할 수 있어요.';
+
+  @override
+  String get settingsAutoTranslateTurnedOff => '결과 표시를 바꿔서 자동 번역을 껐어요';
 
   @override
   String get settingsHideOverlayOnly => '원문 위에 덮기에서만';

@@ -123,4 +123,5 @@
     <string name="word_meaning_n">뜻 %1$d</string>
     <string name="word_remove">빼기</string>
     <string name="word_new_book_badge">새 단어장</string>
+    <string name="auto_translate_turned_off">결과 표시를 바꿔서 자동 번역을 껐어요</string>
 </resources>

@@ -1,6 +1,7 @@
 package com.example.translation_poc_app.data.settings
 
 import android.content.Context
+import androidx.datastore.core.DataMigration
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -16,7 +17,34 @@ import kotlinx.coroutines.flow.map
 import org.json.JSONArray
 import org.json.JSONObject
 
-private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "settings",
+    produceMigrations = { listOf(AutoTranslateOffMigration) },
+)
+
+/**
+ * 예전에는 덮어쓰기가 아닌 표시로 바꿔도 자동 번역의 저장 값이 남았다. 쓸 수 없는 설정에 켜져 있으면 꺼서 저장한다 (D-092).
+ * 앱을 켜고 설정을 처음 읽을 때 돈다.
+ */
+internal object AutoTranslateOffMigration : DataMigration<Preferences> {
+    override suspend fun shouldMigrate(currentData: Preferences): Boolean {
+        if (currentData[SettingsRepository.Keys.AUTO_TRANSLATE] != true) return false
+        val defaults = Settings()
+        return !autoTranslateAllowed(
+            enumOrDefault(currentData[SettingsRepository.Keys.CAPTURE_RANGE], defaults.captureRange),
+            enumOrDefault(currentData[SettingsRepository.Keys.RESULT_DISPLAY], defaults.resultDisplay),
+        )
+    }
+
+    override suspend fun migrate(currentData: Preferences): Preferences =
+        currentData.toMutablePreferences().apply { this[SettingsRepository.Keys.AUTO_TRANSLATE] = false }.toPreferences()
+
+    override suspend fun cleanUp() = Unit
+}
+
+// 저장된 이름이 없어진 값이면(앱 업데이트 등) 기본값으로 돌아간다.
+private inline fun <reified T : Enum<T>> enumOrDefault(name: String?, default: T): T =
+    name?.let { runCatching { enumValueOf<T>(it) }.getOrNull() } ?: default
 
 /**
  * 설정 저장소 (NA-16). DataStore가 단일 원본이며,
@@ -54,7 +82,11 @@ class SettingsRepository(context: Context) {
         if (range == CaptureRange.DRAG_REGION) it[Keys.AUTO_TRANSLATE] = false
     }
 
-    suspend fun setResultDisplay(display: ResultDisplay) = edit { it[Keys.RESULT_DISPLAY] = display.name }
+    // 자동 번역은 덮어쓰기에서만 쓴다: 다른 표시로 바꾸면 함께 끈다 (D-092).
+    suspend fun setResultDisplay(display: ResultDisplay) = edit {
+        it[Keys.RESULT_DISPLAY] = display.name
+        if (display != ResultDisplay.OVERLAY) it[Keys.AUTO_TRANSLATE] = false
+    }
 
     suspend fun setFixedRegion(region: NormalizedRegion) = edit { it[Keys.FIXED_REGION] = region.encode() }
 
@@ -69,8 +101,11 @@ class SettingsRepository(context: Context) {
     suspend fun setQuickLanguages(codes: List<String>) = edit { it[Keys.QUICK_LANGUAGES] = codes.joinToString(",") }
 
     suspend fun setAutoTranslate(enabled: Boolean) = edit {
-        val range = enumOrDefault(it[Keys.CAPTURE_RANGE], Settings().captureRange)
-        it[Keys.AUTO_TRANSLATE] = enabled && range != CaptureRange.DRAG_REGION
+        val defaults = Settings()
+        it[Keys.AUTO_TRANSLATE] = enabled && autoTranslateAllowed(
+            enumOrDefault(it[Keys.CAPTURE_RANGE], defaults.captureRange),
+            enumOrDefault(it[Keys.RESULT_DISPLAY], defaults.resultDisplay),
+        )
     }
 
     suspend fun setAutoShowDelayMs(ms: Long) =
@@ -124,18 +159,19 @@ class SettingsRepository(context: Context) {
         val defaults = Settings()
         val ageConfirmed = this[Keys.AGE_CONFIRMED] ?: defaults.ageConfirmed
         val range = enumOrDefault(this[Keys.CAPTURE_RANGE], defaults.captureRange)
+        val display = enumOrDefault(this[Keys.RESULT_DISPLAY], defaults.resultDisplay)
         val plan = enginePlan()
         return Settings(
             targetLanguage = this[Keys.TARGET_LANGUAGE] ?: defaults.targetLanguage,
             captureRange = range,
-            resultDisplay = enumOrDefault(this[Keys.RESULT_DISPLAY], defaults.resultDisplay),
+            resultDisplay = display,
             onboardingCompleted = this[Keys.ONBOARDING_COMPLETED] ?: defaults.onboardingCompleted,
             fixedRegion = NormalizedRegion.decode(this[Keys.FIXED_REGION]),
             quickLanguages = this[Keys.QUICK_LANGUAGES]
                 ?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() }
                 ?.takeIf { it.isNotEmpty() }
                 ?: defaults.quickLanguages,
-            autoTranslate = (this[Keys.AUTO_TRANSLATE] ?: defaults.autoTranslate) && range != CaptureRange.DRAG_REGION,
+            autoTranslate = (this[Keys.AUTO_TRANSLATE] ?: defaults.autoTranslate) && autoTranslateAllowed(range, display),
             autoShowDelayMs = (this[Keys.AUTO_SHOW_DELAY] ?: defaults.autoShowDelayMs)
                 .coerceIn(Settings.AUTO_SHOW_DELAY_RANGE_MS),
             hideAfterInteractionMs = Settings.normalizeHideAfterInteraction(
@@ -157,11 +193,7 @@ class SettingsRepository(context: Context) {
         )
     }
 
-    // 저장된 이름이 없어진 값이면(앱 업데이트 등) 기본값으로 돌아간다.
-    private inline fun <reified T : Enum<T>> enumOrDefault(name: String?, default: T): T =
-        name?.let { runCatching { enumValueOf<T>(it) }.getOrNull() } ?: default
-
-    private object Keys {
+    internal object Keys {
         val TARGET_LANGUAGE = stringPreferencesKey("target_language")
         // 예전 값: 새 우선순위가 저장되기 전까지만 읽는다.
         val LEGACY_ENGINE = stringPreferencesKey("engine")

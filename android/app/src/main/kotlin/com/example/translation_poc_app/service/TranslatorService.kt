@@ -289,6 +289,7 @@ class TranslatorService : LifecycleService() {
             sampleSignature = { region -> capturer?.captureSignature(region) },
             onStopRequested = { stopSelf() },
             onTranslated = ::recordHistory,
+            onNotice = { message -> toast.show(getString(message), ToastKind.INFO) },
             hasAiKey = { engine ->
                 if (engine == Engine.GEMMA) {
                     AppGraph.gemmaModelManager(this).isReady()

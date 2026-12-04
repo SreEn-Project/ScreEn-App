@@ -127,7 +127,11 @@ class FakeSettingsRepository implements SettingsRepository {
 
   @override
   Future<void> setDisplayMode(DisplayMode mode) async =>
-      settings = settings.copyWith(displayMode: mode);
+      settings = settings.copyWith(
+        displayMode: mode,
+        // 네이티브처럼: 덮어쓰기가 아니면 자동 번역을 끈다.
+        autoTranslate: mode == DisplayMode.overlay && settings.autoTranslate,
+      );
 
   @override
   Future<void> setQuickLanguages(List<String> languageCodes) async =>

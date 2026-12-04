@@ -1163,8 +1163,20 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAutoTranslateUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Only available when results are shown over the text and the capture area is full screen or a fixed area.'**
+  /// **'Only available when the capture area is full screen or a fixed area.'**
   String get settingsAutoTranslateUnavailable;
+
+  /// No description provided for @settingsAutoTranslateOverlayOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only available when results are shown over the text (overlay).'**
+  String get settingsAutoTranslateOverlayOnly;
+
+  /// No description provided for @settingsAutoTranslateTurnedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto translate was turned off for this display'**
+  String get settingsAutoTranslateTurnedOff;
 
   /// No description provided for @settingsHideOverlayOnly.
   ///

@@ -577,7 +577,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAutoTranslateUnavailable =>
-      'Only available when results are shown over the text and the capture area is full screen or a fixed area.';
+      'Only available when the capture area is full screen or a fixed area.';
+
+  @override
+  String get settingsAutoTranslateOverlayOnly =>
+      'Only available when results are shown over the text (overlay).';
+
+  @override
+  String get settingsAutoTranslateTurnedOff =>
+      'Auto translate was turned off for this display';
 
   @override
   String get settingsHideOverlayOnly => 'Over-text display only';

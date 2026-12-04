@@ -72,6 +72,20 @@ void main() {
     verify(() => repository.setDisplayMode(DisplayMode.paragraph)).called(1);
   });
 
+  test('자동 번역이 켜진 채 덮어쓰기가 아닌 표시로 바꾸면 꺼졌다고 알려 준다', () async {
+    when(() => repository.load()).thenAnswer(
+      (_) async => const TranslatorSettings(
+        displayMode: DisplayMode.overlay,
+        autoTranslate: true,
+      ),
+    );
+    container.listen(displaySettingsViewModelProvider, (_, _) {});
+    final viewModel = container.read(displaySettingsViewModelProvider.notifier);
+
+    expect(await viewModel.setMode(DisplayMode.overlay), isFalse);
+    expect(await viewModel.setMode(DisplayMode.list), isTrue);
+  });
+
   test('버튼 크기 · 투명도는 범위 안 단위값으로 맞춰 저장한다', () async {
     final viewModel = container.read(displaySettingsViewModelProvider.notifier);
 
