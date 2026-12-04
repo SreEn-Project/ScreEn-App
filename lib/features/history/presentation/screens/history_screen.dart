@@ -200,7 +200,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             ),
             Expanded(
               child: entries.isEmpty
-                  ? Center(
+                  ? AppCentered(
                       child: state == null
                           ? const SizedBox.shrink()
                           : AppEmptyState(

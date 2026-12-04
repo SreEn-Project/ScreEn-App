@@ -90,6 +90,16 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> {
         ),
         padding: EdgeInsets.zero,
         topPadding: state?.searching ?? false ? 0 : 21,
+        placeholder:
+            state != null &&
+                state.searching &&
+                state.bookHits.isEmpty &&
+                state.wordHits.isEmpty
+            ? AppEmptyState(
+                icon: Symbols.search_off_rounded,
+                title: l10n.vocabNoResult,
+              )
+            : null,
         children: [
           if (state == null)
             const SizedBox.shrink()
@@ -194,14 +204,6 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> {
     final l10n = AppLocalizations.of(context);
     final books = state.bookHits;
     final words = state.wordHits;
-    if (books.isEmpty && words.isEmpty) {
-      return [
-        AppEmptyState(
-          icon: Symbols.search_off_rounded,
-          title: l10n.vocabNoResult,
-        ),
-      ];
-    }
     final order = {for (final (i, b) in state.books.indexed) b.id: i};
     return [
       if (books.isNotEmpty)

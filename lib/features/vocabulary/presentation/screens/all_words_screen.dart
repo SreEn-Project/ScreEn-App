@@ -81,14 +81,15 @@ class _AllWordsScreenState extends ConsumerState<AllWordsScreen> {
       ),
       padding: EdgeInsets.zero,
       topPadding: 0,
+      placeholder: state != null && words.isEmpty
+          ? AppEmptyState(
+              icon: Symbols.menu_book_rounded,
+              title: l10n.vocabNoWords,
+            )
+          : null,
       children: [
         if (state == null)
           const SizedBox.shrink()
-        else if (words.isEmpty)
-          AppEmptyState(
-            icon: Symbols.menu_book_rounded,
-            title: l10n.vocabNoWords,
-          )
         else if (_view == _View.byBook)
           ...groups()
         else

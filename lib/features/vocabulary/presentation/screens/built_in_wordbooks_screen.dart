@@ -15,19 +15,19 @@ class BuiltInWordbooksScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return AppPage(
       title: l10n.vocabBuiltIn,
+      placeholder: builtInWordbooks.isEmpty
+          ? AppEmptyState(
+              icon: Symbols.library_books_rounded,
+              title: l10n.vocabBuiltInEmpty,
+              message: l10n.vocabBuiltInEmptyHint,
+            )
+          : null,
       children: [
-        if (builtInWordbooks.isEmpty)
-          AppEmptyState(
-            icon: Symbols.library_books_rounded,
-            title: l10n.vocabBuiltInEmpty,
-            message: l10n.vocabBuiltInEmptyHint,
-          )
-        else
-          for (final book in builtInWordbooks)
-            Padding(
-              padding: const EdgeInsets.only(bottom: AppTokens.space12),
-              child: SizedBox(height: 150, child: BuiltInCard(book: book)),
-            ),
+        for (final book in builtInWordbooks)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppTokens.space12),
+            child: SizedBox(height: 150, child: BuiltInCard(book: book)),
+          ),
       ],
     );
   }

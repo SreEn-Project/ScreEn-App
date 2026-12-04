@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/app_tokens.dart';
+import 'app_centered.dart';
 import 'app_header.dart';
 import 'app_section.dart';
 
@@ -13,7 +14,8 @@ class AppPage extends StatelessWidget {
     this.title,
     this.header,
     this.headerTrailing,
-    required this.children,
+    this.children = const [],
+    this.placeholder,
     this.withBottomNav = false,
     this.bottom,
     this.topPadding,
@@ -26,6 +28,9 @@ class AppPage extends StatelessWidget {
   final Widget? header;
   final Widget? headerTrailing;
   final List<Widget> children;
+
+  /// 보여 줄 것이 없을 때(`AppEmptyState`) [children] 대신 헤더 아래 남은 영역 정가운데에 둔다.
+  final Widget? placeholder;
   final bool withBottomNav;
 
   /// 본문 맨 위 여백 (정하지 않으면 헤더가 있으면 8, 없으면 16).
@@ -50,13 +55,22 @@ class AppPage extends StatelessWidget {
           children: [
             ?top,
             Expanded(
-              child: ListView(
-                padding: padding.copyWith(
-                  top: topPadding ?? (top == null ? 16 : 8),
-                  bottom: withBottomNav ? AppTokens.bottomNavSpace + 16 : 32,
-                ),
-                children: children,
-              ),
+              child: placeholder != null
+                  ? Padding(
+                      padding: EdgeInsets.only(
+                        bottom: withBottomNav ? AppTokens.bottomNavSpace : 0,
+                      ),
+                      child: AppCentered(child: placeholder!),
+                    )
+                  : ListView(
+                      padding: padding.copyWith(
+                        top: topPadding ?? (top == null ? 16 : 8),
+                        bottom: withBottomNav
+                            ? AppTokens.bottomNavSpace + 16
+                            : 32,
+                      ),
+                      children: children,
+                    ),
             ),
             if (bottom != null)
               Padding(

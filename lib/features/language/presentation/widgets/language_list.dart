@@ -52,7 +52,7 @@ class _LanguageListState extends State<LanguageList> {
         const SizedBox(height: 16),
         Expanded(
           child: languages.isEmpty
-              ? Center(
+              ? AppCentered(
                   child: AppEmptyState(
                     icon: Symbols.search_off_rounded,
                     title: l10n.languageEmpty,

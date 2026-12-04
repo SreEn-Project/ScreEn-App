@@ -65,21 +65,10 @@ class _DeckState extends ConsumerState<_Deck> {
     if (word == null) {
       return AppPage(
         title: l10n.cardsTitle,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(top: AppTokens.sectionGap),
-            child: Column(
-              children: [
-                const IconBadge(icon: Symbols.style_rounded, size: 48),
-                const SizedBox(height: AppTokens.space12),
-                Text(
-                  l10n.learnTestNeedWords,
-                  style: theme.textTheme.titleMedium,
-                ),
-              ],
-            ),
-          ),
-        ],
+        placeholder: AppEmptyState(
+          icon: Symbols.style_rounded,
+          title: l10n.learnTestNeedWords,
+        ),
       );
     }
 

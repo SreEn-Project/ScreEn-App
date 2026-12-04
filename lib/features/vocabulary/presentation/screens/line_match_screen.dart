@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../app/theme/app_type.dart';
@@ -27,18 +28,12 @@ class LineMatchScreen extends ConsumerWidget {
     if (state == null || game == null) {
       return AppPage(
         title: l10n.matchTitle,
-        children: [
-          if (state != null)
-            Padding(
-              padding: const EdgeInsets.only(top: AppTokens.sectionGap),
-              child: Center(
-                child: Text(
-                  l10n.learnTestNeedWords,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
+        placeholder: state == null
+            ? null
+            : AppEmptyState(
+                icon: Symbols.conversion_path_rounded,
+                title: l10n.learnTestNeedWords,
               ),
-            ),
-        ],
       );
     }
     return game.finished

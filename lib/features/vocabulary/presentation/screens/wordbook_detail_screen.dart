@@ -158,14 +158,18 @@ class WordbookDetailScreen extends ConsumerWidget {
                     child: AppSectionBand(l10n.vocabWordsBand(words.length)),
                   ),
                   if (words.isEmpty)
-                    SliverToBoxAdapter(
+                    // 띠 아래부터 아래 단추 위까지 남은 영역의 정가운데.
+                    SliverFillRemaining(
+                      hasScrollBody: false,
                       child: state == null
                           ? const SizedBox.shrink()
-                          : AppEmptyState(
-                              icon: Symbols.menu_book_rounded,
-                              title: state.filtered
-                                  ? l10n.vocabNoResult
-                                  : l10n.vocabNoWords,
+                          : Center(
+                              child: AppEmptyState(
+                                icon: Symbols.menu_book_rounded,
+                                title: state.filtered
+                                    ? l10n.vocabNoResult
+                                    : l10n.vocabNoWords,
+                              ),
                             ),
                     )
                   else
@@ -187,9 +191,10 @@ class WordbookDetailScreen extends ConsumerWidget {
                         ],
                       ),
                     ),
-                  const SliverToBoxAdapter(
-                    child: SizedBox(height: AppTokens.sectionGap),
-                  ),
+                  if (words.isNotEmpty)
+                    const SliverToBoxAdapter(
+                      child: SizedBox(height: AppTokens.sectionGap),
+                    ),
                 ],
               ),
             ),

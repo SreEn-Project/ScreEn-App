@@ -133,15 +133,16 @@ class _MyWordbooksScreenState extends ConsumerState<MyWordbooksScreen> {
       ),
       padding: EdgeInsets.zero,
       topPadding: AppTokens.space12,
+      placeholder: shown != null && shown.isEmpty && !canCreate
+          ? AppEmptyState(
+              icon: Symbols.menu_book_rounded,
+              title: allExcluded ? l10n.vocabMoveNoOther : l10n.vocabEmpty,
+              message: allExcluded ? null : l10n.vocabEmptyHint,
+            )
+          : null,
       children: [
         if (shown == null)
           const SizedBox.shrink()
-        else if (shown.isEmpty && !canCreate)
-          AppEmptyState(
-            icon: Symbols.menu_book_rounded,
-            title: allExcluded ? l10n.vocabMoveNoOther : l10n.vocabEmpty,
-            message: allExcluded ? null : l10n.vocabEmptyHint,
-          )
         else
           AppTileGroup(
             children: [
