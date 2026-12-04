@@ -19,7 +19,7 @@
 | WordbookSearch | 검색창이 상단 바 · 최근 검색 · 언어 격자 | 일치 |
 | WordListAll · WordListSearch | 단어장별 묶음, 검색 결과 두 묶음 | 일치 |
 | WordListMine | 내 단어장 전체 목록 | 일치 |
-| WordbookDetail · DetailWord · DetailMeaning · WordbookView | 요약(링) · "단어 N" 띠 · 가리기 · 아래 버튼 | 아래 버튼은 화면 아래 고정 (시안은 목록 끝). 띠 아래에 정렬 · 보기 방식 칩 추가(D-082, 보드에 없음) |
+| WordbookDetail · DetailWord · DetailMeaning · WordbookView | 요약(링) · "단어 N" 띠 · 가리기 · 아래 버튼 | 아래 버튼은 화면 아래 고정 (시안은 목록 끝). 띠 아래에 정렬 · 보기 방식 칩 추가(D-082, 보드에 없음). "테스트 보기"는 이 단어장을 고른 학습 시작을 연다(D-084, 보드에 이동 대상 표시 없음) |
 | WordbookMenu · WordRowMenu · WordbookDelete | ⋮ 팝업 · 삭제 확인창 | 단어장 ⋮ 메뉴는 편집 · 삭제만(D-082, 보드에는 정렬 · 보기 방식이 남아 있음) |
 | WordbookNew · WordbookEdit | 이름 · 색 · 아이콘 · 언어 · 하단 버튼 | 일치 |
 | WordDetail · WordEdit | 상세 카드 · 편집 화면 | 상세 일치. 수정은 예문을 뜻마다 두고 단어장은 내 단어장 목록에서 고름(D-081, 보드는 예문 한 칸) |

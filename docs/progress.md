@@ -728,3 +728,6 @@
 - ML Kit도 순서 변경, AI 켜고 끄기, 준비 전 AI 흐리게(D-083). 네이티브 설정 · Pigeon(`setEngineOrder` · `setEngineEnabled`) · 엔진 연결 · 빠른 설정 표시.
 - 확인: analyze 0 · flutter test 통과 · 네이티브 테스트(EnginePlanTest 포함; 기존 문제 2건 제외) · 스크린샷.
 - 남은 일: 폰에서 실제 번역으로 ML Kit 우선 / AI 우선 확인, 시안 EnginePick 보드 반영.
+
+## redesign/188-overall: 단어장 상세 → 학습 시작 (AD-05, AD-07, PR #205)
+- "테스트 보기"가 그 단어장을 고른 학습 시작을 연다(D-084). 확인: analyze 0 · flutter test 통과 · debug 빌드.

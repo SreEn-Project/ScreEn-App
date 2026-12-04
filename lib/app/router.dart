@@ -78,6 +78,9 @@ abstract final class AppRoutes {
   static String wordPath(int id) => '/vocabulary/word/$id';
   static String wordEditPath(int id) => '/vocabulary/word/$id/edit';
   static const learning = '/learning';
+
+  /// [wordbookId] 단어장을 골라 둔 학습 시작.
+  static String learningWith(int wordbookId) => '/learning?book=$wordbookId';
   static String wordTestPath(List<int> ids) =>
       '/learning/test/${ids.join(',')}';
   static String flashcardsPath(List<int> ids) =>

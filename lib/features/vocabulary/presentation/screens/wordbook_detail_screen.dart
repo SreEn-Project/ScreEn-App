@@ -217,8 +217,9 @@ class WordbookDetailScreen extends ConsumerWidget {
                       height: 54,
                       onPressed: total == 0
                           ? null
+                          // 학습 시작에서 이 단어장을 골라 둔 채 학습 방식을 고른다.
                           : () => context.push(
-                              AppRoutes.wordTestPath([wordbookId]),
+                              AppRoutes.learningWith(wordbookId),
                             ),
                     ),
                   ),
