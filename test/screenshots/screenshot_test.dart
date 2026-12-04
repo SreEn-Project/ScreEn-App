@@ -803,22 +803,21 @@ void main() {
     await tester.pumpAndSettle();
     await _shoot(tester, '38_word_menu');
     await openBook();
-    await tester.tap(find.byTooltip('단어장 메뉴').first);
+    await tester.tap(find.text('단어 + 뜻'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('보기 방식'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('단어만'));
+    await tester.tap(find.text('단어만').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('journey'));
     await tester.pumpAndSettle();
     await _shoot(tester, '39_word_only');
 
     await openBook();
-    await tester.tap(find.byTooltip('단어장 메뉴').first);
+    await tester.tap(find.text('최신순'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('단어 정렬'));
+    await _shoot(tester, '72_book_sort_popup');
+    // 다른 화면에 영향이 없게 팝업을 닫는다.
+    await tester.tap(find.text('최신순').last);
     await tester.pumpAndSettle();
-    await _shoot(tester, '72_sheet_word_sort');
 
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(RepaintBoundary(child: _route(AppRoutes.home)));

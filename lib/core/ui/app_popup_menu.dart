@@ -16,6 +16,7 @@ class AppPopupMenu<T> extends StatelessWidget {
     required this.itemLabel,
     required this.onSelected,
     this.active = false,
+    this.pillMargin = const EdgeInsets.only(right: AppTokens.space12),
   });
 
   /// 없으면 테두리 알약 (시안 `.pill2`: 상단 바의 정렬 선택).
@@ -28,6 +29,9 @@ class AppPopupMenu<T> extends StatelessWidget {
 
   /// 기본값이 아닌 조건이 걸려 있다 (필터가 켜진 상태 등).
   final bool active;
+
+  /// 알약 바깥 여백. 기본은 상단 바 오른쪽 끝에 둘 때의 값.
+  final EdgeInsets pillMargin;
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +87,7 @@ class AppPopupMenu<T> extends StatelessWidget {
 
   Widget _pill(ThemeData theme) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-    margin: const EdgeInsets.only(right: AppTokens.space12),
+    margin: pillMargin,
     decoration: BoxDecoration(
       color: theme.colorScheme.surface,
       border: Border.all(color: theme.colorScheme.outline),

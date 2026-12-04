@@ -6,22 +6,23 @@ import '../../domain/usecases/vocabulary_usecases.dart';
 
 part 'word_edit_view_model.g.dart';
 
-/// 단어 수정 화면의 뜻 칸 하나. [source]가 null이면 새로 더한 뜻이다.
+/// 단어 수정 화면의 뜻 칸 하나와 거기 딸린 예문. [source]가 null이면 새로 더한 뜻이고,
+/// [sentence]가 null이면 예문이 없는 뜻이다.
 class MeaningInput {
-  const MeaningInput(this.text, {this.source});
+  const MeaningInput(this.text, {this.source, this.sentence});
 
   final WordMeaning? source;
   final String text;
+  final String? sentence;
 }
 
-/// 단어 수정 화면(시안 "단어 수정")에서 저장할 내용. [sentence]는 대표(첫) 뜻의 예문이다.
+/// 단어 수정 화면(시안 "단어 수정")에서 저장할 내용.
 class WordEdit {
   const WordEdit({
     required this.word,
     required this.meanings,
     this.pronunciation,
     this.partOfSpeech,
-    this.sentence,
     this.addBooks = const {},
     this.removeBooks = const {},
   });
@@ -29,7 +30,6 @@ class WordEdit {
   final String word;
   final String? pronunciation;
   final String? partOfSpeech;
-  final String? sentence;
   final List<MeaningInput> meanings;
   final Set<int> addBooks;
   final Set<int> removeBooks;
@@ -75,12 +75,12 @@ class WordEditViewModel extends _$WordEditViewModel {
   Future<bool> updateMeaning(int meaningId, WordDraft draft) =>
       ref.read(updateWordMeaningProvider)(MeaningParams(meaningId, draft));
 
-  /// 단어 수정 화면의 저장: 단어 · 발음 · 품사 · 뜻 목록 · 예문 · 단어장을 한 번에 고친다.
-  /// 겹치는 단어 · 뜻이 있어 다 고치지 못하면 false.
+  /// 단어 수정 화면의 저장: 단어 · 발음 · 품사 · 뜻과 예문 · 단어장을 한 번에 고친다.
+  /// 예문은 뜻마다 따로 저장한다. 겹치는 단어 · 뜻이 있어 다 고치지 못하면 false.
   Future<bool> applyEdit(VocabularyWord original, WordEdit edit) async {
     final id = original.id;
     final before = meaningsOf(original);
-    final entries = [
+    var entries = [
       for (final m in edit.meanings)
         if (m.text.trim().isNotEmpty) m,
     ];
@@ -90,6 +90,26 @@ class WordEditViewModel extends _$WordEditViewModel {
         texts.length != entries.length) {
       return false;
     }
+    // 뜻을 지웠다가 같은 글로 다시 넣으면 원래 뜻을 이어 쓴다 (새로 더했다가 함께 지워지지 않게).
+    final claimed = {for (final m in entries) ?m.source?.id};
+    entries = [
+      for (final m in entries)
+        if (m.source != null)
+          m
+        else
+          MeaningInput(
+            m.text,
+            sentence: m.sentence,
+            source: before
+                .where(
+                  (o) =>
+                      !claimed.contains(o.id) &&
+                      o.meaning.trim().toLowerCase() ==
+                          m.text.trim().toLowerCase(),
+                )
+                .firstOrNull,
+          ),
+    ];
     WordDraft draft(WordMeaning? source, String meaning, String? sentence) =>
         WordDraft(
           word: edit.word.trim(),
@@ -108,23 +128,30 @@ class WordEditViewModel extends _$WordEditViewModel {
     }
     var ok = true;
     for (final m in entries.where((m) => m.source == null)) {
-      ok = await addMeaning(id, draft(null, m.text, null)) && ok;
+      ok = await addMeaning(id, draft(null, m.text, m.sentence)) && ok;
     }
     final kept = {for (final m in entries) ?m.source?.id};
-    for (final m in before) {
-      if (m.id >= 0 && !kept.contains(m.id)) {
-        await ref.read(deleteWordMeaningProvider)(m.id);
+    // 뜻 목록이 비어 대표 뜻 하나로 본 경우에는 지울 줄이 없다.
+    if (original.meanings.isNotEmpty) {
+      for (final m in before) {
+        if (!kept.contains(m.id)) {
+          await ref.read(deleteWordMeaningProvider)(m.id);
+        }
       }
     }
-    // 남은 첫 뜻이 대표 뜻이 되고, 예문 칸은 그 뜻의 것이다.
-    final first = entries.first;
-    ok = await update(id, draft(first.source, first.text, edit.sentence)) && ok;
-    for (final m in entries.skip(1)) {
+    // 남은 뜻 중 가장 먼저 저장한 것이 대표 뜻이다. 원래 뜻이 하나도 안 남으면 새로 넣은 첫 뜻.
+    final lead =
+        [for (final o in before) ...entries.where((m) => m.source?.id == o.id)]
+            .firstOrNull ??
+        entries.first;
+    ok = await update(id, draft(lead.source, lead.text, lead.sentence)) && ok;
+    for (final m in entries) {
       final source = m.source;
-      if (source == null || source.id < 0 || source.meaning == m.text.trim()) {
+      if (identical(m, lead) || source == null || source.id == -1) continue;
+      if (source.meaning == m.text.trim() && source.sentence == m.sentence) {
         continue;
       }
-      final changed = draft(source, m.text, source.sentence);
+      final changed = draft(source, m.text, m.sentence);
       ok = await updateMeaning(source.id, changed) && ok;
     }
     for (final book in edit.addBooks) {

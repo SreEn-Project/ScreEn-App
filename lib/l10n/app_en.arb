@@ -927,5 +927,7 @@
   "settingsShowDelayHint": "{value}s after you stop",
   "@settingsShowDelayHint": {"placeholders": {"value": {"type": "String"}}},
   "settingsCloseManualHint": "Blocks the screen until you close it",
-  "homeWeekPickHint": "Tap a date to show that week"
+  "homeWeekPickHint": "Tap a date to show that week",
+  "vocabAddSentence": "Add example",
+  "vocabRemoveSentence": "Remove example"
 }

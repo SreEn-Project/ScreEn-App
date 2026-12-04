@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/router.dart';
@@ -13,9 +14,55 @@ import '../widgets/wordbook_card.dart';
 
 enum _Order { recent, name, count }
 
+/// [showWordbookPickScreen]에서 "새 단어장"을 골랐을 때 돌려주는 값.
+const pickNewWordbook = -1;
+
+/// 내 단어장 목록에서 단어장 하나 고르기 (AD-03, AD-06). 고르면 그 id를, [allowCreate]에서
+/// "새 단어장"을 고르면 [pickNewWordbook]을, 뒤로 가면 null을 돌려준다.
+/// [excludedIds]는 목록에서 빼고 [selectedId] 줄에는 체크를 한다.
+Future<int?> showWordbookPickScreen(
+  BuildContext context, {
+  required String title,
+  Set<int> excludedIds = const {},
+  int? selectedId,
+  bool allowCreate = false,
+}) {
+  FocusScope.of(context).unfocus();
+  return Navigator.of(context, rootNavigator: true).push<int>(
+    MaterialPageRoute(
+      builder: (_) => MyWordbooksScreen(
+        pick: WordbookPick(
+          title: title,
+          excludedIds: excludedIds,
+          selectedId: selectedId,
+          allowCreate: allowCreate,
+        ),
+      ),
+    ),
+  );
+}
+
+/// [MyWordbooksScreen]을 고르기 목록으로 쓸 때의 설정.
+class WordbookPick {
+  const WordbookPick({
+    required this.title,
+    this.excludedIds = const {},
+    this.selectedId,
+    this.allowCreate = false,
+  });
+
+  final String title;
+  final Set<int> excludedIds;
+  final int? selectedId;
+  final bool allowCreate;
+}
+
 /// 내 단어장 전체 보기 (시안 "내 단어장"): 바에 개수 + 정렬 알약, 아래에 단어장 줄.
+/// [pick]이 있으면 같은 목록에서 단어장 하나를 고른다.
 class MyWordbooksScreen extends ConsumerStatefulWidget {
-  const MyWordbooksScreen({super.key});
+  const MyWordbooksScreen({super.key, this.pick});
+
+  final WordbookPick? pick;
 
   @override
   ConsumerState<MyWordbooksScreen> createState() => _MyWordbooksScreenState();
@@ -52,10 +99,30 @@ class _MyWordbooksScreenState extends ConsumerState<MyWordbooksScreen> {
         for (final (i, b) in books.indexed) b.id: i,
     };
 
+    final pick = widget.pick;
+    final shown = books == null
+        ? null
+        : [
+            for (final b in books)
+              if (!(pick?.excludedIds.contains(b.id) ?? false)) b,
+          ];
+    final canCreate = pick?.allowCreate ?? false;
+    // 고르는 중에 남은 단어장이 없는 것과 단어장이 하나도 없는 것은 안내가 다르다.
+    final allExcluded = pick != null && (books?.isNotEmpty ?? false);
+
     return AppPage(
       header: AppHeader(
-        title: l10n.vocabMyBooks,
-        count: books?.length,
+        title: pick?.title ?? l10n.vocabMyBooks,
+        count: shown?.length,
+        leading: pick == null
+            ? null
+            : AppIconButton(
+                icon: LucideIcons.chevronLeft,
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                plain: true,
+                size: 44,
+                onPressed: () => Navigator.of(context).pop(),
+              ),
         trailing: AppPopupMenu<_Order>(
           label: labels[_order]!,
           values: _Order.values,
@@ -67,26 +134,45 @@ class _MyWordbooksScreenState extends ConsumerState<MyWordbooksScreen> {
       padding: EdgeInsets.zero,
       topPadding: AppTokens.space12,
       children: [
-        if (books == null)
+        if (shown == null)
           const SizedBox.shrink()
-        else if (books.isEmpty)
+        else if (shown.isEmpty && !canCreate)
           AppEmptyState(
             icon: Symbols.menu_book_rounded,
-            title: l10n.vocabEmpty,
-            message: l10n.vocabEmptyHint,
+            title: allExcluded ? l10n.vocabMoveNoOther : l10n.vocabEmpty,
+            message: allExcluded ? null : l10n.vocabEmptyHint,
           )
         else
           AppTileGroup(
             children: [
-              for (final book in _sorted(books))
+              for (final book in _sorted(shown))
                 WordbookCard(
                   book: book,
                   pastel: wordbookPastel(book, order[book.id]!),
                   samples: samples[book.id] ?? const [],
+                  selected: pick?.selectedId == null
+                      ? null
+                      : pick!.selectedId == book.id,
                   onTap: () async {
+                    if (pick != null) {
+                      Navigator.of(context).pop(book.id);
+                      return;
+                    }
                     await context.push(AppRoutes.wordbookPath(book.id));
                     await model.refresh();
                   },
+                ),
+              if (canCreate)
+                AppSettingRow(
+                  title: l10n.vocabNewBook,
+                  trailing: Icon(
+                    pick!.selectedId == pickNewWordbook
+                        ? LucideIcons.check
+                        : LucideIcons.plus,
+                    size: 20,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  onTap: () => Navigator.of(context).pop(pickNewWordbook),
                 ),
             ],
           ),

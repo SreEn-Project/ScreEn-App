@@ -2620,4 +2620,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get homeWeekPickHint => '날짜를 누르면 그 주를 보여 줘요';
+
+  @override
+  String get vocabAddSentence => '예문 추가';
+
+  @override
+  String get vocabRemoveSentence => '예문 빼기';
 }

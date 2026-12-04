@@ -6,9 +6,10 @@ import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/vocabulary.dart';
+import '../screens/my_wordbooks_screen.dart';
 import '../view_models/word_edit_view_model.dart';
 import '../view_models/wordbooks_view_model.dart';
-import 'vocabulary_sheets.dart';
+import 'example_field.dart';
 import 'wordbook_selector.dart';
 
 /// 단어 담기 시트 (AD-03): 단어장에 저장하기 전에 단어 · 뜻 · 발음 등을 채운다.
@@ -61,21 +62,18 @@ Future<String?> showWordEditSheet(
 enum _Option {
   pronunciation,
   partOfSpeech,
-  contextMeaning,
-  sentence;
+  contextMeaning;
 
   String label(AppLocalizations l10n) => switch (this) {
     pronunciation => l10n.vocabOptPronunciation,
     partOfSpeech => l10n.vocabOptPartOfSpeech,
     contextMeaning => l10n.vocabOptContextMeaning,
-    sentence => l10n.vocabOptSentence,
   };
 
   String hint(AppLocalizations l10n) => switch (this) {
     pronunciation => l10n.vocabPronunciationHint,
     partOfSpeech => l10n.vocabPartOfSpeechHint,
     contextMeaning => l10n.vocabContextMeaningHint,
-    sentence => l10n.vocabSentenceHint,
   };
 }
 
@@ -111,9 +109,12 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
   late final _contextMeaning = TextEditingController(
     text: widget.initial.contextMeaning ?? '',
   );
-  late final _sentence = TextEditingController(
-    text: widget.initial.sentence ?? '',
-  );
+
+  /// 첫 뜻의 예문. 칸을 펼치지 않았으면 null.
+  late TextEditingController? _sentence =
+      (widget.initial.sentence?.trim().isEmpty ?? true)
+      ? null
+      : TextEditingController(text: widget.initial.sentence);
   final _newBookName = TextEditingController();
 
   /// 처음 만들 때 더 넣는 뜻들 (첫 뜻은 위의 기본 칸).
@@ -144,7 +145,6 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
     _Option.pronunciation => _pronunciation,
     _Option.partOfSpeech => _partOfSpeech,
     _Option.contextMeaning => _contextMeaning,
-    _Option.sentence => _sentence,
   };
 
   @override
@@ -155,7 +155,7 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
       _pronunciation,
       _partOfSpeech,
       _contextMeaning,
-      _sentence,
+      ?_sentence,
       _newBookName,
     ]) {
       c.dispose();
@@ -166,18 +166,13 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
     super.dispose();
   }
 
-  /// 저장할 단어장을 목록 시트에서 고른다 (가로로 넘기는 칩은 단어장이 늘면 불편해서).
-  Future<void> _pickBook(
-    List<Wordbook> books,
-    bool creating,
-    int? selectedId,
-  ) async {
+  /// 저장할 단어장을 내 단어장 목록에서 고른다.
+  Future<void> _pickBook(bool creating, int? selectedId) async {
     FocusScope.of(context).unfocus();
-    final picked = await showWordbookPickerSheet(
+    final picked = await showWordbookPickScreen(
       context,
-      books: books,
-      selectedId: creating ? pickNewWordbook : selectedId,
       title: AppLocalizations.of(context).vocabSaveTo,
+      selectedId: creating ? pickNewWordbook : selectedId,
       allowCreate: true,
     );
     if (picked == null || !mounted) return;
@@ -214,7 +209,7 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
     pronunciation: _blankToNull(_pronunciation),
     partOfSpeech: _blankToNull(_partOfSpeech),
     contextMeaning: _blankToNull(_contextMeaning),
-    sentence: _blankToNull(_sentence),
+    sentence: _sentence == null ? null : _blankToNull(_sentence!),
     sourceLanguage: widget.initial.sourceLanguage,
     targetLanguage: widget.initial.targetLanguage,
   );
@@ -275,7 +270,9 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
           word: base.word,
           meaning: meaning,
           contextMeaning: _blankToNull(extra.contextMeaning),
-          sentence: _blankToNull(extra.sentence),
+          sentence: extra.sentence == null
+              ? null
+              : _blankToNull(extra.sentence!),
           sourceLanguage: base.sourceLanguage,
           targetLanguage: base.targetLanguage,
         ),
@@ -314,7 +311,12 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
     return add;
   }
 
-  /// 처음 만들 때 더 넣는 뜻 하나: 뜻 · 문맥 뜻 · 예문, 오른쪽 끝 ×로 뺀다.
+  void _removeSentence(TextEditingController removed, VoidCallback clear) {
+    setState(clear);
+    WidgetsBinding.instance.addPostFrameCallback((_) => removed.dispose());
+  }
+
+  /// 처음 만들 때 더 넣는 뜻 하나: 뜻 · 문맥 뜻 · 선택 예문, 오른쪽 끝 ×로 뺀다.
   Widget _extraBlock(BuildContext context, int index) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
@@ -362,10 +364,12 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
             hint: l10n.vocabContextMeaningHint,
           ),
           const SizedBox(height: AppTokens.space8),
-          AppTextField(
+          ExampleField(
             controller: extra.sentence,
-            hint: l10n.vocabSentenceHint,
-            maxLines: 2,
+            onAdd: () =>
+                setState(() => extra.sentence = TextEditingController()),
+            onRemove: () =>
+                _removeSentence(extra.sentence!, () => extra.sentence = null),
           ),
         ],
       ),
@@ -484,6 +488,19 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
                 ],
                 field(_word, l10n.vocabWordHint),
                 field(_meaning, l10n.vocabMeaningHint, lines: 3),
+                Padding(
+                  padding: const EdgeInsets.only(
+                    left: AppTokens.space16,
+                    bottom: AppTokens.space12,
+                  ),
+                  child: ExampleField(
+                    controller: _sentence,
+                    onAdd: () =>
+                        setState(() => _sentence = TextEditingController()),
+                    onRemove: () =>
+                        _removeSentence(_sentence!, () => _sentence = null),
+                  ),
+                ),
                 AnimatedSize(
                   duration: const Duration(milliseconds: 220),
                   curve: Curves.easeOut,
@@ -493,12 +510,7 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
                     children: [
                       for (final o in _Option.values)
                         if (_shown.contains(o))
-                          field(
-                            _controllerOf(o),
-                            o.hint(l10n),
-                            lines: o == _Option.sentence ? 3 : 1,
-                            option: o,
-                          ),
+                          field(_controllerOf(o), o.hint(l10n), option: o),
                       if (_Option.values.any((o) => !_shown.contains(o)))
                         Padding(
                           padding: const EdgeInsets.only(
@@ -555,7 +567,7 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
                               .where((b) => b.id == selectedId)
                               .firstOrNull
                               ?.wordCount,
-                    onTap: () => _pickBook(books, creating, selectedId),
+                    onTap: () => _pickBook(creating, selectedId),
                   ),
                   if (creating) ...[
                     const SizedBox(height: AppTokens.space12),
@@ -634,11 +646,11 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
 class _ExtraMeaning {
   final meaning = TextEditingController();
   final contextMeaning = TextEditingController();
-  final sentence = TextEditingController();
+  TextEditingController? sentence;
 
   void dispose() {
     meaning.dispose();
     contextMeaning.dispose();
-    sentence.dispose();
+    sentence?.dispose();
   }
 }

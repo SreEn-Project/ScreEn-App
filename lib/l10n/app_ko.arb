@@ -886,5 +886,7 @@
   "settingsShowDelayInstantHint": "화면이 바뀌면 곧바로",
   "settingsShowDelayHint": "조작이 끝나고 {value}초 뒤",
   "settingsCloseManualHint": "닫을 때까지 화면을 막아요",
-  "homeWeekPickHint": "날짜를 누르면 그 주를 보여 줘요"
+  "homeWeekPickHint": "날짜를 누르면 그 주를 보여 줘요",
+  "vocabAddSentence": "예문 추가",
+  "vocabRemoveSentence": "예문 빼기"
 }

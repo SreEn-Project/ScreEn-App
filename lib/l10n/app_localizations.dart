@@ -4849,6 +4849,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap a date to show that week'**
   String get homeWeekPickHint;
+
+  /// No description provided for @vocabAddSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Add example'**
+  String get vocabAddSentence;
+
+  /// No description provided for @vocabRemoveSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove example'**
+  String get vocabRemoveSentence;
 }
 
 class _AppLocalizationsDelegate

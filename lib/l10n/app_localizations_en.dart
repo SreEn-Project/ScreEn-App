@@ -2666,4 +2666,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeWeekPickHint => 'Tap a date to show that week';
+
+  @override
+  String get vocabAddSentence => 'Add example';
+
+  @override
+  String get vocabRemoveSentence => 'Remove example';
 }

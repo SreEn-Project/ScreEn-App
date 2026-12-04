@@ -11,10 +11,11 @@ import '../../domain/entities/vocabulary.dart';
 import '../view_models/word_detail_view_model.dart';
 import '../view_models/word_edit_view_model.dart';
 import '../view_models/wordbooks_view_model.dart';
-import '../widgets/vocabulary_sheets.dart';
+import '../widgets/example_field.dart';
+import 'my_wordbooks_screen.dart';
 
-/// 단어 수정 (AD-06, 시안 "단어 수정"): 단어 · 발음 · 품사 · 뜻 여러 개 · 예문 · 들어 있는 단어장
-/// + 아래 고정 "저장". 바꾼 내용은 저장을 눌러야 반영된다.
+/// 단어 수정 (AD-06, 시안 "단어 수정"): 단어 · 발음 · 품사 · 뜻 여러 개(뜻마다 선택 예문) ·
+/// 들어 있는 단어장 + 아래 고정 "저장". 바꾼 내용은 저장을 눌러야 반영된다.
 class WordEditScreen extends ConsumerStatefulWidget {
   const WordEditScreen({super.key, required this.wordId});
 
@@ -28,8 +29,7 @@ class _WordEditScreenState extends ConsumerState<WordEditScreen> {
   final _word = TextEditingController();
   final _pronunciation = TextEditingController();
   final _partOfSpeech = TextEditingController();
-  final _sentence = TextEditingController();
-  final List<(WordMeaning?, TextEditingController)> _meanings = [];
+  final List<_Meaning> _meanings = [];
   final Set<int> _addBooks = {};
   final Set<int> _removeBooks = {};
   VocabularyWord? _original;
@@ -38,11 +38,11 @@ class _WordEditScreenState extends ConsumerState<WordEditScreen> {
 
   @override
   void dispose() {
-    for (final c in [_word, _pronunciation, _partOfSpeech, _sentence]) {
+    for (final c in [_word, _pronunciation, _partOfSpeech]) {
       c.dispose();
     }
-    for (final (_, c) in _meanings) {
-      c.dispose();
+    for (final m in _meanings) {
+      m.dispose();
     }
     super.dispose();
   }
@@ -53,17 +53,15 @@ class _WordEditScreenState extends ConsumerState<WordEditScreen> {
     _word.text = word.word;
     _pronunciation.text = word.pronunciation ?? '';
     _partOfSpeech.text = word.partOfSpeech ?? '';
-    final meanings = meaningsOf(word);
-    _sentence.text = meanings.first.sentence ?? '';
-    for (final m in meanings) {
-      _meanings.add((m, TextEditingController(text: m.meaning)));
+    for (final m in meaningsOf(word)) {
+      _meanings.add(_Meaning(m));
     }
   }
 
   bool get _canSave =>
       !_busy &&
       _word.text.trim().isNotEmpty &&
-      _meanings.any((m) => m.$2.text.trim().isNotEmpty);
+      _meanings.any((m) => m.text.text.trim().isNotEmpty);
 
   void _changed([String? _]) => setState(() => _failed = false);
 
@@ -88,10 +86,15 @@ class _WordEditScreenState extends ConsumerState<WordEditScreen> {
             word: _word.text.trim(),
             pronunciation: _blankToNull(_pronunciation),
             partOfSpeech: _blankToNull(_partOfSpeech),
-            sentence: _blankToNull(_sentence),
             meanings: [
-              for (final (source, c) in _meanings)
-                MeaningInput(c.text.trim(), source: source),
+              for (final m in _meanings)
+                MeaningInput(
+                  m.text.text.trim(),
+                  source: m.source,
+                  sentence: m.sentence == null
+                      ? null
+                      : _blankToNull(m.sentence!),
+                ),
             ],
             addBooks: _addBooks,
             removeBooks: _removeBooks,
@@ -111,7 +114,7 @@ class _WordEditScreenState extends ConsumerState<WordEditScreen> {
   }
 
   void _removeMeaning(int index) {
-    final removed = _meanings[index].$2;
+    final removed = _meanings[index];
     setState(() {
       _meanings.removeAt(index);
       _failed = false;
@@ -119,15 +122,26 @@ class _WordEditScreenState extends ConsumerState<WordEditScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) => removed.dispose());
   }
 
-  Future<void> _addBook(List<Wordbook> books, Set<int> current) async {
+  void _addSentence(_Meaning meaning) => setState(() {
+    meaning.sentence = TextEditingController();
+    _failed = false;
+  });
+
+  void _removeSentence(_Meaning meaning) {
+    final removed = meaning.sentence!;
+    setState(() {
+      meaning.sentence = null;
+      _failed = false;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => removed.dispose());
+  }
+
+  Future<void> _addBook(Set<int> current) async {
     FocusScope.of(context).unfocus();
-    final picked = await showWordbookPickerSheet(
+    final picked = await showWordbookPickScreen(
       context,
-      books: [
-        for (final b in books)
-          if (!current.contains(b.id)) b,
-      ],
       title: AppLocalizations.of(context).vocabAddToTitle,
+      excludedIds: current,
     );
     if (picked == null || !mounted) return;
     setState(() {
@@ -254,30 +268,48 @@ class _WordEditScreenState extends ConsumerState<WordEditScreen> {
                     ),
                     AppFormLabel(l10n.vocabMeaningHint),
                     for (var i = 0; i < _meanings.length; i++)
-                      inset(
-                        AppTextField(
-                          key: ObjectKey(_meanings[i].$2),
-                          controller: _meanings[i].$2,
-                          hint: l10n.vocabMeaningHint,
-                          onChanged: _changed,
-                          suffix: _meanings.length == 1
-                              ? null
-                              : AppIconButton(
-                                  icon: LucideIcons.x,
-                                  iconSize: 18,
-                                  tooltip: l10n.vocabOptRemove,
-                                  plain: true,
-                                  size: 40,
-                                  onPressed: () => _removeMeaning(i),
-                                ),
-                        ),
-                        top: i == 0 ? 0 : AppTokens.space8,
+                      Column(
+                        key: ObjectKey(_meanings[i]),
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          inset(
+                            AppTextField(
+                              controller: _meanings[i].text,
+                              hint: l10n.vocabMeaningHint,
+                              onChanged: _changed,
+                              suffix: _meanings.length == 1
+                                  ? null
+                                  : AppIconButton(
+                                      icon: LucideIcons.x,
+                                      iconSize: 18,
+                                      tooltip: l10n.vocabOptRemove,
+                                      plain: true,
+                                      size: 40,
+                                      onPressed: () => _removeMeaning(i),
+                                    ),
+                            ),
+                            top: i == 0 ? 0 : AppTokens.space16,
+                          ),
+                          // 그 뜻의 예문은 바로 아래에 들여 쓴다.
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(
+                              AppTokens.formInset + AppTokens.space16,
+                              AppTokens.space8,
+                              AppTokens.formInset,
+                              0,
+                            ),
+                            child: ExampleField(
+                              controller: _meanings[i].sentence,
+                              onAdd: () => _addSentence(_meanings[i]),
+                              onRemove: () => _removeSentence(_meanings[i]),
+                              onChanged: _changed,
+                            ),
+                          ),
+                        ],
                       ),
                     inset(
                       Pressable(
-                        onTap: () => setState(
-                          () => _meanings.add((null, TextEditingController())),
-                        ),
+                        onTap: () => setState(() => _meanings.add(_Meaning())),
                         semanticLabel: l10n.vocabAddMeaning,
                         child: Container(
                           height: 48,
@@ -296,17 +328,7 @@ class _WordEditScreenState extends ConsumerState<WordEditScreen> {
                           child: addLine(l10n.vocabAddMeaning),
                         ),
                       ),
-                      top: AppTokens.space8,
-                    ),
-                    AppFormLabel(l10n.vocabOptSentence),
-                    inset(
-                      AppTextField(
-                        controller: _sentence,
-                        hint: l10n.vocabOptSentence,
-                        minLines: 3,
-                        maxLines: 6,
-                        onChanged: _changed,
-                      ),
+                      top: AppTokens.space16,
                     ),
                     AppFormLabel(l10n.vocabTitle),
                     AppTileGroup(
@@ -326,7 +348,7 @@ class _WordEditScreenState extends ConsumerState<WordEditScreen> {
                             ),
                           ),
                         Pressable(
-                          onTap: () => _addBook(books, current),
+                          onTap: () => _addBook(current),
                           scale: 1,
                           semanticLabel: l10n.vocabAddBook,
                           child: Container(
@@ -366,5 +388,23 @@ class _WordEditScreenState extends ConsumerState<WordEditScreen> {
         ),
       ),
     );
+  }
+}
+
+/// 뜻 칸 하나의 입력 상태. [sentence]는 예문 칸을 펼쳤을 때만 있다.
+class _Meaning {
+  _Meaning([this.source])
+    : text = TextEditingController(text: source?.meaning),
+      sentence = (source?.sentence?.trim().isEmpty ?? true)
+          ? null
+          : TextEditingController(text: source!.sentence);
+
+  final WordMeaning? source;
+  final TextEditingController text;
+  TextEditingController? sentence;
+
+  void dispose() {
+    text.dispose();
+    sentence?.dispose();
   }
 }

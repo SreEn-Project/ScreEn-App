@@ -20,7 +20,7 @@ import '../widgets/word_edit_sheet.dart';
 import '../widgets/word_list_sheets.dart';
 import '../../../../app/theme/app_type.dart';
 
-/// 단어장 상세 (X-04, AD-05): 단어 검색 · 정렬 · 이동 · 삭제 · 외운 단어 체크, 탭하면 단어 상세.
+/// 단어장 상세 (X-04, AD-05): 목록 위 칩으로 정렬 · 보기 방식, 이동 · 삭제 · 외운 단어 체크, 탭하면 단어 상세.
 class WordbookDetailScreen extends ConsumerWidget {
   const WordbookDetailScreen({super.key, required this.wordbookId});
 
@@ -52,6 +52,7 @@ class WordbookDetailScreen extends ConsumerWidget {
     final colors = theme.colorScheme;
     final locale = Localizations.localeOf(context).languageCode;
     final viewMode = ref.watch(wordViewModeProvider);
+    final sort = ref.watch(wordSortProvider);
 
     return Scaffold(
       body: SafeArea(
@@ -120,19 +121,40 @@ class WordbookDetailScreen extends ConsumerWidget {
                     ),
                   ),
                   SliverToBoxAdapter(
-                    child: AppSectionBand(
-                      l10n.vocabWordsBand(words.length),
-                      trailing: switch (viewMode) {
-                        WordViewMode.both => null,
-                        WordViewMode.wordOnly => Text(
-                          l10n.vocabModeWordOnly,
-                          style: theme.textTheme.bodySmall,
-                        ),
-                        WordViewMode.meaningOnly => Text(
-                          l10n.vocabModeMeaningOnly,
-                          style: theme.textTheme.bodySmall,
-                        ),
-                      },
+                    child: AppSectionBand(l10n.vocabWordsBand(words.length)),
+                  ),
+                  // 정렬 · 보기 방식: 모든 단어 목록에 같이 적용된다.
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppTokens.pagePadding,
+                        vertical: AppTokens.space8,
+                      ),
+                      child: Wrap(
+                        alignment: WrapAlignment.end,
+                        spacing: AppTokens.space8,
+                        runSpacing: AppTokens.space8,
+                        children: [
+                          AppPopupMenu<WordSort>(
+                            label: wordSortLabel(l10n, sort),
+                            values: WordSort.values,
+                            selected: sort,
+                            itemLabel: (v) => wordSortLabel(l10n, v),
+                            onSelected: ref.read(wordSortProvider.notifier).set,
+                            pillMargin: EdgeInsets.zero,
+                          ),
+                          AppPopupMenu<WordViewMode>(
+                            label: wordViewShortLabel(l10n, viewMode),
+                            values: WordViewMode.values,
+                            selected: viewMode,
+                            itemLabel: (v) => wordViewLabel(l10n, v),
+                            onSelected: ref
+                                .read(wordViewModeProvider.notifier)
+                                .set,
+                            pillMargin: EdgeInsets.zero,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   if (words.isEmpty)
@@ -225,7 +247,7 @@ class WordbookDetailScreen extends ConsumerWidget {
         '${historyLanguageName(to, locale)}';
   }
 
-  /// ⋮ 메뉴 (시안 "단어장 메뉴" 팝업): 이름 · 색 · 아이콘 편집 / 단어 정렬 / 보기 방식 / 단어장 삭제(확인창).
+  /// ⋮ 메뉴: 이름 · 색 · 아이콘 편집 / 단어장 삭제(확인창). 정렬 · 보기 방식은 목록 위 칩에 있다.
   Future<void> _showMenu(
     BuildContext context,
     BuildContext anchor,
@@ -234,24 +256,11 @@ class WordbookDetailScreen extends ConsumerWidget {
   ) async {
     final l10n = AppLocalizations.of(context);
     final books = ref.read(wordbooksViewModelProvider.notifier);
-    final detail = ref.read(wordbookDetailViewModelProvider(wordbookId));
-    final sort = detail.value?.sort ?? WordSort.newest;
-    final viewMode = ref.read(wordViewModeProvider);
     final action = await showAppMenu<_BookAction>(
       context,
       anchor: anchor,
       items: [
         AppMenuItem(value: _BookAction.edit, label: l10n.vocabMenuEdit),
-        AppMenuItem(
-          value: _BookAction.sort,
-          label: l10n.vocabMenuSort,
-          trailing: wordSortLabel(l10n, sort),
-        ),
-        AppMenuItem(
-          value: _BookAction.view,
-          label: l10n.vocabMenuView,
-          trailing: wordViewShortLabel(l10n, viewMode),
-        ),
         AppMenuItem(
           value: _BookAction.delete,
           label: l10n.vocabMenuDeleteBook,
@@ -264,10 +273,6 @@ class WordbookDetailScreen extends ConsumerWidget {
       case _BookAction.edit:
         await context.push(AppRoutes.wordbookEditPath(book.id));
         await books.refresh();
-      case _BookAction.sort:
-        await showWordSortSheet(context);
-      case _BookAction.view:
-        await showWordViewSheet(context);
       case _BookAction.delete:
         final confirmed = await showDeleteConfirmSheet(
           context,
@@ -352,4 +357,4 @@ class WordbookDetailScreen extends ConsumerWidget {
   }
 }
 
-enum _BookAction { edit, sort, view, delete }
+enum _BookAction { edit, delete }
