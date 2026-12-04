@@ -105,17 +105,23 @@
     <string name="word_pick_title">Save to</string>
     <string name="word_new_book">Create a new list</string>
     <string name="word_new_book_hint">List name</string>
-    <string name="word_create">Create and save</string>
+    <string name="word_create">Create</string>
     <string name="word_book_count">%1$d words</string>
-    <string name="word_no_books">No word lists yet. Create one to save this word</string>
+    <string name="word_no_books">No word lists yet. Enter a name for a new one</string>
     <string name="word_saved">Saved to “%1$s”</string>
     <string name="word_save_failed">Couldn’t save. Please try again</string>
     <string name="word_back">Back</string>
-    <string name="word_edit_title">Edit before saving</string>
     <string name="word_edit_word">Word</string>
     <string name="word_edit_pronunciation">Pronunciation</string>
     <string name="word_edit_pos">Part of speech</string>
-    <string name="word_edit_next">Next</string>
     <string name="region_word_mode">Pick a word</string>
     <string name="region_hint_word">Drag over the area with the word</string>
+    <string name="word_add_title">Add word</string>
+    <string name="word_edit_save">Save</string>
+    <string name="word_add_meaning">Add meaning</string>
+    <string name="word_add_sentence">Add example</string>
+    <string name="word_sentence">Example</string>
+    <string name="word_meaning_n">Meaning %1$d</string>
+    <string name="word_remove">Remove</string>
+    <string name="word_new_book_badge">New list</string>
 </resources>

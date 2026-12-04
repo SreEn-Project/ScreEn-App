@@ -104,17 +104,23 @@
     <string name="word_pick_title">저장할 단어장</string>
     <string name="word_new_book">새 단어장 만들기</string>
     <string name="word_new_book_hint">단어장 이름</string>
-    <string name="word_create">만들고 저장</string>
+    <string name="word_create">만들기</string>
     <string name="word_book_count">단어 %1$d개</string>
-    <string name="word_no_books">아직 단어장이 없어요. 새로 만들어 저장하세요</string>
+    <string name="word_no_books">아직 단어장이 없어요. 새 이름을 넣어 주세요</string>
     <string name="word_saved">‘%1$s’에 저장했어요</string>
     <string name="word_save_failed">저장하지 못했어요. 다시 시도해 주세요</string>
     <string name="word_back">뒤로</string>
-    <string name="word_edit_title">저장할 내용 고치기</string>
     <string name="word_edit_word">단어</string>
     <string name="word_edit_pronunciation">발음</string>
     <string name="word_edit_pos">품사</string>
-    <string name="word_edit_next">다음</string>
     <string name="region_word_mode">단어 선택</string>
     <string name="region_hint_word">끌어서 단어가 있는 영역을 고르세요</string>
+    <string name="word_add_title">단어 추가</string>
+    <string name="word_edit_save">저장</string>
+    <string name="word_add_meaning">뜻 추가</string>
+    <string name="word_add_sentence">예문 추가</string>
+    <string name="word_sentence">예문</string>
+    <string name="word_meaning_n">뜻 %1$d</string>
+    <string name="word_remove">빼기</string>
+    <string name="word_new_book_badge">새 단어장</string>
 </resources>

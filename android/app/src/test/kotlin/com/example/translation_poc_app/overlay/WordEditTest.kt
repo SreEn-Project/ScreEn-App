@@ -45,4 +45,18 @@ class WordEditTest {
         assertFalse(edit.copy(word = "  ").isSavable)
         assertFalse(edit.copy(meaning = "").isSavable)
     }
+
+    @Test
+    fun `더 넣은 뜻은 빈 것을 빼고 첫 뜻 뒤에 저장한다`() {
+        val edit = WordEdit.of(entry(null)).copy(
+            extras = listOf(MeaningEdit("능금", "(옛말)", "A crab apple."), MeaningEdit("  ")),
+        )
+        val (first, more) = edit.drafts("en", "ko")
+        assertEquals("사과", first.meaning)
+        assertEquals("An apple a day.", first.sentence)
+        assertEquals(listOf("능금"), more.map { it.meaning })
+        assertEquals("(옛말)", more.single().contextMeaning)
+        assertEquals("A crab apple.", more.single().sentence)
+        assertEquals("apple", more.single().word)
+    }
 }

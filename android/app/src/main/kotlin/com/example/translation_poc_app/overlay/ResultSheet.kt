@@ -187,7 +187,12 @@ private fun MessageCard(symbol: Symbol, tone: MessageTone, title: String, body: 
 
 /** 아래에서 올라오는 흰 시트. 시트 안을 눌러도 닫히지 않는다. [fullBleed]면 좌우 · 아래 여백을 내용이 직접 정한다. */
 @Composable
-internal fun SheetSurface(fullBleed: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+internal fun SheetSurface(
+    fullBleed: Boolean = false,
+    /** 입력 시트는 앱의 시트처럼 옅은 면 위에 흰 칸을 둔다. */
+    muted: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     val colors = OverlayTheme.colors
     val shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
     val maxHeight = (LocalConfiguration.current.screenHeightDp * 0.75f).dp
@@ -204,7 +209,7 @@ internal fun SheetSurface(fullBleed: Boolean = false, content: @Composable Colum
             .fillMaxWidth()
             .heightIn(max = maxHeight)
             .clip(shape)
-            .background(colors.surface)
+            .background(if (muted) colors.surfaceMuted else colors.surface)
             .clickable(interactionSource = swallow, indication = null) {}
             .windowInsetsPadding(WindowInsets.navigationBars)
             .padding(start = if (fullBleed) 0.dp else 20.dp, end = if (fullBleed) 0.dp else 20.dp, bottom = if (fullBleed) 0.dp else 20.dp),

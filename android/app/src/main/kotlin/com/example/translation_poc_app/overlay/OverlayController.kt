@@ -34,7 +34,6 @@ import com.example.translation_poc_app.data.settings.ResultDisplay
 import com.example.translation_poc_app.data.settings.Settings as AppSettings
 import com.example.translation_poc_app.data.settings.SettingsRepository
 import com.example.translation_poc_app.data.vocabulary.VocabularyRepository
-import com.example.translation_poc_app.data.vocabulary.WordDraft
 import com.example.translation_poc_app.translate.EngineId
 import com.example.translation_poc_app.translate.toEngineId
 import com.example.translation_poc_app.translate.WordLookupOutcome
@@ -199,8 +198,7 @@ class OverlayController(
     /** 단어를 고르는 중 (AD-01): 덮어쓰기 막을 길게 눌러 연 한 글 목록, 사전 카드 창, 카드 상태. */
     private var blockWindow: OverlayWindow? = null
     private var wordWindow: OverlayWindow? = null
-    /** 지금 단어 창이 결과 카드의 "단어장에 추가"로 열렸다 (사전 카드를 거치지 않음). */
-    private var wordDirectAdd = false
+    private var savingWord = false
     private var wordState by mutableStateOf<WordCardState?>(null)
     private var wordJob: Job? = null
 
@@ -1085,7 +1083,6 @@ class OverlayController(
         if (vocabulary == null) return
         val translated = item.translated ?: return
         dismissWordWindow()
-        wordDirectAdd = true
         val original = item.original.trim()
         val entry = com.example.translation_poc_app.translate.WordEntry(
             word = original,
@@ -1096,7 +1093,7 @@ class OverlayController(
             sourceLanguage = item.sourceLanguage.ifBlank { "und" },
             targetLanguage = targetLanguage,
         )
-        wordState = WordCardState.Editing(WordTarget(original, null, entry.sourceLanguage), entry)
+        showWordEditor(WordCardState.Editing(WordTarget(original, null, entry.sourceLanguage), entry, fromCard = false))
         showWordWindow()
     }
 
@@ -1116,7 +1113,6 @@ class OverlayController(
     private fun openWord(target: WordTarget) {
         if (vocabulary == null) return
         dismissWordWindow()
-        wordDirectAdd = false
         wordState = WordCardState.Loading(target)
         showWordWindow()
         wordJob = scope.launch {
@@ -1138,90 +1134,74 @@ class OverlayController(
     private val wordActions = WordCardActions(
         onClose = { post(::dismissWordWindow) },
         onSave = {
-            (wordState as? WordCardState.Ready)?.let { wordState = WordCardState.Editing(it.target, it.entry) }
+            (wordState as? WordCardState.Ready)?.let { showWordEditor(WordCardState.Editing(it.target, it.entry)) }
         },
         onEditBack = {
-            // 결과 카드에서 바로 연 편집 화면은 돌아갈 사전 카드가 없다: 닫는다.
-            if (wordDirectAdd) post(::dismissWordWindow)
-            else (wordState as? WordCardState.Editing)?.let { wordState = WordCardState.Ready(it.target, it.entry) }
+            (wordState as? WordCardState.Editing)?.let { wordState = WordCardState.Ready(it.target, it.entry) }
         },
-        onEdited = ::chooseWordbook,
+        onChooseBook = { edit ->
+            (wordState as? WordCardState.Editing)?.let { wordState = WordCardState.Picking(it.copy(edit = edit)) }
+        },
         onBack = {
-            (wordState as? WordCardState.Picking)?.let { wordState = WordCardState.Editing(it.target, it.entry, it.edit) }
+            (wordState as? WordCardState.Picking)?.let { wordState = it.editing }
         },
-        onPick = { id -> saveWord(id) },
-        onCreate = { name ->
-            val repository = vocabulary
-            val current = wordState as? WordCardState.Picking
-            if (repository != null && current != null) {
-                scope.launch {
-                    val book = try {
-                        repository.createWordbook(name)
-                    } catch (e: Exception) {
-                        Log.w(TAG, "단어장 만들기 실패", e)
-                        null
-                    }
-                    if (book == null) {
-                        wordState = WordCardState.Editing(current.target, current.entry, current.edit, saveFailed = true)
-                    } else {
-                        saveWord(book.id, book.name)
-                    }
-                }
-            }
+        onPick = { id ->
+            (wordState as? WordCardState.Picking)?.let { wordState = it.editing.copy(bookId = id, newBookName = null) }
         },
+        onNewBook = { name ->
+            val clean = VocabularyRepository.cleanName(name)
+            (wordState as? WordCardState.Picking)?.takeIf { clean != null }?.let { wordState = it.editing.copy(newBookName = clean) }
+        },
+        onSubmit = ::saveWord,
     )
 
-    /** 편집을 마쳤다: 저장할 단어장을 고르는 화면(X-02)으로. */
-    private fun chooseWordbook(edit: WordEdit) {
+    /** 단어 담기 화면을 열고 저장할 단어장 목록을 읽어 온다. */
+    private fun showWordEditor(editing: WordCardState.Editing) {
         val repository = vocabulary ?: return
-        val current = wordState as? WordCardState.Editing ?: return
+        wordState = editing
         scope.launch {
-            wordState = try {
-                WordCardState.Picking(current.target, current.entry, edit, repository.wordbooks())
+            val books = try {
+                repository.wordbooks()
             } catch (e: Exception) {
                 Log.w(TAG, "단어장 목록 읽기 실패", e)
-                WordCardState.Editing(current.target, current.entry, edit, saveFailed = true)
+                emptyList()
             }
+            // 그 사이 닫았거나 다른 단어로 넘어갔으면 버린다.
+            val current = wordState as? WordCardState.Editing ?: return@launch
+            if (current.target == editing.target) wordState = current.copy(books = books)
         }
     }
 
-    /** 고른 단어장에 단어를 저장한다 (AD-03). 출처 앱은 알아낼 권한이 없어 비워 둔다 (D-051). */
-    private fun saveWord(wordbookId: Long, knownName: String? = null) {
+    /** 고른 단어장(또는 새 단어장)에 단어와 뜻들을 저장한다 (AD-03). 출처 앱은 알아낼 권한이 없어 비워 둔다 (D-051). */
+    private fun saveWord(edit: WordEdit, firstBookName: String?) {
         val repository = vocabulary ?: return
-        val state = wordState
-        val target: WordTarget
-        val entry: com.example.translation_poc_app.translate.WordEntry
-        val edit: WordEdit
-        val books: List<com.example.translation_poc_app.data.vocabulary.WordbookRow>
-        when (state) {
-            is WordCardState.Picking -> { target = state.target; entry = state.entry; edit = state.edit; books = state.books }
-            else -> return
-        }
+        val state = wordState as? WordCardState.Editing ?: return
+        if (savingWord) return
+        savingWord = true
         scope.launch {
-            val saved = try {
-                repository.saveWord(
-                    wordbookId,
-                    WordDraft(
-                        word = edit.word,
-                        meaning = edit.meaning,
-                        pronunciation = edit.pronunciation,
-                        partOfSpeech = edit.partOfSpeech,
-                        contextMeaning = edit.contextMeaning,
-                        sentence = edit.sentence,
-                        sourceApp = null,
-                        sourceLanguage = entry.sourceLanguage,
-                        targetLanguage = entry.targetLanguage,
-                    ),
-                ) != null
+            val bookName = try {
+                val newName = state.newBookName ?: firstBookName
+                val book = if (newName != null) {
+                    repository.createWordbook(newName)?.let { it.id to it.name }
+                } else {
+                    state.selectedBook?.let { it.id to it.name }
+                }
+                val (first, more) = edit.drafts(state.entry.sourceLanguage, state.entry.targetLanguage)
+                val wordId = book?.let { repository.saveWord(it.first, first) }
+                if (wordId != null) more.forEach { repository.addMeaning(wordId, it) }
+                book?.second?.takeIf { wordId != null }
             } catch (e: Exception) {
                 Log.w(TAG, "단어 저장 실패", e)
-                false
+                null
+            } finally {
+                savingWord = false
             }
-            wordState = if (saved) {
-                val name = knownName ?: books.firstOrNull { it.id == wordbookId }?.name.orEmpty()
-                WordCardState.Saved(target, entry, edit.word.trim(), name)
+            // 저장하는 동안 닫았으면 그대로 둔다.
+            if (wordState == null) return@launch
+            wordState = if (bookName != null) {
+                WordCardState.Saved(state.target, state.entry, edit.word.trim(), bookName)
             } else {
-                WordCardState.Editing(target, entry, edit, saveFailed = true)
+                state.copy(edit = edit, saveFailed = true)
             }
         }
     }
