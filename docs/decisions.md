@@ -509,7 +509,8 @@ Material Symbols Rounded 선 아이콘을 위해 `material_symbols_icons` 추가
 
 ## D-085. 문의하기는 메일 앱으로 보낸다 (FL-06)
 - 사용자 지시(설정에서 문의하기). 서버를 두지 않아(SV- 보류) 작성한 내용 · 스크린샷(최대 3장) · 기기 정보(선택)를 기기의 메일 앱에 채워 연다. 보내기는 메일 앱에서 누른다.
-- 첨부는 `ContactMailer`가 캐시로 복사해 `FileProvider`로 넘긴다. 받는 주소는 사용자가 알려 준 문의용 주소이고 `inquiry.dart`의 `contactEmail` 한 곳에서 정한다.
+- 붙인 스크린샷은 미리보기 타일(`AppImageStrip`)로 보이고 ×로 하나씩 빼며 + 로 남은 자리만큼 더한다. 줄의 값은 "n/3", 3장이면 더할 수 없다.
+- 첨부는 `ContactMailer`가 캐시로 복사해 `FileProvider`로 넘긴다(나눠 고른 복사본은 두고 하루 지난 것만 지운다). 받는 주소는 사용자가 알려 준 문의용 주소이고 `inquiry.dart`의 `contactEmail` 한 곳에서 정한다.
 
 ## D-086. 정렬 · 보기 칩은 "단어 N" 띠 위 (AD-05) — D-082의 위치 대체
 - 사용자 지시. 시안 WordbookDetail · DetailWord · DetailMeaning · WordbookView · SheetWordSort 보드에도 칩을 같은 자리에 넣었다.

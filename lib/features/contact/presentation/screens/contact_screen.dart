@@ -1,6 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../app/theme/app_type.dart';
@@ -120,16 +121,30 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
                         subtitle: l10n.contactShotsSub(maxInquiryScreenshots),
                         value: form.screenshots.isEmpty
                             ? l10n.contactShotsAdd
-                            : l10n.contactShotsCount(form.screenshots.length),
-                        trailing: form.screenshots.isEmpty
-                            ? null
-                            : AppIconButton(
-                                icon: LucideIcons.x,
-                                tooltip: l10n.contactShotsRemove,
-                                onPressed: model.removeScreenshots,
+                            : l10n.contactShotsCount(
+                                form.screenshots.length,
+                                maxInquiryScreenshots,
                               ),
+                        // 다 붙였으면 더할 수 없다.
+                        enabled:
+                            form.screenshots.length < maxInquiryScreenshots,
                         onTap: model.pickScreenshots,
                       ),
+                      // 붙인 사진을 바로 보여 준다: 타일의 × 로 빼고 + 로 더한다.
+                      if (form.screenshots.isNotEmpty)
+                        AppImageStrip(
+                          images: [
+                            for (final path in form.screenshots)
+                              ResizeImage(FileImage(File(path)), width: 360),
+                          ],
+                          slots: maxInquiryScreenshots,
+                          onRemove: model.removeScreenshot,
+                          removeLabel: l10n.contactShotsRemove,
+                          addLabel: l10n.contactShotsAdd,
+                          onAdd: form.screenshots.length < maxInquiryScreenshots
+                              ? model.pickScreenshots
+                              : null,
+                        ),
                     ],
                   ),
                 ],

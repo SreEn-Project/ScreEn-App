@@ -2,14 +2,19 @@ import '../../../../core/domain/use_case.dart';
 import '../entities/inquiry.dart';
 import '../repositories/contact_repository.dart';
 
-final class PickScreenshots implements NoParamsUseCase<List<String>> {
+final class PickScreenshots implements UseCase<List<String>, int> {
   const PickScreenshots(this._repository);
 
   final ContactRepository _repository;
 
+  /// 이미 붙인 [attached]장 뒤에 더할 사진을 고른다. 남은 자리만큼만 돌려준다.
   @override
-  Future<List<String>> call() =>
-      _repository.pickScreenshots(maxInquiryScreenshots);
+  Future<List<String>> call(int attached) async {
+    final room = maxInquiryScreenshots - attached;
+    if (room <= 0) return const [];
+    final picked = await _repository.pickScreenshots(room);
+    return picked.take(room).toList();
+  }
 }
 
 typedef InquiryParams = ({

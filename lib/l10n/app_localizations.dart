@@ -4985,8 +4985,8 @@ abstract class AppLocalizations {
   /// No description provided for @contactShotsCount.
   ///
   /// In en, this message translates to:
-  /// **'{count} added'**
-  String contactShotsCount(int count);
+  /// **'{count}/{max}'**
+  String contactShotsCount(int count, int max);
 
   /// No description provided for @contactCount.
   ///

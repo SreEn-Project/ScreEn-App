@@ -950,9 +950,9 @@
   "contactSend": "Send by email",
   "contactNoMailApp": "No mail app found.",
   "contactShotsSub": "Optional · up to {max}",
-  "contactShotsCount": "{count} added",
+  "contactShotsCount": "{count}/{max}",
   "contactCount": "{count} / {max}",
   "@contactShotsSub": {"placeholders": {"max": {"type": "int"}}},
-  "@contactShotsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@contactShotsCount": {"placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}},
   "@contactCount": {"placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}}
 }

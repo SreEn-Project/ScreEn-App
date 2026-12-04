@@ -2739,8 +2739,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String contactShotsCount(int count) {
-    return '$count added';
+  String contactShotsCount(int count, int max) {
+    return '$count/$max';
   }
 
   @override

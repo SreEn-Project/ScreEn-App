@@ -46,15 +46,19 @@ class ContactViewModel extends _$ContactViewModel {
   void setIncludeDeviceInfo(bool value) =>
       state = state.copyWith(includeDeviceInfo: value);
 
-  /// 새로 고르면 바꾼다. 고르지 않고 돌아오면 그대로 둔다.
+  /// 고른 사진을 붙인 것 뒤에 더한다 (최대 [maxInquiryScreenshots]장).
   Future<void> pickScreenshots() async {
-    final picked = await ref.read(pickScreenshotsProvider)();
+    final picked = await ref.read(pickScreenshotsProvider)(
+      state.screenshots.length,
+    );
     if (ref.mounted && picked.isNotEmpty) {
-      state = state.copyWith(screenshots: picked);
+      state = state.copyWith(screenshots: [...state.screenshots, ...picked]);
     }
   }
 
-  void removeScreenshots() => state = state.copyWith(screenshots: const []);
+  void removeScreenshot(int index) => state = state.copyWith(
+    screenshots: [...state.screenshots]..removeAt(index),
+  );
 
   /// 메일 작성 화면을 연다. 메일 앱이 없으면 false.
   Future<bool> send(String subject) => ref.read(sendInquiryProvider)((

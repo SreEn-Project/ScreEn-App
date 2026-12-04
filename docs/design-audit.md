@@ -47,7 +47,7 @@
 | 보드 | 대조한 요소 | 결과 · 남은 차이 |
 |---|---|---|
 | Settings · SettingsScroll | 묶음 · 줄 값 | 일치. 알림 · 백업 일부는 모양만. 기타에 문의하기 줄(D-085) |
-| Contact · ContactFilled | 종류 · 내용 · 함께 보내기 · 아래 단추 | 일치. 받는 주소는 `contactEmail` |
+| Contact · ContactFilled | 종류 · 내용 · 함께 보내기 · 아래 단추 | 받는 주소는 `contactEmail`. 앱은 붙인 사진을 미리보기 타일과 "n/3"으로 보인다 — ContactFilled 보드는 아직 "1장" 글자만(타일 없음) |
 | TranslateSettings · Scroll | 언어 카드 · 엔진 · 캡처 · 표시 · 자동 번역 | 모양 일치. 보드는 표시가 "목록" · 캡처가 "드래그"인데 자동 번역 · 닫기 줄이 켤 수 있는 모습 — 앱은 흐리게 + 안내(D-092) |
 | SheetCapture · SheetDisplay · SheetShowDelay · SheetCloseDelay | 제목 · 항목 · 설명 · 고른 줄 | 일치 (뒤 배경의 언어 줄은 TranslateSettings 보드를 따름) |
 | SheetSize · SheetOpacity | 버튼 미리보기 · 값 · 슬라이더 · 확인 | 일치 |

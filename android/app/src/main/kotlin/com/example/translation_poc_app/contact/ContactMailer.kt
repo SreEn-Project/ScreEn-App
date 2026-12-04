@@ -60,12 +60,14 @@ class ContactMailer(private val activity: Activity) : ContactHostApi {
     }
 
     private fun copy(context: Context, uris: List<Uri>): List<String> {
-        folder.deleteRecursively()
         folder.mkdirs()
+        // 사진은 나눠서 더할 수 있으므로 앞서 고른 복사본은 두고, 오래된 것만 지운다.
+        val now = System.currentTimeMillis()
+        folder.listFiles()?.filter { now - it.lastModified() > KEEP_MS }?.forEach { it.delete() }
         return uris.mapIndexedNotNull { i, uri ->
             val extension = MimeTypeMap.getSingleton()
                 .getExtensionFromMimeType(context.contentResolver.getType(uri)) ?: "png"
-            val file = File(folder, "screenshot${i + 1}.$extension")
+            val file = File(folder, "screenshot-$now-${i + 1}.$extension")
             runCatching {
                 context.contentResolver.openInputStream(uri)!!.use { input ->
                     file.outputStream().use { input.copyTo(it) }
@@ -116,5 +118,6 @@ class ContactMailer(private val activity: Activity) : ContactHostApi {
         const val REQUEST_PICK = 4711
         const val FOLDER = "contact"
         const val AUTHORITY = ".contact"
+        const val KEEP_MS = 24 * 60 * 60 * 1000L
     }
 }

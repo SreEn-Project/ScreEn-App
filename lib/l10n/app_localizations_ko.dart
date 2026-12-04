@@ -2691,8 +2691,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String contactShotsCount(int count) {
-    return '$count장';
+  String contactShotsCount(int count, int max) {
+    return '$count/$max';
   }
 
   @override

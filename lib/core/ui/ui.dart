@@ -16,6 +16,7 @@ export 'app_field_group.dart';
 export 'app_form.dart';
 export 'app_header.dart';
 export 'app_icon_button.dart';
+export 'app_image_strip.dart';
 export 'app_inputs.dart';
 export 'app_list_tile.dart';
 export 'app_loading.dart';

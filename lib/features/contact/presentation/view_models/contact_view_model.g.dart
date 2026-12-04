@@ -41,7 +41,7 @@ final class ContactViewModelProvider
   }
 }
 
-String _$contactViewModelHash() => r'e265ce2c0c1138e668570586a184033a20fc3965';
+String _$contactViewModelHash() => r'eafc4ef6d37cfc2b3391d1387d4cb958c17d0d94';
 
 abstract class _$ContactViewModel extends $Notifier<ContactForm> {
   ContactForm build();

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:translation_poc_app/app/router.dart';
 import 'package:translation_poc_app/app/theme/app_theme.dart';
+import 'package:translation_poc_app/core/ui/ui.dart';
 import 'package:translation_poc_app/features/contact/di.dart';
 import 'package:translation_poc_app/features/contact/domain/entities/inquiry.dart';
 import 'package:translation_poc_app/features/contact/domain/repositories/contact_repository.dart';
@@ -15,8 +16,13 @@ class _FakeContact implements ContactRepository {
   bool hasMailApp = true;
   List<String> picked = ['/cache/contact/screenshot1.png'];
 
+  final asked = <int>[];
+
   @override
-  Future<List<String>> pickScreenshots(int max) async => picked;
+  Future<List<String>> pickScreenshots(int max) async {
+    asked.add(max);
+    return picked;
+  }
 
   @override
   Future<bool> compose(InquiryMail mail) async {
@@ -65,7 +71,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('스크린샷'));
     await tester.pumpAndSettle();
-    expect(find.text('1장'), findsOneWidget);
+    expect(find.text('1/3'), findsOneWidget);
 
     await tester.tap(find.text('메일로 보내기'));
     await tester.pumpAndSettle();
@@ -75,6 +81,33 @@ void main() {
     expect(contact.sent!.body, '단어장 공유가 있으면 좋겠어요');
     expect(contact.sent!.includeDeviceInfo, isTrue);
     expect(contact.sent!.screenshots, hasLength(1));
+  });
+
+  testWidgets('붙인 스크린샷은 타일로 보이고, 남은 자리만큼 더하고 하나씩 뺀다', (tester) async {
+    final contact = _FakeContact();
+    await open(tester, contact);
+    expect(find.byType(AppImageStrip), findsNothing);
+
+    await tester.tap(find.text('스크린샷'));
+    await tester.pumpAndSettle();
+    expect(find.byType(Image), findsOneWidget);
+
+    contact.picked = ['/cache/contact/b.png', '/cache/contact/c.png'];
+    await tester.tap(find.bySemanticsLabel('추가'));
+    await tester.pumpAndSettle();
+    expect(contact.asked, [3, 2]);
+    expect(find.byType(Image), findsNWidgets(3));
+    expect(find.text('3/3'), findsOneWidget);
+    // 가득 차면 + 타일이 없고, 줄을 눌러도 더 고르지 않는다.
+    expect(find.bySemanticsLabel('추가'), findsNothing);
+    await tester.tap(find.text('스크린샷'));
+    await tester.pumpAndSettle();
+    expect(contact.asked, [3, 2]);
+
+    await tester.tap(find.bySemanticsLabel('스크린샷 빼기').first);
+    await tester.pumpAndSettle();
+    expect(find.byType(Image), findsNWidgets(2));
+    expect(find.text('2/3'), findsOneWidget);
   });
 
   testWidgets('메일 앱이 없으면 알려 준다', (tester) async {
