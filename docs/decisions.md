@@ -537,3 +537,10 @@ Material Symbols Rounded 선 아이콘을 위해 `material_symbols_icons` 추가
 - 예전에 켜진 채 저장된 값은 DataStore 마이그레이션(`AutoTranslateOffMigration`)이 앱을 켤 때 끈다.
 - 네이티브는 단어 선택(드래그의 목록 시트)이나 목록 시트가 떠 있는 동안 화면을 지켜보지 않는다(`autoWatchAllowed`). 덮어쓰기 중 글 자리를 몰라 목록으로 보인 결과도 닫을 때까지 지켜보지 않고, 닫으면 D-046대로 이어진다. 단어 선택 시트를 닫으면 이어지지 않는다.
 - D-043 · D-044(닫힘 시간은 덮어쓰기에서만) · D-047(자동 번역 중 직접 닫기 없음)은 그대로다.
+
+## D-093. 첨부가 있는 문의 메일은 메일 앱을 찾아 그 앱들만 보여 준다 (FL-06)
+- 사용자 보고: 스크린샷 3장을 붙이고 보내면 "메일 앱을 찾지 못했어요". 폰 로그는 `startActivity` 결과 -91(맞는 앱 없음).
+- 원인: `ACTION_SEND_MULTIPLE`(image/*)에 `selector = SENDTO mailto:`를 두면 Android가 selector를 **원래 의도의 타입(image/*)까지 맞춰** 찾는데, 메일 앱의 `mailto:` 필터에는 타입이 없어 아무것도 걸리지 않는다.
+- 해결: selector를 버리고, `mailto:`를 여는 앱 가운데 이미지를 받는 화면을 골라(`mailSendTargets`) 하나면 바로 열고 여럿이면 고르기 창에서 그 밖의 앱을 뺀다. 1장은 `ACTION_SEND`, 여러 장은 `ACTION_SEND_MULTIPLE`. 메일 앱이 이미지를 받지 않으면 첨부를 버리지 않고 공유 목록 전체를 연다.
+- 다른 앱을 찾으려면 Android 11+ 패키지 가시성 선언이 필요해 Manifest `<queries>`에 `SENDTO mailto` · `SEND` · `SEND_MULTIPLE`(image/*)를 넣었다.
+- 메일 앱이 하나도 없으면 토스트에 "주소 복사"를 붙인다.

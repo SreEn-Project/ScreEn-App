@@ -2,6 +2,12 @@
 
 최신 항목을 위에 추가한다. 형식: 날짜 · 기능 ID · 한 일 · 남은 일.
 
+## redesign/188-overall: 스크린샷을 붙인 문의 메일이 안 열리던 문제 (FL-06, PR #205)
+- 원인은 `selector` + image/* 조합(D-093). 메일 앱을 찾아 그 앱들만 보여 주게 고치고, 메일 앱이 없으면 "주소 복사"를 준다.
+- 설정 파일 변경: AndroidManifest `<queries>`에 `SENDTO mailto` · `SEND` · `SEND_MULTIPLE`(image/*) 추가. Gradle · Pigeon 변경 없음.
+- 확인: analyze 0 · flutter test 통과 · 네이티브 단위 테스트 250개 중 249개 통과(CancellableHttpTest 기존 실패 1개, GemmaModelManagerTest 제외) · 디버그 빌드 · 폰 설치.
+- 남은 일: 폰에서 스크린샷을 붙여 메일 작성 화면이 열리고 첨부가 들어가는지 확인.
+
 ## redesign/188-overall: 문의하기 스크린샷 미리보기 (FL-06, PR #205)
 - 붙인 스크린샷을 타일로 보여 주고 하나씩 빼고 더한다. "n/3", 3장이면 추가 비활성. `AppImageStrip` 추가.
 - 설정 파일 변경 없음.

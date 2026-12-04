@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:translation_poc_app/app/router.dart';
@@ -110,7 +111,23 @@ void main() {
     expect(find.text('2/3'), findsOneWidget);
   });
 
-  testWidgets('메일 앱이 없으면 알려 준다', (tester) async {
+  testWidgets('메일 앱이 없으면 알려 주고 받는 주소를 복사할 수 있다', (tester) async {
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String;
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
     final contact = _FakeContact()..hasMailApp = false;
     await open(tester, contact);
 
@@ -119,6 +136,9 @@ void main() {
     await tester.tap(find.text('메일로 보내기'));
     await tester.pump();
     expect(find.text('메일 앱을 찾지 못했어요.'), findsOneWidget);
+    await tester.tap(find.text('주소 복사'));
+    await tester.pump();
+    expect(copied, contactEmail);
     await tester.pump(const Duration(seconds: 5));
   });
 }

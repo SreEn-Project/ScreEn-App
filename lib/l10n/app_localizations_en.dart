@@ -2734,6 +2734,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactNoMailApp => 'No mail app found.';
 
   @override
+  String get contactCopyAddress => 'Copy address';
+
+  @override
+  String get contactAddressCopied => 'Address copied.';
+
+  @override
   String contactShotsSub(int max) {
     return 'Optional · up to $max';
   }

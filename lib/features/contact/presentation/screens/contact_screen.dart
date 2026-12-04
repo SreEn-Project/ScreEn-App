@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/theme/app_tokens.dart';
@@ -48,7 +49,19 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
     Future<void> send() async {
       final opened = await model.send('[ScreEn] ${typeName(form.type)}');
       if (!opened && context.mounted) {
-        AppToast.show(context, l10n.contactNoMailApp);
+        // 메일 앱이 없으면 다른 곳에서 보낼 수 있게 받는 주소를 건넨다.
+        AppToast.show(
+          context,
+          l10n.contactNoMailApp,
+          kind: AppMessageKind.error,
+          actionLabel: l10n.contactCopyAddress,
+          onAction: () async {
+            await Clipboard.setData(const ClipboardData(text: contactEmail));
+            if (context.mounted) {
+              AppToast.show(context, l10n.contactAddressCopied);
+            }
+          },
+        );
       }
     }
 

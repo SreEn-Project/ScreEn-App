@@ -4976,6 +4976,18 @@ abstract class AppLocalizations {
   /// **'No mail app found.'**
   String get contactNoMailApp;
 
+  /// No description provided for @contactCopyAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy address'**
+  String get contactCopyAddress;
+
+  /// No description provided for @contactAddressCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Address copied.'**
+  String get contactAddressCopied;
+
   /// No description provided for @contactShotsSub.
   ///
   /// In en, this message translates to:

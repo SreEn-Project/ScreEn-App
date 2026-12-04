@@ -949,6 +949,8 @@
   "contactSendHint": "Your mail app opens. Press send there to deliver it.",
   "contactSend": "Send by email",
   "contactNoMailApp": "No mail app found.",
+  "contactCopyAddress": "Copy address",
+  "contactAddressCopied": "Address copied.",
   "contactShotsSub": "Optional · up to {max}",
   "contactShotsCount": "{count}/{max}",
   "contactCount": "{count} / {max}",

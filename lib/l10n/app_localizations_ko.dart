@@ -2686,6 +2686,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get contactNoMailApp => '메일 앱을 찾지 못했어요.';
 
   @override
+  String get contactCopyAddress => '주소 복사';
+
+  @override
+  String get contactAddressCopied => '받는 주소를 복사했어요.';
+
+  @override
   String contactShotsSub(int max) {
     return '선택 · 최대 $max장';
   }

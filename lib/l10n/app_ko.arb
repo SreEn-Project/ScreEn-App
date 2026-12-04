@@ -908,6 +908,8 @@
   "contactSendHint": "메일 앱이 열려요. 거기서 보내기를 눌러야 전달돼요.",
   "contactSend": "메일로 보내기",
   "contactNoMailApp": "메일 앱을 찾지 못했어요.",
+  "contactCopyAddress": "주소 복사",
+  "contactAddressCopied": "받는 주소를 복사했어요.",
   "contactShotsSub": "선택 · 최대 {max}장",
   "contactShotsCount": "{count}/{max}",
   "contactCount": "{count} / {max}"

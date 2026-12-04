@@ -3,8 +3,10 @@ package com.example.translation_poc_app.contact
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ClipData
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.webkit.MimeTypeMap
@@ -80,32 +82,56 @@ class ContactMailer(private val activity: Activity) : ContactHostApi {
     override suspend fun composeEmail(mail: ContactMail): Boolean {
         val body = if (mail.includeDeviceInfo) mail.body + "\n\n---\n" + deviceInfo() else mail.body
         val files = mail.screenshots.map(::File).filter { it.isFile && it.parentFile == folder }
-        val mailto = Uri.parse("mailto:")
-        val intent = if (files.isEmpty()) {
-            Intent(Intent.ACTION_SENDTO, mailto)
-        } else {
-            val uris = ArrayList(files.map { FileProvider.getUriForFile(activity, activity.packageName + AUTHORITY, it) })
-            Intent(Intent.ACTION_SEND_MULTIPLE).apply {
-                type = "image/*"
-                // 첨부가 있어도 메일 앱만 뜨게 한다.
-                selector = Intent(Intent.ACTION_SENDTO, mailto)
-                putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
-                clipData = ClipData.newRawUri(null, uris.first()).also { clip ->
-                    uris.drop(1).forEach { clip.addItem(ClipData.Item(it)) }
-                }
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }
-        }
+        val intent = if (files.isEmpty()) Intent(Intent.ACTION_SENDTO, MAILTO) else attachmentIntent(files)
         if (mail.recipient.isNotBlank()) intent.putExtra(Intent.EXTRA_EMAIL, arrayOf(mail.recipient))
         intent.putExtra(Intent.EXTRA_SUBJECT, mail.subject)
         intent.putExtra(Intent.EXTRA_TEXT, body)
         return try {
-            activity.startActivity(intent)
+            activity.startActivity(if (files.isEmpty()) intent else forMailApps(intent) ?: return false)
             true
         } catch (e: ActivityNotFoundException) {
             false
         }
     }
+
+    private fun attachmentIntent(files: List<File>): Intent {
+        val uris = ArrayList(files.map { FileProvider.getUriForFile(activity, activity.packageName + AUTHORITY, it) })
+        return Intent(if (uris.size == 1) Intent.ACTION_SEND else Intent.ACTION_SEND_MULTIPLE).apply {
+            type = IMAGE
+            if (uris.size == 1) {
+                putExtra(Intent.EXTRA_STREAM, uris.first())
+            } else {
+                putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
+            }
+            clipData = ClipData.newRawUri(null, uris.first()).also { clip ->
+                uris.drop(1).forEach { clip.addItem(ClipData.Item(it)) }
+            }
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+    }
+
+    /**
+     * 첨부가 있는 [send]를 메일 앱에만 보낸다. 메일 앱이 하나도 없으면 null.
+     * `selector`에 `mailto:`를 두는 방식은 쓰지 않는다: 이미지 타입까지 맞춰 찾게 되어 아무 앱도 걸리지 않는다.
+     */
+    private fun forMailApps(send: Intent): Intent? {
+        val mailto = activities(Intent(Intent.ACTION_SENDTO, MAILTO))
+        if (mailto.isEmpty()) return null
+        val receivers = activities(Intent(send.action).setType(IMAGE))
+        val targets = mailSendTargets(mailto, receivers)
+        // 메일 앱이 이미지를 받지 않으면 첨부를 버리지 않고 공유 목록 전체를 보여 준다.
+        if (targets.isEmpty()) return Intent.createChooser(send, null)
+        if (targets.size == 1) return Intent(send).setComponent(targets.first().component())
+        val others = (receivers - targets.toSet()).map { it.component() }
+        return Intent.createChooser(send, null)
+            .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, others.toTypedArray())
+    }
+
+    private fun activities(intent: Intent): List<AppActivity> =
+        activity.packageManager.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)
+            .map { AppActivity(it.activityInfo.packageName, it.activityInfo.name) }
+
+    private fun AppActivity.component() = ComponentName(packageName, name)
 
     private fun deviceInfo(): String {
         val info = activity.packageManager.getPackageInfo(activity.packageName, 0)
@@ -115,6 +141,8 @@ class ContactMailer(private val activity: Activity) : ContactHostApi {
     }
 
     private companion object {
+        val MAILTO: Uri = Uri.parse("mailto:")
+        const val IMAGE = "image/*"
         const val REQUEST_PICK = 4711
         const val FOLDER = "contact"
         const val AUTHORITY = ".contact"
