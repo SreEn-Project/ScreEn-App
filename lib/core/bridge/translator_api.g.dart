@@ -136,6 +136,9 @@ enum GemmaError {
   unknown,
 }
 
+/// 문의를 앱에서 바로 보낸 결과. unavailable = 보낼 주소(Apps Script 웹 앱)를 빌드에 넣지 않았다.
+enum ContactOnlineResult { sent, unavailable, failed, limited }
+
 enum VocabSort { newest, oldest, alphabetical }
 
 /// AI 번역 용어집 한 줄 (FL-11): 원문 표현을 항상 이 번역어로 옮긴다.
@@ -521,6 +524,73 @@ class ContactMail {
   @override
   String toString() {
     return 'ContactMail(recipient: $recipient, subject: $subject, body: $body, includeDeviceInfo: $includeDeviceInfo, screenshots: $screenshots)';
+  }
+}
+
+/// 앱에서 바로 보내는 문의 한 통. 기기 정보와 사진 압축은 네이티브가 한다.
+class OnlineInquiry {
+  OnlineInquiry({
+    required this.subject,
+    required this.message,
+    required this.replyTo,
+    required this.includeDeviceInfo,
+    required this.screenshots,
+  });
+
+  String subject;
+
+  String message;
+
+  /// 답장 받을 이메일. 비어 있을 수 있다.
+  String replyTo;
+
+  bool includeDeviceInfo;
+
+  /// [ContactHostApi.pickScreenshots]가 돌려준 파일 경로.
+  List<String> screenshots;
+
+  List<Object?> _toList() {
+    return <Object?>[subject, message, replyTo, includeDeviceInfo, screenshots];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static OnlineInquiry decode(Object result) {
+    result as List<Object?>;
+    return OnlineInquiry(
+      subject: result[0]! as String,
+      message: result[1]! as String,
+      replyTo: result[2]! as String,
+      includeDeviceInfo: result[3]! as bool,
+      screenshots: (result[4]! as List<Object?>).cast<String>(),
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! OnlineInquiry || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(subject, other.subject) &&
+        _deepEquals(message, other.message) &&
+        _deepEquals(replyTo, other.replyTo) &&
+        _deepEquals(includeDeviceInfo, other.includeDeviceInfo) &&
+        _deepEquals(screenshots, other.screenshots);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'OnlineInquiry(subject: $subject, message: $message, replyTo: $replyTo, includeDeviceInfo: $includeDeviceInfo, screenshots: $screenshots)';
   }
 }
 
@@ -1453,56 +1523,62 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is GemmaError) {
       buffer.putUint8(136);
       writeValue(buffer, value.index);
-    } else if (value is VocabSort) {
+    } else if (value is ContactOnlineResult) {
       buffer.putUint8(137);
       writeValue(buffer, value.index);
-    } else if (value is GlossaryEntry) {
+    } else if (value is VocabSort) {
       buffer.putUint8(138);
-      writeValue(buffer, value.encode());
-    } else if (value is AppSettings) {
+      writeValue(buffer, value.index);
+    } else if (value is GlossaryEntry) {
       buffer.putUint8(139);
       writeValue(buffer, value.encode());
-    } else if (value is GemmaStatus) {
+    } else if (value is AppSettings) {
       buffer.putUint8(140);
       writeValue(buffer, value.encode());
-    } else if (value is ContactMail) {
+    } else if (value is GemmaStatus) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    } else if (value is TranslationRecord) {
+    } else if (value is ContactMail) {
       buffer.putUint8(142);
       writeValue(buffer, value.encode());
-    } else if (value is Wordbook) {
+    } else if (value is OnlineInquiry) {
       buffer.putUint8(143);
       writeValue(buffer, value.encode());
-    } else if (value is WrongWord) {
+    } else if (value is TranslationRecord) {
       buffer.putUint8(144);
       writeValue(buffer, value.encode());
-    } else if (value is WordMeaning) {
+    } else if (value is Wordbook) {
       buffer.putUint8(145);
       writeValue(buffer, value.encode());
-    } else if (value is WordbookProgress) {
+    } else if (value is WrongWord) {
       buffer.putUint8(146);
       writeValue(buffer, value.encode());
-    } else if (value is VocabWord) {
+    } else if (value is WordMeaning) {
       buffer.putUint8(147);
       writeValue(buffer, value.encode());
-    } else if (value is WordAnswer) {
+    } else if (value is WordbookProgress) {
       buffer.putUint8(148);
       writeValue(buffer, value.encode());
-    } else if (value is VocabWordInput) {
+    } else if (value is VocabWord) {
       buffer.putUint8(149);
       writeValue(buffer, value.encode());
-    } else if (value is StudyGoal) {
+    } else if (value is WordAnswer) {
       buffer.putUint8(150);
       writeValue(buffer, value.encode());
-    } else if (value is StudyDay) {
+    } else if (value is VocabWordInput) {
       buffer.putUint8(151);
       writeValue(buffer, value.encode());
-    } else if (value is ServiceStateChanged) {
+    } else if (value is StudyGoal) {
       buffer.putUint8(152);
       writeValue(buffer, value.encode());
-    } else if (value is SettingsChanged) {
+    } else if (value is StudyDay) {
       buffer.putUint8(153);
+      writeValue(buffer, value.encode());
+    } else if (value is ServiceStateChanged) {
+      buffer.putUint8(154);
+      writeValue(buffer, value.encode());
+    } else if (value is SettingsChanged) {
+      buffer.putUint8(155);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -1538,38 +1614,43 @@ class _PigeonCodec extends StandardMessageCodec {
         return value == null ? null : GemmaError.values[value];
       case 137:
         final value = readValue(buffer) as int?;
-        return value == null ? null : VocabSort.values[value];
+        return value == null ? null : ContactOnlineResult.values[value];
       case 138:
-        return GlossaryEntry.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : VocabSort.values[value];
       case 139:
-        return AppSettings.decode(readValue(buffer)!);
+        return GlossaryEntry.decode(readValue(buffer)!);
       case 140:
-        return GemmaStatus.decode(readValue(buffer)!);
+        return AppSettings.decode(readValue(buffer)!);
       case 141:
-        return ContactMail.decode(readValue(buffer)!);
+        return GemmaStatus.decode(readValue(buffer)!);
       case 142:
-        return TranslationRecord.decode(readValue(buffer)!);
+        return ContactMail.decode(readValue(buffer)!);
       case 143:
-        return Wordbook.decode(readValue(buffer)!);
+        return OnlineInquiry.decode(readValue(buffer)!);
       case 144:
-        return WrongWord.decode(readValue(buffer)!);
+        return TranslationRecord.decode(readValue(buffer)!);
       case 145:
-        return WordMeaning.decode(readValue(buffer)!);
+        return Wordbook.decode(readValue(buffer)!);
       case 146:
-        return WordbookProgress.decode(readValue(buffer)!);
+        return WrongWord.decode(readValue(buffer)!);
       case 147:
-        return VocabWord.decode(readValue(buffer)!);
+        return WordMeaning.decode(readValue(buffer)!);
       case 148:
-        return WordAnswer.decode(readValue(buffer)!);
+        return WordbookProgress.decode(readValue(buffer)!);
       case 149:
-        return VocabWordInput.decode(readValue(buffer)!);
+        return VocabWord.decode(readValue(buffer)!);
       case 150:
-        return StudyGoal.decode(readValue(buffer)!);
+        return WordAnswer.decode(readValue(buffer)!);
       case 151:
-        return StudyDay.decode(readValue(buffer)!);
+        return VocabWordInput.decode(readValue(buffer)!);
       case 152:
-        return ServiceStateChanged.decode(readValue(buffer)!);
+        return StudyGoal.decode(readValue(buffer)!);
       case 153:
+        return StudyDay.decode(readValue(buffer)!);
+      case 154:
+        return ServiceStateChanged.decode(readValue(buffer)!);
+      case 155:
         return SettingsChanged.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -2485,7 +2566,7 @@ class GemmaHostApi {
   }
 }
 
-/// 문의하기: 이미지 고르기와 메일 앱 열기.
+/// 문의하기: 이미지 고르기, 바로 보내기, 메일 앱 열기.
 class ContactHostApi {
   /// Constructor for [ContactHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
@@ -2502,6 +2583,48 @@ class ContactHostApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
+
+  /// 이 빌드에 문의를 바로 보낼 주소가 들어 있다.
+  Future<bool> canSendOnline() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.ContactHostApi.canSendOnline$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as bool;
+  }
+
+  /// 사진을 줄여 문의 서버(Apps Script 웹 앱)로 보낸다. 하루 보내는 횟수를 넘으면 limited.
+  Future<ContactOnlineResult> sendOnline(OnlineInquiry inquiry) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.ContactHostApi.sendOnline$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[inquiry],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as ContactOnlineResult;
+  }
 
   /// 사용자가 고른 이미지를 앱 캐시에 복사해 경로를 돌려준다. 취소하면 빈 목록.
   Future<List<String>> pickScreenshots(int max) async {

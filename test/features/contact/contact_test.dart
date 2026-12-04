@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,6 +20,21 @@ class _FakeContact implements ContactRepository {
   List<String> picked = ['/cache/contact/screenshot1.png'];
 
   final asked = <int>[];
+
+  /// 빌드에 보낼 곳이 없는 것이 기본이다.
+  OnlineSendResult online = OnlineSendResult.unavailable;
+  Inquiry? uploaded;
+  Completer<void>? hold;
+
+  @override
+  Future<bool> canSendOnline() async => online != OnlineSendResult.unavailable;
+
+  @override
+  Future<OnlineSendResult> sendOnline(Inquiry inquiry) async {
+    uploaded = inquiry;
+    await hold?.future;
+    return online;
+  }
 
   @override
   Future<List<String>> pickScreenshots(int max) async {
@@ -68,7 +85,10 @@ void main() {
     expect(contact.sent, isNull);
 
     await tester.tap(find.text('기능 제안'));
-    await tester.enterText(find.byType(TextField), '  단어장 공유가 있으면 좋겠어요  ');
+    await tester.enterText(
+      find.byType(TextField).first,
+      '  단어장 공유가 있으면 좋겠어요  ',
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('스크린샷'));
     await tester.pumpAndSettle();
@@ -94,6 +114,8 @@ void main() {
     expect(find.byType(Image), findsOneWidget);
 
     contact.picked = ['/cache/contact/b.png', '/cache/contact/c.png'];
+    await tester.ensureVisible(find.bySemanticsLabel('추가'));
+    await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel('추가'));
     await tester.pumpAndSettle();
     expect(contact.asked, [3, 2]);
@@ -105,6 +127,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(contact.asked, [3, 2]);
 
+    await tester.ensureVisible(find.bySemanticsLabel('스크린샷 빼기').first);
+    await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel('스크린샷 빼기').first);
     await tester.pumpAndSettle();
     expect(find.byType(Image), findsNWidgets(2));
@@ -131,7 +155,7 @@ void main() {
     final contact = _FakeContact()..hasMailApp = false;
     await open(tester, contact);
 
-    await tester.enterText(find.byType(TextField), '안 돼요');
+    await tester.enterText(find.byType(TextField).first, '안 돼요');
     await tester.pumpAndSettle();
     await tester.tap(find.text('메일로 보내기'));
     await tester.pump();
@@ -140,5 +164,101 @@ void main() {
     await tester.pump();
     expect(copied, contactEmail);
     await tester.pump(const Duration(seconds: 5));
+  });
+
+  Future<void> write(
+    WidgetTester tester,
+    String message, [
+    String? reply,
+  ]) async {
+    await tester.enterText(find.byType(TextField).first, message);
+    if (reply != null) {
+      await tester.enterText(find.byType(TextField).last, reply);
+    }
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('보낼 곳이 있으면 앱에서 바로 보내고 설정으로 돌아간다', (tester) async {
+    final contact = _FakeContact()..online = OnlineSendResult.sent;
+    await open(tester, contact);
+    expect(find.textContaining('Google Apps Script'), findsOneWidget);
+
+    await write(tester, '  잘 안 돼요  ', ' me@example.com ');
+    await tester.tap(find.text('보내기'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(contact.uploaded!.message, '잘 안 돼요');
+    expect(contact.uploaded!.replyTo, 'me@example.com');
+    expect(contact.uploaded!.subject, '[ScreEn] 오류 신고');
+    expect(contact.sent, isNull);
+    expect(find.text('문의를 보냈어요.'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(find.text('보내기'), findsNothing);
+  });
+
+  testWidgets('바로 보내지 못하면 메일 앱으로 넘기고 답장 이메일은 본문에 적는다', (tester) async {
+    final contact = _FakeContact()..online = OnlineSendResult.failed;
+    await open(tester, contact);
+
+    await write(tester, '안 돼요', 'me@example.com');
+    await tester.tap(find.text('보내기'));
+    await tester.pump();
+
+    expect(contact.sent!.recipient, contactEmail);
+    expect(contact.sent!.body, '안 돼요\n\n답장 받을 이메일: me@example.com');
+    expect(find.text('전송에 실패해 메일 앱을 열었어요.'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('하루 횟수를 넘으면 알리고, 고르면 메일 앱을 연다', (tester) async {
+    final contact = _FakeContact()..online = OnlineSendResult.limited;
+    await open(tester, contact);
+
+    await write(tester, '또 보내요');
+    await tester.tap(find.text('보내기'));
+    await tester.pump();
+    expect(find.text('오늘 보낼 수 있는 횟수를 넘었어요.'), findsOneWidget);
+    expect(contact.sent, isNull);
+
+    await tester.tap(find.text('메일 앱'));
+    await tester.pump();
+    expect(contact.sent!.body, '또 보내요');
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('답장 이메일이 잘못되면 보내지 않는다', (tester) async {
+    final contact = _FakeContact()..online = OnlineSendResult.sent;
+    await open(tester, contact);
+
+    await write(tester, '안녕하세요', 'me@');
+    expect(find.text('메일 주소를 확인해 주세요.'), findsOneWidget);
+    await tester.tap(find.text('보내기'));
+    await tester.pumpAndSettle();
+    expect(contact.uploaded, isNull);
+  });
+
+  testWidgets('보내기가 1초를 넘으면 로딩을 보이고 다시 누를 수 없다', (tester) async {
+    final contact = _FakeContact()
+      ..online = OnlineSendResult.sent
+      ..hold = Completer<void>();
+    await open(tester, contact);
+
+    await write(tester, '느려요');
+    await tester.tap(find.text('보내기'));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text('보내는 중…'), findsNothing);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('보내는 중…'), findsOneWidget);
+    final first = contact.uploaded;
+    await tester.tap(find.text('보내기'), warnIfMissed: false);
+    await tester.pump();
+    expect(contact.uploaded, same(first));
+
+    contact.hold!.complete();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
   });
 }

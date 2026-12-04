@@ -7,5 +7,10 @@ class ContactNativeDataSource {
 
   Future<List<String>> pickScreenshots(int max) => _api.pickScreenshots(max);
 
+  Future<bool> canSendOnline() => _api.canSendOnline();
+
+  Future<pigeon.ContactOnlineResult> sendOnline(pigeon.OnlineInquiry inquiry) =>
+      _api.sendOnline(inquiry);
+
   Future<bool> composeEmail(pigeon.ContactMail mail) => _api.composeEmail(mail);
 }

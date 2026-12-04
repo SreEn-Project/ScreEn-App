@@ -2734,6 +2734,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactNoMailApp => 'No mail app found.';
 
   @override
+  String get contactReplyTo => 'Reply email (optional)';
+
+  @override
+  String get contactReplyToHint => 'name@example.com';
+
+  @override
+  String get contactReplyToInvalid => 'Check the email address.';
+
+  @override
+  String get contactSendOnline => 'Send';
+
+  @override
+  String get contactSendOnlineHint =>
+      'Sent from the app. If that fails, your mail app opens.';
+
+  @override
+  String get contactSending => 'Sending…';
+
+  @override
+  String get contactSent => 'Inquiry sent.';
+
+  @override
+  String get contactFailedOpenedMail => 'Sending failed. Opened your mail app.';
+
+  @override
+  String get contactLimited => 'You reached today\'s limit.';
+
+  @override
+  String get contactOpenMail => 'Mail app';
+
+  @override
+  String get contactPrivacy =>
+      'Send delivers your text, attached images, reply email and device info (if on) to the developer through a Google Apps Script server, and they are kept in the developer’s mailbox. Check your images for personal information.';
+
+  @override
   String get contactCopyAddress => 'Copy address';
 
   @override

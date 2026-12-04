@@ -4976,6 +4976,72 @@ abstract class AppLocalizations {
   /// **'No mail app found.'**
   String get contactNoMailApp;
 
+  /// No description provided for @contactReplyTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply email (optional)'**
+  String get contactReplyTo;
+
+  /// No description provided for @contactReplyToHint.
+  ///
+  /// In en, this message translates to:
+  /// **'name@example.com'**
+  String get contactReplyToHint;
+
+  /// No description provided for @contactReplyToInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the email address.'**
+  String get contactReplyToInvalid;
+
+  /// No description provided for @contactSendOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get contactSendOnline;
+
+  /// No description provided for @contactSendOnlineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent from the app. If that fails, your mail app opens.'**
+  String get contactSendOnlineHint;
+
+  /// No description provided for @contactSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get contactSending;
+
+  /// No description provided for @contactSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Inquiry sent.'**
+  String get contactSent;
+
+  /// No description provided for @contactFailedOpenedMail.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending failed. Opened your mail app.'**
+  String get contactFailedOpenedMail;
+
+  /// No description provided for @contactLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached today\'s limit.'**
+  String get contactLimited;
+
+  /// No description provided for @contactOpenMail.
+  ///
+  /// In en, this message translates to:
+  /// **'Mail app'**
+  String get contactOpenMail;
+
+  /// No description provided for @contactPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Send delivers your text, attached images, reply email and device info (if on) to the developer through a Google Apps Script server, and they are kept in the developer’s mailbox. Check your images for personal information.'**
+  String get contactPrivacy;
+
   /// No description provided for @contactCopyAddress.
   ///
   /// In en, this message translates to:

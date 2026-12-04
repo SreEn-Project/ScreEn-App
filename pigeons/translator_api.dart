@@ -350,9 +350,40 @@ class ContactMail {
   List<String> screenshots;
 }
 
-/// 문의하기: 이미지 고르기와 메일 앱 열기.
+/// 문의를 앱에서 바로 보낸 결과. unavailable = 보낼 주소(Apps Script 웹 앱)를 빌드에 넣지 않았다.
+enum ContactOnlineResult { sent, unavailable, failed, limited }
+
+/// 앱에서 바로 보내는 문의 한 통. 기기 정보와 사진 압축은 네이티브가 한다.
+class OnlineInquiry {
+  OnlineInquiry({
+    required this.subject,
+    required this.message,
+    required this.replyTo,
+    required this.includeDeviceInfo,
+    required this.screenshots,
+  });
+
+  String subject;
+  String message;
+
+  /// 답장 받을 이메일. 비어 있을 수 있다.
+  String replyTo;
+  bool includeDeviceInfo;
+
+  /// [ContactHostApi.pickScreenshots]가 돌려준 파일 경로.
+  List<String> screenshots;
+}
+
+/// 문의하기: 이미지 고르기, 바로 보내기, 메일 앱 열기.
 @HostApi()
 abstract class ContactHostApi {
+  /// 이 빌드에 문의를 바로 보낼 주소가 들어 있다.
+  bool canSendOnline();
+
+  /// 사진을 줄여 문의 서버(Apps Script 웹 앱)로 보낸다. 하루 보내는 횟수를 넘으면 limited.
+  @async
+  ContactOnlineResult sendOnline(OnlineInquiry inquiry);
+
   /// 사용자가 고른 이미지를 앱 캐시에 복사해 경로를 돌려준다. 취소하면 빈 목록.
   @async
   List<String> pickScreenshots(int max);

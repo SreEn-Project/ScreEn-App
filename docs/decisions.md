@@ -544,3 +544,10 @@ Material Symbols Rounded 선 아이콘을 위해 `material_symbols_icons` 추가
 - 해결: selector를 버리고, `mailto:`를 여는 앱 가운데 이미지를 받는 화면을 골라(`mailSendTargets`) 하나면 바로 열고 여럿이면 고르기 창에서 그 밖의 앱을 뺀다. 1장은 `ACTION_SEND`, 여러 장은 `ACTION_SEND_MULTIPLE`. 메일 앱이 이미지를 받지 않으면 첨부를 버리지 않고 공유 목록 전체를 연다.
 - 다른 앱을 찾으려면 Android 11+ 패키지 가시성 선언이 필요해 Manifest `<queries>`에 `SENDTO mailto` · `SEND` · `SEND_MULTIPLE`(image/*)를 넣었다.
 - 메일 앱이 하나도 없으면 토스트에 "주소 복사"를 붙인다.
+
+## D-094. 문의는 Google Apps Script 웹 앱으로 바로 보내고, 안 되면 메일 앱 (FL-06) — D-085의 "메일 앱으로만" 대체
+- 사용자 선택(Apps Script, 사진 + 메일, 무료). 서버(SV-)는 만들지 않고 문의 받기에만 쓴다. 설정 · 코드: [contact-apps-script.md](contact-apps-script.md).
+- 웹 앱 주소는 저장소가 공개라 커밋하지 않는 `android/contact.properties`에서 Gradle이 `BuildConfig.CONTACT_ENDPOINT`로 넣는다. 비어 있으면 메일 앱 방식.
+- 전송 · 사진 압축(긴 변 1600px JPEG, 장당 약 0.9MB) · 하루 5번 제한은 네이티브(`InquiryUploader`). 실패하면 메일 작성 화면을 자동으로 열고, 하루 횟수를 넘으면 알린 뒤 사용자가 고르면 연다. 스크립트가 길이 · 형식 · 전체 하루 50통을 다시 확인한다.
+- 화면: 답장 받을 이메일(선택), 서버로 보낼 때만 개인정보 안내, 보내기가 1초를 넘으면 `AppLoadingRow`, 성공하면 토스트와 함께 설정으로.
+- 시안 ContactFilled 보드에는 아직 답장 이메일 칸 · 안내 문구 · "보내기"가 없다(사용자가 말하기 전에는 캔버스를 고치지 않는다).

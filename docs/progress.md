@@ -2,6 +2,12 @@
 
 최신 항목을 위에 추가한다. 형식: 날짜 · 기능 ID · 한 일 · 남은 일.
 
+## redesign/188-overall: 문의를 앱에서 바로 보내기 (FL-06, PR #205)
+- Apps Script 웹 앱으로 전송하고 안 되면 메일 앱(D-094). 답장 이메일 칸, 개인정보 안내, 보내는 중 · 성공 · 실패 표시, 사진 압축, 횟수 제한. 스크립트와 설정 순서 문서 추가.
+- 설정 파일 변경: `android/app/build.gradle.kts`(`buildConfig` 켜기, `CONTACT_ENDPOINT`), `android/.gitignore`(`contact.properties`), `android/contact.properties.example` 추가, Pigeon(`canSendOnline` · `sendOnline` · `OnlineInquiry`). Manifest 변경 없음.
+- 확인: analyze 0 · flutter test 통과 · 네이티브 단위 테스트 256개 중 255개 통과(CancellableHttpTest 기존 실패 1개, GemmaModelManagerTest 제외) · Code.gs 로직을 Node 모의 환경에서 확인 · 화면 갈무리 · 디버그 빌드.
+- 남은 일: 사용자가 스크립트 배포 → 주소를 `contact.properties`에 넣고 빌드 → 폰에서 실제 전송 확인. 시안 ContactFilled 보드 반영 여부.
+
 ## redesign/188-overall: 스크린샷을 붙인 문의 메일이 안 열리던 문제 (FL-06, PR #205)
 - 원인은 `selector` + image/* 조합(D-093). 메일 앱을 찾아 그 앱들만 보여 주게 고치고, 메일 앱이 없으면 "주소 복사"를 준다.
 - 설정 파일 변경: AndroidManifest `<queries>`에 `SENDTO mailto` · `SEND` · `SEND_MULTIPLE`(image/*) 추가. Gradle · Pigeon 변경 없음.

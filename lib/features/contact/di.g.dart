@@ -98,6 +98,54 @@ final class PickScreenshotsProvider
 
 String _$pickScreenshotsHash() => r'bedd19ccde244ecf91a311dd0424d7fc4af20159';
 
+@ProviderFor(checkOnlineInquiry)
+final checkOnlineInquiryProvider = CheckOnlineInquiryProvider._();
+
+final class CheckOnlineInquiryProvider
+    extends
+        $FunctionalProvider<
+          CheckOnlineInquiry,
+          CheckOnlineInquiry,
+          CheckOnlineInquiry
+        >
+    with $Provider<CheckOnlineInquiry> {
+  CheckOnlineInquiryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'checkOnlineInquiryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$checkOnlineInquiryHash();
+
+  @$internal
+  @override
+  $ProviderElement<CheckOnlineInquiry> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  CheckOnlineInquiry create(Ref ref) {
+    return checkOnlineInquiry(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CheckOnlineInquiry value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CheckOnlineInquiry>(value),
+    );
+  }
+}
+
+String _$checkOnlineInquiryHash() =>
+    r'f9636923025f9fb540e96142c388272747198d58';
+
 @ProviderFor(sendInquiry)
 final sendInquiryProvider = SendInquiryProvider._();
 
@@ -138,3 +186,51 @@ final class SendInquiryProvider
 }
 
 String _$sendInquiryHash() => r'de9dbd85ade8157e2410193ee715f116f148aad8';
+
+@ProviderFor(composeInquiryMail)
+final composeInquiryMailProvider = ComposeInquiryMailProvider._();
+
+final class ComposeInquiryMailProvider
+    extends
+        $FunctionalProvider<
+          ComposeInquiryMail,
+          ComposeInquiryMail,
+          ComposeInquiryMail
+        >
+    with $Provider<ComposeInquiryMail> {
+  ComposeInquiryMailProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'composeInquiryMailProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$composeInquiryMailHash();
+
+  @$internal
+  @override
+  $ProviderElement<ComposeInquiryMail> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ComposeInquiryMail create(Ref ref) {
+    return composeInquiryMail(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ComposeInquiryMail value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ComposeInquiryMail>(value),
+    );
+  }
+}
+
+String _$composeInquiryMailHash() =>
+    r'd2c4a268ab247c250113760e90f2cc3894870a71';

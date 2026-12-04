@@ -19,5 +19,13 @@ PickScreenshots pickScreenshots(Ref ref) =>
     PickScreenshots(ref.watch(contactRepositoryProvider));
 
 @riverpod
+CheckOnlineInquiry checkOnlineInquiry(Ref ref) =>
+    CheckOnlineInquiry(ref.watch(contactRepositoryProvider));
+
+@riverpod
 SendInquiry sendInquiry(Ref ref) =>
     SendInquiry(ref.watch(contactRepositoryProvider));
+
+@riverpod
+ComposeInquiryMail composeInquiryMail(Ref ref) =>
+    ComposeInquiryMail(ref.watch(contactRepositoryProvider));

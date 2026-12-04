@@ -1,0 +1,3 @@
+# 이 파일을 contact.properties로 복사하고 Apps Script 웹 앱 주소를 넣으면, 문의를 앱에서 바로 보낸다.
+# 방법: docs/contact-apps-script.md. contact.properties는 커밋하지 않는다.
+endpoint=

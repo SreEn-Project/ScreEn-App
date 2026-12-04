@@ -2686,6 +2686,40 @@ class AppLocalizationsKo extends AppLocalizations {
   String get contactNoMailApp => '메일 앱을 찾지 못했어요.';
 
   @override
+  String get contactReplyTo => '답장 받을 이메일 (선택)';
+
+  @override
+  String get contactReplyToHint => 'name@example.com';
+
+  @override
+  String get contactReplyToInvalid => '메일 주소를 확인해 주세요.';
+
+  @override
+  String get contactSendOnline => '보내기';
+
+  @override
+  String get contactSendOnlineHint => '앱에서 바로 보내요. 보내지 못하면 메일 앱이 열려요.';
+
+  @override
+  String get contactSending => '보내는 중…';
+
+  @override
+  String get contactSent => '문의를 보냈어요.';
+
+  @override
+  String get contactFailedOpenedMail => '전송에 실패해 메일 앱을 열었어요.';
+
+  @override
+  String get contactLimited => '오늘 보낼 수 있는 횟수를 넘었어요.';
+
+  @override
+  String get contactOpenMail => '메일 앱';
+
+  @override
+  String get contactPrivacy =>
+      '보내기를 누르면 적은 내용, 붙인 사진, 답장 이메일, 기기 정보(켠 경우)를 개발자에게 전달하려고 Google Apps Script 서버로 보내고, 개발자의 메일함에 보관돼요. 사진에 개인정보가 없는지 확인해 주세요.';
+
+  @override
   String get contactCopyAddress => '주소 복사';
 
   @override

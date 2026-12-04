@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../app/theme/app_type.dart';
@@ -11,8 +13,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/inquiry.dart';
 import '../view_models/contact_view_model.dart';
 
-/// 문의하기 (시안 "문의하기"): 종류 · 내용 · 함께 보낼 것(기기 정보, 스크린샷)을 채워 메일 앱으로 넘긴다.
-/// 서버 없이 보내며, 사용자가 메일 앱에서 보내기를 눌러야 전달된다.
+/// 문의하기 (시안 "문의하기"): 종류 · 내용 · 답장 이메일 · 함께 보낼 것(기기 정보, 스크린샷)을 채워 보낸다.
+/// 보낼 곳(Apps Script 웹 앱)이 빌드에 있으면 앱에서 바로 보내고, 없거나 실패하면 메일 앱으로 넘긴다.
 class ContactScreen extends ConsumerStatefulWidget {
   const ContactScreen({super.key});
 
@@ -22,10 +24,17 @@ class ContactScreen extends ConsumerStatefulWidget {
 
 class _ContactScreenState extends ConsumerState<ContactScreen> {
   final _message = TextEditingController();
+  final _replyTo = TextEditingController();
+
+  /// 보내기가 1초를 넘으면 로딩 줄을 보인다 (로딩 규칙).
+  Timer? _slowTimer;
+  bool _slow = false;
 
   @override
   void dispose() {
+    _slowTimer?.cancel();
     _message.dispose();
+    _replyTo.dispose();
     super.dispose();
   }
 
@@ -46,22 +55,59 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
       InquiryType.other => l10n.contactTypeOther,
     };
 
+    final online = ref.watch(contactOnlineProvider).value ?? false;
+    String subject() => '[ScreEn] ${typeName(form.type)}';
+
+    // 메일 앱이 없으면 다른 곳에서 보낼 수 있게 받는 주소를 건넨다.
+    void noMailApp() => AppToast.show(
+      context,
+      l10n.contactNoMailApp,
+      kind: AppMessageKind.error,
+      actionLabel: l10n.contactCopyAddress,
+      onAction: () async {
+        await Clipboard.setData(const ClipboardData(text: contactEmail));
+        if (context.mounted) {
+          AppToast.show(context, l10n.contactAddressCopied);
+        }
+      },
+    );
+
     Future<void> send() async {
-      final opened = await model.send('[ScreEn] ${typeName(form.type)}');
-      if (!opened && context.mounted) {
-        // 메일 앱이 없으면 다른 곳에서 보낼 수 있게 받는 주소를 건넨다.
-        AppToast.show(
-          context,
-          l10n.contactNoMailApp,
-          kind: AppMessageKind.error,
-          actionLabel: l10n.contactCopyAddress,
-          onAction: () async {
-            await Clipboard.setData(const ClipboardData(text: contactEmail));
-            if (context.mounted) {
-              AppToast.show(context, l10n.contactAddressCopied);
-            }
-          },
-        );
+      FocusScope.of(context).unfocus();
+      _slowTimer = Timer(const Duration(seconds: 1), () {
+        if (mounted) setState(() => _slow = true);
+      });
+      final delivery = await model.send(subject());
+      _slowTimer?.cancel();
+      if (!context.mounted) return;
+      setState(() => _slow = false);
+      switch (delivery) {
+        case InquiryDelivery.sent:
+          AppToast.show(context, l10n.contactSent);
+          context.pop();
+        case InquiryDelivery.openedMailAfterFailure:
+          AppToast.show(
+            context,
+            l10n.contactFailedOpenedMail,
+            kind: AppMessageKind.error,
+          );
+        case InquiryDelivery.limited:
+          AppToast.show(
+            context,
+            l10n.contactLimited,
+            kind: AppMessageKind.error,
+            actionLabel: l10n.contactOpenMail,
+            onAction: () async {
+              if (!await model.composeMail(subject()) && context.mounted) {
+                noMailApp();
+              }
+            },
+          );
+        case InquiryDelivery.noMailApp:
+          noMailApp();
+        case InquiryDelivery.openedMail:
+        case InquiryDelivery.invalid:
+          break;
       }
     }
 
@@ -118,6 +164,45 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
                       style: small,
                     ),
                   ),
+                  AppFormLabel(
+                    l10n.contactReplyTo,
+                    padding: const EdgeInsets.fromLTRB(
+                      AppTokens.formInset,
+                      0,
+                      AppTokens.formInset,
+                      6,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppTokens.formInset,
+                      0,
+                      AppTokens.formInset,
+                      AppTokens.space12,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        AppTextField(
+                          controller: _replyTo,
+                          hint: l10n.contactReplyToHint,
+                          maxLength: maxReplyEmailLength,
+                          keyboardType: TextInputType.emailAddress,
+                          onChanged: model.setReplyTo,
+                        ),
+                        if (!form.replyToValid)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 6),
+                            child: Text(
+                              l10n.contactReplyToInvalid,
+                              style: small?.copyWith(
+                                color: theme.colorScheme.error,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
                   AppRowSection(
                     title: l10n.contactAttachBand,
                     children: [
@@ -160,6 +245,17 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
                         ),
                     ],
                   ),
+                  // 앱에서 바로 보낼 때는 무엇이 어디로 가는지 알린다.
+                  if (online)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppTokens.formInset,
+                        AppTokens.space12,
+                        AppTokens.formInset,
+                        0,
+                      ),
+                      child: Text(l10n.contactPrivacy, style: small),
+                    ),
                 ],
               ),
             ),
@@ -168,14 +264,19 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    l10n.contactSendHint,
-                    textAlign: TextAlign.center,
-                    style: small,
-                  ),
+                  if (_slow)
+                    AppLoadingRow(l10n.contactSending)
+                  else
+                    Text(
+                      online
+                          ? l10n.contactSendOnlineHint
+                          : l10n.contactSendHint,
+                      textAlign: TextAlign.center,
+                      style: small,
+                    ),
                   const SizedBox(height: 10),
                   AppButton(
-                    label: l10n.contactSend,
+                    label: online ? l10n.contactSendOnline : l10n.contactSend,
                     height: 52,
                     onPressed: form.canSend ? send : null,
                   ),

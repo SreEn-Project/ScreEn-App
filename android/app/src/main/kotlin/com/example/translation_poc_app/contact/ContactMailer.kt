@@ -12,8 +12,11 @@ import android.os.Build
 import android.webkit.MimeTypeMap
 import androidx.core.content.FileProvider
 import androidx.core.content.pm.PackageInfoCompat
+import com.example.translation_poc_app.BuildConfig
 import com.example.translation_poc_app.bridge.ContactHostApi
 import com.example.translation_poc_app.bridge.ContactMail
+import com.example.translation_poc_app.bridge.ContactOnlineResult
+import com.example.translation_poc_app.bridge.OnlineInquiry
 import java.io.File
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -23,13 +26,34 @@ import kotlinx.coroutines.withContext
 class ContactFileProvider : FileProvider()
 
 /**
- * 문의하기: 스크린샷 고르기와 메일 작성 화면 열기. 서버 없이 사용자의 메일 앱으로 보낸다.
+ * 문의하기: 스크린샷 고르기, 앱에서 바로 보내기([InquiryUploader]), 메일 작성 화면 열기.
  * 고른 이미지는 `cache/contact/`에 복사해 두고 메일 앱에는 그 복사본의 읽기 권한만 준다.
  */
 class ContactMailer(private val activity: Activity) : ContactHostApi {
     private var picking: CompletableDeferred<List<Uri>>? = null
 
     private val folder: File get() = File(activity.cacheDir, FOLDER)
+
+    private val uploader = InquiryUploader(activity.applicationContext, BuildConfig.CONTACT_ENDPOINT)
+
+    /** 앱이 복사해 둔 첨부만 다룬다. */
+    private fun attachments(paths: List<String>) = paths.map(::File).filter { it.isFile && it.parentFile == folder }
+
+    override fun canSendOnline(): Boolean = uploader.available
+
+    override suspend fun sendOnline(inquiry: OnlineInquiry): ContactOnlineResult {
+        if (!uploader.available) return ContactOnlineResult.UNAVAILABLE
+        val info = if (inquiry.includeDeviceInfo) deviceInfo() else ""
+        val files = attachments(inquiry.screenshots)
+        val result = withContext(Dispatchers.IO) {
+            uploader.send(inquiry.subject, inquiry.message, inquiry.replyTo, info, files)
+        }
+        return when (result) {
+            UploadResult.SENT -> ContactOnlineResult.SENT
+            UploadResult.LIMITED -> ContactOnlineResult.LIMITED
+            UploadResult.FAILED -> ContactOnlineResult.FAILED
+        }
+    }
 
     override suspend fun pickScreenshots(max: Long): List<String> {
         picking?.complete(emptyList())
@@ -81,7 +105,7 @@ class ContactMailer(private val activity: Activity) : ContactHostApi {
 
     override suspend fun composeEmail(mail: ContactMail): Boolean {
         val body = if (mail.includeDeviceInfo) mail.body + "\n\n---\n" + deviceInfo() else mail.body
-        val files = mail.screenshots.map(::File).filter { it.isFile && it.parentFile == folder }
+        val files = attachments(mail.screenshots)
         val intent = if (files.isEmpty()) Intent(Intent.ACTION_SENDTO, MAILTO) else attachmentIntent(files)
         if (mail.recipient.isNotBlank()) intent.putExtra(Intent.EXTRA_EMAIL, arrayOf(mail.recipient))
         intent.putExtra(Intent.EXTRA_SUBJECT, mail.subject)

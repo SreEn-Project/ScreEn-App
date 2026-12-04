@@ -10,6 +10,7 @@
 | [progress.md](progress.md) | 작업 기록 (날짜별) |
 | [decisions.md](decisions.md) | 설계 결정 기록 |
 | [design.md](design.md) | 디자인 가이드 (색 · 글자 · 모양) |
+| [contact-apps-script.md](contact-apps-script.md) | 문의를 앱에서 바로 받는 설정 (Apps Script) |
 | [ui-only.md](ui-only.md) | 모양만 있고 기능이 없는 UI · 시안과 다른 동작 |
 | [git.md](git.md) | 브랜치 · 커밋 · PR · merge 규칙 |
 
