@@ -1632,6 +1632,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordNextMonth => 'Next month';
 
   @override
+  String get recordPickMonth => 'Pick month';
+
+  @override
+  String get recordPrevYear => 'Previous year';
+
+  @override
+  String get recordNextYear => 'Next year';
+
+  @override
   String goalDayTitle(String date) {
     return 'Goals for $date';
   }

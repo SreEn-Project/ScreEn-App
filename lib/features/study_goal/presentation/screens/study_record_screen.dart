@@ -99,6 +99,7 @@ class StudyRecordScreen extends ConsumerWidget {
                         dayGoalDates: state.monthGoals.dayGoalDates,
                         onSelect: model.select,
                         onMoveMonth: model.moveMonth,
+                        recordedMonths: model.recordedMonths,
                       ),
                     ),
                   const Padding(

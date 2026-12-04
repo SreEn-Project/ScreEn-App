@@ -122,6 +122,14 @@ class _WeekStripState extends State<WeekStrip> {
                     dayGoalDates: const {},
                     firstWeekday: DateTime.monday,
                     enabled: (d) => !d.isBefore(first) && !d.isAfter(last),
+                    monthEnabled: (m) =>
+                        !m.isBefore(DateTime(first.year, first.month)) &&
+                        !m.isAfter(last),
+                    recordedMonths: (year) async => {
+                      for (final e in ratios.entries)
+                        if (e.key.year == year && (e.value ?? 0) > 0)
+                          e.key.month,
+                    },
                     onSelect: (d) =>
                         Navigator.of(sheetContext).pop(_weeksBack(today, d)),
                     onMoveMonth: (delta) {

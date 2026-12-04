@@ -76,6 +76,23 @@ class StudyRecordViewModel extends _$StudyRecordViewModel {
     );
   }
 
+  /// [year]에서 기록(달성률 또는 그 날만의 목표)이 있는 달. 연 · 월 고르기에 쓴다.
+  Future<Set<int>> recordedMonths(int year) async {
+    final read = ref.read(getMonthGoalsProvider);
+    final now = DateTime.now();
+    final months = <int>{};
+    for (var m = 1; m <= 12; m++) {
+      final month = DateTime(year, m);
+      if (month.isAfter(now)) break;
+      final goals = await read(month);
+      if (goals.dayGoalDates.isNotEmpty ||
+          goals.ratios.values.any((r) => (r ?? 0) > 0)) {
+        months.add(m);
+      }
+    }
+    return months;
+  }
+
   Future<void> select(DateTime date) async {
     final current = state.value;
     if (current == null) return;

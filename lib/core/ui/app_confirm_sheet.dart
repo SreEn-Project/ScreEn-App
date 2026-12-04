@@ -16,42 +16,65 @@ Future<bool> showAppConfirm(
   required String cancelLabel,
   bool destructive = false,
 }) async {
-  final confirmed = await showGeneralDialog<bool>(
-    context: context,
-    useRootNavigator: true,
-    barrierDismissible: true,
+  final confirmed = await showAppDialog<bool>(
+    context,
     barrierLabel: cancelLabel,
-    barrierColor: AppColors.scrim,
-    transitionDuration: const Duration(milliseconds: 180),
-    transitionBuilder: (context, animation, _, child) {
-      final curved = CurvedAnimation(parent: animation, curve: Curves.easeOut);
-      return FadeTransition(
-        opacity: curved,
-        child: ScaleTransition(
-          scale: Tween(begin: 0.96, end: 1.0).animate(curved),
-          child: child,
-        ),
-      );
-    },
-    pageBuilder: (dialogContext, _, _) => _ConfirmDialog(
+    builder: (dialogContext) => AppDialogFrame(
       title: title,
       message: message,
       confirmLabel: confirmLabel,
       cancelLabel: cancelLabel,
       destructive: destructive,
+      onCancel: () => Navigator.of(dialogContext).pop(false),
+      onConfirm: () => Navigator.of(dialogContext).pop(true),
     ),
   );
   return confirmed ?? false;
 }
 
-class _ConfirmDialog extends StatelessWidget {
-  const _ConfirmDialog({
+/// 가운데 창을 띄운다: 어두운 막 + 살짝 커지며 나타남. 모양은 [AppDialogFrame].
+Future<T?> showAppDialog<T>(
+  BuildContext context, {
+  required String barrierLabel,
+  required WidgetBuilder builder,
+}) => showGeneralDialog<T>(
+  context: context,
+  useRootNavigator: true,
+  barrierDismissible: true,
+  barrierLabel: barrierLabel,
+  barrierColor: AppColors.scrim,
+  transitionDuration: const Duration(milliseconds: 180),
+  transitionBuilder: (context, animation, _, child) {
+    final curved = CurvedAnimation(parent: animation, curve: Curves.easeOut);
+    return FadeTransition(
+      opacity: curved,
+      child: ScaleTransition(
+        scale: Tween(begin: 0.96, end: 1.0).animate(curved),
+        child: child,
+      ),
+    );
+  },
+  pageBuilder: (dialogContext, _, _) => builder(dialogContext),
+);
+
+/// 가운데 창 틀 (시안 `.dlg`): 제목 + (선택) 설명 · 내용 + 취소 / 확인.
+class AppDialogFrame extends StatelessWidget {
+  const AppDialogFrame({
+    super.key,
     required this.title,
-    required this.message,
     required this.confirmLabel,
     required this.cancelLabel,
-    required this.destructive,
+    required this.onCancel,
+    required this.onConfirm,
+    this.message,
+    this.child,
+    this.destructive = false,
   });
+
+  /// 설명 아래, 버튼 위의 내용.
+  final Widget? child;
+  final VoidCallback onCancel;
+  final VoidCallback onConfirm;
 
   final String title;
   final String? message;
@@ -64,34 +87,36 @@ class _ConfirmDialog extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final tokens = context.tokens;
-    void close(bool value) => Navigator.of(context).pop(value);
-
-    Widget button(String label, bool value, {Color? face, Color? ink}) =>
-        Expanded(
-          child: Pressable(
-            onTap: () => close(value),
-            semanticLabel: label,
-            child: Container(
-              height: 48,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: face,
-                borderRadius: BorderRadius.circular(AppTokens.radiusButton),
-                border: face == null
-                    ? Border.all(color: quietLineColor(colors), width: 1.5)
-                    : null,
-              ),
-              child: Text(
-                label,
-                style: theme.textTheme.labelLarge?.copyWith(
-                  fontSize: AppType.bodyL,
-                  fontWeight: FontWeight.w700,
-                  color: ink ?? colors.onSurfaceVariant,
-                ),
-              ),
+    Widget button(
+      String label,
+      VoidCallback onTap, {
+      Color? face,
+      Color? ink,
+    }) => Expanded(
+      child: Pressable(
+        onTap: onTap,
+        semanticLabel: label,
+        child: Container(
+          height: 48,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: face,
+            borderRadius: BorderRadius.circular(AppTokens.radiusButton),
+            border: face == null
+                ? Border.all(color: quietLineColor(colors), width: 1.5)
+                : null,
+          ),
+          child: Text(
+            label,
+            style: theme.textTheme.labelLarge?.copyWith(
+              fontSize: AppType.bodyL,
+              fontWeight: FontWeight.w700,
+              color: ink ?? colors.onSurfaceVariant,
             ),
           ),
-        );
+        ),
+      ),
+    );
 
     return SafeArea(
       child: Center(
@@ -133,14 +158,18 @@ class _ConfirmDialog extends StatelessWidget {
                         ),
                       ),
                     ],
+                    if (child != null) ...[
+                      const SizedBox(height: AppTokens.space16),
+                      child!,
+                    ],
                     const SizedBox(height: 22),
                     Row(
                       children: [
-                        button(cancelLabel, false),
+                        button(cancelLabel, onCancel),
                         const SizedBox(width: 10),
                         button(
                           confirmLabel,
-                          true,
+                          onConfirm,
                           face: destructive ? colors.error : tokens.accentFill,
                           ink: destructive ? colors.onError : colors.surface,
                         ),

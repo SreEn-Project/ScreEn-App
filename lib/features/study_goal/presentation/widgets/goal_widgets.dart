@@ -7,6 +7,7 @@ import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/study_goal.dart';
 import '../../../../app/theme/app_type.dart';
+import 'year_month_picker.dart';
 
 extension GoalKindLabels on AppLocalizations {
   String goalName(GoalKind kind) => switch (kind) {
@@ -65,7 +66,15 @@ class GoalCalendar extends StatelessWidget {
     this.highlighted = const {},
     this.enabled,
     this.firstWeekday = DateTime.sunday,
+    this.monthEnabled,
+    this.recordedMonths,
   });
+
+  /// 연 · 월 고르기에서 고를 수 있는 달. null이면 이번 달까지.
+  final bool Function(DateTime month)? monthEnabled;
+
+  /// 연 · 월 고르기에서 기록이 있는 달 (없는 달은 흐리게).
+  final RecordedMonths? recordedMonths;
 
   final DateTime month;
   final DateTime selected;
@@ -174,6 +183,8 @@ class GoalCalendar extends StatelessWidget {
       cell: cell,
       enabled: enabled,
       firstWeekday: firstWeekday,
+      monthEnabled: monthEnabled ?? _untilThisMonth,
+      recordedMonths: recordedMonths,
       footer: Container(
         margin: const EdgeInsets.only(top: 10),
         padding: const EdgeInsets.only(top: 10),
@@ -290,9 +301,13 @@ class GoalPickCalendar extends StatelessWidget {
       onMoveMonth: onMoveMonth,
       cell: cell,
       enabled: (date) => !date.isBefore(today),
+      // 목표는 오늘부터 더하므로 지난 달만 막는다.
+      monthEnabled: (m) => !m.isBefore(DateTime(today.year, today.month)),
     );
   }
 }
+
+bool _untilThisMonth(DateTime month) => !month.isAfter(DateTime.now());
 
 class _Dot extends StatelessWidget {
   const _Dot({required this.color});
@@ -318,7 +333,12 @@ class _CalendarCard extends StatelessWidget {
     this.enabled,
     this.footer,
     this.firstWeekday = DateTime.sunday,
+    required this.monthEnabled,
+    this.recordedMonths,
   });
+
+  final bool Function(DateTime month) monthEnabled;
+  final RecordedMonths? recordedMonths;
 
   final DateTime month;
   final double cellHeight;
@@ -373,6 +393,20 @@ class _CalendarCard extends StatelessWidget {
       );
     }
 
+    final title = DateFormat.yMMMM(locale).format(month);
+    Future<void> pickMonth() async {
+      final picked = await showYearMonthPicker(
+        context,
+        initial: month,
+        enabled: monthEnabled,
+        recorded: recordedMonths,
+      );
+      if (picked == null) return;
+      final delta =
+          (picked.year - month.year) * 12 + picked.month - month.month;
+      if (delta != 0) onMoveMonth(delta);
+    }
+
     return AppCard.elevated(
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
       child: Column(
@@ -381,12 +415,34 @@ class _CalendarCard extends StatelessWidget {
             children: [
               move(LucideIcons.chevronLeft, l10n.recordPrevMonth, -1),
               Expanded(
-                child: Text(
-                  DateFormat.yMMMM(locale).format(month),
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontSize: AppType.title,
-                    fontWeight: FontWeight.w700,
+                child: Center(
+                  child: Pressable(
+                    onTap: pickMonth,
+                    semanticLabel: '$title, ${l10n.recordPickMonth}',
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppTokens.space8,
+                        vertical: AppTokens.space4,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            title,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontSize: AppType.title,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(width: AppTokens.linkIconGap),
+                          Icon(
+                            LucideIcons.chevronDown,
+                            size: AppTokens.linkIconSize,
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),

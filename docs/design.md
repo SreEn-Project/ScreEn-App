@@ -171,6 +171,7 @@ Material 느낌을 줄이려고 앱 자체 컴포넌트를 `lib/core/ui/`에 두
 | `AppFloatingPreview` | 플로팅 버튼 크기 · 투명도 시트의 미리보기: 높이 110, 모서리 16, 어두운 면 오른쪽에 흰 원 버튼 |
 | `AppFormLabel` · `AppBottomBar` | 입력 화면 칸 이름 / 위 선 + 위로 그림자가 있는 하단 고정 영역 |
 | `AppMenu` · `showAppConfirm` | ⋮ 메뉴 / 가운데 확인창(모서리 22, 버튼 48) |
+| `showAppDialog` · `AppDialogFrame` | 가운데 창 틀(확인창과 같은 모양, 내용 칸). 달력의 연 · 월 고르기(`showYearMonthPicker`: 연도 ‹ ›, 달 4×3 칸 44, 고른 달 초록 · 기록 있는 달 민트 · 없는 달 흐리게 · 못 고르는 달 바탕 없음)가 쓴다 |
 | `AppCheckDot` | 고른 것 표시: 초록 동그라미 + 흰 체크 |
 | `IconBadge` · `AccentTitle` | 연한 초록 원 + 선 아이콘 / 한 단어 강조 제목 |
 | `AppToast` | 짧은 결과 한 줄: 어두운 면(모서리 8) + 흰 글자 + 성격별 색 네모 아이콘(성공 초록 · 실패 빨강 · 안내 파랑). 탭바 위에서 올라와 2.5초, 한 번에 하나. 되돌릴 수 있는 삭제는 `actionLabel: 되돌리기` + `onAction`. SnackBar 금지 |
