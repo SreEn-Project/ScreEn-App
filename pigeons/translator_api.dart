@@ -323,6 +323,39 @@ abstract class GemmaHostApi {
   void clearHuggingFaceToken();
 }
 
+/// 문의 메일 한 통. [recipient]가 비면 메일 앱에서 직접 넣는다.
+class ContactMail {
+  ContactMail({
+    required this.recipient,
+    required this.subject,
+    required this.body,
+    required this.includeDeviceInfo,
+    required this.screenshots,
+  });
+
+  String recipient;
+  String subject;
+  String body;
+
+  /// 본문 끝에 앱 버전 · Android 버전 · 기기 모델을 붙인다.
+  bool includeDeviceInfo;
+
+  /// [ContactHostApi.pickScreenshots]가 돌려준 파일 경로.
+  List<String> screenshots;
+}
+
+/// 문의하기: 이미지 고르기와 메일 앱 열기.
+@HostApi()
+abstract class ContactHostApi {
+  /// 사용자가 고른 이미지를 앱 캐시에 복사해 경로를 돌려준다. 취소하면 빈 목록.
+  @async
+  List<String> pickScreenshots(int max);
+
+  /// 메일 작성 화면을 연다. 메일 앱이 없으면 false.
+  @async
+  bool composeEmail(ContactMail mail);
+}
+
 /// 발음 듣기: 기기의 음성 합성(Android TextToSpeech).
 @HostApi()
 abstract class SpeechHostApi {

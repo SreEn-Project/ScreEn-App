@@ -130,7 +130,7 @@ final class EngineOrderViewModelProvider
 }
 
 String _$engineOrderViewModelHash() =>
-    r'05640d8cf289223d6e35a04aad6108ee7a5bf621';
+    r'7ebfa56538782a1df730f3e79492fd228acf2f2e';
 
 /// 번역 엔진 우선순위 (시안 "사용할 엔진"). ML Kit도 순서를 바꿀 수 있고, AI는 켜고 끌 수 있다.
 

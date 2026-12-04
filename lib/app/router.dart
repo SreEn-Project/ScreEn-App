@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../features/about/presentation/screens/about_screen.dart';
+import '../features/contact/presentation/screens/contact_screen.dart';
 import '../features/gemma/presentation/screens/gemma_screen.dart';
 import '../features/history/presentation/screens/history_screen.dart';
 import '../features/home/presentation/screens/home_screen.dart';
@@ -67,6 +68,7 @@ abstract final class AppRoutes {
   static const aiAdvanced = '/ai-advanced';
   static const gemma = '/gemma';
   static const about = '/about';
+  static const contact = '/contact';
 
   static const allWords = '/vocabulary/words';
   static const wordSearch = '/vocabulary/search';
@@ -293,6 +295,10 @@ GoRouter createRouter({String initialLocation = AppRoutes.onboarding}) {
                 WordTestScreen(selection: _selection(state)),
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.contact,
+        builder: (context, state) => const ContactScreen(),
       ),
       GoRoute(
         path: AppRoutes.about,

@@ -2626,4 +2626,70 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get vocabRemoveSentence => '예문 빼기';
+
+  @override
+  String get contactTitle => '문의하기';
+
+  @override
+  String get contactType => '문의 종류';
+
+  @override
+  String get contactTypeBug => '오류 신고';
+
+  @override
+  String get contactTypeQuality => '번역 품질';
+
+  @override
+  String get contactTypeIdea => '기능 제안';
+
+  @override
+  String get contactTypeOther => '기타';
+
+  @override
+  String get contactMessage => '내용';
+
+  @override
+  String get contactHint => '어떤 점이 불편했는지 알려 주세요.';
+
+  @override
+  String get contactAttachBand => '함께 보내기';
+
+  @override
+  String get contactDeviceInfo => '기기 정보';
+
+  @override
+  String get contactDeviceInfoSub => '앱 버전 · Android 버전 · 기기 모델';
+
+  @override
+  String get contactShots => '스크린샷';
+
+  @override
+  String get contactShotsAdd => '추가';
+
+  @override
+  String get contactShotsRemove => '스크린샷 빼기';
+
+  @override
+  String get contactSendHint => '메일 앱이 열려요. 거기서 보내기를 눌러야 전달돼요.';
+
+  @override
+  String get contactSend => '메일로 보내기';
+
+  @override
+  String get contactNoMailApp => '메일 앱을 찾지 못했어요.';
+
+  @override
+  String contactShotsSub(int max) {
+    return '선택 · 최대 $max장';
+  }
+
+  @override
+  String contactShotsCount(int count) {
+    return '$count장';
+  }
+
+  @override
+  String contactCount(int count, int max) {
+    return '$count / $max';
+  }
 }

@@ -4861,6 +4861,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove example'**
   String get vocabRemoveSentence;
+
+  /// No description provided for @contactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact us'**
+  String get contactTitle;
+
+  /// No description provided for @contactType.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic'**
+  String get contactType;
+
+  /// No description provided for @contactTypeBug.
+  ///
+  /// In en, this message translates to:
+  /// **'Bug'**
+  String get contactTypeBug;
+
+  /// No description provided for @contactTypeQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get contactTypeQuality;
+
+  /// No description provided for @contactTypeIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'Idea'**
+  String get contactTypeIdea;
+
+  /// No description provided for @contactTypeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get contactTypeOther;
+
+  /// No description provided for @contactMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get contactMessage;
+
+  /// No description provided for @contactHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what went wrong.'**
+  String get contactHint;
+
+  /// No description provided for @contactAttachBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get contactAttachBand;
+
+  /// No description provided for @contactDeviceInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Device info'**
+  String get contactDeviceInfo;
+
+  /// No description provided for @contactDeviceInfoSub.
+  ///
+  /// In en, this message translates to:
+  /// **'App version · Android version · model'**
+  String get contactDeviceInfoSub;
+
+  /// No description provided for @contactShots.
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshots'**
+  String get contactShots;
+
+  /// No description provided for @contactShotsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get contactShotsAdd;
+
+  /// No description provided for @contactShotsRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove screenshots'**
+  String get contactShotsRemove;
+
+  /// No description provided for @contactSendHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mail app opens. Press send there to deliver it.'**
+  String get contactSendHint;
+
+  /// No description provided for @contactSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send by email'**
+  String get contactSend;
+
+  /// No description provided for @contactNoMailApp.
+  ///
+  /// In en, this message translates to:
+  /// **'No mail app found.'**
+  String get contactNoMailApp;
+
+  /// No description provided for @contactShotsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional · up to {max}'**
+  String contactShotsSub(int max);
+
+  /// No description provided for @contactShotsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} added'**
+  String contactShotsCount(int count);
+
+  /// No description provided for @contactCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} / {max}'**
+  String contactCount(int count, int max);
 }
 
 class _AppLocalizationsDelegate

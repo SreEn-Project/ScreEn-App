@@ -2672,4 +2672,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vocabRemoveSentence => 'Remove example';
+
+  @override
+  String get contactTitle => 'Contact us';
+
+  @override
+  String get contactType => 'Topic';
+
+  @override
+  String get contactTypeBug => 'Bug';
+
+  @override
+  String get contactTypeQuality => 'Translation';
+
+  @override
+  String get contactTypeIdea => 'Idea';
+
+  @override
+  String get contactTypeOther => 'Other';
+
+  @override
+  String get contactMessage => 'Message';
+
+  @override
+  String get contactHint => 'Tell us what went wrong.';
+
+  @override
+  String get contactAttachBand => 'Attachments';
+
+  @override
+  String get contactDeviceInfo => 'Device info';
+
+  @override
+  String get contactDeviceInfoSub => 'App version · Android version · model';
+
+  @override
+  String get contactShots => 'Screenshots';
+
+  @override
+  String get contactShotsAdd => 'Add';
+
+  @override
+  String get contactShotsRemove => 'Remove screenshots';
+
+  @override
+  String get contactSendHint =>
+      'Your mail app opens. Press send there to deliver it.';
+
+  @override
+  String get contactSend => 'Send by email';
+
+  @override
+  String get contactNoMailApp => 'No mail app found.';
+
+  @override
+  String contactShotsSub(int max) {
+    return 'Optional · up to $max';
+  }
+
+  @override
+  String contactShotsCount(int count) {
+    return '$count added';
+  }
+
+  @override
+  String contactCount(int count, int max) {
+    return '$count / $max';
+  }
 }

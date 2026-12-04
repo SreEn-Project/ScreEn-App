@@ -50,6 +50,10 @@ class SettingsScreen extends StatelessWidget {
               title: l10n.settingsAbout,
               onTap: () => context.push(AppRoutes.about),
             ),
+            AppSettingRow(
+              title: l10n.contactTitle,
+              onTap: () => context.push(AppRoutes.contact),
+            ),
           ],
         ),
       ],

@@ -571,6 +571,65 @@ data class GemmaStatus (
 }
 
 /**
+ * 문의 메일 한 통. [recipient]가 비면 메일 앱에서 직접 넣는다.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class ContactMail (
+  val recipient: String,
+  val subject: String,
+  val body: String,
+  /** 본문 끝에 앱 버전 · Android 버전 · 기기 모델을 붙인다. */
+  val includeDeviceInfo: Boolean,
+  /** [ContactHostApi.pickScreenshots]가 돌려준 파일 경로. */
+  val screenshots: List<String>
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): ContactMail {
+      val recipient = pigeonVar_list[0] as String
+      val subject = pigeonVar_list[1] as String
+      val body = pigeonVar_list[2] as String
+      val includeDeviceInfo = pigeonVar_list[3] as Boolean
+      val screenshots = pigeonVar_list[4] as List<String>
+      return ContactMail(recipient, subject, body, includeDeviceInfo, screenshots)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      recipient,
+      subject,
+      body,
+      includeDeviceInfo,
+      screenshots,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as ContactMail
+    return TranslatorApiPigeonUtils.deepEquals(this.recipient, other.recipient) && TranslatorApiPigeonUtils.deepEquals(this.subject, other.subject) && TranslatorApiPigeonUtils.deepEquals(this.body, other.body) && TranslatorApiPigeonUtils.deepEquals(this.includeDeviceInfo, other.includeDeviceInfo) && TranslatorApiPigeonUtils.deepEquals(this.screenshots, other.screenshots)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.recipient)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.subject)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.body)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.includeDeviceInfo)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.screenshots)
+    return result
+  }
+  override fun toString(): String {
+    return "ContactMail(recipient=$recipient, subject=$subject, body=$body, includeDeviceInfo=$includeDeviceInfo, screenshots=$screenshots)"
+  }
+}
+
+/**
  * 번역 기록 한 줄 (NA-23, FL-13): 번역된 블록 하나.
  *
  * Generated class from Pigeon that represents data sent in messages.
@@ -1372,60 +1431,65 @@ private open class TranslatorApiPigeonCodec : StandardMessageCodec() {
       }
       140.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          TranslationRecord.fromList(it)
+          ContactMail.fromList(it)
         }
       }
       141.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          Wordbook.fromList(it)
+          TranslationRecord.fromList(it)
         }
       }
       142.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WrongWord.fromList(it)
+          Wordbook.fromList(it)
         }
       }
       143.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordMeaning.fromList(it)
+          WrongWord.fromList(it)
         }
       }
       144.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordbookProgress.fromList(it)
+          WordMeaning.fromList(it)
         }
       }
       145.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          VocabWord.fromList(it)
+          WordbookProgress.fromList(it)
         }
       }
       146.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordAnswer.fromList(it)
+          VocabWord.fromList(it)
         }
       }
       147.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          VocabWordInput.fromList(it)
+          WordAnswer.fromList(it)
         }
       }
       148.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          StudyGoal.fromList(it)
+          VocabWordInput.fromList(it)
         }
       }
       149.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          StudyDay.fromList(it)
+          StudyGoal.fromList(it)
         }
       }
       150.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          ServiceStateChanged.fromList(it)
+          StudyDay.fromList(it)
         }
       }
       151.toByte() -> {
+        return (readValue(buffer) as? List<Any?>)?.let {
+          ServiceStateChanged.fromList(it)
+        }
+      }
+      152.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
           SettingsChanged.fromList(it)
         }
@@ -1479,52 +1543,56 @@ private open class TranslatorApiPigeonCodec : StandardMessageCodec() {
         stream.write(139)
         writeValue(stream, value.toList())
       }
-      is TranslationRecord -> {
+      is ContactMail -> {
         stream.write(140)
         writeValue(stream, value.toList())
       }
-      is Wordbook -> {
+      is TranslationRecord -> {
         stream.write(141)
         writeValue(stream, value.toList())
       }
-      is WrongWord -> {
+      is Wordbook -> {
         stream.write(142)
         writeValue(stream, value.toList())
       }
-      is WordMeaning -> {
+      is WrongWord -> {
         stream.write(143)
         writeValue(stream, value.toList())
       }
-      is WordbookProgress -> {
+      is WordMeaning -> {
         stream.write(144)
         writeValue(stream, value.toList())
       }
-      is VocabWord -> {
+      is WordbookProgress -> {
         stream.write(145)
         writeValue(stream, value.toList())
       }
-      is WordAnswer -> {
+      is VocabWord -> {
         stream.write(146)
         writeValue(stream, value.toList())
       }
-      is VocabWordInput -> {
+      is WordAnswer -> {
         stream.write(147)
         writeValue(stream, value.toList())
       }
-      is StudyGoal -> {
+      is VocabWordInput -> {
         stream.write(148)
         writeValue(stream, value.toList())
       }
-      is StudyDay -> {
+      is StudyGoal -> {
         stream.write(149)
         writeValue(stream, value.toList())
       }
-      is ServiceStateChanged -> {
+      is StudyDay -> {
         stream.write(150)
         writeValue(stream, value.toList())
       }
-      is SettingsChanged -> {
+      is ServiceStateChanged -> {
         stream.write(151)
+        writeValue(stream, value.toList())
+      }
+      is SettingsChanged -> {
+        stream.write(152)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -2431,6 +2499,67 @@ interface GemmaHostApi {
               val wrapped: List<Any?> = try {
                 api.clearHuggingFaceToken()
                 listOf(null)
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+    }
+  }
+}
+/**
+ * 문의하기: 이미지 고르기와 메일 앱 열기.
+ *
+ * Generated interface from Pigeon that represents a handler of messages from Flutter.
+ */
+interface ContactHostApi {
+  /** 사용자가 고른 이미지를 앱 캐시에 복사해 경로를 돌려준다. 취소하면 빈 목록. */
+  suspend fun pickScreenshots(max: Long): List<String>
+  /** 메일 작성 화면을 연다. 메일 앱이 없으면 false. */
+  suspend fun composeEmail(mail: ContactMail): Boolean
+
+  companion object {
+    /** The codec used by ContactHostApi. */
+    val codec: MessageCodec<Any?> by lazy {
+      TranslatorApiPigeonCodec()
+    }
+    /** Sets up an instance of `ContactHostApi` to handle messages through the `binaryMessenger`. */
+    @JvmOverloads
+    fun setUp(binaryMessenger: BinaryMessenger, api: ContactHostApi?, messageChannelSuffix: String = "") {
+      val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.ContactHostApi.pickScreenshots$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val maxArg = args[0] as Long
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.pickScreenshots(maxArg))
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.ContactHostApi.composeEmail$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val mailArg = args[0] as ContactMail
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.composeEmail(mailArg))
               } catch (exception: Throwable) {
                 TranslatorApiPigeonUtils.wrapError(exception)
               }

@@ -454,6 +454,73 @@ class GemmaStatus {
   }
 }
 
+/// 문의 메일 한 통. [recipient]가 비면 메일 앱에서 직접 넣는다.
+class ContactMail {
+  ContactMail({
+    required this.recipient,
+    required this.subject,
+    required this.body,
+    required this.includeDeviceInfo,
+    required this.screenshots,
+  });
+
+  String recipient;
+
+  String subject;
+
+  String body;
+
+  /// 본문 끝에 앱 버전 · Android 버전 · 기기 모델을 붙인다.
+  bool includeDeviceInfo;
+
+  /// [ContactHostApi.pickScreenshots]가 돌려준 파일 경로.
+  List<String> screenshots;
+
+  List<Object?> _toList() {
+    return <Object?>[recipient, subject, body, includeDeviceInfo, screenshots];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static ContactMail decode(Object result) {
+    result as List<Object?>;
+    return ContactMail(
+      recipient: result[0]! as String,
+      subject: result[1]! as String,
+      body: result[2]! as String,
+      includeDeviceInfo: result[3]! as bool,
+      screenshots: (result[4]! as List<Object?>).cast<String>(),
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! ContactMail || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(recipient, other.recipient) &&
+        _deepEquals(subject, other.subject) &&
+        _deepEquals(body, other.body) &&
+        _deepEquals(includeDeviceInfo, other.includeDeviceInfo) &&
+        _deepEquals(screenshots, other.screenshots);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'ContactMail(recipient: $recipient, subject: $subject, body: $body, includeDeviceInfo: $includeDeviceInfo, screenshots: $screenshots)';
+  }
+}
+
 /// 번역 기록 한 줄 (NA-23, FL-13): 번역된 블록 하나.
 class TranslationRecord {
   TranslationRecord({
@@ -1392,41 +1459,44 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is GemmaStatus) {
       buffer.putUint8(139);
       writeValue(buffer, value.encode());
-    } else if (value is TranslationRecord) {
+    } else if (value is ContactMail) {
       buffer.putUint8(140);
       writeValue(buffer, value.encode());
-    } else if (value is Wordbook) {
+    } else if (value is TranslationRecord) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    } else if (value is WrongWord) {
+    } else if (value is Wordbook) {
       buffer.putUint8(142);
       writeValue(buffer, value.encode());
-    } else if (value is WordMeaning) {
+    } else if (value is WrongWord) {
       buffer.putUint8(143);
       writeValue(buffer, value.encode());
-    } else if (value is WordbookProgress) {
+    } else if (value is WordMeaning) {
       buffer.putUint8(144);
       writeValue(buffer, value.encode());
-    } else if (value is VocabWord) {
+    } else if (value is WordbookProgress) {
       buffer.putUint8(145);
       writeValue(buffer, value.encode());
-    } else if (value is WordAnswer) {
+    } else if (value is VocabWord) {
       buffer.putUint8(146);
       writeValue(buffer, value.encode());
-    } else if (value is VocabWordInput) {
+    } else if (value is WordAnswer) {
       buffer.putUint8(147);
       writeValue(buffer, value.encode());
-    } else if (value is StudyGoal) {
+    } else if (value is VocabWordInput) {
       buffer.putUint8(148);
       writeValue(buffer, value.encode());
-    } else if (value is StudyDay) {
+    } else if (value is StudyGoal) {
       buffer.putUint8(149);
       writeValue(buffer, value.encode());
-    } else if (value is ServiceStateChanged) {
+    } else if (value is StudyDay) {
       buffer.putUint8(150);
       writeValue(buffer, value.encode());
-    } else if (value is SettingsChanged) {
+    } else if (value is ServiceStateChanged) {
       buffer.putUint8(151);
+      writeValue(buffer, value.encode());
+    } else if (value is SettingsChanged) {
+      buffer.putUint8(152);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -1467,28 +1537,30 @@ class _PigeonCodec extends StandardMessageCodec {
       case 139:
         return GemmaStatus.decode(readValue(buffer)!);
       case 140:
-        return TranslationRecord.decode(readValue(buffer)!);
+        return ContactMail.decode(readValue(buffer)!);
       case 141:
-        return Wordbook.decode(readValue(buffer)!);
+        return TranslationRecord.decode(readValue(buffer)!);
       case 142:
-        return WrongWord.decode(readValue(buffer)!);
+        return Wordbook.decode(readValue(buffer)!);
       case 143:
-        return WordMeaning.decode(readValue(buffer)!);
+        return WrongWord.decode(readValue(buffer)!);
       case 144:
-        return WordbookProgress.decode(readValue(buffer)!);
+        return WordMeaning.decode(readValue(buffer)!);
       case 145:
-        return VocabWord.decode(readValue(buffer)!);
+        return WordbookProgress.decode(readValue(buffer)!);
       case 146:
-        return WordAnswer.decode(readValue(buffer)!);
+        return VocabWord.decode(readValue(buffer)!);
       case 147:
-        return VocabWordInput.decode(readValue(buffer)!);
+        return WordAnswer.decode(readValue(buffer)!);
       case 148:
-        return StudyGoal.decode(readValue(buffer)!);
+        return VocabWordInput.decode(readValue(buffer)!);
       case 149:
-        return StudyDay.decode(readValue(buffer)!);
+        return StudyGoal.decode(readValue(buffer)!);
       case 150:
-        return ServiceStateChanged.decode(readValue(buffer)!);
+        return StudyDay.decode(readValue(buffer)!);
       case 151:
+        return ServiceStateChanged.decode(readValue(buffer)!);
+      case 152:
         return SettingsChanged.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -2381,6 +2453,69 @@ class GemmaHostApi {
       pigeonVar_channelName,
       isNullValid: true,
     );
+  }
+}
+
+/// 문의하기: 이미지 고르기와 메일 앱 열기.
+class ContactHostApi {
+  /// Constructor for [ContactHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  ContactHostApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) : pigeonVar_binaryMessenger = binaryMessenger,
+       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
+           ? '.$messageChannelSuffix'
+           : '';
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  /// 사용자가 고른 이미지를 앱 캐시에 복사해 경로를 돌려준다. 취소하면 빈 목록.
+  Future<List<String>> pickScreenshots(int max) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.ContactHostApi.pickScreenshots$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[max],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return (pigeonVar_replyValue! as List<Object?>).cast<String>();
+  }
+
+  /// 메일 작성 화면을 연다. 메일 앱이 없으면 false.
+  Future<bool> composeEmail(ContactMail mail) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.ContactHostApi.composeEmail$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[mail],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as bool;
   }
 }
 
