@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/vocabulary.dart';
@@ -80,16 +79,7 @@ Future<void> _show(
   useSafeArea: true,
   isScrollControlled: true,
   builder: (_) => Consumer(
-    builder: (context, ref, _) => SafeArea(
-      top: false,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.only(bottom: AppTokens.space16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: children(context, ref),
-        ),
-      ),
-    ),
+    builder: (context, ref, _) =>
+        AppChoiceSheetBody(children: children(context, ref)),
   ),
 );

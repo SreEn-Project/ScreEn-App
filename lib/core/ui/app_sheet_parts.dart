@@ -50,6 +50,26 @@ class AppSheetTitle extends StatelessWidget {
   }
 }
 
+/// 목록 줄에서 고르는 시트의 몸통: 마지막 줄 아래에 따로 여백을 두지 않고 기기 아래 안전 영역만 비운다.
+class AppChoiceSheetBody extends StatelessWidget {
+  const AppChoiceSheetBody({super.key, required this.children});
+
+  /// 제목([AppSheetTitle])과 고르는 줄([AppSheetChoices]).
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    top: false,
+    child: SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
+    ),
+  );
+}
+
 /// 시트의 고르는 줄 묶음: 고른 줄은 연한 초록 바탕. [radio]면 오른쪽에 동그란 표시를 둔다.
 class AppSheetChoices<T> extends StatelessWidget {
   const AppSheetChoices({

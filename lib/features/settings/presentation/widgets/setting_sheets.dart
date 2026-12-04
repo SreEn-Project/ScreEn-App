@@ -25,25 +25,20 @@ Future<T?> showSettingChoiceSheet<T>(
     useRootNavigator: true,
     useSafeArea: true,
     isScrollControlled: true,
-    builder: (sheetContext) => SingleChildScrollView(
-      padding: const EdgeInsets.only(bottom: AppTokens.space16),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AppSheetTitle(title),
-          AppSheetChoices<SettingChoice<T>>(
-            values: choices,
-            selected: choices.firstWhere(
-              (c) => c.value == selected,
-              orElse: () => choices.first,
-            ),
-            title: (c) => c.label,
-            hint: (c) => c.hint,
-            onSelected: (c) => Navigator.of(sheetContext).pop(c.value),
+    builder: (sheetContext) => AppChoiceSheetBody(
+      children: [
+        AppSheetTitle(title),
+        AppSheetChoices<SettingChoice<T>>(
+          values: choices,
+          selected: choices.firstWhere(
+            (c) => c.value == selected,
+            orElse: () => choices.first,
           ),
-        ],
-      ),
+          title: (c) => c.label,
+          hint: (c) => c.hint,
+          onSelected: (c) => Navigator.of(sheetContext).pop(c.value),
+        ),
+      ],
     ),
   );
 }

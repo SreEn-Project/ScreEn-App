@@ -169,26 +169,21 @@ class _LanguagePage extends ConsumerWidget {
       useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (sheet) => SingleChildScrollView(
-        padding: const EdgeInsets.only(bottom: AppTokens.pagePadding),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AppSheetTitle(AppLocalizations.of(context).pairSource),
-            AppSheetChoices<String>(
-              values: [
-                sourceLanguageAuto,
-                ...quick,
-                if (selected != sourceLanguageAuto && !quick.contains(selected))
-                  selected,
-              ],
-              selected: selected,
-              title: name,
-              onSelected: (code) => Navigator.of(sheet).pop(code),
-            ),
-          ],
-        ),
+      builder: (sheet) => AppChoiceSheetBody(
+        children: [
+          AppSheetTitle(AppLocalizations.of(context).pairSource),
+          AppSheetChoices<String>(
+            values: [
+              sourceLanguageAuto,
+              ...quick,
+              if (selected != sourceLanguageAuto && !quick.contains(selected))
+                selected,
+            ],
+            selected: selected,
+            title: name,
+            onSelected: (code) => Navigator.of(sheet).pop(code),
+          ),
+        ],
       ),
     );
     if (picked != null) {
