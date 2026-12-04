@@ -69,6 +69,8 @@ void main() {
 
     await tester.tap(find.text('메일로 보내기'));
     await tester.pumpAndSettle();
+    expect(contactEmail, isNotEmpty);
+    expect(contact.sent!.recipient, contactEmail);
     expect(contact.sent!.subject, '[ScreEn] 기능 제안');
     expect(contact.sent!.body, '단어장 공유가 있으면 좋겠어요');
     expect(contact.sent!.includeDeviceInfo, isTrue);

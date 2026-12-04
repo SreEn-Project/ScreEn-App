@@ -8,7 +8,8 @@
 - 설정 파일 변경: Pigeon(`ContactHostApi` · `setTheme`), AndroidManifest(첨부용 `FileProvider`), `res/xml/contact_file_paths.xml`.
 - 시안 보드 6장 갱신(단어장 칩 5, SettingsScroll에 문의하기 줄).
 - 확인: analyze 0 · flutter test 213 통과(1 건너뜀) · 네이티브 단위 테스트(기존 문제 2건 제외) · 디버그 빌드 · 폰 설치.
-- 남은 일: 문의 받는 메일 주소, 오버레이 단어 담기 · 테마와 키보드의 기기 화면 확인, WordEdit 보드 반영 여부.
+- 문의 받는 메일 주소를 `contactEmail`에 넣음.
+- 남은 일: 오버레이 단어 담기 · 테마와 키보드의 기기 화면 확인, WordEdit 보드 반영 여부.
 
 ## 2026-11-30 · appBar 시안 맞춤 · 탭바 번역 버튼 버블 (이슈 #199, 브랜치 `fix/199-appbar-translate-bubble`)
 - 헤더를 시안 `.abar`대로: 높이 64 · 흰 바 · 아래 선 + 그림자(본문 위에 보이게 `AppHeaderColumn`이 헤더를 마지막에 그림) · ‹ 뒤로가기 + 왼쪽 정렬 제목 17 굵게 + 오른쪽 동작. 단어장 탭은 바 안에 검색 칸(`AppHeader.custom`). 상태 표시줄은 투명 + 테마에 맞는 아이콘 색.

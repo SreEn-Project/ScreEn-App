@@ -1,5 +1,5 @@
-/// 문의를 받을 메일 주소. 정해지기 전에는 비워 두고, 메일 앱에서 받는 사람을 직접 넣는다.
-const contactEmail = '';
+/// 문의를 받을 메일 주소. 메일 앱의 받는 사람에 채운다. 주소는 여기 한 곳에서만 정한다.
+const contactEmail = 'eum.chance.dev@gmail.com';
 
 const maxInquiryLength = 1000;
 const maxInquiryScreenshots = 3;
