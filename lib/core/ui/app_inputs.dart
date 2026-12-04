@@ -300,7 +300,9 @@ class AppTextField extends StatelessWidget {
         minLines: minLines,
         maxLines: maxLines < minLines ? minLines : maxLines,
         autocorrect: false,
-        enableSuggestions: false,
+        // 추천을 끄면 Flutter가 Android 입력 유형을 "보이는 비밀번호"로 바꿔, 키보드가 영문으로 열리고
+        // 다른 언어 입력이 막히기도 한다. 단어장 언어는 정해져 있지 않아 가리는 칸에서만 끈다.
+        enableSuggestions: !obscure,
         style: textStyle ?? style,
         cursorColor: colors.primary,
         decoration: InputDecoration(
