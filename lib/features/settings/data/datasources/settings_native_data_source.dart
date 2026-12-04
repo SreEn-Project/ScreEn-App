@@ -56,6 +56,8 @@ class SettingsNativeDataSource {
 
   Future<void> setSaveHistory(bool enabled) => _api.setSaveHistory(enabled);
 
+  Future<void> setTheme(pigeon.ThemeSetting theme) => _api.setTheme(theme);
+
   Future<void> setEngineOrder(List<pigeon.EngineType> order) =>
       _api.setEngineOrder(order);
 

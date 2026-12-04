@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:translation_poc_app/features/settings/domain/entities/app_theme_choice.dart';
 import 'package:translation_poc_app/features/about/di.dart';
 import 'package:translation_poc_app/features/about/domain/entities/app_info.dart';
 import 'package:translation_poc_app/features/about/domain/repositories/app_info_repository.dart';
@@ -80,6 +81,11 @@ class FakeSettingsRepository implements SettingsRepository {
   @override
   Future<void> setSourceLanguage(String languageCode) async =>
       settings = settings.copyWith(sourceLanguage: languageCode);
+
+  @override
+  Future<void> setTheme(AppThemeChoice theme) async => nativeTheme = theme;
+
+  AppThemeChoice? nativeTheme;
 
   @override
   Future<void> setSaveHistory(bool enabled) async =>

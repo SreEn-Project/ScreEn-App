@@ -131,6 +131,10 @@ ChangeSourceLanguage changeSourceLanguage(Ref ref) =>
     ChangeSourceLanguage(ref.watch(settingsRepositoryProvider));
 
 @riverpod
+ChangeNativeTheme changeNativeTheme(Ref ref) =>
+    ChangeNativeTheme(ref.watch(settingsRepositoryProvider));
+
+@riverpod
 ChangeSaveHistory changeSaveHistory(Ref ref) =>
     ChangeSaveHistory(ref.watch(settingsRepositoryProvider));
 

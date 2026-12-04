@@ -117,8 +117,14 @@ class AppSettings {
   List<EngineType> disabledEngines;
 }
 
+/// 앱 테마. 네이티브 화면(플로팅 버튼 · 오버레이)이 같은 테마를 쓰도록 넘긴다.
+enum ThemeSetting { system, light, dark }
+
 @HostApi()
 abstract class SettingsHostApi {
+  @async
+  void setTheme(ThemeSetting theme);
+
   @async
   AppSettings getSettings();
 

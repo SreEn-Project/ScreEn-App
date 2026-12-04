@@ -7,6 +7,7 @@ import java.util.Locale
 import android.content.Context
 import android.speech.tts.TextToSpeech
 import com.example.translation_poc_app.data.history.HistoryRepository
+import com.example.translation_poc_app.data.settings.ThemeChoice
 import com.example.translation_poc_app.data.settings.ApiKeyStore
 import com.example.translation_poc_app.data.settings.Engine
 import com.example.translation_poc_app.data.settings.GlossaryEntry as NativeGlossaryEntry
@@ -73,6 +74,14 @@ class SettingsHostApiImpl(
     override suspend fun setSourceLanguage(languageCode: String) = repository.setSourceLanguage(languageCode)
 
     override suspend fun setSaveHistory(enabled: Boolean) = repository.setSaveHistory(enabled)
+
+    override suspend fun setTheme(theme: ThemeSetting) = repository.setTheme(
+        when (theme) {
+            ThemeSetting.SYSTEM -> ThemeChoice.SYSTEM
+            ThemeSetting.LIGHT -> ThemeChoice.LIGHT
+            ThemeSetting.DARK -> ThemeChoice.DARK
+        },
+    )
 
     override suspend fun setEngineOrder(order: List<EngineType>) =
         repository.setEngineOrder(order.map { it.toNative() })

@@ -1,3 +1,4 @@
+import '../entities/app_theme_choice.dart';
 import '../entities/translator_settings.dart';
 
 abstract interface class SettingsRepository {
@@ -25,6 +26,9 @@ abstract interface class SettingsRepository {
   Future<void> setAiTone(AiTone tone);
   Future<void> setSourceLanguage(String languageCode);
   Future<void> setSaveHistory(bool enabled);
+
+  /// 네이티브 화면이 쓸 테마를 넘긴다.
+  Future<void> setTheme(AppThemeChoice theme);
   Future<void> setEngineOrder(List<EngineType> order);
 
   Future<void> setEngineEnabled(EngineType engine, bool enabled);

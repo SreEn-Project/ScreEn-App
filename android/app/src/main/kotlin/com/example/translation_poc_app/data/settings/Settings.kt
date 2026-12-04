@@ -24,6 +24,9 @@ enum class CaptureRange { FULL_SCREEN, DRAG_REGION, FIXED_REGION }
 /** 결과 표시 방식 (FL-07). PARAGRAPH = 블록 · 문장으로 나누지 않고 번역문을 한 문단으로 잇는다. */
 enum class ResultDisplay { LIST, PARAGRAPH, OVERLAY }
 
+/** 앱 테마. 네이티브 화면(플로팅 버튼 · 오버레이 · 선택 번역 팝업)도 앱에서 고른 테마를 따른다. */
+enum class ThemeChoice { SYSTEM, LIGHT, DARK }
+
 /** AI 번역 말투 (FL-11). STANDARD = 지정하지 않음. */
 enum class AiTone { STANDARD, FORMAL, INFORMAL }
 
@@ -72,6 +75,8 @@ data class Settings(
     val engineOrder: List<Engine> = DEFAULT_ENGINE_ORDER,
     /** 사용자가 꺼 둔 AI 엔진. ML Kit은 끌 수 없다. */
     val disabledEngines: Set<Engine> = emptySet(),
+    /** 앱에서 고른 테마. 앱 기본은 라이트다 (D-071). */
+    val theme: ThemeChoice = ThemeChoice.LIGHT,
 ) {
     /** 우선순위에서 쓰기로 한 엔진: 꺼 둔 AI와 연령 확인(FL-09) 전의 클라우드 AI를 뺀다. ML Kit은 늘 남는다. */
     val allowedEngines: List<Engine>

@@ -255,6 +255,7 @@ class OverlayController(
                 // 자동 번역은 결과가 '본문 위에 표시'일 때만 쓴다. 설정 값은 그대로 두어, 다시 덮어쓰기로 바꾸면 이어진다.
                 autoTranslate = it.autoTranslate && it.resultDisplay == ResultDisplay.OVERLAY
                 sourceLanguage = it.sourceLanguage
+                OverlayAppearance.theme = it.theme
                 storedHideMs = it.hideAfterInteractionMs
                 storedShowDelayMs = it.autoShowDelayMs
                 buttonOpacity = it.buttonOpacityPercent / 100f

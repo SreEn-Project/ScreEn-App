@@ -1,17 +1,24 @@
 package com.example.translation_poc_app.overlay
 
+import android.content.Context
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -21,9 +28,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.translation_poc_app.R
+import com.example.translation_poc_app.data.settings.ThemeChoice
 
 /**
- * 오버레이 색 토큰. 값은 res/values(-night)/colors.xml → docs/design.md와 같다.
+ * 오버레이 색 토큰. 라이트 · 다크는 앱에서 고른 테마를 따른다 ([OverlayAppearance]). 값은 res/values(-night)/colors.xml → docs/design.md와 같다.
  * 오버레이 코드에서 색 값을 직접 쓰지 않고 [OverlayTheme.colors]로만 가져온다.
  */
 @Immutable
@@ -55,6 +63,20 @@ data class OverlayColors(
     val shadow: Color,
 )
 
+/** 앱에서 고른 테마. [OverlayController]가 설정을 받을 때마다 바꾸고, 떠 있는 창은 바로 다시 그린다. */
+object OverlayAppearance {
+    var theme by mutableStateOf(ThemeChoice.LIGHT)
+}
+
+/** [theme]의 색 리소스(values · values-night)를 읽는 컨텍스트. 시스템을 따르면 그대로 쓴다. */
+fun Context.themed(theme: ThemeChoice): Context {
+    if (theme == ThemeChoice.SYSTEM) return this
+    val night = if (theme == ThemeChoice.DARK) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
+    val config = Configuration(resources.configuration)
+    config.uiMode = (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or night
+    return createConfigurationContext(config)
+}
+
 private val LocalOverlayColors = staticCompositionLocalOf<OverlayColors> { error("OverlayTheme 밖에서 사용") }
 
 object OverlayTheme {
@@ -72,29 +94,34 @@ object OverlayTheme {
 
 @Composable
 fun OverlayTheme(content: @Composable () -> Unit) {
+    val base = LocalContext.current
+    val configuration = LocalConfiguration.current
+    val theme = OverlayAppearance.theme
+    val context = remember(base, configuration, theme) { base.themed(theme) }
+    fun color(id: Int) = Color(context.getColor(id))
     val colors = OverlayColors(
-        primary = colorResource(R.color.brand_primary),
-        onPrimary = colorResource(R.color.brand_on_primary),
-        primaryContainer = colorResource(R.color.brand_primary_container),
-        onPrimaryContainer = colorResource(R.color.brand_on_primary_container),
-        background = colorResource(R.color.brand_background),
-        surface = colorResource(R.color.brand_surface),
-        onSurface = colorResource(R.color.brand_on_surface),
-        onSurfaceVariant = colorResource(R.color.brand_on_surface_variant),
-        outline = colorResource(R.color.brand_outline),
-        surfaceMuted = colorResource(R.color.brand_surface_muted),
-        selectedRow = colorResource(R.color.brand_selected_row),
-        divider = colorResource(R.color.brand_divider),
-        error = colorResource(R.color.brand_error),
-        errorContainer = colorResource(R.color.brand_error_container),
-        warn = colorResource(R.color.brand_warn),
-        warnContainer = colorResource(R.color.brand_warn_container),
-        sky = colorResource(R.color.brand_sky),
-        skyContainer = colorResource(R.color.brand_sky_container),
-        butter = colorResource(R.color.brand_butter),
-        butterContainer = colorResource(R.color.brand_butter_container),
-        scrim = colorResource(R.color.overlay_scrim),
-        shadow = colorResource(R.color.overlay_shadow),
+        primary = color(R.color.brand_primary),
+        onPrimary = color(R.color.brand_on_primary),
+        primaryContainer = color(R.color.brand_primary_container),
+        onPrimaryContainer = color(R.color.brand_on_primary_container),
+        background = color(R.color.brand_background),
+        surface = color(R.color.brand_surface),
+        onSurface = color(R.color.brand_on_surface),
+        onSurfaceVariant = color(R.color.brand_on_surface_variant),
+        outline = color(R.color.brand_outline),
+        surfaceMuted = color(R.color.brand_surface_muted),
+        selectedRow = color(R.color.brand_selected_row),
+        divider = color(R.color.brand_divider),
+        error = color(R.color.brand_error),
+        errorContainer = color(R.color.brand_error_container),
+        warn = color(R.color.brand_warn),
+        warnContainer = color(R.color.brand_warn_container),
+        sky = color(R.color.brand_sky),
+        skyContainer = color(R.color.brand_sky_container),
+        butter = color(R.color.brand_butter),
+        butterContainer = color(R.color.brand_butter_container),
+        scrim = color(R.color.overlay_scrim),
+        shadow = color(R.color.overlay_shadow),
     )
     CompositionLocalProvider(LocalOverlayColors provides colors, content = content)
 }

@@ -1,4 +1,5 @@
 import '../../../../core/domain/use_case.dart';
+import '../entities/app_theme_choice.dart';
 import '../entities/translator_settings.dart';
 import '../repositories/settings_repository.dart';
 
@@ -337,6 +338,16 @@ final class ChangeSourceLanguage implements UseCase<void, String> {
 }
 
 /// 번역 기록 저장 켜기 · 끄기 (NA-23).
+/// 네이티브 화면(플로팅 버튼 · 오버레이)의 테마를 앱과 맞춘다.
+final class ChangeNativeTheme implements UseCase<void, AppThemeChoice> {
+  const ChangeNativeTheme(this._repository);
+
+  final SettingsRepository _repository;
+
+  @override
+  Future<void> call(AppThemeChoice theme) => _repository.setTheme(theme);
+}
+
 final class ChangeSaveHistory implements UseCase<void, bool> {
   const ChangeSaveHistory(this._repository);
 

@@ -114,6 +114,9 @@ enum AiTone { standard, formal, informal }
 /// error = 시작 실패 (동의 후 서비스 시작 실패 등). 다시 시작하면 벗어난다.
 enum ServiceState { stopped, starting, running, error }
 
+/// 앱 테마. 네이티브 화면(플로팅 버튼 · 오버레이)이 같은 테마를 쓰도록 넘긴다.
+enum ThemeSetting { system, light, dark }
+
 /// Gemma 온디바이스 모델 상태 (#174).
 enum GemmaState { notDownloaded, downloading, ready }
 
@@ -1441,62 +1444,65 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is ServiceState) {
       buffer.putUint8(133);
       writeValue(buffer, value.index);
-    } else if (value is GemmaState) {
+    } else if (value is ThemeSetting) {
       buffer.putUint8(134);
       writeValue(buffer, value.index);
-    } else if (value is GemmaError) {
+    } else if (value is GemmaState) {
       buffer.putUint8(135);
       writeValue(buffer, value.index);
-    } else if (value is VocabSort) {
+    } else if (value is GemmaError) {
       buffer.putUint8(136);
       writeValue(buffer, value.index);
-    } else if (value is GlossaryEntry) {
+    } else if (value is VocabSort) {
       buffer.putUint8(137);
-      writeValue(buffer, value.encode());
-    } else if (value is AppSettings) {
+      writeValue(buffer, value.index);
+    } else if (value is GlossaryEntry) {
       buffer.putUint8(138);
       writeValue(buffer, value.encode());
-    } else if (value is GemmaStatus) {
+    } else if (value is AppSettings) {
       buffer.putUint8(139);
       writeValue(buffer, value.encode());
-    } else if (value is ContactMail) {
+    } else if (value is GemmaStatus) {
       buffer.putUint8(140);
       writeValue(buffer, value.encode());
-    } else if (value is TranslationRecord) {
+    } else if (value is ContactMail) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    } else if (value is Wordbook) {
+    } else if (value is TranslationRecord) {
       buffer.putUint8(142);
       writeValue(buffer, value.encode());
-    } else if (value is WrongWord) {
+    } else if (value is Wordbook) {
       buffer.putUint8(143);
       writeValue(buffer, value.encode());
-    } else if (value is WordMeaning) {
+    } else if (value is WrongWord) {
       buffer.putUint8(144);
       writeValue(buffer, value.encode());
-    } else if (value is WordbookProgress) {
+    } else if (value is WordMeaning) {
       buffer.putUint8(145);
       writeValue(buffer, value.encode());
-    } else if (value is VocabWord) {
+    } else if (value is WordbookProgress) {
       buffer.putUint8(146);
       writeValue(buffer, value.encode());
-    } else if (value is WordAnswer) {
+    } else if (value is VocabWord) {
       buffer.putUint8(147);
       writeValue(buffer, value.encode());
-    } else if (value is VocabWordInput) {
+    } else if (value is WordAnswer) {
       buffer.putUint8(148);
       writeValue(buffer, value.encode());
-    } else if (value is StudyGoal) {
+    } else if (value is VocabWordInput) {
       buffer.putUint8(149);
       writeValue(buffer, value.encode());
-    } else if (value is StudyDay) {
+    } else if (value is StudyGoal) {
       buffer.putUint8(150);
       writeValue(buffer, value.encode());
-    } else if (value is ServiceStateChanged) {
+    } else if (value is StudyDay) {
       buffer.putUint8(151);
       writeValue(buffer, value.encode());
-    } else if (value is SettingsChanged) {
+    } else if (value is ServiceStateChanged) {
       buffer.putUint8(152);
+      writeValue(buffer, value.encode());
+    } else if (value is SettingsChanged) {
+      buffer.putUint8(153);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -1523,44 +1529,47 @@ class _PigeonCodec extends StandardMessageCodec {
         return value == null ? null : ServiceState.values[value];
       case 134:
         final value = readValue(buffer) as int?;
-        return value == null ? null : GemmaState.values[value];
+        return value == null ? null : ThemeSetting.values[value];
       case 135:
         final value = readValue(buffer) as int?;
-        return value == null ? null : GemmaError.values[value];
+        return value == null ? null : GemmaState.values[value];
       case 136:
         final value = readValue(buffer) as int?;
-        return value == null ? null : VocabSort.values[value];
+        return value == null ? null : GemmaError.values[value];
       case 137:
-        return GlossaryEntry.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : VocabSort.values[value];
       case 138:
-        return AppSettings.decode(readValue(buffer)!);
+        return GlossaryEntry.decode(readValue(buffer)!);
       case 139:
-        return GemmaStatus.decode(readValue(buffer)!);
+        return AppSettings.decode(readValue(buffer)!);
       case 140:
-        return ContactMail.decode(readValue(buffer)!);
+        return GemmaStatus.decode(readValue(buffer)!);
       case 141:
-        return TranslationRecord.decode(readValue(buffer)!);
+        return ContactMail.decode(readValue(buffer)!);
       case 142:
-        return Wordbook.decode(readValue(buffer)!);
+        return TranslationRecord.decode(readValue(buffer)!);
       case 143:
-        return WrongWord.decode(readValue(buffer)!);
+        return Wordbook.decode(readValue(buffer)!);
       case 144:
-        return WordMeaning.decode(readValue(buffer)!);
+        return WrongWord.decode(readValue(buffer)!);
       case 145:
-        return WordbookProgress.decode(readValue(buffer)!);
+        return WordMeaning.decode(readValue(buffer)!);
       case 146:
-        return VocabWord.decode(readValue(buffer)!);
+        return WordbookProgress.decode(readValue(buffer)!);
       case 147:
-        return WordAnswer.decode(readValue(buffer)!);
+        return VocabWord.decode(readValue(buffer)!);
       case 148:
-        return VocabWordInput.decode(readValue(buffer)!);
+        return WordAnswer.decode(readValue(buffer)!);
       case 149:
-        return StudyGoal.decode(readValue(buffer)!);
+        return VocabWordInput.decode(readValue(buffer)!);
       case 150:
-        return StudyDay.decode(readValue(buffer)!);
+        return StudyGoal.decode(readValue(buffer)!);
       case 151:
-        return ServiceStateChanged.decode(readValue(buffer)!);
+        return StudyDay.decode(readValue(buffer)!);
       case 152:
+        return ServiceStateChanged.decode(readValue(buffer)!);
+      case 153:
         return SettingsChanged.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -1588,6 +1597,26 @@ class SettingsHostApi {
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
+
+  Future<void> setTheme(ThemeSetting theme) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setTheme$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[theme],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+  }
 
   Future<AppSettings> getSettings() async {
     final pigeonVar_channelName =

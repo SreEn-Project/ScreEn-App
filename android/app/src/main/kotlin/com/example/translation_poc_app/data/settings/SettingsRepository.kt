@@ -109,6 +109,8 @@ class SettingsRepository(context: Context) {
     private fun engines(names: String?): List<Engine> =
         names?.split(",")?.mapNotNull { name -> Engine.entries.firstOrNull { it.name == name } }.orEmpty()
 
+    suspend fun setTheme(theme: ThemeChoice) = edit { it[Keys.THEME] = theme.name }
+
     suspend fun setWifiOnlyModelDownload(enabled: Boolean) = edit { it[Keys.WIFI_ONLY_MODEL_DOWNLOAD] = enabled }
 
     suspend fun setOnboardingCompleted(completed: Boolean) =
@@ -151,6 +153,7 @@ class SettingsRepository(context: Context) {
             saveHistory = this[Keys.SAVE_HISTORY] ?: defaults.saveHistory,
             engineOrder = plan.order,
             disabledEngines = plan.disabled,
+            theme = enumOrDefault(this[Keys.THEME], defaults.theme),
         )
     }
 
@@ -183,6 +186,7 @@ class SettingsRepository(context: Context) {
         val LEGACY_AI_ORDER = stringPreferencesKey("ai_order")
         val ENGINE_ORDER = stringPreferencesKey("engine_order")
         val DISABLED_ENGINES = stringPreferencesKey("disabled_engines")
+        val THEME = stringPreferencesKey("theme")
     }
 }
 

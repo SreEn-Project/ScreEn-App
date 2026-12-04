@@ -271,6 +271,19 @@ enum class ServiceState(val raw: Int) {
   }
 }
 
+/** 앱 테마. 네이티브 화면(플로팅 버튼 · 오버레이)이 같은 테마를 쓰도록 넘긴다. */
+enum class ThemeSetting(val raw: Int) {
+  SYSTEM(0),
+  LIGHT(1),
+  DARK(2);
+
+  companion object {
+    fun ofRaw(raw: Int): ThemeSetting? {
+      return values().firstOrNull { it.raw == raw }
+    }
+  }
+}
+
 /** Gemma 온디바이스 모델 상태 (#174). */
 enum class GemmaState(val raw: Int) {
   NOT_DOWNLOADED(0),
@@ -1401,95 +1414,100 @@ private open class TranslatorApiPigeonCodec : StandardMessageCodec() {
       }
       134.toByte() -> {
         return (readValue(buffer) as Long?)?.let {
-          GemmaState.ofRaw(it.toInt())
+          ThemeSetting.ofRaw(it.toInt())
         }
       }
       135.toByte() -> {
         return (readValue(buffer) as Long?)?.let {
-          GemmaError.ofRaw(it.toInt())
+          GemmaState.ofRaw(it.toInt())
         }
       }
       136.toByte() -> {
         return (readValue(buffer) as Long?)?.let {
-          VocabSort.ofRaw(it.toInt())
+          GemmaError.ofRaw(it.toInt())
         }
       }
       137.toByte() -> {
-        return (readValue(buffer) as? List<Any?>)?.let {
-          GlossaryEntry.fromList(it)
+        return (readValue(buffer) as Long?)?.let {
+          VocabSort.ofRaw(it.toInt())
         }
       }
       138.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          AppSettings.fromList(it)
+          GlossaryEntry.fromList(it)
         }
       }
       139.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          GemmaStatus.fromList(it)
+          AppSettings.fromList(it)
         }
       }
       140.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          ContactMail.fromList(it)
+          GemmaStatus.fromList(it)
         }
       }
       141.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          TranslationRecord.fromList(it)
+          ContactMail.fromList(it)
         }
       }
       142.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          Wordbook.fromList(it)
+          TranslationRecord.fromList(it)
         }
       }
       143.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WrongWord.fromList(it)
+          Wordbook.fromList(it)
         }
       }
       144.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordMeaning.fromList(it)
+          WrongWord.fromList(it)
         }
       }
       145.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordbookProgress.fromList(it)
+          WordMeaning.fromList(it)
         }
       }
       146.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          VocabWord.fromList(it)
+          WordbookProgress.fromList(it)
         }
       }
       147.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordAnswer.fromList(it)
+          VocabWord.fromList(it)
         }
       }
       148.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          VocabWordInput.fromList(it)
+          WordAnswer.fromList(it)
         }
       }
       149.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          StudyGoal.fromList(it)
+          VocabWordInput.fromList(it)
         }
       }
       150.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          StudyDay.fromList(it)
+          StudyGoal.fromList(it)
         }
       }
       151.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          ServiceStateChanged.fromList(it)
+          StudyDay.fromList(it)
         }
       }
       152.toByte() -> {
+        return (readValue(buffer) as? List<Any?>)?.let {
+          ServiceStateChanged.fromList(it)
+        }
+      }
+      153.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
           SettingsChanged.fromList(it)
         }
@@ -1519,80 +1537,84 @@ private open class TranslatorApiPigeonCodec : StandardMessageCodec() {
         stream.write(133)
         writeValue(stream, value.raw.toLong())
       }
-      is GemmaState -> {
+      is ThemeSetting -> {
         stream.write(134)
         writeValue(stream, value.raw.toLong())
       }
-      is GemmaError -> {
+      is GemmaState -> {
         stream.write(135)
         writeValue(stream, value.raw.toLong())
       }
-      is VocabSort -> {
+      is GemmaError -> {
         stream.write(136)
         writeValue(stream, value.raw.toLong())
       }
-      is GlossaryEntry -> {
+      is VocabSort -> {
         stream.write(137)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is AppSettings -> {
+      is GlossaryEntry -> {
         stream.write(138)
         writeValue(stream, value.toList())
       }
-      is GemmaStatus -> {
+      is AppSettings -> {
         stream.write(139)
         writeValue(stream, value.toList())
       }
-      is ContactMail -> {
+      is GemmaStatus -> {
         stream.write(140)
         writeValue(stream, value.toList())
       }
-      is TranslationRecord -> {
+      is ContactMail -> {
         stream.write(141)
         writeValue(stream, value.toList())
       }
-      is Wordbook -> {
+      is TranslationRecord -> {
         stream.write(142)
         writeValue(stream, value.toList())
       }
-      is WrongWord -> {
+      is Wordbook -> {
         stream.write(143)
         writeValue(stream, value.toList())
       }
-      is WordMeaning -> {
+      is WrongWord -> {
         stream.write(144)
         writeValue(stream, value.toList())
       }
-      is WordbookProgress -> {
+      is WordMeaning -> {
         stream.write(145)
         writeValue(stream, value.toList())
       }
-      is VocabWord -> {
+      is WordbookProgress -> {
         stream.write(146)
         writeValue(stream, value.toList())
       }
-      is WordAnswer -> {
+      is VocabWord -> {
         stream.write(147)
         writeValue(stream, value.toList())
       }
-      is VocabWordInput -> {
+      is WordAnswer -> {
         stream.write(148)
         writeValue(stream, value.toList())
       }
-      is StudyGoal -> {
+      is VocabWordInput -> {
         stream.write(149)
         writeValue(stream, value.toList())
       }
-      is StudyDay -> {
+      is StudyGoal -> {
         stream.write(150)
         writeValue(stream, value.toList())
       }
-      is ServiceStateChanged -> {
+      is StudyDay -> {
         stream.write(151)
         writeValue(stream, value.toList())
       }
-      is SettingsChanged -> {
+      is ServiceStateChanged -> {
         stream.write(152)
+        writeValue(stream, value.toList())
+      }
+      is SettingsChanged -> {
+        stream.write(153)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -1605,6 +1627,7 @@ val TranslatorApiPigeonMethodCodec = StandardMethodCodec(TranslatorApiPigeonCode
 
 /** Generated interface from Pigeon that represents a handler of messages from Flutter. */
 interface SettingsHostApi {
+  suspend fun setTheme(theme: ThemeSetting)
   suspend fun getSettings(): AppSettings
   suspend fun setTargetLanguage(languageCode: String)
   suspend fun setEngine(engine: EngineType)
@@ -1660,6 +1683,26 @@ interface SettingsHostApi {
     @JvmOverloads
     fun setUp(binaryMessenger: BinaryMessenger, api: SettingsHostApi?, messageChannelSuffix: String = "") {
       val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setTheme$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val themeArg = args[0] as ThemeSetting
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                api.setTheme(themeArg)
+                listOf(null)
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
       run {
         val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.SettingsHostApi.getSettings$separatedMessageChannelSuffix", codec)
         if (api != null) {

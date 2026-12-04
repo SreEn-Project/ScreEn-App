@@ -1,6 +1,7 @@
 package com.example.translation_poc_app.selection
 
 import android.app.Activity
+import android.content.Context
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
@@ -22,6 +23,7 @@ import com.example.translation_poc_app.AppGraph
 import com.example.translation_poc_app.R
 import com.example.translation_poc_app.overlay.languageDisplayName
 import com.example.translation_poc_app.overlay.translationFailureText
+import com.example.translation_poc_app.overlay.themed
 import com.example.translation_poc_app.translate.MlKitTranslationEngine
 import com.example.translation_poc_app.translate.ModelDownloadPolicy
 import kotlinx.coroutines.CoroutineScope
@@ -41,6 +43,7 @@ class ProcessTextActivity : Activity() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var engine: MlKitTranslationEngine? = null
     private lateinit var card: LinearLayout
+    private lateinit var colors: Context
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,10 +52,12 @@ class ProcessTextActivity : Activity() {
             finish()
             return
         }
-        setContentView(buildRoot())
-        showLoading()
         scope.launch {
             val settings = AppGraph.settingsRepository(this@ProcessTextActivity)
+            // 색을 읽기 전에 앱에서 고른 테마를 알아야 한다.
+            colors = themed(settings.current().theme)
+            setContentView(buildRoot())
+            showLoading()
             val mlKit = MlKitTranslationEngine(
                 downloadPolicyProvider = { ModelDownloadPolicy(settings.current().wifiOnlyModelDownload) },
             ).also { engine = it }
@@ -88,12 +93,12 @@ class ProcessTextActivity : Activity() {
 
     private fun buildRoot(): View {
         val root = FrameLayout(this).apply {
-            setBackgroundColor(getColor(R.color.overlay_scrim))
+            setBackgroundColor(colors.getColor(R.color.overlay_scrim))
             setOnClickListener { finish() }
         }
         card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            background = rounded(getColor(R.color.brand_surface), 28)
+            background = rounded(colors.getColor(R.color.brand_surface), 28)
             setPadding(dp(20), dp(20), dp(20), dp(12))
             isClickable = true // 카드 안을 눌러도 닫히지 않게
             elevation = dp(8).toFloat()
@@ -196,7 +201,7 @@ class ProcessTextActivity : Activity() {
             gravity = Gravity.CENTER
             minHeight = dp(40)
             setPadding(dp(16), 0, dp(16), 0)
-            if (filled) background = rounded(getColor(R.color.brand_primary), 50)
+            if (filled) background = rounded(colors.getColor(R.color.brand_primary), 50)
             isClickable = true
             setOnClickListener { onClick() }
         }
@@ -204,7 +209,7 @@ class ProcessTextActivity : Activity() {
     private fun label(text: String, sp: Float, colorRes: Int, bold: Boolean = false) = TextView(this).apply {
         this.text = text
         setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
-        setTextColor(getColor(colorRes))
+        setTextColor(colors.getColor(colorRes))
         if (bold) typeface = Typeface.DEFAULT_BOLD
     }
 

@@ -1314,6 +1314,53 @@ final class ChangeSourceLanguageProvider
 String _$changeSourceLanguageHash() =>
     r'a5095efaa408300cdfbdb3cf095010ea2bfd5387';
 
+@ProviderFor(changeNativeTheme)
+final changeNativeThemeProvider = ChangeNativeThemeProvider._();
+
+final class ChangeNativeThemeProvider
+    extends
+        $FunctionalProvider<
+          ChangeNativeTheme,
+          ChangeNativeTheme,
+          ChangeNativeTheme
+        >
+    with $Provider<ChangeNativeTheme> {
+  ChangeNativeThemeProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'changeNativeThemeProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$changeNativeThemeHash();
+
+  @$internal
+  @override
+  $ProviderElement<ChangeNativeTheme> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ChangeNativeTheme create(Ref ref) {
+    return changeNativeTheme(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ChangeNativeTheme value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ChangeNativeTheme>(value),
+    );
+  }
+}
+
+String _$changeNativeThemeHash() => r'74756e4dee74f2ee9975ff9284a87726a1daed56';
+
 @ProviderFor(changeSaveHistory)
 final changeSaveHistoryProvider = ChangeSaveHistoryProvider._();
 
