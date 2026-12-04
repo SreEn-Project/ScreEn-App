@@ -63,6 +63,12 @@ void main() {
       tester.element(find.byType(AppSectionBand).first),
     );
 
+    // 칩은 "단어 N" 띠보다 위에 있다.
+    expect(
+      tester.getBottomLeft(find.text('최신순')).dy,
+      lessThan(tester.getTopLeft(find.byType(AppSectionBand).first).dy),
+    );
+
     await tester.tap(find.text('최신순'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('이름순').last);

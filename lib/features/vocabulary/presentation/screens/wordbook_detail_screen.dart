@@ -20,7 +20,7 @@ import '../widgets/word_edit_sheet.dart';
 import '../widgets/word_list_sheets.dart';
 import '../../../../app/theme/app_type.dart';
 
-/// 단어장 상세 (X-04, AD-05): 목록 위 칩으로 정렬 · 보기 방식, 이동 · 삭제 · 외운 단어 체크, 탭하면 단어 상세.
+/// 단어장 상세 (X-04, AD-05): "단어 N" 띠 위 칩으로 정렬 · 보기 방식, 이동 · 삭제 · 외운 단어 체크, 탭하면 단어 상세.
 class WordbookDetailScreen extends ConsumerWidget {
   const WordbookDetailScreen({super.key, required this.wordbookId});
 
@@ -120,9 +120,6 @@ class WordbookDetailScreen extends ConsumerWidget {
                       ),
                     ),
                   ),
-                  SliverToBoxAdapter(
-                    child: AppSectionBand(l10n.vocabWordsBand(words.length)),
-                  ),
                   // 정렬 · 보기 방식: 모든 단어 목록에 같이 적용된다.
                   SliverToBoxAdapter(
                     child: Padding(
@@ -156,6 +153,9 @@ class WordbookDetailScreen extends ConsumerWidget {
                         ],
                       ),
                     ),
+                  ),
+                  SliverToBoxAdapter(
+                    child: AppSectionBand(l10n.vocabWordsBand(words.length)),
                   ),
                   if (words.isEmpty)
                     SliverToBoxAdapter(
