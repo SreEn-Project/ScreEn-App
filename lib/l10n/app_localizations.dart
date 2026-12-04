@@ -3323,7 +3323,7 @@ abstract class AppLocalizations {
   /// No description provided for @vocabMenuEdit.
   ///
   /// In en, this message translates to:
-  /// **'Edit name, color, icon'**
+  /// **'Edit wordbook'**
   String get vocabMenuEdit;
 
   /// No description provided for @vocabMenuSort.
@@ -4469,7 +4469,7 @@ abstract class AppLocalizations {
   /// No description provided for @learnChange.
   ///
   /// In en, this message translates to:
-  /// **'Change ›'**
+  /// **'Change'**
   String get learnChange;
 
   /// No description provided for @learnPickSheetTitle.

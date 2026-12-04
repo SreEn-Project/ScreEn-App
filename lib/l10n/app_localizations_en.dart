@@ -1805,7 +1805,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wordbookTagNone => 'Not set';
 
   @override
-  String get vocabMenuEdit => 'Edit name, color, icon';
+  String get vocabMenuEdit => 'Edit wordbook';
 
   @override
   String get vocabMenuSort => 'Sort words';
@@ -2447,7 +2447,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get learnChange => 'Change ›';
+  String get learnChange => 'Change';
 
   @override
   String get learnPickSheetTitle => 'Choose wordbooks';

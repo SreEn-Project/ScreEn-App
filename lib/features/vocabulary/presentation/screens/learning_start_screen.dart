@@ -329,7 +329,12 @@ class _BooksHeader extends StatelessWidget {
                 ),
               ),
             ),
-            Text(l10n.learnChange, style: style),
+            AppMoreLink(
+              l10n.learnChange,
+              fontSize: AppType.body,
+              weight: FontWeight.w400,
+              padding: EdgeInsets.zero,
+            ),
           ],
         ),
       ),

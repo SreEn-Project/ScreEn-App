@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme/app_tokens.dart';
 import '../../app/theme/app_type.dart';
-import 'pressable.dart';
+import 'app_more_link.dart';
 
 /// 구역 이름 줄 (시안 `.sec`): 왼쪽 초록 작은 제목(13 굵게) + 오른쪽 초록 작은 동작(12).
 class SectionLabel extends StatelessWidget {
@@ -13,7 +13,11 @@ class SectionLabel extends StatelessWidget {
     this.onAction,
     this.leadingAction,
     this.small = false,
+    this.chevron = true,
   });
+
+  /// 동작 뒤에 › 를 붙인다 (다른 화면으로 갈 때).
+  final bool chevron;
 
   /// 제목 12 + 동작은 회색 (시안 "단어장" · "단어장 검색"). 기본은 홈의 13 + 초록 동작.
   final bool small;
@@ -43,23 +47,17 @@ class SectionLabel extends StatelessWidget {
         ),
         ?leadingAction,
         if (actionLabel != null)
-          Pressable(
+          AppMoreLink(
+            actionLabel!,
             onTap: onAction,
-            semanticLabel: actionLabel,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppTokens.space12,
-                AppTokens.space4,
-                0,
-                AppTokens.space4,
-              ),
-              child: Text(
-                actionLabel!,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  fontSize: AppType.caption,
-                  color: small ? theme.colorScheme.onSurfaceVariant : primary,
-                ),
-              ),
+            color: small ? theme.colorScheme.onSurfaceVariant : primary,
+            weight: small ? FontWeight.w500 : FontWeight.w400,
+            chevron: chevron,
+            padding: const EdgeInsets.fromLTRB(
+              AppTokens.space12,
+              AppTokens.space4,
+              0,
+              AppTokens.space4,
             ),
           ),
       ],

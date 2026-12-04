@@ -103,7 +103,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('단어장 메뉴').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('이름 · 색 · 아이콘 편집'));
+    await tester.tap(find.text('단어장 수정'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, '일본어');
     await tester.pumpAndSettle();

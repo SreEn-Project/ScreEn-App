@@ -60,23 +60,6 @@ class StudyRecordScreen extends ConsumerWidget {
       ),
     );
 
-    Widget link(String label, VoidCallback onTap, {bool bold = false}) =>
-        Pressable(
-          onTap: onTap,
-          semanticLabel: label,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppTokens.space4),
-            child: Text(
-              label,
-              style: theme.textTheme.bodySmall?.copyWith(
-                fontSize: AppType.caption,
-                color: colors.primary,
-                fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
-              ),
-            ),
-          ),
-        );
-
     Future<void> openGoals() async {
       await context.push(AppRoutes.goals);
       await model.reload();
@@ -159,12 +142,12 @@ class StudyRecordScreen extends ConsumerWidget {
                                         ),
                                   ),
                                 ),
-                                link(
+                                AppMoreLink(
                                   day.items.isEmpty
-                                      ? '${l10n.goalSettings} ›'
-                                      : '${l10n.goalDoneCount(day.doneCount, day.items.length)} · ${l10n.goalSettings} ›',
-                                  openGoals,
-                                  bold: true,
+                                      ? l10n.goalSettings
+                                      : '${l10n.goalDoneCount(day.doneCount, day.items.length)} · ${l10n.goalSettings}',
+                                  onTap: openGoals,
+                                  weight: FontWeight.w700,
                                 ),
                               ],
                             ),
@@ -222,9 +205,9 @@ class StudyRecordScreen extends ConsumerWidget {
                     note: total == null || total == 0
                         ? null
                         : l10n.recordTotal(total),
-                    trailing: link(
-                      '${l10n.homeRecentSeeAll} ›',
-                      () => context.push(AppRoutes.translations),
+                    trailing: AppMoreLink(
+                      l10n.homeRecentSeeAll,
+                      onTap: () => context.push(AppRoutes.translations),
                     ),
                   ),
                   const SizedBox(height: 10),

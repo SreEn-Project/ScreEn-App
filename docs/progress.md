@@ -2,6 +2,19 @@
 
 최신 항목을 위에 추가한다. 형식: 날짜 · 기능 ID · 한 일 · 남은 일.
 
+## redesign/188-overall: 단어장 "수정"으로 문구 통일 (AD-05, PR #205)
+- 단어장 상세 ⋮ 메뉴 "이름 · 색 · 아이콘 편집" → "단어장 수정", 화면 제목 "단어장 편집" → "단어장 수정"(영어는 "Edit wordbook"). 설정 파일 변경 없음.
+- 남은 일: 시안 WordbookMenu · WordbookEdit 보드 문구(사용자 결정). "빠른 언어 편집"은 단어장이 아니라 그대로.
+
+## redesign/188-overall: 받은 언어 용량 위치 (FL-05, PR #205)
+- 언어 화면의 "받은 언어 용량"을 화면 맨 아래에서 받은 언어 목록 바로 밑으로 옮김(사용자 지시). 구역 순서(빠른 언어 → 받은 언어 → 받을 수 있는 언어)는 시안과 같다. 설정 파일 변경 없음.
+- 남은 일: 시안 LangSettings 보드들은 용량 글이 아직 맨 아래(사용자 결정).
+
+## redesign/188-overall: "전체 보기" 링크의 화살표 (FL-05, FL-06, AD-05, PR #205)
+- 글자 `›`라 작게 보이던 것을 14 아이콘으로 바꾸고, 따로 만들던 링크를 `AppMoreLink` 하나로 합쳤다(홈 3곳 · 단어장 2곳 · 학습 기록 2곳 · 학습 시작 1곳). 설정 파일 변경 없음.
+- 홈 "전체 보기"는 시안 Main 보드에 화살표가 없지만 다른 링크와 같게 붙였다. 홈의 "단어장 ›" · "복습하기 ›"는 보드가 글자 ›지만 아이콘으로 통일.
+- 확인: analyze 0 · flutter test 통과 · 디버그 빌드.
+
 ## redesign/188-overall: 문의를 앱에서 바로 보내기 (FL-06, PR #205)
 - Apps Script 웹 앱으로 전송하고 안 되면 메일 앱(D-094). 답장 이메일 칸, 개인정보 안내, 보내는 중 · 성공 · 실패 표시, 사진 압축, 횟수 제한. 스크립트와 설정 순서 문서 추가.
 - 설정 파일 변경: `android/app/build.gradle.kts`(`buildConfig` 켜기, `CONTACT_ENDPOINT`), `android/.gitignore`(`contact.properties`), `android/contact.properties.example` 추가, Pigeon(`canSendOnline` · `sendOnline` · `OnlineInquiry`). Manifest 변경 없음.

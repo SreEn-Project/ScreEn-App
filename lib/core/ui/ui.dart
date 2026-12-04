@@ -21,6 +21,7 @@ export 'app_inputs.dart';
 export 'app_list_tile.dart';
 export 'app_loading.dart';
 export 'app_menu.dart';
+export 'app_more_link.dart';
 export 'app_notice.dart';
 export 'app_page.dart';
 export 'app_pill_button.dart';

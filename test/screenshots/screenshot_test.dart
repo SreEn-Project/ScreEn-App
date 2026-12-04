@@ -729,7 +729,7 @@ void main() {
     await openStudy(AppRoutes.learning);
     await tester.tap(find.text('일부만'));
     await _shoot(tester, '45_learn_start');
-    await tester.tap(find.text('변경 ›'));
+    await tester.tap(find.text('변경'));
     await _shoot(tester, '46_learn_pick');
     await tester.pumpWidget(const SizedBox());
     await openStudy(AppRoutes.flashcardsPath([1]));

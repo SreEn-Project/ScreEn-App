@@ -1740,7 +1740,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get vocabColor => '색 바꾸기';
 
   @override
-  String get wordbookEditTitle => '단어장 편집';
+  String get wordbookEditTitle => '단어장 수정';
 
   @override
   String get wordbookFieldName => '이름';
@@ -1764,7 +1764,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get wordbookTagNone => '정하지 않음';
 
   @override
-  String get vocabMenuEdit => '이름 · 색 · 아이콘 편집';
+  String get vocabMenuEdit => '단어장 수정';
 
   @override
   String get vocabMenuSort => '단어 정렬';
@@ -2400,7 +2400,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get learnChange => '변경 ›';
+  String get learnChange => '변경';
 
   @override
   String get learnPickSheetTitle => '학습할 단어장 선택';

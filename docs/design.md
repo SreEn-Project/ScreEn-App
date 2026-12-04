@@ -79,7 +79,7 @@ Flutter 앱 화면과 네이티브 오버레이(Compose)가 같은 토큰을 쓴
 | tiny | 10 | 700 | 링 안 숫자(작은 링) · 작은 표시("자동" · "매일") · 광고 표시 |
 | micro | 11 | 500 / 700 | 하단 탭 이름 · "N단어" · 작은 배지 |
 | caption | 12 | 400 / 700 | 파스텔 타일 설명 · 설정 묶음 제목 · 시트 설명 |
-| body | 13 | 400 / 700 | 줄 아래 설명 · 발음 · 초록 구역 띠 제목 · "전체 보기" |
+| body | 13 | 400 / 700 | 줄 아래 설명 · 발음 · 초록 구역 띠 제목 · 학습 시작의 "변경" |
 | bodyL | 14 | 700 | 단어장 줄 이름 · 검색칸 · 확인창 본문(400) |
 | title | 15 | 400 / 700 | 본문 · 입력칸 · 설정 줄 제목 · 큰 버튼 |
 | titleL | 16 | 700 | 단어 줄의 단어 · 학습 방식 타일 이름 · 시트 목록 제목 |
@@ -128,6 +128,8 @@ Flutter 앱 화면과 네이티브 오버레이(Compose)가 같은 토큰을 쓴
 | 학습 방식 타일 | 80 | — |
 | 단어장 네모 / 링 | 52 / 42 (학습 시작 44 / 36) | `WordbookCard` |
 | 아래 시트 손잡이 | 36 × 4 | 테마 `bottomSheetTheme` |
+| 작은 링크의 › 아이콘 / 글자 사이 | 14 / 2 | `linkIconSize` · `linkIconGap` (`AppMoreLink`) |
+| 접기 · 펴기 화살표 | 16 | — |
 | 메뉴 | 폭 224, 줄 44, 모서리 14 | `AppMenu` |
 
 | 그림자 | 값 (rgb 30,60,45) |
@@ -141,6 +143,8 @@ Flutter 앱 화면과 네이티브 오버레이(Compose)가 같은 토큰을 쓴
 ## 아이콘
 - Material Symbols **Rounded**, 선(채움 0) 아이콘. 패키지 `material_symbols_icons`, `Symbols.xxx_rounded`.
 - 아이콘 배경이 필요하면 primaryContainer 원 위에 onPrimaryContainer 아이콘.
+
+- 링크의 화살표는 글자 `›`가 아니라 아이콘(`AppMoreLink`, Lucide chevron 14)으로 그린다. 글자 `›`는 글꼴에 따라 아주 작게 보인다.
 
 ## 컴포넌트 (D-015)
 Material 느낌을 줄이려고 앱 자체 컴포넌트를 `lib/core/ui/`에 두고 화면은 이것만 쓴다 (`import 'core/ui/ui.dart'`).
@@ -175,6 +179,7 @@ Material 느낌을 줄이려고 앱 자체 컴포넌트를 `lib/core/ui/`에 두
 | `AppSpinner` · `AppLoadingRow` · `AppSkeleton` | 로딩: 1초 안에 끝나면 안 보임, 2초 넘으면 스피너(28, 초록 호) · 스피너 + 설명 칸, 용량이 있으면 `AppProgressBar`, 목록은 스켈레톤 막대 |
 | `AppPopupMenu` | 정렬 · 필터용 알약 메뉴: 흰 알약(켜지면 primaryContainer) + 아이콘 + 글자 + 화살표, 누르면 흰 둥근 카드 목록 팝업(고른 항목에 체크) |
 | `ExampleField` (vocabulary) | 뜻 칸 아래 들여 쓴 예문: "예문 추가" 칩 ↔ 여러 줄 칸 + × |
+| `AppMoreLink` | 다른 화면으로 가는 작은 링크: 글자 12 + › 아이콘 14. `SectionLabel`의 동작도 이것을 쓴다(전체 보기 · 복습하기 · 단어장 · 목표 설정 · 변경) |
 | `AppChoiceBar` | 같은 폭의 고르기 칸 한 줄(문의 종류): 고른 칸 초록 면 + 흰 글자 |
 | `AppImageStrip` | 붙인 사진의 3:4 미리보기 타일 한 줄: 모서리 16 · 오른쪽 위 어두운 원 × · 빈 자리가 있으면 + 타일 |
 | `AppFieldGroup` | 여러 입력칸을 한 카드에 구분선으로 묶고 마지막 줄에 "+ 추가" (뜻 · 예문) |

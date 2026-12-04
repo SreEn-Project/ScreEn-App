@@ -174,6 +174,21 @@ class _LanguageModelsScreenState extends ConsumerState<LanguageModelsScreen> {
                 ),
           ],
         ),
+        // 받은 언어의 용량 합계는 그 목록 바로 밑에 둔다.
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppTokens.pagePadding,
+            AppTokens.space12,
+            AppTokens.pagePadding,
+            AppTokens.space16,
+          ),
+          child: Text(
+            l10n.modelsTotal(installed.length * _modelSizeMb),
+            style: theme.textTheme.bodySmall?.copyWith(
+              fontSize: AppType.caption,
+            ),
+          ),
+        ),
         AppRowSection(
           title: l10n.modelsSectionAvailable,
           count: l10n.countItems(available.length),
@@ -205,20 +220,6 @@ class _LanguageModelsScreenState extends ConsumerState<LanguageModelsScreen> {
                   ),
                 ),
           ],
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppTokens.pagePadding,
-            14,
-            AppTokens.pagePadding,
-            0,
-          ),
-          child: Text(
-            l10n.modelsTotal(installed.length * _modelSizeMb),
-            style: theme.textTheme.bodySmall?.copyWith(
-              fontSize: AppType.caption,
-            ),
-          ),
         ),
       ],
     );

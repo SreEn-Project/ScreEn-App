@@ -161,7 +161,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           padding: side,
           child: SectionLabel(
             l10n.homeWrongWords,
-            actionLabel: '${l10n.homeReview} ›',
+            actionLabel: l10n.homeReview,
             onAction: () => openThenRefresh(
               wrong.isEmpty
                   ? AppRoutes.learning
@@ -243,7 +243,7 @@ class _StudyRecord extends StatelessWidget {
               padding: side,
               child: SectionLabel(
                 l10n.homeStudyRecord,
-                actionLabel: '${l10n.vocabTitle} ›',
+                actionLabel: l10n.vocabTitle,
                 onAction: onOpen,
               ),
             ),

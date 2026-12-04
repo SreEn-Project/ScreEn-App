@@ -81,6 +81,11 @@ class AppTokens extends ThemeExtension<AppTokens> {
   /// 아래 시트의 윗모서리 (시안 `.sh` 22).
   static const double radiusBottomSheet = 22;
   static const double radiusInput = 12;
+
+  /// 작은 링크("전체 보기")의 › 아이콘 크기와 글자 사이 (시안 14).
+  static const double linkIconSize = 14;
+  static const double linkIconGap = 2;
+
   static const double pagePadding = 20;
 
   /// 플로팅 버튼 미리보기 색 (라이트 · 다크 공통).

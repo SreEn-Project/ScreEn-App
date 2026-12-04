@@ -116,7 +116,7 @@ class WordbooksScreen extends ConsumerWidget {
           child: SectionLabel(
             l10n.vocabBuiltIn,
             small: true,
-            actionLabel: '${l10n.vocabSeeAll} ›',
+            actionLabel: l10n.vocabSeeAll,
             onAction: () => context.push(AppRoutes.builtInWordbooks),
           ),
         ),
@@ -162,7 +162,7 @@ class WordbooksScreen extends ConsumerWidget {
               iconSize: 18,
               onPressed: () => open(AppRoutes.wordbookNew),
             ),
-            actionLabel: '${l10n.vocabSeeAll} ›',
+            actionLabel: l10n.vocabSeeAll,
             onAction: () => open(AppRoutes.myWordbooks),
           ),
         ),

@@ -169,6 +169,7 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> {
           l10n.searchRecent,
           small: true,
           actionLabel: state.recent.isEmpty ? null : l10n.searchClearAll,
+          chevron: false,
           onAction: () => _model.forgetAll(),
         ),
       ),
