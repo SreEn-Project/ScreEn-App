@@ -53,7 +53,7 @@ final class AssemblyViewModelProvider
   }
 }
 
-String _$assemblyViewModelHash() => r'6e0b64dd81d3f801ca66139803fc1731a7706fe6';
+String _$assemblyViewModelHash() => r'ec9122ffbac201b4602f7e9edbf6ef0381f1b9aa';
 
 /// 단어 조립 (AD-13): 방식 고르기 → 한 문제씩 조립하고 확인 → 점수와 틀린 단어.
 

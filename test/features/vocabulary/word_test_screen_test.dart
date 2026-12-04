@@ -51,11 +51,11 @@ void main() {
     await tester.pumpAndSettle();
 
     // 단어가 1개뿐이라 4지선다는 안 되고 입력형으로 시작한다.
-    expect(find.text('카드 학습'), findsOneWidget);
+    expect(find.text('카드'), findsOneWidget);
     // 새 시안: 방식 타일을 골라 두고 아래 버튼으로 시작한다.
-    await tester.tap(find.text('암기 테스트'));
+    await tester.tap(find.text('테스트'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('암기 테스트 시작'));
+    await tester.tap(find.text('테스트로 시작'));
     await tester.pumpAndSettle();
     expect(find.textContaining('4지선다는'), findsOneWidget);
     await tester.tap(find.text('시작하기'));
@@ -69,7 +69,7 @@ void main() {
 
     await tester.tap(find.text('결과 보기'));
     await tester.pumpAndSettle();
-    expect(find.text('1 / 1'), findsOneWidget);
-    expect(find.text('모두 맞혔어요!'), findsOneWidget);
+    expect(find.text('1/1'), findsOneWidget);
+    expect(find.textContaining('모두 맞혔어요!'), findsOneWidget);
   });
 }

@@ -1,5 +1,3 @@
-import 'selection_summary.dart';
-
 import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -9,6 +7,7 @@ import '../../di.dart';
 import '../../domain/entities/vocabulary.dart';
 import '../../domain/entities/word_test.dart';
 import '../../domain/usecases/vocabulary_usecases.dart';
+import 'selection_summary.dart';
 
 part 'word_test_view_model.g.dart';
 
@@ -164,6 +163,22 @@ class WordTestViewModel extends _$WordTestViewModel {
 
   /// 같은 방식으로 새 문제를 만들어 다시 본다.
   Future<void> retry() => start();
+
+  /// 틀린 단어만 다시 푼다 (시안 "틀린 단어 다시 풀기").
+  void retryWrong() {
+    final current = state.value;
+    if (current == null) return;
+    final wrong = [for (final a in current.wrongAnswers) a.question];
+    if (wrong.isEmpty) return;
+    state = AsyncData(
+      current.copyWith(
+        phase: WordTestPhase.running,
+        questions: wrong,
+        answers: const [],
+        revealed: false,
+      ),
+    );
+  }
 
   /// 방식 고르기 화면으로 돌아간다.
   void backToSetup() {

@@ -74,7 +74,7 @@ class AppCard extends StatelessWidget {
     } else if (elevated) {
       border = Border.all(color: floatEdgeColor(colors));
     } else if (bordered) {
-      border = Border.all(color: colors.outlineVariant);
+      border = Border.all(color: cardEdgeColor(colors));
     } else {
       border = null;
     }
@@ -108,6 +108,11 @@ class FlatScope extends InheritedWidget {
   @override
   bool updateShouldNotify(FlatScope oldWidget) => false;
 }
+
+/// 보통 카드 테두리: 라이트는 옅은 선(--line2), 다크는 그림자가 없어 구분선(--line)으로 층을 나눈다.
+Color cardEdgeColor(ColorScheme colors) => colors.brightness == Brightness.light
+    ? colors.outlineVariant
+    : colors.outline;
 
 /// 떠 보이는 카드 테두리: 라이트는 그림자를 돕는 아주 옅은 선, 다크는 구분선(층 나눔).
 Color floatEdgeColor(ColorScheme colors) =>

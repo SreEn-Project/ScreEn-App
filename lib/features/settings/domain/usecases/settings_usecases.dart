@@ -1,4 +1,5 @@
 import '../../../../core/domain/use_case.dart';
+import '../entities/app_theme_choice.dart';
 import '../entities/translator_settings.dart';
 import '../repositories/settings_repository.dart';
 
@@ -51,14 +52,19 @@ final class ChangeCaptureMode implements UseCase<void, CaptureMode> {
   Future<void> call(CaptureMode mode) => _repository.setCaptureMode(mode);
 }
 
-/// 결과 표시 방식 변경 (FL-07).
-final class ChangeDisplayMode implements UseCase<void, DisplayMode> {
+/// 결과 표시 방식 변경 (FL-07). 자동 번역은 덮어쓰기에서만 쓰므로 다른 표시로 바꾸면 꺼진다 (D-092):
+/// 켜져 있던 자동 번역이 이 변경으로 꺼지면 true.
+final class ChangeDisplayMode implements UseCase<bool, DisplayMode> {
   const ChangeDisplayMode(this._repository);
 
   final SettingsRepository _repository;
 
   @override
-  Future<void> call(DisplayMode mode) => _repository.setDisplayMode(mode);
+  Future<bool> call(DisplayMode mode) async {
+    final before = await _repository.load();
+    await _repository.setDisplayMode(mode);
+    return before.autoTranslate && mode != DisplayMode.overlay;
+  }
 }
 
 /// 빠른 언어 목록 변경 (FL-04). 최소 [minQuickLanguages]개, 최대 [maxQuickLanguages]개로 맞추고 중복은 없앤다.
@@ -324,4 +330,78 @@ final class ResetApiKeyProtection implements NoParamsUseCase<void> {
 
   @override
   Future<void> call() => _repository.resetApiKeyProtection();
+}
+
+/// 번역할(원문) 언어 변경.
+final class ChangeSourceLanguage implements UseCase<void, String> {
+  const ChangeSourceLanguage(this._repository);
+
+  final SettingsRepository _repository;
+
+  @override
+  Future<void> call(String code) => _repository.setSourceLanguage(code);
+}
+
+/// 번역 기록 저장 켜기 · 끄기 (NA-23).
+/// 네이티브 화면(플로팅 버튼 · 오버레이)의 테마를 앱과 맞춘다.
+final class ChangeNativeTheme implements UseCase<void, AppThemeChoice> {
+  const ChangeNativeTheme(this._repository);
+
+  final SettingsRepository _repository;
+
+  @override
+  Future<void> call(AppThemeChoice theme) => _repository.setTheme(theme);
+}
+
+final class ChangeSaveHistory implements UseCase<void, bool> {
+  const ChangeSaveHistory(this._repository);
+
+  final SettingsRepository _repository;
+
+  @override
+  Future<void> call(bool enabled) => _repository.setSaveHistory(enabled);
+}
+
+/// 번역 엔진 우선순위 변경.
+final class ChangeEngineOrder implements UseCase<void, List<EngineType>> {
+  const ChangeEngineOrder(this._repository);
+
+  final SettingsRepository _repository;
+
+  @override
+  Future<void> call(List<EngineType> order) =>
+      _repository.setEngineOrder(order);
+}
+
+typedef EngineEnabledParams = ({EngineType engine, bool enabled});
+
+/// AI 엔진 켜기 · 끄기.
+final class ChangeEngineEnabled implements UseCase<void, EngineEnabledParams> {
+  const ChangeEngineEnabled(this._repository);
+
+  final SettingsRepository _repository;
+
+  @override
+  Future<void> call(EngineEnabledParams params) =>
+      _repository.setEngineEnabled(params.engine, params.enabled);
+}
+
+/// 앱 캐시 용량 (바이트).
+final class GetCacheSize implements NoParamsUseCase<int> {
+  const GetCacheSize(this._repository);
+
+  final SettingsRepository _repository;
+
+  @override
+  Future<int> call() => _repository.cacheBytes();
+}
+
+/// 앱 캐시 비우기.
+final class ClearCache implements NoParamsUseCase<void> {
+  const ClearCache(this._repository);
+
+  final SettingsRepository _repository;
+
+  @override
+  Future<void> call() => _repository.clearCache();
 }

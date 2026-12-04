@@ -64,7 +64,7 @@ void main() {
     verifyNever(() => repository.setApiKey(any(), any()));
   });
 
-  test('키를 지우면 엔진을 ML Kit으로 되돌린다', () async {
+  test('키를 지워도 엔진 우선순위는 건드리지 않는다', () async {
     await container.read(apiKeyViewModelProvider(EngineType.gemini).future);
 
     await container
@@ -72,14 +72,14 @@ void main() {
         .clear();
 
     verify(() => repository.clearApiKey(EngineType.gemini)).called(1);
-    verify(() => repository.setEngine(EngineType.mlKit)).called(1);
+    verifyNever(() => repository.setEngine(any()));
     expect(
       container.read(apiKeyViewModelProvider(EngineType.gemini)).value,
       isNull,
     );
   });
 
-  test('Groq 키는 Gemini 키와 따로 저장하고, 지울 때 Gemini 엔진은 그대로 둔다', () async {
+  test('Groq 키는 Gemini 키와 따로 저장하고, 따로 지운다', () async {
     final groq = apiKeyViewModelProvider(EngineType.groq);
     container.listen(groq, (_, _) {});
     await container.read(groq.future);

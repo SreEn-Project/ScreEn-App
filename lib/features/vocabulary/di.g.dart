@@ -1194,47 +1194,138 @@ final class CreateAssemblyGameProvider
 String _$createAssemblyGameHash() =>
     r'69cd92af5b79d8b34380b0766651359af8578b13';
 
-@ProviderFor(getWordOfTheDay)
-final getWordOfTheDayProvider = GetWordOfTheDayProvider._();
+@ProviderFor(getWordsOfTheDay)
+final getWordsOfTheDayProvider = GetWordsOfTheDayProvider._();
 
-final class GetWordOfTheDayProvider
+final class GetWordsOfTheDayProvider
     extends
-        $FunctionalProvider<GetWordOfTheDay, GetWordOfTheDay, GetWordOfTheDay>
-    with $Provider<GetWordOfTheDay> {
-  GetWordOfTheDayProvider._()
+        $FunctionalProvider<
+          GetWordsOfTheDay,
+          GetWordsOfTheDay,
+          GetWordsOfTheDay
+        >
+    with $Provider<GetWordsOfTheDay> {
+  GetWordsOfTheDayProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'getWordOfTheDayProvider',
+        name: r'getWordsOfTheDayProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$getWordOfTheDayHash();
+  String debugGetCreateSourceHash() => _$getWordsOfTheDayHash();
 
   @$internal
   @override
-  $ProviderElement<GetWordOfTheDay> $createElement($ProviderPointer pointer) =>
+  $ProviderElement<GetWordsOfTheDay> $createElement($ProviderPointer pointer) =>
       $ProviderElement(pointer);
 
   @override
-  GetWordOfTheDay create(Ref ref) {
-    return getWordOfTheDay(ref);
+  GetWordsOfTheDay create(Ref ref) {
+    return getWordsOfTheDay(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(GetWordOfTheDay value) {
+  Override overrideWithValue(GetWordsOfTheDay value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<GetWordOfTheDay>(value),
+      providerOverride: $SyncValueProvider<GetWordsOfTheDay>(value),
     );
   }
 }
 
-String _$getWordOfTheDayHash() => r'd44bce7d72aae7fa55449105ad60bd7a4f252ec9';
+String _$getWordsOfTheDayHash() => r'a374b5d0027050107c426ad1bb82ddb42fb6466f';
+
+@ProviderFor(speechRepository)
+final speechRepositoryProvider = SpeechRepositoryProvider._();
+
+final class SpeechRepositoryProvider
+    extends
+        $FunctionalProvider<
+          SpeechRepository,
+          SpeechRepository,
+          SpeechRepository
+        >
+    with $Provider<SpeechRepository> {
+  SpeechRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'speechRepositoryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$speechRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<SpeechRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  SpeechRepository create(Ref ref) {
+    return speechRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SpeechRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SpeechRepository>(value),
+    );
+  }
+}
+
+String _$speechRepositoryHash() => r'24c7109c192a609e43eb710bc6629b5f39fe9f7d';
+
+@ProviderFor(speakText)
+final speakTextProvider = SpeakTextProvider._();
+
+final class SpeakTextProvider
+    extends $FunctionalProvider<SpeakText, SpeakText, SpeakText>
+    with $Provider<SpeakText> {
+  SpeakTextProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'speakTextProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$speakTextHash();
+
+  @$internal
+  @override
+  $ProviderElement<SpeakText> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  SpeakText create(Ref ref) {
+    return speakText(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SpeakText value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SpeakText>(value),
+    );
+  }
+}
+
+String _$speakTextHash() => r'bd7294e8f60569d50674d6d167ececc68c8928ec';
 
 @ProviderFor(updateWordbookStyle)
 final updateWordbookStyleProvider = UpdateWordbookStyleProvider._();
@@ -1331,3 +1422,236 @@ final class GetRecentWrongWordsProvider
 
 String _$getRecentWrongWordsHash() =>
     r'5b984fab298c9f49c5f4477eaa212d41b4cca2ff';
+
+@ProviderFor(searchHistoryRepository)
+final searchHistoryRepositoryProvider = SearchHistoryRepositoryProvider._();
+
+final class SearchHistoryRepositoryProvider
+    extends
+        $FunctionalProvider<
+          SearchHistoryRepository,
+          SearchHistoryRepository,
+          SearchHistoryRepository
+        >
+    with $Provider<SearchHistoryRepository> {
+  SearchHistoryRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'searchHistoryRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$searchHistoryRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<SearchHistoryRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  SearchHistoryRepository create(Ref ref) {
+    return searchHistoryRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SearchHistoryRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SearchHistoryRepository>(value),
+    );
+  }
+}
+
+String _$searchHistoryRepositoryHash() =>
+    r'34c921ad9efb2bbbefe25e91626ac4219d5b1384';
+
+@ProviderFor(getRecentSearches)
+final getRecentSearchesProvider = GetRecentSearchesProvider._();
+
+final class GetRecentSearchesProvider
+    extends
+        $FunctionalProvider<
+          GetRecentSearches,
+          GetRecentSearches,
+          GetRecentSearches
+        >
+    with $Provider<GetRecentSearches> {
+  GetRecentSearchesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getRecentSearchesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getRecentSearchesHash();
+
+  @$internal
+  @override
+  $ProviderElement<GetRecentSearches> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  GetRecentSearches create(Ref ref) {
+    return getRecentSearches(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GetRecentSearches value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GetRecentSearches>(value),
+    );
+  }
+}
+
+String _$getRecentSearchesHash() => r'dfb83ca0da786be07548614e96cec1715ccdf8d6';
+
+@ProviderFor(addRecentSearch)
+final addRecentSearchProvider = AddRecentSearchProvider._();
+
+final class AddRecentSearchProvider
+    extends
+        $FunctionalProvider<AddRecentSearch, AddRecentSearch, AddRecentSearch>
+    with $Provider<AddRecentSearch> {
+  AddRecentSearchProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'addRecentSearchProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$addRecentSearchHash();
+
+  @$internal
+  @override
+  $ProviderElement<AddRecentSearch> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AddRecentSearch create(Ref ref) {
+    return addRecentSearch(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AddRecentSearch value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AddRecentSearch>(value),
+    );
+  }
+}
+
+String _$addRecentSearchHash() => r'0beaa229566d4f43338790286861fcb35321cf1c';
+
+@ProviderFor(removeRecentSearch)
+final removeRecentSearchProvider = RemoveRecentSearchProvider._();
+
+final class RemoveRecentSearchProvider
+    extends
+        $FunctionalProvider<
+          RemoveRecentSearch,
+          RemoveRecentSearch,
+          RemoveRecentSearch
+        >
+    with $Provider<RemoveRecentSearch> {
+  RemoveRecentSearchProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'removeRecentSearchProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$removeRecentSearchHash();
+
+  @$internal
+  @override
+  $ProviderElement<RemoveRecentSearch> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  RemoveRecentSearch create(Ref ref) {
+    return removeRecentSearch(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(RemoveRecentSearch value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<RemoveRecentSearch>(value),
+    );
+  }
+}
+
+String _$removeRecentSearchHash() =>
+    r'e1ab414c4f210a954f5b907933c56b17ea1d578d';
+
+@ProviderFor(clearRecentSearches)
+final clearRecentSearchesProvider = ClearRecentSearchesProvider._();
+
+final class ClearRecentSearchesProvider
+    extends
+        $FunctionalProvider<
+          ClearRecentSearches,
+          ClearRecentSearches,
+          ClearRecentSearches
+        >
+    with $Provider<ClearRecentSearches> {
+  ClearRecentSearchesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'clearRecentSearchesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$clearRecentSearchesHash();
+
+  @$internal
+  @override
+  $ProviderElement<ClearRecentSearches> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ClearRecentSearches create(Ref ref) {
+    return clearRecentSearches(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ClearRecentSearches value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ClearRecentSearches>(value),
+    );
+  }
+}
+
+String _$clearRecentSearchesHash() =>
+    r'122ada619458d0bfc1a975676e7e227ec6c32af3';

@@ -26,6 +26,10 @@ fun Settings.toPigeon() = AppSettings(
     ageConfirmed = ageConfirmed,
     aiTone = aiTone.toPigeon(),
     glossary = glossary.map { GlossaryEntry(it.source, it.target) },
+    sourceLanguage = sourceLanguage,
+    saveHistory = saveHistory,
+    engineOrder = engineOrder.map { it.toPigeon() },
+    disabledEngines = disabledEngines.map { it.toPigeon() },
 )
 
 fun AiTone.toPigeon() = when (this) {
@@ -106,6 +110,7 @@ fun com.example.translation_poc_app.data.vocabulary.WordbookRow.toPigeon() = Wor
     color = color?.toLong(),
     icon = icon,
     language = language,
+    lastStudiedAtMs = lastStudiedAt?.takeIf { it > 0 },
 )
 
 fun com.example.translation_poc_app.data.vocabulary.WordMeaningEntity.toPigeon() = WordMeaning(

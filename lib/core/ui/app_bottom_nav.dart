@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme/app_tokens.dart';
 import 'pressable.dart';
+import '../../app/theme/app_type.dart';
 
 class AppNavItem {
   const AppNavItem({required this.icon, required this.label});
@@ -87,7 +88,7 @@ class AppBottomNav extends StatelessWidget {
                     items[i].label,
                     maxLines: 1,
                     style: theme.textTheme.labelSmall?.copyWith(
-                      fontSize: 11,
+                      fontSize: AppType.micro,
                       color: color,
                       fontWeight: on ? FontWeight.w700 : FontWeight.w500,
                     ),
@@ -111,7 +112,7 @@ class AppBottomNav extends StatelessWidget {
             Text(
               action.label,
               style: theme.textTheme.labelSmall?.copyWith(
-                fontSize: 11,
+                fontSize: AppType.micro,
                 color: colors.primary,
                 fontWeight: FontWeight.w700,
               ),

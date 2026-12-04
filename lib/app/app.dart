@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../features/settings/di.dart';
+import '../features/settings/domain/entities/app_theme_choice.dart';
 import '../features/study_goal/presentation/widgets/study_time_tracker.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
@@ -13,6 +15,16 @@ class App extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // 플로팅 버튼 · 오버레이(네이티브)도 앱에서 고른 테마를 따른다.
+    ref.listen(themeModeProvider, (_, mode) {
+      final choice = switch (mode) {
+        ThemeMode.system => AppThemeChoice.system,
+        ThemeMode.light => AppThemeChoice.light,
+        ThemeMode.dark => AppThemeChoice.dark,
+      };
+      // 넘기지 못해도 앱 화면에는 영향이 없다.
+      ref.read(changeNativeThemeProvider)(choice).ignore();
+    });
     // 저장된 설정을 읽어 시작 화면이 정해질 때까지 빈 화면을 둔다 (네이티브 응답은 곧바로 온다).
     final start = ref.watch(startLocationProvider);
     if (start.isLoading) return const ColoredBox(color: Colors.transparent);

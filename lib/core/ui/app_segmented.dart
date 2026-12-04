@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import 'pressable.dart';
+import '../../app/theme/app_tokens.dart';
+import '../../app/theme/app_type.dart';
 
-/// 여러 값 중 하나를 고르는 알약 묶음 (ChoiceChip · SegmentedButton 대신).
-/// 회색 트랙 안에서 고른 칸만 흰 알약으로 떠오른다.
+/// 여러 값 중 하나를 고르는 칸 묶음 (ChoiceChip · SegmentedButton 대신, 시안 `.seg`).
+/// 회색 트랙(모서리 12) 안에서 고른 칸만 흰 면 + 가는 선(모서리 9).
 class AppSegmented<T> extends StatelessWidget {
   const AppSegmented({
     super.key,
@@ -31,10 +33,10 @@ class AppSegmented<T> extends StatelessWidget {
     return Opacity(
       opacity: enabled ? 1 : 0.4,
       child: Container(
-        padding: const EdgeInsets.all(4),
-        decoration: ShapeDecoration(
-          shape: const StadiumBorder(),
-          color: colors.surfaceContainer,
+        padding: const EdgeInsets.all(3),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppTokens.radiusS),
+          color: colors.surfaceContainerHigh,
         ),
         child: Row(
           children: [
@@ -45,29 +47,28 @@ class AppSegmented<T> extends StatelessWidget {
                   scale: 0.97,
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 180),
-                    height: 40,
+                    height: 36,
                     alignment: Alignment.center,
-                    decoration: ShapeDecoration(
-                      shape: const StadiumBorder(),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(9),
                       color: value == selected ? colors.surface : null,
-                      shadows: value == selected
-                          ? [
-                              BoxShadow(
-                                color: colors.shadow.withValues(alpha: 0.06),
-                                blurRadius: 8,
-                                offset: const Offset(0, 2),
-                              ),
-                            ]
-                          : null,
+                      border: Border.all(
+                        color: value == selected
+                            ? colors.surfaceContainerHighest
+                            : Colors.transparent,
+                      ),
                     ),
                     child: Text(
                       label(value),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelLarge?.copyWith(
-                        fontSize: 14,
+                        fontSize: AppType.body,
+                        fontWeight: value == selected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
                         color: value == selected
-                            ? colors.primary
+                            ? colors.onSurface
                             : colors.onSurfaceVariant,
                       ),
                     ),
@@ -112,7 +113,7 @@ class AppChip extends StatelessWidget {
         child: Text(
           label,
           style: theme.textTheme.labelLarge?.copyWith(
-            fontSize: 14,
+            fontSize: AppType.bodyL,
             color: selected ? colors.onPrimary : colors.onSurfaceVariant,
           ),
         ),
@@ -151,7 +152,7 @@ class AppAddChip extends StatelessWidget {
             Text(
               label,
               style: theme.textTheme.labelLarge?.copyWith(
-                fontSize: 13,
+                fontSize: AppType.body,
                 color: colors.onSurfaceVariant,
               ),
             ),

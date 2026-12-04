@@ -21,5 +21,6 @@ extension GemmaStatusMapper on pigeon.GemmaStatus {
     hasToken: hasToken,
     deviceRamMb: deviceRamMb,
     minRamMb: minRamMb,
+    freeBytes: freeBytes,
   );
 }

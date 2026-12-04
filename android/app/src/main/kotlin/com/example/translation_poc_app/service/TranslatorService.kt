@@ -84,7 +84,7 @@ class TranslatorService : LifecycleService() {
             detect = { ocr, target -> languageDetector.detect(ocr.blocks, target) },
             engineFor = { translationEngine(it) },
             // AI 번역은 ML Kit 결과를 먼저 보여 주고 AI 결과가 오면 바꾼다.
-            previewEngineFor = { if (aiOrder(it).isNotEmpty()) mlKit() else null },
+            previewEngineFor = { if (usableEngines(it).first().isAi) mlKit() else null },
             settings = { AppGraph.settingsRepository(this).current() },
             onTimings = { Log.i(TAG, "번역 시간 $it total=${it.total}ms") },
             log = { Log.i(TAG, it) },
@@ -169,33 +169,32 @@ class TranslatorService : LifecycleService() {
     }
 
     /**
-     * 설정(FL-06)에서 고른 번역 엔진 (NA-11): ML Kit(NA-12), Gemini · Groq(NA-13), Gemma 온디바이스(#174).
-     * 고른 AI 엔진이 1순위이고, 실패하면 쓸 수 있는 다른 AI 엔진(키가 있거나 모델을 받아 둔 것) → ML Kit 순으로 넘어간다.
+     * 설정(FL-06)의 우선순위대로 번역하는 엔진 (NA-11): ML Kit(NA-12), Gemini · Groq(NA-13), Gemma 온디바이스(#174).
+     * 위에서부터 시도하고 실패하면 다음 엔진으로 넘어간다. 꺼 두었거나 준비되지 않은 AI는 건너뛴다.
+     * ML Kit보다 아래에 있는 AI는 ML Kit이 실패할 때만 쓰인다.
      */
     private fun translationEngine(settings: Settings): TranslationEngine {
         val mlKit = mlKit()
-        val order = aiOrder(settings)
-        if (order.isEmpty()) return mlKit
-        val chain = order.map(::aiEngine).reduceRight { engine, rest ->
-            FallbackTranslationEngine(engine, rest, ::notifyAiSwitch)
+        val order = usableEngines(settings)
+        fun create(engine: Engine) = if (engine.isAi) aiEngine(engine) else mlKit
+        var chain = create(order.last())
+        for (i in order.lastIndex - 1 downTo 0) {
+            val engine = order[i]
+            val next = order[i + 1]
+            val notice: (TranslationError) -> Unit = when {
+                !engine.isAi -> { error -> Log.w(TAG, "ML Kit 번역 실패 → AI: $error") }
+                next.isAi -> ::notifyAiSwitch
+                else -> ::notifyAiFallback
+            }
+            chain = FallbackTranslationEngine(create(engine), chain, languages = mlKit, onFallback = notice)
         }
-        return FallbackTranslationEngine(chain, mlKit, ::notifyAiFallback)
+        return chain
     }
 
-    /** 쓸 AI 엔진을 순서대로. 고른 엔진이 맨 앞이고, ML Kit을 골랐으면 비어 있다. */
-    private fun aiOrder(settings: Settings): List<Engine> {
-        val first = settings.engine
-        if (!first.isAi) return emptyList()
-        // 설정이 연령 확인 전 클라우드 AI를 ML Kit으로 돌려주지만(FL-09), 서비스에서도 한 번 더 막는다.
-        if (first.needsApiKey && !settings.ageConfirmed) return emptyList()
-        val others = Engine.entries.filter { e ->
-            e.isAi && e != first && when {
-                e.needsApiKey -> settings.ageConfirmed && hasKey(e)
-                else -> AppGraph.gemmaModelManager(this).isReady()
-            }
-        }
-        return listOf(first) + others
-    }
+    private fun usableEngines(settings: Settings): List<Engine> = settings.usableEngines(::isReady)
+
+    private fun isReady(engine: Engine) =
+        if (engine.needsApiKey) hasKey(engine) else AppGraph.gemmaModelManager(this).isReady()
 
     // 대답 문장 · 지시문 · 원문 되풀이가 섞인 응답은 걸러 다음 엔진(ML Kit)이 맡게 한다.
     private fun aiEngine(engine: Engine): TranslationEngine = GuardedTranslationEngine(
@@ -220,11 +219,10 @@ class TranslatorService : LifecycleService() {
      */
     private suspend fun lookupWord(target: WordTarget, targetLanguage: String): WordLookupOutcome {
         val settings = AppGraph.settingsRepository(this).current()
-        val useAi = settings.engine.isAi && settings.ageConfirmed &&
-            withContext(Dispatchers.IO) { !AppGraph.apiKeyStore(this@TranslatorService).get(settings.engine).isNullOrBlank() }
+        val first = withContext(Dispatchers.IO) { usableEngines(settings).first() }
         val dictionary = when {
-            !useAi -> null
-            settings.engine == Engine.GROQ -> GroqDictionary(keysFor(Engine.GROQ))
+            !first.needsApiKey -> null
+            first == Engine.GROQ -> GroqDictionary(keysFor(Engine.GROQ))
             else -> GeminiDictionary(keysFor(Engine.GEMINI))
         }
         return WordLookup(mlKit(), dictionary)
@@ -261,6 +259,7 @@ class TranslatorService : LifecycleService() {
     private fun recordHistory(outcome: TranslationOutcome.Translated) {
         lifecycleScope.launch(Dispatchers.IO) {
             try {
+                if (!AppGraph.settingsRepository(this@TranslatorService).current().saveHistory) return@launch
                 AppGraph.historyRepository(this@TranslatorService).record(outcome)
             } catch (e: Exception) {
                 Log.w(TAG, "번역 기록 저장 실패", e)
@@ -290,6 +289,7 @@ class TranslatorService : LifecycleService() {
             sampleSignature = { region -> capturer?.captureSignature(region) },
             onStopRequested = { stopSelf() },
             onTranslated = ::recordHistory,
+            onNotice = { message -> toast.show(getString(message), ToastKind.INFO) },
             hasAiKey = { engine ->
                 if (engine == Engine.GEMMA) {
                     AppGraph.gemmaModelManager(this).isReady()

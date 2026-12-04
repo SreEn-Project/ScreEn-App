@@ -1265,3 +1265,322 @@ final class ResetApiKeyProtectionProvider
 
 String _$resetApiKeyProtectionHash() =>
     r'be8aa27a6e27b674a763eeff4577da4fbd6bc782';
+
+@ProviderFor(changeSourceLanguage)
+final changeSourceLanguageProvider = ChangeSourceLanguageProvider._();
+
+final class ChangeSourceLanguageProvider
+    extends
+        $FunctionalProvider<
+          ChangeSourceLanguage,
+          ChangeSourceLanguage,
+          ChangeSourceLanguage
+        >
+    with $Provider<ChangeSourceLanguage> {
+  ChangeSourceLanguageProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'changeSourceLanguageProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$changeSourceLanguageHash();
+
+  @$internal
+  @override
+  $ProviderElement<ChangeSourceLanguage> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ChangeSourceLanguage create(Ref ref) {
+    return changeSourceLanguage(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ChangeSourceLanguage value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ChangeSourceLanguage>(value),
+    );
+  }
+}
+
+String _$changeSourceLanguageHash() =>
+    r'a5095efaa408300cdfbdb3cf095010ea2bfd5387';
+
+@ProviderFor(changeNativeTheme)
+final changeNativeThemeProvider = ChangeNativeThemeProvider._();
+
+final class ChangeNativeThemeProvider
+    extends
+        $FunctionalProvider<
+          ChangeNativeTheme,
+          ChangeNativeTheme,
+          ChangeNativeTheme
+        >
+    with $Provider<ChangeNativeTheme> {
+  ChangeNativeThemeProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'changeNativeThemeProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$changeNativeThemeHash();
+
+  @$internal
+  @override
+  $ProviderElement<ChangeNativeTheme> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ChangeNativeTheme create(Ref ref) {
+    return changeNativeTheme(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ChangeNativeTheme value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ChangeNativeTheme>(value),
+    );
+  }
+}
+
+String _$changeNativeThemeHash() => r'74756e4dee74f2ee9975ff9284a87726a1daed56';
+
+@ProviderFor(changeSaveHistory)
+final changeSaveHistoryProvider = ChangeSaveHistoryProvider._();
+
+final class ChangeSaveHistoryProvider
+    extends
+        $FunctionalProvider<
+          ChangeSaveHistory,
+          ChangeSaveHistory,
+          ChangeSaveHistory
+        >
+    with $Provider<ChangeSaveHistory> {
+  ChangeSaveHistoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'changeSaveHistoryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$changeSaveHistoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<ChangeSaveHistory> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ChangeSaveHistory create(Ref ref) {
+    return changeSaveHistory(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ChangeSaveHistory value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ChangeSaveHistory>(value),
+    );
+  }
+}
+
+String _$changeSaveHistoryHash() => r'78057564c71d25daf868830b443cab74a2a2fb98';
+
+@ProviderFor(changeEngineOrder)
+final changeEngineOrderProvider = ChangeEngineOrderProvider._();
+
+final class ChangeEngineOrderProvider
+    extends
+        $FunctionalProvider<
+          ChangeEngineOrder,
+          ChangeEngineOrder,
+          ChangeEngineOrder
+        >
+    with $Provider<ChangeEngineOrder> {
+  ChangeEngineOrderProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'changeEngineOrderProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$changeEngineOrderHash();
+
+  @$internal
+  @override
+  $ProviderElement<ChangeEngineOrder> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ChangeEngineOrder create(Ref ref) {
+    return changeEngineOrder(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ChangeEngineOrder value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ChangeEngineOrder>(value),
+    );
+  }
+}
+
+String _$changeEngineOrderHash() => r'0697dcfba43344a751a2fa90d895d21f37e3da0e';
+
+@ProviderFor(changeEngineEnabled)
+final changeEngineEnabledProvider = ChangeEngineEnabledProvider._();
+
+final class ChangeEngineEnabledProvider
+    extends
+        $FunctionalProvider<
+          ChangeEngineEnabled,
+          ChangeEngineEnabled,
+          ChangeEngineEnabled
+        >
+    with $Provider<ChangeEngineEnabled> {
+  ChangeEngineEnabledProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'changeEngineEnabledProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$changeEngineEnabledHash();
+
+  @$internal
+  @override
+  $ProviderElement<ChangeEngineEnabled> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ChangeEngineEnabled create(Ref ref) {
+    return changeEngineEnabled(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ChangeEngineEnabled value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ChangeEngineEnabled>(value),
+    );
+  }
+}
+
+String _$changeEngineEnabledHash() =>
+    r'da69f74cd528cd598ff64cc73dc37261a523c2e5';
+
+@ProviderFor(getCacheSize)
+final getCacheSizeProvider = GetCacheSizeProvider._();
+
+final class GetCacheSizeProvider
+    extends $FunctionalProvider<GetCacheSize, GetCacheSize, GetCacheSize>
+    with $Provider<GetCacheSize> {
+  GetCacheSizeProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getCacheSizeProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getCacheSizeHash();
+
+  @$internal
+  @override
+  $ProviderElement<GetCacheSize> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  GetCacheSize create(Ref ref) {
+    return getCacheSize(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GetCacheSize value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GetCacheSize>(value),
+    );
+  }
+}
+
+String _$getCacheSizeHash() => r'cd32252816868e1a6b057b0b139c079507e83fa3';
+
+@ProviderFor(clearCache)
+final clearCacheProvider = ClearCacheProvider._();
+
+final class ClearCacheProvider
+    extends $FunctionalProvider<ClearCache, ClearCache, ClearCache>
+    with $Provider<ClearCache> {
+  ClearCacheProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'clearCacheProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$clearCacheHash();
+
+  @$internal
+  @override
+  $ProviderElement<ClearCache> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ClearCache create(Ref ref) {
+    return clearCache(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ClearCache value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ClearCache>(value),
+    );
+  }
+}
+
+String _$clearCacheHash() => r'8fb657ec1b309de8963b75f6cf220017009b44ff';

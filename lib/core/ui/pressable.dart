@@ -8,12 +8,16 @@ class Pressable extends StatefulWidget {
     required this.onTap,
     this.scale = 0.97,
     this.semanticLabel,
+    this.selected,
   });
 
   final Widget child;
   final VoidCallback? onTap;
   final double scale;
   final String? semanticLabel;
+
+  /// 고르는 줄일 때 고른 상태 (화면 읽기용).
+  final bool? selected;
 
   @override
   State<Pressable> createState() => _PressableState();
@@ -33,6 +37,7 @@ class _PressableState extends State<Pressable> {
     return Semantics(
       button: true,
       enabled: enabled,
+      selected: widget.selected,
       label: widget.semanticLabel,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,

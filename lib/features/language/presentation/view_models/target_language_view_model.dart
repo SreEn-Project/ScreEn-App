@@ -18,6 +18,21 @@ class TargetLanguageViewModel extends _$TargetLanguageViewModel {
       ref.read(changeTargetLanguageProvider)(code);
 }
 
+/// 번역할(원문) 언어. "auto"면 화면 글자에서 알아낸다. 플로팅 버튼 메뉴와 같은 값이다.
+@riverpod
+class SourceLanguageViewModel extends _$SourceLanguageViewModel {
+  @override
+  Stream<String> build() async* {
+    yield (await ref.watch(getSettingsProvider)()).sourceLanguage;
+    yield* ref.watch(watchSettingsProvider)().map((s) => s.sourceLanguage);
+  }
+
+  Future<void> select(String code) async {
+    state = AsyncData(code);
+    await ref.read(changeSourceLanguageProvider)(code);
+  }
+}
+
 /// 언어 모델 화면의 Wi-Fi 전용 받기 스위치 (FL-05).
 @riverpod
 class WifiOnlyDownloadViewModel extends _$WifiOnlyDownloadViewModel {

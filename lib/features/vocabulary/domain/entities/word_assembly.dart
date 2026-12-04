@@ -48,6 +48,14 @@ class AssemblyQuestion {
 
   AssemblyTile tile(int id) => tiles.firstWhere((t) => t.id == id);
 
+  /// 완성 칸 수: 정답을 이루는 카드 수 (방해 조각 제외).
+  int get slotCount {
+    final letters = _letters(word);
+    return mode == AssemblyMode.letters
+        ? letters.length
+        : _chunk(letters).length;
+  }
+
   /// [tileIds] 순서대로 이어 붙인 글이 정답인지 (대소문자 무시).
   bool isCorrect(List<int> tileIds) =>
       tileIds.map((id) => tile(id).text).join().toLowerCase() == answer;

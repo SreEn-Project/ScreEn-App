@@ -27,7 +27,11 @@ mixin _$TranslatorSettings {
  bool get hasFixedRegion;/// 만 18세 이상 확인 (FL-09). 확인하기 전에는 AI 엔진을 고를 수 없다.
  bool get ageConfirmed;/// AI 번역 말투 (FL-11).
  AiTone get aiTone;/// AI 번역 용어집 (FL-11).
- List<GlossaryEntry> get glossary;
+ List<GlossaryEntry> get glossary;/// 번역할(원문) 언어. [sourceLanguageAuto] = 자동 감지.
+ String get sourceLanguage;/// 번역 기록 저장 (NA-23).
+ bool get saveHistory;/// 번역 엔진 우선순위 (ML Kit 포함).
+ List<EngineType> get engineOrder;/// 꺼 둔 AI 엔진. ML Kit은 끌 수 없다.
+ Set<EngineType> get disabledEngines;
 /// Create a copy of TranslatorSettings
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -39,20 +43,20 @@ $TranslatorSettingsCopyWith<TranslatorSettings> get copyWith => _$TranslatorSett
 @override
 bool operator ==(Object other) {
   final _this = this as TranslatorSettings;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TranslatorSettings&&(identical(other.targetLanguage, _this.targetLanguage) || other.targetLanguage == _this.targetLanguage)&&(identical(other.engine, _this.engine) || other.engine == _this.engine)&&(identical(other.captureMode, _this.captureMode) || other.captureMode == _this.captureMode)&&(identical(other.displayMode, _this.displayMode) || other.displayMode == _this.displayMode)&&(identical(other.onboardingCompleted, _this.onboardingCompleted) || other.onboardingCompleted == _this.onboardingCompleted)&&const DeepCollectionEquality().equals(other.quickLanguages, _this.quickLanguages)&&(identical(other.autoTranslate, _this.autoTranslate) || other.autoTranslate == _this.autoTranslate)&&(identical(other.autoShowDelayMs, _this.autoShowDelayMs) || other.autoShowDelayMs == _this.autoShowDelayMs)&&(identical(other.hideAfterInteractionMs, _this.hideAfterInteractionMs) || other.hideAfterInteractionMs == _this.hideAfterInteractionMs)&&(identical(other.wifiOnlyModelDownload, _this.wifiOnlyModelDownload) || other.wifiOnlyModelDownload == _this.wifiOnlyModelDownload)&&(identical(other.buttonSizeDp, _this.buttonSizeDp) || other.buttonSizeDp == _this.buttonSizeDp)&&(identical(other.buttonOpacityPercent, _this.buttonOpacityPercent) || other.buttonOpacityPercent == _this.buttonOpacityPercent)&&(identical(other.hasFixedRegion, _this.hasFixedRegion) || other.hasFixedRegion == _this.hasFixedRegion)&&(identical(other.ageConfirmed, _this.ageConfirmed) || other.ageConfirmed == _this.ageConfirmed)&&(identical(other.aiTone, _this.aiTone) || other.aiTone == _this.aiTone)&&const DeepCollectionEquality().equals(other.glossary, _this.glossary));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TranslatorSettings&&(identical(other.targetLanguage, _this.targetLanguage) || other.targetLanguage == _this.targetLanguage)&&(identical(other.engine, _this.engine) || other.engine == _this.engine)&&(identical(other.captureMode, _this.captureMode) || other.captureMode == _this.captureMode)&&(identical(other.displayMode, _this.displayMode) || other.displayMode == _this.displayMode)&&(identical(other.onboardingCompleted, _this.onboardingCompleted) || other.onboardingCompleted == _this.onboardingCompleted)&&const DeepCollectionEquality().equals(other.quickLanguages, _this.quickLanguages)&&(identical(other.autoTranslate, _this.autoTranslate) || other.autoTranslate == _this.autoTranslate)&&(identical(other.autoShowDelayMs, _this.autoShowDelayMs) || other.autoShowDelayMs == _this.autoShowDelayMs)&&(identical(other.hideAfterInteractionMs, _this.hideAfterInteractionMs) || other.hideAfterInteractionMs == _this.hideAfterInteractionMs)&&(identical(other.wifiOnlyModelDownload, _this.wifiOnlyModelDownload) || other.wifiOnlyModelDownload == _this.wifiOnlyModelDownload)&&(identical(other.buttonSizeDp, _this.buttonSizeDp) || other.buttonSizeDp == _this.buttonSizeDp)&&(identical(other.buttonOpacityPercent, _this.buttonOpacityPercent) || other.buttonOpacityPercent == _this.buttonOpacityPercent)&&(identical(other.hasFixedRegion, _this.hasFixedRegion) || other.hasFixedRegion == _this.hasFixedRegion)&&(identical(other.ageConfirmed, _this.ageConfirmed) || other.ageConfirmed == _this.ageConfirmed)&&(identical(other.aiTone, _this.aiTone) || other.aiTone == _this.aiTone)&&const DeepCollectionEquality().equals(other.glossary, _this.glossary)&&(identical(other.sourceLanguage, _this.sourceLanguage) || other.sourceLanguage == _this.sourceLanguage)&&(identical(other.saveHistory, _this.saveHistory) || other.saveHistory == _this.saveHistory)&&const DeepCollectionEquality().equals(other.engineOrder, _this.engineOrder)&&const DeepCollectionEquality().equals(other.disabledEngines, _this.disabledEngines));
 }
 
 
 @override
 int get hashCode {
   final _this = this as TranslatorSettings;
-  return Object.hash(runtimeType,_this.targetLanguage,_this.engine,_this.captureMode,_this.displayMode,_this.onboardingCompleted,const DeepCollectionEquality().hash(_this.quickLanguages),_this.autoTranslate,_this.autoShowDelayMs,_this.hideAfterInteractionMs,_this.wifiOnlyModelDownload,_this.buttonSizeDp,_this.buttonOpacityPercent,_this.hasFixedRegion,_this.ageConfirmed,_this.aiTone,const DeepCollectionEquality().hash(_this.glossary));
+  return Object.hashAll([runtimeType,_this.targetLanguage,_this.engine,_this.captureMode,_this.displayMode,_this.onboardingCompleted,const DeepCollectionEquality().hash(_this.quickLanguages),_this.autoTranslate,_this.autoShowDelayMs,_this.hideAfterInteractionMs,_this.wifiOnlyModelDownload,_this.buttonSizeDp,_this.buttonOpacityPercent,_this.hasFixedRegion,_this.ageConfirmed,_this.aiTone,const DeepCollectionEquality().hash(_this.glossary),_this.sourceLanguage,_this.saveHistory,const DeepCollectionEquality().hash(_this.engineOrder),const DeepCollectionEquality().hash(_this.disabledEngines)]);
 }
 
 @override
 String toString() {
   final _this = this as TranslatorSettings;
-  return 'TranslatorSettings(targetLanguage: ${_this.targetLanguage}, engine: ${_this.engine}, captureMode: ${_this.captureMode}, displayMode: ${_this.displayMode}, onboardingCompleted: ${_this.onboardingCompleted}, quickLanguages: ${_this.quickLanguages}, autoTranslate: ${_this.autoTranslate}, autoShowDelayMs: ${_this.autoShowDelayMs}, hideAfterInteractionMs: ${_this.hideAfterInteractionMs}, wifiOnlyModelDownload: ${_this.wifiOnlyModelDownload}, buttonSizeDp: ${_this.buttonSizeDp}, buttonOpacityPercent: ${_this.buttonOpacityPercent}, hasFixedRegion: ${_this.hasFixedRegion}, ageConfirmed: ${_this.ageConfirmed}, aiTone: ${_this.aiTone}, glossary: ${_this.glossary})';
+  return 'TranslatorSettings(targetLanguage: ${_this.targetLanguage}, engine: ${_this.engine}, captureMode: ${_this.captureMode}, displayMode: ${_this.displayMode}, onboardingCompleted: ${_this.onboardingCompleted}, quickLanguages: ${_this.quickLanguages}, autoTranslate: ${_this.autoTranslate}, autoShowDelayMs: ${_this.autoShowDelayMs}, hideAfterInteractionMs: ${_this.hideAfterInteractionMs}, wifiOnlyModelDownload: ${_this.wifiOnlyModelDownload}, buttonSizeDp: ${_this.buttonSizeDp}, buttonOpacityPercent: ${_this.buttonOpacityPercent}, hasFixedRegion: ${_this.hasFixedRegion}, ageConfirmed: ${_this.ageConfirmed}, aiTone: ${_this.aiTone}, glossary: ${_this.glossary}, sourceLanguage: ${_this.sourceLanguage}, saveHistory: ${_this.saveHistory}, engineOrder: ${_this.engineOrder}, disabledEngines: ${_this.disabledEngines})';
 }
 
 
@@ -63,7 +67,7 @@ abstract mixin class $TranslatorSettingsCopyWith<$Res>  {
   factory $TranslatorSettingsCopyWith(TranslatorSettings value, $Res Function(TranslatorSettings) _then) = _$TranslatorSettingsCopyWithImpl;
 @useResult
 $Res call({
- String targetLanguage, EngineType engine, CaptureMode captureMode, DisplayMode displayMode, bool onboardingCompleted, List<String> quickLanguages, bool autoTranslate, int autoShowDelayMs, int hideAfterInteractionMs, bool wifiOnlyModelDownload, int buttonSizeDp, int buttonOpacityPercent, bool hasFixedRegion, bool ageConfirmed, AiTone aiTone, List<GlossaryEntry> glossary
+ String targetLanguage, EngineType engine, CaptureMode captureMode, DisplayMode displayMode, bool onboardingCompleted, List<String> quickLanguages, bool autoTranslate, int autoShowDelayMs, int hideAfterInteractionMs, bool wifiOnlyModelDownload, int buttonSizeDp, int buttonOpacityPercent, bool hasFixedRegion, bool ageConfirmed, AiTone aiTone, List<GlossaryEntry> glossary, String sourceLanguage, bool saveHistory, List<EngineType> engineOrder, Set<EngineType> disabledEngines
 });
 
 
@@ -80,7 +84,7 @@ class _$TranslatorSettingsCopyWithImpl<$Res>
 
 /// Create a copy of TranslatorSettings
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? targetLanguage = null,Object? engine = null,Object? captureMode = null,Object? displayMode = null,Object? onboardingCompleted = null,Object? quickLanguages = null,Object? autoTranslate = null,Object? autoShowDelayMs = null,Object? hideAfterInteractionMs = null,Object? wifiOnlyModelDownload = null,Object? buttonSizeDp = null,Object? buttonOpacityPercent = null,Object? hasFixedRegion = null,Object? ageConfirmed = null,Object? aiTone = null,Object? glossary = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? targetLanguage = null,Object? engine = null,Object? captureMode = null,Object? displayMode = null,Object? onboardingCompleted = null,Object? quickLanguages = null,Object? autoTranslate = null,Object? autoShowDelayMs = null,Object? hideAfterInteractionMs = null,Object? wifiOnlyModelDownload = null,Object? buttonSizeDp = null,Object? buttonOpacityPercent = null,Object? hasFixedRegion = null,Object? ageConfirmed = null,Object? aiTone = null,Object? glossary = null,Object? sourceLanguage = null,Object? saveHistory = null,Object? engineOrder = null,Object? disabledEngines = null,}) {
   return _then(TranslatorSettings(
 targetLanguage: null == targetLanguage ? _self.targetLanguage : targetLanguage // ignore: cast_nullable_to_non_nullable
 as String,engine: null == engine ? _self.engine : engine // ignore: cast_nullable_to_non_nullable
@@ -98,7 +102,11 @@ as int,hasFixedRegion: null == hasFixedRegion ? _self.hasFixedRegion : hasFixedR
 as bool,ageConfirmed: null == ageConfirmed ? _self.ageConfirmed : ageConfirmed // ignore: cast_nullable_to_non_nullable
 as bool,aiTone: null == aiTone ? _self.aiTone : aiTone // ignore: cast_nullable_to_non_nullable
 as AiTone,glossary: null == glossary ? _self.glossary : glossary // ignore: cast_nullable_to_non_nullable
-as List<GlossaryEntry>,
+as List<GlossaryEntry>,sourceLanguage: null == sourceLanguage ? _self.sourceLanguage : sourceLanguage // ignore: cast_nullable_to_non_nullable
+as String,saveHistory: null == saveHistory ? _self.saveHistory : saveHistory // ignore: cast_nullable_to_non_nullable
+as bool,engineOrder: null == engineOrder ? _self.engineOrder : engineOrder // ignore: cast_nullable_to_non_nullable
+as List<EngineType>,disabledEngines: null == disabledEngines ? _self.disabledEngines : disabledEngines // ignore: cast_nullable_to_non_nullable
+as Set<EngineType>,
   ));
 }
 
@@ -183,10 +191,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String targetLanguage,  EngineType engine,  CaptureMode captureMode,  DisplayMode displayMode,  bool onboardingCompleted,  List<String> quickLanguages,  bool autoTranslate,  int autoShowDelayMs,  int hideAfterInteractionMs,  bool wifiOnlyModelDownload,  int buttonSizeDp,  int buttonOpacityPercent,  bool hasFixedRegion,  bool ageConfirmed,  AiTone aiTone,  List<GlossaryEntry> glossary)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String targetLanguage,  EngineType engine,  CaptureMode captureMode,  DisplayMode displayMode,  bool onboardingCompleted,  List<String> quickLanguages,  bool autoTranslate,  int autoShowDelayMs,  int hideAfterInteractionMs,  bool wifiOnlyModelDownload,  int buttonSizeDp,  int buttonOpacityPercent,  bool hasFixedRegion,  bool ageConfirmed,  AiTone aiTone,  List<GlossaryEntry> glossary,  String sourceLanguage,  bool saveHistory,  List<EngineType> engineOrder,  Set<EngineType> disabledEngines)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TranslatorSettings() when $default != null:
-return $default(_that.targetLanguage,_that.engine,_that.captureMode,_that.displayMode,_that.onboardingCompleted,_that.quickLanguages,_that.autoTranslate,_that.autoShowDelayMs,_that.hideAfterInteractionMs,_that.wifiOnlyModelDownload,_that.buttonSizeDp,_that.buttonOpacityPercent,_that.hasFixedRegion,_that.ageConfirmed,_that.aiTone,_that.glossary);case _:
+return $default(_that.targetLanguage,_that.engine,_that.captureMode,_that.displayMode,_that.onboardingCompleted,_that.quickLanguages,_that.autoTranslate,_that.autoShowDelayMs,_that.hideAfterInteractionMs,_that.wifiOnlyModelDownload,_that.buttonSizeDp,_that.buttonOpacityPercent,_that.hasFixedRegion,_that.ageConfirmed,_that.aiTone,_that.glossary,_that.sourceLanguage,_that.saveHistory,_that.engineOrder,_that.disabledEngines);case _:
   return orElse();
 
 }
@@ -204,10 +212,10 @@ return $default(_that.targetLanguage,_that.engine,_that.captureMode,_that.displa
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String targetLanguage,  EngineType engine,  CaptureMode captureMode,  DisplayMode displayMode,  bool onboardingCompleted,  List<String> quickLanguages,  bool autoTranslate,  int autoShowDelayMs,  int hideAfterInteractionMs,  bool wifiOnlyModelDownload,  int buttonSizeDp,  int buttonOpacityPercent,  bool hasFixedRegion,  bool ageConfirmed,  AiTone aiTone,  List<GlossaryEntry> glossary)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String targetLanguage,  EngineType engine,  CaptureMode captureMode,  DisplayMode displayMode,  bool onboardingCompleted,  List<String> quickLanguages,  bool autoTranslate,  int autoShowDelayMs,  int hideAfterInteractionMs,  bool wifiOnlyModelDownload,  int buttonSizeDp,  int buttonOpacityPercent,  bool hasFixedRegion,  bool ageConfirmed,  AiTone aiTone,  List<GlossaryEntry> glossary,  String sourceLanguage,  bool saveHistory,  List<EngineType> engineOrder,  Set<EngineType> disabledEngines)  $default,) {final _that = this;
 switch (_that) {
 case _TranslatorSettings():
-return $default(_that.targetLanguage,_that.engine,_that.captureMode,_that.displayMode,_that.onboardingCompleted,_that.quickLanguages,_that.autoTranslate,_that.autoShowDelayMs,_that.hideAfterInteractionMs,_that.wifiOnlyModelDownload,_that.buttonSizeDp,_that.buttonOpacityPercent,_that.hasFixedRegion,_that.ageConfirmed,_that.aiTone,_that.glossary);case _:
+return $default(_that.targetLanguage,_that.engine,_that.captureMode,_that.displayMode,_that.onboardingCompleted,_that.quickLanguages,_that.autoTranslate,_that.autoShowDelayMs,_that.hideAfterInteractionMs,_that.wifiOnlyModelDownload,_that.buttonSizeDp,_that.buttonOpacityPercent,_that.hasFixedRegion,_that.ageConfirmed,_that.aiTone,_that.glossary,_that.sourceLanguage,_that.saveHistory,_that.engineOrder,_that.disabledEngines);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -224,10 +232,10 @@ return $default(_that.targetLanguage,_that.engine,_that.captureMode,_that.displa
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String targetLanguage,  EngineType engine,  CaptureMode captureMode,  DisplayMode displayMode,  bool onboardingCompleted,  List<String> quickLanguages,  bool autoTranslate,  int autoShowDelayMs,  int hideAfterInteractionMs,  bool wifiOnlyModelDownload,  int buttonSizeDp,  int buttonOpacityPercent,  bool hasFixedRegion,  bool ageConfirmed,  AiTone aiTone,  List<GlossaryEntry> glossary)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String targetLanguage,  EngineType engine,  CaptureMode captureMode,  DisplayMode displayMode,  bool onboardingCompleted,  List<String> quickLanguages,  bool autoTranslate,  int autoShowDelayMs,  int hideAfterInteractionMs,  bool wifiOnlyModelDownload,  int buttonSizeDp,  int buttonOpacityPercent,  bool hasFixedRegion,  bool ageConfirmed,  AiTone aiTone,  List<GlossaryEntry> glossary,  String sourceLanguage,  bool saveHistory,  List<EngineType> engineOrder,  Set<EngineType> disabledEngines)?  $default,) {final _that = this;
 switch (_that) {
 case _TranslatorSettings() when $default != null:
-return $default(_that.targetLanguage,_that.engine,_that.captureMode,_that.displayMode,_that.onboardingCompleted,_that.quickLanguages,_that.autoTranslate,_that.autoShowDelayMs,_that.hideAfterInteractionMs,_that.wifiOnlyModelDownload,_that.buttonSizeDp,_that.buttonOpacityPercent,_that.hasFixedRegion,_that.ageConfirmed,_that.aiTone,_that.glossary);case _:
+return $default(_that.targetLanguage,_that.engine,_that.captureMode,_that.displayMode,_that.onboardingCompleted,_that.quickLanguages,_that.autoTranslate,_that.autoShowDelayMs,_that.hideAfterInteractionMs,_that.wifiOnlyModelDownload,_that.buttonSizeDp,_that.buttonOpacityPercent,_that.hasFixedRegion,_that.ageConfirmed,_that.aiTone,_that.glossary,_that.sourceLanguage,_that.saveHistory,_that.engineOrder,_that.disabledEngines);case _:
   return null;
 
 }
@@ -239,7 +247,7 @@ return $default(_that.targetLanguage,_that.engine,_that.captureMode,_that.displa
 
 
 class _TranslatorSettings implements TranslatorSettings {
-  const _TranslatorSettings({this.targetLanguage = 'ko', this.engine = EngineType.mlKit, this.captureMode = CaptureMode.fullScreen, this.displayMode = DisplayMode.list, this.onboardingCompleted = false,  List<String> quickLanguages = defaultQuickLanguages, this.autoTranslate = false, this.autoShowDelayMs = defaultAutoShowDelayMs, this.hideAfterInteractionMs = defaultHideAfterInteractionMs, this.wifiOnlyModelDownload = true, this.buttonSizeDp = defaultButtonSizeDp, this.buttonOpacityPercent = defaultButtonOpacityPercent, this.hasFixedRegion = false, this.ageConfirmed = false, this.aiTone = AiTone.standard,  List<GlossaryEntry> glossary = const <GlossaryEntry>[]}): _quickLanguages = quickLanguages,_glossary = glossary;
+  const _TranslatorSettings({this.targetLanguage = 'ko', this.engine = EngineType.mlKit, this.captureMode = CaptureMode.fullScreen, this.displayMode = DisplayMode.list, this.onboardingCompleted = false,  List<String> quickLanguages = defaultQuickLanguages, this.autoTranslate = false, this.autoShowDelayMs = defaultAutoShowDelayMs, this.hideAfterInteractionMs = defaultHideAfterInteractionMs, this.wifiOnlyModelDownload = true, this.buttonSizeDp = defaultButtonSizeDp, this.buttonOpacityPercent = defaultButtonOpacityPercent, this.hasFixedRegion = false, this.ageConfirmed = false, this.aiTone = AiTone.standard,  List<GlossaryEntry> glossary = const <GlossaryEntry>[], this.sourceLanguage = sourceLanguageAuto, this.saveHistory = true,  List<EngineType> engineOrder = defaultEngineOrder,  Set<EngineType> disabledEngines = const <EngineType>{}}): _quickLanguages = quickLanguages,_glossary = glossary,_engineOrder = engineOrder,_disabledEngines = disabledEngines;
   
 
 /// BCP-47 언어 코드. 예: "ko", "en".
@@ -284,6 +292,28 @@ class _TranslatorSettings implements TranslatorSettings {
   return EqualUnmodifiableListView(_glossary);
 }
 
+/// 번역할(원문) 언어. [sourceLanguageAuto] = 자동 감지.
+@override@JsonKey() final  String sourceLanguage;
+/// 번역 기록 저장 (NA-23).
+@override@JsonKey() final  bool saveHistory;
+/// 번역 엔진 우선순위 (ML Kit 포함).
+ final  List<EngineType> _engineOrder;
+/// 번역 엔진 우선순위 (ML Kit 포함).
+@override@JsonKey() List<EngineType> get engineOrder {
+  if (_engineOrder is EqualUnmodifiableListView) return _engineOrder;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_engineOrder);
+}
+
+/// 꺼 둔 AI 엔진. ML Kit은 끌 수 없다.
+ final  Set<EngineType> _disabledEngines;
+/// 꺼 둔 AI 엔진. ML Kit은 끌 수 없다.
+@override@JsonKey() Set<EngineType> get disabledEngines {
+  if (_disabledEngines is EqualUnmodifiableSetView) return _disabledEngines;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_disabledEngines);
+}
+
 
 /// Create a copy of TranslatorSettings
 /// with the given fields replaced by the non-null parameter values.
@@ -295,18 +325,18 @@ _$TranslatorSettingsCopyWith<_TranslatorSettings> get copyWith => __$TranslatorS
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TranslatorSettings&&(identical(other.targetLanguage, targetLanguage) || other.targetLanguage == targetLanguage)&&(identical(other.engine, engine) || other.engine == engine)&&(identical(other.captureMode, captureMode) || other.captureMode == captureMode)&&(identical(other.displayMode, displayMode) || other.displayMode == displayMode)&&(identical(other.onboardingCompleted, onboardingCompleted) || other.onboardingCompleted == onboardingCompleted)&&const DeepCollectionEquality().equals(other.quickLanguages, _quickLanguages)&&(identical(other.autoTranslate, autoTranslate) || other.autoTranslate == autoTranslate)&&(identical(other.autoShowDelayMs, autoShowDelayMs) || other.autoShowDelayMs == autoShowDelayMs)&&(identical(other.hideAfterInteractionMs, hideAfterInteractionMs) || other.hideAfterInteractionMs == hideAfterInteractionMs)&&(identical(other.wifiOnlyModelDownload, wifiOnlyModelDownload) || other.wifiOnlyModelDownload == wifiOnlyModelDownload)&&(identical(other.buttonSizeDp, buttonSizeDp) || other.buttonSizeDp == buttonSizeDp)&&(identical(other.buttonOpacityPercent, buttonOpacityPercent) || other.buttonOpacityPercent == buttonOpacityPercent)&&(identical(other.hasFixedRegion, hasFixedRegion) || other.hasFixedRegion == hasFixedRegion)&&(identical(other.ageConfirmed, ageConfirmed) || other.ageConfirmed == ageConfirmed)&&(identical(other.aiTone, aiTone) || other.aiTone == aiTone)&&const DeepCollectionEquality().equals(other.glossary, _glossary));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TranslatorSettings&&(identical(other.targetLanguage, targetLanguage) || other.targetLanguage == targetLanguage)&&(identical(other.engine, engine) || other.engine == engine)&&(identical(other.captureMode, captureMode) || other.captureMode == captureMode)&&(identical(other.displayMode, displayMode) || other.displayMode == displayMode)&&(identical(other.onboardingCompleted, onboardingCompleted) || other.onboardingCompleted == onboardingCompleted)&&const DeepCollectionEquality().equals(other.quickLanguages, _quickLanguages)&&(identical(other.autoTranslate, autoTranslate) || other.autoTranslate == autoTranslate)&&(identical(other.autoShowDelayMs, autoShowDelayMs) || other.autoShowDelayMs == autoShowDelayMs)&&(identical(other.hideAfterInteractionMs, hideAfterInteractionMs) || other.hideAfterInteractionMs == hideAfterInteractionMs)&&(identical(other.wifiOnlyModelDownload, wifiOnlyModelDownload) || other.wifiOnlyModelDownload == wifiOnlyModelDownload)&&(identical(other.buttonSizeDp, buttonSizeDp) || other.buttonSizeDp == buttonSizeDp)&&(identical(other.buttonOpacityPercent, buttonOpacityPercent) || other.buttonOpacityPercent == buttonOpacityPercent)&&(identical(other.hasFixedRegion, hasFixedRegion) || other.hasFixedRegion == hasFixedRegion)&&(identical(other.ageConfirmed, ageConfirmed) || other.ageConfirmed == ageConfirmed)&&(identical(other.aiTone, aiTone) || other.aiTone == aiTone)&&const DeepCollectionEquality().equals(other.glossary, _glossary)&&(identical(other.sourceLanguage, sourceLanguage) || other.sourceLanguage == sourceLanguage)&&(identical(other.saveHistory, saveHistory) || other.saveHistory == saveHistory)&&const DeepCollectionEquality().equals(other.engineOrder, _engineOrder)&&const DeepCollectionEquality().equals(other.disabledEngines, _disabledEngines));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,targetLanguage,engine,captureMode,displayMode,onboardingCompleted,const DeepCollectionEquality().hash(_quickLanguages),autoTranslate,autoShowDelayMs,hideAfterInteractionMs,wifiOnlyModelDownload,buttonSizeDp,buttonOpacityPercent,hasFixedRegion,ageConfirmed,aiTone,const DeepCollectionEquality().hash(_glossary));
+    return Object.hashAll([runtimeType,targetLanguage,engine,captureMode,displayMode,onboardingCompleted,const DeepCollectionEquality().hash(_quickLanguages),autoTranslate,autoShowDelayMs,hideAfterInteractionMs,wifiOnlyModelDownload,buttonSizeDp,buttonOpacityPercent,hasFixedRegion,ageConfirmed,aiTone,const DeepCollectionEquality().hash(_glossary),sourceLanguage,saveHistory,const DeepCollectionEquality().hash(_engineOrder),const DeepCollectionEquality().hash(_disabledEngines)]);
 }
 
 @override
 String toString() {
-    return 'TranslatorSettings(targetLanguage: $targetLanguage, engine: $engine, captureMode: $captureMode, displayMode: $displayMode, onboardingCompleted: $onboardingCompleted, quickLanguages: $quickLanguages, autoTranslate: $autoTranslate, autoShowDelayMs: $autoShowDelayMs, hideAfterInteractionMs: $hideAfterInteractionMs, wifiOnlyModelDownload: $wifiOnlyModelDownload, buttonSizeDp: $buttonSizeDp, buttonOpacityPercent: $buttonOpacityPercent, hasFixedRegion: $hasFixedRegion, ageConfirmed: $ageConfirmed, aiTone: $aiTone, glossary: $glossary)';
+    return 'TranslatorSettings(targetLanguage: $targetLanguage, engine: $engine, captureMode: $captureMode, displayMode: $displayMode, onboardingCompleted: $onboardingCompleted, quickLanguages: $quickLanguages, autoTranslate: $autoTranslate, autoShowDelayMs: $autoShowDelayMs, hideAfterInteractionMs: $hideAfterInteractionMs, wifiOnlyModelDownload: $wifiOnlyModelDownload, buttonSizeDp: $buttonSizeDp, buttonOpacityPercent: $buttonOpacityPercent, hasFixedRegion: $hasFixedRegion, ageConfirmed: $ageConfirmed, aiTone: $aiTone, glossary: $glossary, sourceLanguage: $sourceLanguage, saveHistory: $saveHistory, engineOrder: $engineOrder, disabledEngines: $disabledEngines)';
 }
 
 
@@ -317,7 +347,7 @@ abstract mixin class _$TranslatorSettingsCopyWith<$Res> implements $TranslatorSe
   factory _$TranslatorSettingsCopyWith(_TranslatorSettings value, $Res Function(_TranslatorSettings) _then) = __$TranslatorSettingsCopyWithImpl;
 @override @useResult
 $Res call({
- String targetLanguage, EngineType engine, CaptureMode captureMode, DisplayMode displayMode, bool onboardingCompleted, List<String> quickLanguages, bool autoTranslate, int autoShowDelayMs, int hideAfterInteractionMs, bool wifiOnlyModelDownload, int buttonSizeDp, int buttonOpacityPercent, bool hasFixedRegion, bool ageConfirmed, AiTone aiTone, List<GlossaryEntry> glossary
+ String targetLanguage, EngineType engine, CaptureMode captureMode, DisplayMode displayMode, bool onboardingCompleted, List<String> quickLanguages, bool autoTranslate, int autoShowDelayMs, int hideAfterInteractionMs, bool wifiOnlyModelDownload, int buttonSizeDp, int buttonOpacityPercent, bool hasFixedRegion, bool ageConfirmed, AiTone aiTone, List<GlossaryEntry> glossary, String sourceLanguage, bool saveHistory, List<EngineType> engineOrder, Set<EngineType> disabledEngines
 });
 
 
@@ -334,7 +364,7 @@ class __$TranslatorSettingsCopyWithImpl<$Res>
 
 /// Create a copy of TranslatorSettings
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? targetLanguage = null,Object? engine = null,Object? captureMode = null,Object? displayMode = null,Object? onboardingCompleted = null,Object? quickLanguages = null,Object? autoTranslate = null,Object? autoShowDelayMs = null,Object? hideAfterInteractionMs = null,Object? wifiOnlyModelDownload = null,Object? buttonSizeDp = null,Object? buttonOpacityPercent = null,Object? hasFixedRegion = null,Object? ageConfirmed = null,Object? aiTone = null,Object? glossary = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? targetLanguage = null,Object? engine = null,Object? captureMode = null,Object? displayMode = null,Object? onboardingCompleted = null,Object? quickLanguages = null,Object? autoTranslate = null,Object? autoShowDelayMs = null,Object? hideAfterInteractionMs = null,Object? wifiOnlyModelDownload = null,Object? buttonSizeDp = null,Object? buttonOpacityPercent = null,Object? hasFixedRegion = null,Object? ageConfirmed = null,Object? aiTone = null,Object? glossary = null,Object? sourceLanguage = null,Object? saveHistory = null,Object? engineOrder = null,Object? disabledEngines = null,}) {
   return _then(_TranslatorSettings(
 targetLanguage: null == targetLanguage ? _self.targetLanguage : targetLanguage // ignore: cast_nullable_to_non_nullable
 as String,engine: null == engine ? _self.engine : engine // ignore: cast_nullable_to_non_nullable
@@ -352,7 +382,11 @@ as int,hasFixedRegion: null == hasFixedRegion ? _self.hasFixedRegion : hasFixedR
 as bool,ageConfirmed: null == ageConfirmed ? _self.ageConfirmed : ageConfirmed // ignore: cast_nullable_to_non_nullable
 as bool,aiTone: null == aiTone ? _self.aiTone : aiTone // ignore: cast_nullable_to_non_nullable
 as AiTone,glossary: null == glossary ? _self._glossary : glossary // ignore: cast_nullable_to_non_nullable
-as List<GlossaryEntry>,
+as List<GlossaryEntry>,sourceLanguage: null == sourceLanguage ? _self.sourceLanguage : sourceLanguage // ignore: cast_nullable_to_non_nullable
+as String,saveHistory: null == saveHistory ? _self.saveHistory : saveHistory // ignore: cast_nullable_to_non_nullable
+as bool,engineOrder: null == engineOrder ? _self._engineOrder : engineOrder // ignore: cast_nullable_to_non_nullable
+as List<EngineType>,disabledEngines: null == disabledEngines ? _self._disabledEngines : disabledEngines // ignore: cast_nullable_to_non_nullable
+as Set<EngineType>,
   ));
 }
 

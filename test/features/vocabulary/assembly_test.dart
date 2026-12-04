@@ -192,8 +192,8 @@ void main() {
 
     await tester.tap(find.text('결과 보기'));
     await tester.pumpAndSettle();
-    expect(find.text('단어 조립 결과'), findsOneWidget);
-    expect(find.text('모두 맞혔어요!'), findsOneWidget);
+    expect(find.text('학습 결과'), findsOneWidget);
+    expect(find.textContaining('모두 맞혔어요!'), findsOneWidget);
   });
 
   testWidgets('카드를 완성 칸으로 끌어 넣고, 끌어서 순서를 바꾼다', (tester) async {
@@ -222,7 +222,7 @@ void main() {
     await tester.tap(find.text('시작하기'));
     await tester.pumpAndSettle();
 
-    final slot = tester.getCenter(find.text('카드를 여기로 끌어 넣어요'));
+    final slot = tester.getCenter(find.byKey(const ValueKey('assembly-slots')));
     Future<void> dragToSlot(String text) async {
       final gesture = await tester.startGesture(
         tester.getCenter(find.text(text)),
@@ -237,7 +237,6 @@ void main() {
     }
 
     await dragToSlot('t');
-    expect(find.text('카드를 여기로 끌어 넣어요'), findsNothing);
     final container = ProviderScope.containerOf(
       tester.element(find.byType(Scaffold).first),
     );

@@ -12,9 +12,9 @@ class AppSwitch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    const width = 48.0;
-    const height = 28.0;
-    const knob = 22.0;
+    const width = 44.0;
+    const height = 26.0;
+    const knob = 20.0;
 
     return Semantics(
       toggled: value,
@@ -28,7 +28,7 @@ class AppSwitch extends StatelessWidget {
           padding: const EdgeInsets.all(3),
           decoration: ShapeDecoration(
             shape: const StadiumBorder(),
-            color: value ? colors.primary : colors.surfaceContainerHighest,
+            color: value ? colors.tertiary : colors.surfaceContainerHighest,
           ),
           child: AnimatedAlign(
             duration: const Duration(milliseconds: 180),
@@ -39,7 +39,7 @@ class AppSwitch extends StatelessWidget {
               height: knob,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: value ? colors.onPrimary : colors.surface,
+                color: colors.onTertiary,
               ),
             ),
           ),

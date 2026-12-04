@@ -5,7 +5,7 @@ import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 
-/// 고른 단어장을 보여 주는 칸 (AD-03, AD-07): 누르면 단어장 고르기 시트가 뜬다.
+/// 고른 단어장을 보여 주는 칸 (AD-03, AD-07): 누르면 단어장 고르기 화면(또는 시트)이 열린다.
 class WordbookSelector extends StatelessWidget {
   const WordbookSelector({
     super.key,

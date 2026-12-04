@@ -1,3 +1,5 @@
+import '../../../../core/bridge/translator_api.g.dart' as pigeon;
+import '../../domain/entities/app_theme_choice.dart';
 import '../../domain/entities/translator_settings.dart';
 import '../../domain/repositories/settings_repository.dart';
 import '../datasources/settings_native_data_source.dart';
@@ -19,6 +21,36 @@ class SettingsRepositoryImpl implements SettingsRepository {
   @override
   Future<void> setTargetLanguage(String languageCode) =>
       _dataSource.setTargetLanguage(languageCode);
+
+  @override
+  Future<void> setSourceLanguage(String languageCode) =>
+      _dataSource.setSourceLanguage(languageCode);
+
+  @override
+  Future<void> setSaveHistory(bool enabled) =>
+      _dataSource.setSaveHistory(enabled);
+
+  @override
+  Future<void> setTheme(AppThemeChoice theme) =>
+      _dataSource.setTheme(switch (theme) {
+        AppThemeChoice.system => pigeon.ThemeSetting.system,
+        AppThemeChoice.light => pigeon.ThemeSetting.light,
+        AppThemeChoice.dark => pigeon.ThemeSetting.dark,
+      });
+
+  @override
+  Future<void> setEngineOrder(List<EngineType> order) =>
+      _dataSource.setEngineOrder([for (final e in order) e.toPigeon()]);
+
+  @override
+  Future<void> setEngineEnabled(EngineType engine, bool enabled) =>
+      _dataSource.setEngineEnabled(engine.toPigeon(), enabled);
+
+  @override
+  Future<int> cacheBytes() => _dataSource.getCacheBytes();
+
+  @override
+  Future<void> clearCache() => _dataSource.clearCache();
 
   @override
   Future<void> setEngine(EngineType engine) =>

@@ -1,12 +1,12 @@
 import 'dart:math';
 
 import '../../../../core/domain/use_case.dart';
-import '../entities/daily_word.dart';
 import '../entities/falling_game.dart';
 import '../entities/line_match.dart';
 import '../entities/vocabulary.dart';
 import '../entities/word_assembly.dart';
 import '../entities/word_test.dart';
+import '../repositories/speech_repository.dart';
 import '../repositories/vocabulary_repository.dart';
 
 /// 단어장 목록 조회 (AD-04).
@@ -628,59 +628,53 @@ final class CreateAssemblyGame
   }
 }
 
-class GetWordOfTheDayParams {
-  const GetWordOfTheDayParams(this.date, {this.skip = 0});
+class GetWordsOfTheDayParams {
+  const GetWordsOfTheDayParams(this.date, {this.skip = 0});
 
   final DateTime date;
 
-  /// "다른 단어 보기"를 누른 횟수. 하루 단어에서 순서대로 다음 단어로 넘어간다.
+  /// "다른 단어"를 누른 횟수. 누를 때마다 다음 [GetWordsOfTheDay.count]개로 넘어간다.
   final int skip;
 }
 
-/// 오늘의 단어 고르기 (AD-14): 모든 단어장의 단어 중 날짜로 정한 한 단어. 같은 날에는 같은 단어가 나온다
-/// (단어를 새로 저장하면 바뀔 수 있다). 단어가 없으면 null.
-final class GetWordOfTheDay
-    implements UseCase<DailyWord?, GetWordOfTheDayParams> {
-  const GetWordOfTheDay(this._repository);
+/// 오늘의 단어 고르기 (AD-14, 새 시안 "홈"): 모든 단어장의 단어 중 날짜로 정한 순서에서 [count]개.
+/// 같은 날에는 같은 단어가 나온다 (단어를 새로 저장하면 바뀔 수 있다). 외우지 않은 단어를 먼저 보여 준다.
+final class GetWordsOfTheDay
+    implements UseCase<List<VocabularyWord>, GetWordsOfTheDayParams> {
+  const GetWordsOfTheDay(this._repository);
 
-  static const choiceCount = 4;
+  static const count = 3;
 
   final VocabularyRepository _repository;
 
   @override
-  Future<DailyWord?> call(GetWordOfTheDayParams params) async {
+  Future<List<VocabularyWord>> call(GetWordsOfTheDayParams params) async {
     final unique = <int, VocabularyWord>{};
     for (final book in await _repository.wordbooks()) {
       for (final word in await _repository.words(book.id)) {
         unique.putIfAbsent(word.id, () => word);
       }
     }
-    final all = unique.values.toList();
-    if (all.isEmpty) return null;
-    all.sort((a, b) => a.id.compareTo(b.id));
-
+    if (unique.isEmpty) return const [];
     final date = params.date;
     final day = DateTime.utc(
       date.year,
       date.month,
       date.day,
     ).difference(DateTime.utc(2000)).inDays;
-    final random = Random(day);
-    final word = all[(random.nextInt(all.length) + params.skip) % all.length];
-
-    final seen = <String>{word.meaning.trim().toLowerCase()};
-    final wrong = <String>[];
-    for (final other in [...all]..shuffle(random)) {
-      if (wrong.length == choiceCount - 1) break;
-      if (seen.add(other.meaning.trim().toLowerCase())) {
-        wrong.add(other.meaning);
-      }
-    }
-    if (wrong.isEmpty) return DailyWord(word: word);
-    return DailyWord(
-      word: word,
-      choices: [word.meaning, ...wrong]..shuffle(random),
-    );
+    final all = unique.values.toList()..sort((a, b) => a.id.compareTo(b.id));
+    all.shuffle(Random(day));
+    final ordered = [
+      for (final w in all)
+        if (!w.memorized) w,
+      for (final w in all)
+        if (w.memorized) w,
+    ];
+    final length = ordered.length < count ? ordered.length : count;
+    return [
+      for (var i = 0; i < length; i++)
+        ordered[(params.skip * count + i) % ordered.length],
+    ];
   }
 }
 
@@ -798,4 +792,24 @@ final class GetRecentWrongWords implements UseCase<List<WrongWord>, int> {
   @override
   Future<List<WrongWord>> call(int limit) =>
       _repository.recentWrongWords(limit);
+}
+
+class SpeakTextParams {
+  const SpeakTextParams(this.text, this.languageCode);
+
+  final String text;
+
+  /// BCP-47 언어 코드.
+  final String languageCode;
+}
+
+/// 발음 듣기: 기기의 음성 합성으로 읽는다.
+final class SpeakText implements UseCase<void, SpeakTextParams> {
+  const SpeakText(this._repository);
+
+  final SpeechRepository _repository;
+
+  @override
+  Future<void> call(SpeakTextParams params) =>
+      _repository.speak(params.text, params.languageCode);
 }

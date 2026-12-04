@@ -5,14 +5,15 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/router.dart';
 import '../../../../app/theme/app_tokens.dart';
+import '../../../../app/theme/app_type.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../view_models/wordbooks_view_model.dart';
-import 'wordbook_form_screen.dart';
+import '../widgets/built_in_card.dart';
 import '../widgets/wordbook_card.dart';
 
-/// 단어장 목록 (X-03, AD-04, 새 시안 "단어장").
-/// 검색 칸(전체 단어로) → 전체 단어 카드 → 내 단어장 묶음(파스텔 네모 + 외운 비율 링) → 새 단어장.
+/// 단어장 목록 (X-03, AD-04, 시안 "단어장").
+/// 검색 칸(바) → 전체 단어 카드 → 기본 제공 → 광고 자리 → 내 단어장(+ · 전체 보기) → 새 단어장.
 /// 이름 변경 · 삭제는 단어장 상세의 ⋮ 메뉴에서 한다.
 class WordbooksScreen extends ConsumerWidget {
   const WordbooksScreen({super.key});
@@ -24,22 +25,24 @@ class WordbooksScreen extends ConsumerWidget {
     final colors = theme.colorScheme;
     final model = ref.read(wordbooksViewModelProvider.notifier);
     final books = ref.watch(wordbooksViewModelProvider).value;
+    final samples = ref.watch(wordbookSamplesProvider).value ?? const {};
     final totalWords = books?.fold<int>(0, (sum, b) => sum + b.wordCount) ?? 0;
 
-    Future<void> create() async {
-      await context.push(AppRoutes.wordbookNew);
+    Future<void> open(String path) async {
+      await context.push(path);
+      // 안에서 단어를 지우거나 옮겼을 수 있다.
       await model.refresh();
     }
 
     const side = EdgeInsets.symmetric(horizontal: AppTokens.pagePadding);
 
     final newRow = Pressable(
-      onTap: create,
+      onTap: () => open(AppRoutes.wordbookNew),
       semanticLabel: l10n.vocabNewBook,
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: AppTokens.pagePadding,
-          vertical: AppTokens.space16,
+          vertical: 14,
         ),
         child: Row(
           children: [
@@ -48,7 +51,7 @@ class WordbooksScreen extends ConsumerWidget {
             Text(
               l10n.vocabNewBook,
               style: theme.textTheme.labelLarge?.copyWith(
-                fontSize: 14,
+                fontSize: AppType.bodyL,
                 fontWeight: FontWeight.w700,
                 color: colors.primary,
               ),
@@ -59,22 +62,22 @@ class WordbooksScreen extends ConsumerWidget {
     );
 
     return AppPage(
-      // 시안 "단어장": 바 안에 검색 칸 (누르면 전체 단어 검색).
+      // 시안 "단어장": 바 안에 검색 칸 (누르면 단어 · 단어장 검색).
       header: AppHeader.custom(
         content: _SearchLink(
           hint: l10n.vocabSearchHint,
-          onTap: () => context.push(AppRoutes.allWords),
+          onTap: () => open(AppRoutes.wordSearch),
         ),
       ),
       withBottomNav: true,
       padding: EdgeInsets.zero,
+      topPadding: 18,
       children: [
-        const SizedBox(height: AppTokens.space8),
         Padding(
           padding: side,
           child: AppCard.elevated(
-            onTap: () => context.push(AppRoutes.allWords),
-            padding: const EdgeInsets.all(AppTokens.space16),
+            onTap: () => open(AppRoutes.allWords),
+            padding: const EdgeInsets.all(14),
             child: Row(
               children: [
                 Expanded(
@@ -84,20 +87,23 @@ class WordbooksScreen extends ConsumerWidget {
                       Text(
                         l10n.vocabAllWords,
                         style: theme.textTheme.titleMedium?.copyWith(
-                          fontSize: 14,
+                          fontSize: AppType.bodyL,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                       const SizedBox(height: 3),
                       Text(
                         l10n.homeStudySummary(books?.length ?? 0, totalWords),
-                        style: theme.textTheme.bodySmall,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontSize: AppType.caption,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 Icon(
                   Symbols.chevron_right_rounded,
+                  size: 18,
                   color: colors.onSurfaceVariant,
                 ),
               ],
@@ -107,28 +113,60 @@ class WordbooksScreen extends ConsumerWidget {
         const SizedBox(height: AppTokens.space24),
         Padding(
           padding: side,
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l10n.vocabMyBooks,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: colors.primary,
-                  ),
-                ),
-              ),
-              AppIconButton(
-                icon: Symbols.add_rounded,
-                tooltip: l10n.vocabNewBook,
-                size: 32,
-                onPressed: create,
-              ),
-            ],
+          child: SectionLabel(
+            l10n.vocabBuiltIn,
+            small: true,
+            actionLabel: l10n.vocabSeeAll,
+            onAction: () => context.push(AppRoutes.builtInWordbooks),
           ),
         ),
         const SizedBox(height: AppTokens.space8),
+        if (builtInWordbooks.isEmpty)
+          AppEmptyState(
+            icon: Symbols.library_books_rounded,
+            title: l10n.vocabBuiltInEmpty,
+          )
+        else
+          SizedBox(
+            height: 182,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.fromLTRB(
+                AppTokens.pagePadding,
+                AppTokens.space8,
+                AppTokens.pagePadding,
+                AppTokens.space24,
+              ),
+              itemCount: builtInWordbooks.length,
+              separatorBuilder: (_, _) =>
+                  const SizedBox(width: AppTokens.space12),
+              itemBuilder: (_, i) => BuiltInCard(book: builtInWordbooks[i]),
+            ),
+          ),
+        const SizedBox(height: AppTokens.space8),
+        const Padding(
+          padding: side,
+          child: AppAdSlot(size: '320×100', height: 100),
+        ),
+        const SizedBox(height: AppTokens.space16),
+        Padding(
+          padding: side,
+          child: SectionLabel(
+            l10n.vocabMyBooks,
+            small: true,
+            leadingAction: AppIconButton(
+              icon: Symbols.add_rounded,
+              tooltip: l10n.vocabNewBook,
+              soft: true,
+              size: 28,
+              iconSize: 18,
+              onPressed: () => open(AppRoutes.wordbookNew),
+            ),
+            actionLabel: l10n.vocabSeeAll,
+            onAction: () => open(AppRoutes.myWordbooks),
+          ),
+        ),
+        const SizedBox(height: AppTokens.space12),
         if (books == null)
           const SizedBox.shrink()
         else if (books.isEmpty)
@@ -139,7 +177,7 @@ class WordbooksScreen extends ConsumerWidget {
             action: AppButton(
               label: l10n.vocabNewBook,
               expand: false,
-              onPressed: create,
+              onPressed: () => open(AppRoutes.wordbookNew),
             ),
           )
         else ...[
@@ -148,15 +186,9 @@ class WordbooksScreen extends ConsumerWidget {
               for (final (i, book) in books.indexed)
                 WordbookCard(
                   book: book,
-                  icon: wordbookIcons[book.icon],
-                  pastel: book.color == null
-                      ? AppPastels.cycle(i)
-                      : AppPastel.values[book.color!.clamp(0, 5)],
-                  onTap: () async {
-                    await context.push(AppRoutes.wordbookPath(book.id));
-                    // 안에서 단어를 지우거나 옮겼을 수 있다.
-                    await model.refresh();
-                  },
+                  pastel: wordbookPastel(book, i),
+                  samples: samples[book.id] ?? const [],
+                  onTap: () => open(AppRoutes.wordbookPath(book.id)),
                 ),
             ],
           ),
@@ -167,7 +199,7 @@ class WordbooksScreen extends ConsumerWidget {
   }
 }
 
-/// 누르면 전체 단어(검색)로 가는 검색 칸 모양.
+/// 누르면 검색 화면으로 가는 검색 칸 모양 (시안 `.search`: 아이콘 없이 안내 글만).
 class _SearchLink extends StatelessWidget {
   const _SearchLink({required this.hint, required this.onTap});
 
@@ -184,27 +216,18 @@ class _SearchLink extends StatelessWidget {
       semanticLabel: hint,
       child: Container(
         height: 48,
+        alignment: Alignment.centerLeft,
         padding: const EdgeInsets.symmetric(horizontal: AppTokens.space16),
         decoration: BoxDecoration(
           color: colors.surfaceContainer,
           borderRadius: BorderRadius.circular(AppTokens.radiusButton),
         ),
-        child: Row(
-          children: [
-            Icon(
-              Symbols.search_rounded,
-              size: 20,
-              color: colors.onSurfaceVariant,
-            ),
-            const SizedBox(width: AppTokens.space8),
-            Text(
-              hint,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                fontSize: 14,
-                color: colors.onSurfaceVariant,
-              ),
-            ),
-          ],
+        child: Text(
+          hint,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            fontSize: AppType.bodyL,
+            color: colors.onSurfaceVariant,
+          ),
         ),
       ),
     );

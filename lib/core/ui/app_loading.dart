@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/app_tokens.dart';
+import '../../app/theme/app_type.dart';
 
 /// 로딩 규칙 (시안 "토스트 · 확인창 · 로딩"):
 /// 1초 안에 끝나는 일은 로딩을 보이지 않는다. 2초 넘으면 [AppSpinner],
@@ -51,7 +52,7 @@ class AppLoadingRow extends StatelessWidget {
             child: Text(
               label,
               style: theme.textTheme.bodyMedium?.copyWith(
-                fontSize: 13,
+                fontSize: AppType.body,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -116,6 +117,7 @@ class AppProgressRing extends StatelessWidget {
     required this.label,
     this.size = 84,
     this.strokeWidth = 10,
+    this.labelSize = AppType.title,
   });
 
   /// 0~1.
@@ -123,6 +125,7 @@ class AppProgressRing extends StatelessWidget {
   final String label;
   final double size;
   final double strokeWidth;
+  final double labelSize;
 
   @override
   Widget build(BuildContext context) {
@@ -136,7 +139,7 @@ class AppProgressRing extends StatelessWidget {
           CircularProgressIndicator(
             value: value.clamp(0.0, 1.0),
             strokeWidth: strokeWidth,
-            strokeCap: StrokeCap.round,
+            strokeCap: StrokeCap.butt,
             color: context.tokens.accentFill,
             backgroundColor: colors.surfaceContainerHighest,
           ),
@@ -144,7 +147,7 @@ class AppProgressRing extends StatelessWidget {
             child: Text(
               label,
               style: theme.textTheme.titleMedium?.copyWith(
-                fontSize: size * 0.18,
+                fontSize: labelSize,
                 fontWeight: FontWeight.w700,
               ),
             ),

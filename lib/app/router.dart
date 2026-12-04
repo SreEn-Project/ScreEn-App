@@ -3,30 +3,38 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../features/about/presentation/screens/about_screen.dart';
+import '../features/contact/presentation/screens/contact_screen.dart';
+import '../features/gemma/presentation/screens/gemma_screen.dart';
 import '../features/history/presentation/screens/history_screen.dart';
-import '../features/study_goal/presentation/screens/goal_settings_screen.dart';
-import '../features/study_goal/presentation/screens/study_record_screen.dart';
 import '../features/home/presentation/screens/home_screen.dart';
 import '../features/language/presentation/screens/language_picker_screen.dart';
 import '../features/models/presentation/screens/language_models_screen.dart';
-import '../features/settings/di.dart';
-import '../features/gemma/presentation/screens/gemma_screen.dart';
-import '../features/settings/presentation/screens/ai_setup_screen.dart';
-import '../features/settings/presentation/screens/quick_languages_screen.dart';
+import '../features/onboarding/presentation/screens/onboarding_goal_screen.dart';
 import '../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../features/permission/presentation/screens/permission_screen.dart';
+import '../features/settings/di.dart';
+import '../features/settings/presentation/screens/ai_setup_screen.dart';
+import '../features/settings/presentation/screens/ai_advanced_screen.dart';
+import '../features/settings/presentation/screens/data_screens.dart';
+import '../features/settings/presentation/screens/engine_pick_screen.dart';
 import '../features/settings/presentation/screens/settings_screen.dart';
+import '../features/study_goal/presentation/screens/goal_settings_screen.dart';
+import '../features/study_goal/presentation/screens/study_record_screen.dart';
+import '../features/vocabulary/domain/entities/vocabulary.dart';
 import '../features/vocabulary/presentation/screens/all_words_screen.dart';
 import '../features/vocabulary/presentation/screens/assembly_screen.dart';
 import '../features/vocabulary/presentation/screens/falling_screen.dart';
 import '../features/vocabulary/presentation/screens/flashcards_screen.dart';
 import '../features/vocabulary/presentation/screens/learning_start_screen.dart';
 import '../features/vocabulary/presentation/screens/line_match_screen.dart';
-import '../features/vocabulary/domain/entities/vocabulary.dart';
+import '../features/vocabulary/presentation/screens/built_in_wordbooks_screen.dart';
+import '../features/vocabulary/presentation/screens/my_wordbooks_screen.dart';
+import '../features/vocabulary/presentation/screens/word_search_screen.dart';
 import '../features/vocabulary/presentation/screens/word_detail_screen.dart';
-import '../features/vocabulary/presentation/screens/wordbook_form_screen.dart';
+import '../features/vocabulary/presentation/screens/word_edit_screen.dart';
 import '../features/vocabulary/presentation/screens/word_test_screen.dart';
 import '../features/vocabulary/presentation/screens/wordbook_detail_screen.dart';
+import '../features/vocabulary/presentation/screens/wordbook_form_screen.dart';
 import '../features/vocabulary/presentation/screens/wordbooks_screen.dart';
 import 'app_shell.dart';
 
@@ -35,6 +43,7 @@ part 'router.g.dart';
 abstract final class AppRoutes {
   static const onboarding = '/onboarding';
   static const permission = '/permission';
+  static const onboardingGoal = '/onboarding/goal';
 
   // 하단 탭 (AppShell): 홈 · 단어장 · 기록 · 설정
   static const home = '/';
@@ -52,17 +61,28 @@ abstract final class AppRoutes {
   // 탭 위로 덮는 화면
   static const languages = '/languages';
   static const targetLanguage = '/target-language';
-  static const quickLanguages = '/quick-languages';
+  static const engines = '/engines';
+  static const cache = '/cache';
+  static const backup = '/backup';
   static const aiSetup = '/ai-setup';
+  static const aiAdvanced = '/ai-advanced';
   static const gemma = '/gemma';
   static const about = '/about';
+  static const contact = '/contact';
 
   static const allWords = '/vocabulary/words';
+  static const wordSearch = '/vocabulary/search';
+  static const myWordbooks = '/vocabulary/mine';
+  static const builtInWordbooks = '/vocabulary/builtin';
   static String wordbookPath(int id) => '/vocabulary/book/$id';
   static const wordbookNew = '/vocabulary/new';
   static String wordbookEditPath(int id) => '/vocabulary/book/$id/edit';
   static String wordPath(int id) => '/vocabulary/word/$id';
+  static String wordEditPath(int id) => '/vocabulary/word/$id/edit';
   static const learning = '/learning';
+
+  /// [wordbookId] 단어장을 골라 둔 학습 시작.
+  static String learningWith(int wordbookId) => '/learning?book=$wordbookId';
   static String wordTestPath(List<int> ids) =>
       '/learning/test/${ids.join(',')}';
   static String flashcardsPath(List<int> ids) =>
@@ -109,11 +129,17 @@ GoRouter createRouter({String initialLocation = AppRoutes.onboarding}) {
     routes: [
       GoRoute(
         path: AppRoutes.onboarding,
-        builder: (context, state) => const OnboardingScreen(),
+        builder: (context, state) => OnboardingScreen(
+          startAtLanguage: state.uri.queryParameters['step'] == 'language',
+        ),
       ),
       GoRoute(
         path: AppRoutes.permission,
         builder: (context, state) => const PermissionScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.onboardingGoal,
+        builder: (context, state) => const OnboardingGoalScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
@@ -148,6 +174,21 @@ GoRouter createRouter({String initialLocation = AppRoutes.onboarding}) {
                     ],
                   ),
                   GoRoute(
+                    path: 'search',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => const WordSearchScreen(),
+                  ),
+                  GoRoute(
+                    path: 'mine',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => const MyWordbooksScreen(),
+                  ),
+                  GoRoute(
+                    path: 'builtin',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => const BuiltInWordbooksScreen(),
+                  ),
+                  GoRoute(
                     path: 'words',
                     parentNavigatorKey: rootKey,
                     builder: (context, state) => const AllWordsScreen(),
@@ -158,6 +199,15 @@ GoRouter createRouter({String initialLocation = AppRoutes.onboarding}) {
                     builder: (context, state) => WordDetailScreen(
                       wordId: int.parse(state.pathParameters['id']!),
                     ),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        parentNavigatorKey: rootKey,
+                        builder: (context, state) => WordEditScreen(
+                          wordId: int.parse(state.pathParameters['id']!),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -188,12 +238,24 @@ GoRouter createRouter({String initialLocation = AppRoutes.onboarding}) {
         builder: (context, state) => const LanguagePickerScreen(),
       ),
       GoRoute(
-        path: AppRoutes.quickLanguages,
-        builder: (context, state) => const QuickLanguagesScreen(),
+        path: AppRoutes.engines,
+        builder: (context, state) => const EnginePickScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.cache,
+        builder: (context, state) => const CacheScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.backup,
+        builder: (context, state) => const BackupScreen(),
       ),
       GoRoute(
         path: AppRoutes.aiSetup,
         builder: (context, state) => const AiSetupScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiAdvanced,
+        builder: (context, state) => const AiAdvancedScreen(),
       ),
       GoRoute(
         path: AppRoutes.gemma,
@@ -233,6 +295,10 @@ GoRouter createRouter({String initialLocation = AppRoutes.onboarding}) {
                 WordTestScreen(selection: _selection(state)),
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.contact,
+        builder: (context, state) => const ContactScreen(),
       ),
       GoRoute(
         path: AppRoutes.about,

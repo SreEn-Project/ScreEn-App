@@ -68,17 +68,14 @@ void main() {
     expect(state()!.enabled, isFalse);
   });
 
-  test('분실 초기화는 키와 PIN을 지우고 엔진을 ML Kit으로 되돌린다', () async {
+  test('분실 초기화는 키와 PIN을 지운다', () async {
     await start(pin: '1234');
-    repository
-      ..apiKey = 'secret'
-      ..settings = repository.settings.copyWith(engine: EngineType.gemini);
+    repository.apiKey = 'secret';
 
     await vm().reset();
 
     expect(repository.apiKey, isNull);
     expect(repository.apiKeyPin, isNull);
-    expect(repository.settings.engine, EngineType.mlKit);
     expect(state()!.enabled, isFalse);
     expect(state()!.unlocked, isTrue);
   });

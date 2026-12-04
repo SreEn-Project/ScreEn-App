@@ -11,6 +11,7 @@ class Wordbook {
     this.color,
     this.icon,
     this.language,
+    this.lastStudiedAt,
   });
 
   final int id;
@@ -25,6 +26,9 @@ class Wordbook {
   /// 아이콘 이름 · 언어 코드 (AD-23).
   final String? icon;
   final String? language;
+
+  /// 마지막으로 외우거나 틀린 시각. 학습한 적 없으면 null.
+  final DateTime? lastStudiedAt;
 
   /// 단어장 안 모든 단어의 맞힌 횟수 · 푼 횟수 합 (AD-18).
   final int correctCount;

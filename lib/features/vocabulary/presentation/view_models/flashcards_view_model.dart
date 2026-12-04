@@ -1,5 +1,3 @@
-import 'selection_summary.dart';
-
 import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -8,6 +6,7 @@ import '../../../study_goal/di.dart';
 import '../../di.dart';
 import '../../domain/entities/vocabulary.dart';
 import '../../domain/usecases/vocabulary_usecases.dart';
+import 'selection_summary.dart';
 
 part 'flashcards_view_model.g.dart';
 
@@ -82,6 +81,11 @@ class FlashcardsViewModel extends _$FlashcardsViewModel {
       ),
     );
   }
+
+  /// 카드의 단어를 읽어 준다.
+  Future<void> speak(VocabularyWord word) => ref.read(speakTextProvider)(
+    SpeakTextParams(word.word, word.sourceLanguage),
+  );
 
   /// 못 외운 단어만 다시 본다.
   void reviewUnknown() {

@@ -1,3 +1,10 @@
+import 'data/datasources/speech_native_data_source.dart';
+import 'data/repositories/search_history_repository_impl.dart';
+import 'data/repositories/speech_repository_impl.dart';
+import 'domain/repositories/search_history_repository.dart';
+import 'domain/usecases/search_history_usecases.dart';
+import 'domain/repositories/speech_repository.dart';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../core/bridge/bridge_providers.dart';
@@ -118,8 +125,15 @@ CreateAssemblyGame createAssemblyGame(Ref ref) =>
     CreateAssemblyGame(ref.watch(vocabularyRepositoryProvider));
 
 @riverpod
-GetWordOfTheDay getWordOfTheDay(Ref ref) =>
-    GetWordOfTheDay(ref.watch(vocabularyRepositoryProvider));
+GetWordsOfTheDay getWordsOfTheDay(Ref ref) =>
+    GetWordsOfTheDay(ref.watch(vocabularyRepositoryProvider));
+
+@riverpod
+SpeechRepository speechRepository(Ref ref) =>
+    SpeechRepositoryImpl(SpeechNativeDataSource());
+
+@riverpod
+SpeakText speakText(Ref ref) => SpeakText(ref.watch(speechRepositoryProvider));
 
 @riverpod
 UpdateWordbookStyle updateWordbookStyle(Ref ref) =>
@@ -128,3 +142,23 @@ UpdateWordbookStyle updateWordbookStyle(Ref ref) =>
 @riverpod
 GetRecentWrongWords getRecentWrongWords(Ref ref) =>
     GetRecentWrongWords(ref.watch(vocabularyRepositoryProvider));
+
+@Riverpod(keepAlive: true)
+SearchHistoryRepository searchHistoryRepository(Ref ref) =>
+    SearchHistoryRepositoryImpl();
+
+@riverpod
+GetRecentSearches getRecentSearches(Ref ref) =>
+    GetRecentSearches(ref.watch(searchHistoryRepositoryProvider));
+
+@riverpod
+AddRecentSearch addRecentSearch(Ref ref) =>
+    AddRecentSearch(ref.watch(searchHistoryRepositoryProvider));
+
+@riverpod
+RemoveRecentSearch removeRecentSearch(Ref ref) =>
+    RemoveRecentSearch(ref.watch(searchHistoryRepositoryProvider));
+
+@riverpod
+ClearRecentSearches clearRecentSearches(Ref ref) =>
+    ClearRecentSearches(ref.watch(searchHistoryRepositoryProvider));

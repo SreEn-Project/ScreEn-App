@@ -6,9 +6,9 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../domain/entities/history_entry.dart';
 import '../../../vocabulary/domain/entities/vocabulary.dart';
 import '../../../vocabulary/presentation/widgets/word_edit_sheet.dart';
+import '../../domain/entities/history_entry.dart';
 import 'history_card.dart' show historyLanguageName;
 
 /// 기록 상세 바텀시트 (FL-13): 목록에서 줄여 보인 번역 · 원문을 전체로 보여 주고 복사한다.

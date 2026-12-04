@@ -35,7 +35,7 @@ final class LanguageModelsViewModelProvider
 }
 
 String _$languageModelsViewModelHash() =>
-    r'851d7961d25ef857cbc74c30857e11931661471d';
+    r'cf677fe68078b324f5343a1a8e34d2bded68726e';
 
 abstract class _$LanguageModelsViewModel
     extends $AsyncNotifier<LanguageModelsState> {

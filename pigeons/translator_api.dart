@@ -57,6 +57,10 @@ class AppSettings {
     required this.ageConfirmed,
     required this.aiTone,
     required this.glossary,
+    required this.sourceLanguage,
+    required this.saveHistory,
+    required this.engineOrder,
+    required this.disabledEngines,
   });
 
   /// BCP-47 언어 코드. 예: "ko", "en", "ja".
@@ -99,10 +103,28 @@ class AppSettings {
 
   /// AI 번역 용어집 (FL-11). 입력 순서 유지.
   List<GlossaryEntry> glossary;
+
+  /// 번역할(원문) 언어. "auto" = 자동 감지.
+  String sourceLanguage;
+
+  /// 번역 기록을 저장할지 (NA-23). 기본 켜짐.
+  bool saveHistory;
+
+  /// 번역 엔진 우선순위 (ML Kit 포함). 위에서부터 시도한다.
+  List<EngineType> engineOrder;
+
+  /// 꺼 둔 AI 엔진. ML Kit은 끌 수 없다.
+  List<EngineType> disabledEngines;
 }
+
+/// 앱 테마. 네이티브 화면(플로팅 버튼 · 오버레이)이 같은 테마를 쓰도록 넘긴다.
+enum ThemeSetting { system, light, dark }
 
 @HostApi()
 abstract class SettingsHostApi {
+  @async
+  void setTheme(ThemeSetting theme);
+
   @async
   AppSettings getSettings();
 
@@ -152,6 +174,26 @@ abstract class SettingsHostApi {
 
   @async
   void setAiTone(AiTone tone);
+
+  @async
+  void setSourceLanguage(String languageCode);
+
+  @async
+  void setSaveHistory(bool enabled);
+
+  @async
+  void setEngineOrder(List<EngineType> order);
+
+  @async
+  void setEngineEnabled(EngineType engine, bool enabled);
+
+  /// 앱 캐시 폴더 용량 (바이트).
+  @async
+  int getCacheBytes();
+
+  /// 앱 캐시를 비운다. 기록 · 단어장 · 설정 · 받은 모델은 건드리지 않는다.
+  @async
+  void clearCache();
 
   /// 용어집 전체를 바꾼다 (FL-11). 네이티브가 빈 칸 · 중복 · 개수를 정리해 저장한다.
   @async
@@ -238,6 +280,7 @@ class GemmaStatus {
     required this.hasToken,
     required this.deviceRamMb,
     required this.minRamMb,
+    required this.freeBytes,
   });
 
   GemmaState state;
@@ -255,6 +298,9 @@ class GemmaStatus {
   /// 기기 전체 메모리와 모델을 돌리는 데 필요한 최소 메모리 (MB). 모자라면 받기를 막는다.
   int deviceRamMb;
   int minRamMb;
+
+  /// 모델을 둘 저장공간의 남은 크기 (바이트).
+  int freeBytes;
 }
 
 /// Gemma 온디바이스 번역 모델 관리 (#174): 받기 · 취소 · 삭제 · Hugging Face 토큰.
@@ -281,6 +327,77 @@ abstract class GemmaHostApi {
 
   @async
   void clearHuggingFaceToken();
+}
+
+/// 문의 메일 한 통. [recipient]가 비면 메일 앱에서 직접 넣는다.
+class ContactMail {
+  ContactMail({
+    required this.recipient,
+    required this.subject,
+    required this.body,
+    required this.includeDeviceInfo,
+    required this.screenshots,
+  });
+
+  String recipient;
+  String subject;
+  String body;
+
+  /// 본문 끝에 앱 버전 · Android 버전 · 기기 모델을 붙인다.
+  bool includeDeviceInfo;
+
+  /// [ContactHostApi.pickScreenshots]가 돌려준 파일 경로.
+  List<String> screenshots;
+}
+
+/// 문의를 앱에서 바로 보낸 결과. unavailable = 보낼 주소(Apps Script 웹 앱)를 빌드에 넣지 않았다.
+enum ContactOnlineResult { sent, unavailable, failed, limited }
+
+/// 앱에서 바로 보내는 문의 한 통. 기기 정보와 사진 압축은 네이티브가 한다.
+class OnlineInquiry {
+  OnlineInquiry({
+    required this.subject,
+    required this.message,
+    required this.replyTo,
+    required this.includeDeviceInfo,
+    required this.screenshots,
+  });
+
+  String subject;
+  String message;
+
+  /// 답장 받을 이메일. 비어 있을 수 있다.
+  String replyTo;
+  bool includeDeviceInfo;
+
+  /// [ContactHostApi.pickScreenshots]가 돌려준 파일 경로.
+  List<String> screenshots;
+}
+
+/// 문의하기: 이미지 고르기, 바로 보내기, 메일 앱 열기.
+@HostApi()
+abstract class ContactHostApi {
+  /// 이 빌드에 문의를 바로 보낼 주소가 들어 있다.
+  bool canSendOnline();
+
+  /// 사진을 줄여 문의 서버(Apps Script 웹 앱)로 보낸다. 하루 보내는 횟수를 넘으면 limited.
+  @async
+  ContactOnlineResult sendOnline(OnlineInquiry inquiry);
+
+  /// 사용자가 고른 이미지를 앱 캐시에 복사해 경로를 돌려준다. 취소하면 빈 목록.
+  @async
+  List<String> pickScreenshots(int max);
+
+  /// 메일 작성 화면을 연다. 메일 앱이 없으면 false.
+  @async
+  bool composeEmail(ContactMail mail);
+}
+
+/// 발음 듣기: 기기의 음성 합성(Android TextToSpeech).
+@HostApi()
+abstract class SpeechHostApi {
+  /// [languageTag]는 BCP-47 코드. 그 언어 음성이 없으면 기기 기본 음성으로 읽는다.
+  void speak(String text, String languageTag);
 }
 
 @HostApi()
@@ -345,6 +462,7 @@ class Wordbook {
     this.color,
     this.icon,
     this.language,
+    this.lastStudiedAtMs,
   });
 
   int id;
@@ -361,6 +479,9 @@ class Wordbook {
   int? color;
   String? icon;
   String? language;
+
+  /// 마지막으로 외우거나 틀린 시각 (내 단어장 "최근 학습순"). 학습한 적 없으면 null.
+  int? lastStudiedAtMs;
 }
 
 /// 최근 틀린 단어 (AD-23, 홈 "모르는 단어").

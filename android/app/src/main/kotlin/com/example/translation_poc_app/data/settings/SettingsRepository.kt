@@ -1,6 +1,7 @@
 package com.example.translation_poc_app.data.settings
 
 import android.content.Context
+import androidx.datastore.core.DataMigration
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -16,7 +17,34 @@ import kotlinx.coroutines.flow.map
 import org.json.JSONArray
 import org.json.JSONObject
 
-private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "settings",
+    produceMigrations = { listOf(AutoTranslateOffMigration) },
+)
+
+/**
+ * 예전에는 덮어쓰기가 아닌 표시로 바꿔도 자동 번역의 저장 값이 남았다. 쓸 수 없는 설정에 켜져 있으면 꺼서 저장한다 (D-092).
+ * 앱을 켜고 설정을 처음 읽을 때 돈다.
+ */
+internal object AutoTranslateOffMigration : DataMigration<Preferences> {
+    override suspend fun shouldMigrate(currentData: Preferences): Boolean {
+        if (currentData[SettingsRepository.Keys.AUTO_TRANSLATE] != true) return false
+        val defaults = Settings()
+        return !autoTranslateAllowed(
+            enumOrDefault(currentData[SettingsRepository.Keys.CAPTURE_RANGE], defaults.captureRange),
+            enumOrDefault(currentData[SettingsRepository.Keys.RESULT_DISPLAY], defaults.resultDisplay),
+        )
+    }
+
+    override suspend fun migrate(currentData: Preferences): Preferences =
+        currentData.toMutablePreferences().apply { this[SettingsRepository.Keys.AUTO_TRANSLATE] = false }.toPreferences()
+
+    override suspend fun cleanUp() = Unit
+}
+
+// 저장된 이름이 없어진 값이면(앱 업데이트 등) 기본값으로 돌아간다.
+private inline fun <reified T : Enum<T>> enumOrDefault(name: String?, default: T): T =
+    name?.let { runCatching { enumValueOf<T>(it) }.getOrNull() } ?: default
 
 /**
  * 설정 저장소 (NA-16). DataStore가 단일 원본이며,
@@ -34,16 +62,14 @@ class SettingsRepository(context: Context) {
     suspend fun setTargetLanguage(languageCode: String) = edit { it[Keys.TARGET_LANGUAGE] = languageCode }
 
     // 클라우드 AI 엔진(Gemini · Groq)은 만 18세 확인(FL-09) 뒤에만 고른다: 확인 전 요청은 무시한다.
+    // 고른 엔진을 1순위로 올리고 켠다.
     suspend fun setEngine(engine: Engine) = edit {
         if (engine.needsApiKey && it[Keys.AGE_CONFIRMED] != true) return@edit
-        it[Keys.ENGINE] = engine.name
+        it.writeEnginePlan(it.enginePlan().promote(engine))
     }
 
-    // 확인을 거두면 AI 엔진도 ML Kit으로 되돌린다.
-    suspend fun setAgeConfirmed(confirmed: Boolean) = edit {
-        it[Keys.AGE_CONFIRMED] = confirmed
-        if (!confirmed) it[Keys.ENGINE] = Engine.ML_KIT.name
-    }
+    // 확인을 거두면 클라우드 AI는 우선순위에 남아 있어도 쓰지 않는다 (Settings.allowedEngines).
+    suspend fun setAgeConfirmed(confirmed: Boolean) = edit { it[Keys.AGE_CONFIRMED] = confirmed }
 
     suspend fun setAiTone(tone: AiTone) = edit { it[Keys.AI_TONE] = tone.name }
 
@@ -56,7 +82,11 @@ class SettingsRepository(context: Context) {
         if (range == CaptureRange.DRAG_REGION) it[Keys.AUTO_TRANSLATE] = false
     }
 
-    suspend fun setResultDisplay(display: ResultDisplay) = edit { it[Keys.RESULT_DISPLAY] = display.name }
+    // 자동 번역은 덮어쓰기에서만 쓴다: 다른 표시로 바꾸면 함께 끈다 (D-092).
+    suspend fun setResultDisplay(display: ResultDisplay) = edit {
+        it[Keys.RESULT_DISPLAY] = display.name
+        if (display != ResultDisplay.OVERLAY) it[Keys.AUTO_TRANSLATE] = false
+    }
 
     suspend fun setFixedRegion(region: NormalizedRegion) = edit { it[Keys.FIXED_REGION] = region.encode() }
 
@@ -71,8 +101,11 @@ class SettingsRepository(context: Context) {
     suspend fun setQuickLanguages(codes: List<String>) = edit { it[Keys.QUICK_LANGUAGES] = codes.joinToString(",") }
 
     suspend fun setAutoTranslate(enabled: Boolean) = edit {
-        val range = enumOrDefault(it[Keys.CAPTURE_RANGE], Settings().captureRange)
-        it[Keys.AUTO_TRANSLATE] = enabled && range != CaptureRange.DRAG_REGION
+        val defaults = Settings()
+        it[Keys.AUTO_TRANSLATE] = enabled && autoTranslateAllowed(
+            enumOrDefault(it[Keys.CAPTURE_RANGE], defaults.captureRange),
+            enumOrDefault(it[Keys.RESULT_DISPLAY], defaults.resultDisplay),
+        )
     }
 
     suspend fun setAutoShowDelayMs(ms: Long) =
@@ -82,6 +115,36 @@ class SettingsRepository(context: Context) {
         edit { it[Keys.HIDE_AFTER_INTERACTION] = Settings.normalizeHideAfterInteraction(ms) }
 
     suspend fun setSourceLanguage(code: String) = edit { it[Keys.SOURCE_LANGUAGE] = code }
+
+    suspend fun setSaveHistory(enabled: Boolean) = edit { it[Keys.SAVE_HISTORY] = enabled }
+
+    suspend fun setEngineOrder(order: List<Engine>) =
+        edit { it.writeEnginePlan(it.enginePlan().copy(order = Settings.normalizeEngineOrder(order))) }
+
+    suspend fun setEngineEnabled(engine: Engine, enabled: Boolean) =
+        edit { it.writeEnginePlan(it.enginePlan().enable(engine, enabled)) }
+
+    private fun androidx.datastore.preferences.core.MutablePreferences.writeEnginePlan(plan: Settings.EnginePlan) {
+        this[Keys.ENGINE_ORDER] = plan.order.joinToString(",") { it.name }
+        this[Keys.DISABLED_ENGINES] = plan.disabled.joinToString(",") { it.name }
+    }
+
+    // 새 키가 없으면 예전 값(engine · ai_order)에서 옮겨 읽는다.
+    private fun Preferences.enginePlan(): Settings.EnginePlan {
+        val order = this[Keys.ENGINE_ORDER] ?: return Settings.migrateEnginePlan(
+            this[Keys.LEGACY_ENGINE]?.let { name -> Engine.entries.firstOrNull { it.name == name } },
+            engines(this[Keys.LEGACY_AI_ORDER]),
+        )
+        return Settings.EnginePlan(
+            Settings.normalizeEngineOrder(engines(order)),
+            engines(this[Keys.DISABLED_ENGINES]).filter { it.isAi }.toSet(),
+        )
+    }
+
+    private fun engines(names: String?): List<Engine> =
+        names?.split(",")?.mapNotNull { name -> Engine.entries.firstOrNull { it.name == name } }.orEmpty()
+
+    suspend fun setTheme(theme: ThemeChoice) = edit { it[Keys.THEME] = theme.name }
 
     suspend fun setWifiOnlyModelDownload(enabled: Boolean) = edit { it[Keys.WIFI_ONLY_MODEL_DOWNLOAD] = enabled }
 
@@ -96,20 +159,19 @@ class SettingsRepository(context: Context) {
         val defaults = Settings()
         val ageConfirmed = this[Keys.AGE_CONFIRMED] ?: defaults.ageConfirmed
         val range = enumOrDefault(this[Keys.CAPTURE_RANGE], defaults.captureRange)
+        val display = enumOrDefault(this[Keys.RESULT_DISPLAY], defaults.resultDisplay)
+        val plan = enginePlan()
         return Settings(
             targetLanguage = this[Keys.TARGET_LANGUAGE] ?: defaults.targetLanguage,
-            // 연령 확인 전에 저장된 AI 엔진(이전 버전 등)은 ML Kit으로 본다.
-            engine = enumOrDefault(this[Keys.ENGINE], defaults.engine).takeIf { ageConfirmed || !it.needsApiKey }
-                ?: Engine.ML_KIT,
             captureRange = range,
-            resultDisplay = enumOrDefault(this[Keys.RESULT_DISPLAY], defaults.resultDisplay),
+            resultDisplay = display,
             onboardingCompleted = this[Keys.ONBOARDING_COMPLETED] ?: defaults.onboardingCompleted,
             fixedRegion = NormalizedRegion.decode(this[Keys.FIXED_REGION]),
             quickLanguages = this[Keys.QUICK_LANGUAGES]
                 ?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() }
                 ?.takeIf { it.isNotEmpty() }
                 ?: defaults.quickLanguages,
-            autoTranslate = (this[Keys.AUTO_TRANSLATE] ?: defaults.autoTranslate) && range != CaptureRange.DRAG_REGION,
+            autoTranslate = (this[Keys.AUTO_TRANSLATE] ?: defaults.autoTranslate) && autoTranslateAllowed(range, display),
             autoShowDelayMs = (this[Keys.AUTO_SHOW_DELAY] ?: defaults.autoShowDelayMs)
                 .coerceIn(Settings.AUTO_SHOW_DELAY_RANGE_MS),
             hideAfterInteractionMs = Settings.normalizeHideAfterInteraction(
@@ -124,16 +186,17 @@ class SettingsRepository(context: Context) {
             ageConfirmed = ageConfirmed,
             aiTone = enumOrDefault(this[Keys.AI_TONE], defaults.aiTone),
             glossary = decodeGlossary(this[Keys.GLOSSARY]),
+            saveHistory = this[Keys.SAVE_HISTORY] ?: defaults.saveHistory,
+            engineOrder = plan.order,
+            disabledEngines = plan.disabled,
+            theme = enumOrDefault(this[Keys.THEME], defaults.theme),
         )
     }
 
-    // 저장된 이름이 없어진 값이면(앱 업데이트 등) 기본값으로 돌아간다.
-    private inline fun <reified T : Enum<T>> enumOrDefault(name: String?, default: T): T =
-        name?.let { runCatching { enumValueOf<T>(it) }.getOrNull() } ?: default
-
-    private object Keys {
+    internal object Keys {
         val TARGET_LANGUAGE = stringPreferencesKey("target_language")
-        val ENGINE = stringPreferencesKey("engine")
+        // 예전 값: 새 우선순위가 저장되기 전까지만 읽는다.
+        val LEGACY_ENGINE = stringPreferencesKey("engine")
         val CAPTURE_RANGE = stringPreferencesKey("capture_range")
         val RESULT_DISPLAY = stringPreferencesKey("result_display")
         val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
@@ -151,6 +214,11 @@ class SettingsRepository(context: Context) {
         val AGE_CONFIRMED = booleanPreferencesKey("age_confirmed")
         val AI_TONE = stringPreferencesKey("ai_tone")
         val GLOSSARY = stringPreferencesKey("glossary")
+        val SAVE_HISTORY = booleanPreferencesKey("save_history")
+        val LEGACY_AI_ORDER = stringPreferencesKey("ai_order")
+        val ENGINE_ORDER = stringPreferencesKey("engine_order")
+        val DISABLED_ENGINES = stringPreferencesKey("disabled_engines")
+        val THEME = stringPreferencesKey("theme")
     }
 }
 

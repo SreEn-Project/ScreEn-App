@@ -45,12 +45,23 @@ enum CaptureMode { fullScreen, dragRegion, fixedRegion }
 /// 결과 표시 방식 (FL-07). 1단계는 list만 동작.
 enum DisplayMode { list, paragraph, overlay }
 
+/// 원문 언어 자동 감지 (네이티브 `Settings.SOURCE_LANGUAGE_AUTO`와 같게).
+const sourceLanguageAuto = 'auto';
+
+/// 번역 엔진 우선순위 기본값 (네이티브 `Settings.DEFAULT_ENGINE_ORDER`와 같게).
+const defaultEngineOrder = [
+  EngineType.mlKit,
+  EngineType.gemma,
+  EngineType.gemini,
+  EngineType.groq,
+];
+
 /// 빠른 언어 기본값 (네이티브 `Settings.DEFAULT_QUICK_LANGUAGES`와 같게).
 const defaultQuickLanguages = ['ko', 'en', 'ja', 'zh'];
 
 /// 빠른 언어는 최소 1개, 최대 [maxQuickLanguages]개 (버블 옵션 메뉴가 화면을 넘지 않게).
 const minQuickLanguages = 1;
-const maxQuickLanguages = 8;
+const maxQuickLanguages = 6;
 
 /// 자동 번역이 새 번역을 보여 주는 시점 (#35): 조작이 끝난 뒤 이 시간이 지나기 전에는 새 번역을 올리지 않는다.
 /// 0 = 번역이 되는 대로 바로. 번역 작업 자체는 화면이 멈추면 바로 시작한다.
@@ -122,5 +133,17 @@ abstract class TranslatorSettings with _$TranslatorSettings {
 
     /// AI 번역 용어집 (FL-11).
     @Default(<GlossaryEntry>[]) List<GlossaryEntry> glossary,
+
+    /// 번역할(원문) 언어. [sourceLanguageAuto] = 자동 감지.
+    @Default(sourceLanguageAuto) String sourceLanguage,
+
+    /// 번역 기록 저장 (NA-23).
+    @Default(true) bool saveHistory,
+
+    /// 번역 엔진 우선순위 (ML Kit 포함).
+    @Default(defaultEngineOrder) List<EngineType> engineOrder,
+
+    /// 꺼 둔 AI 엔진. ML Kit은 끌 수 없다.
+    @Default(<EngineType>{}) Set<EngineType> disabledEngines,
   }) = _TranslatorSettings;
 }

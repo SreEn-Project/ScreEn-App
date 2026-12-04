@@ -3,6 +3,11 @@ package com.example.translation_poc_app.overlay
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.draw.alpha
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -49,16 +54,12 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.draw.shadow
 import com.example.translation_poc_app.R
 import com.example.translation_poc_app.data.settings.ResultDisplay
-import com.example.translation_poc_app.translate.EngineId
 import com.example.translation_poc_app.translate.ItemStatus
 import com.example.translation_poc_app.translate.TranslatedItem
 import com.example.translation_poc_app.translate.TranslationError
 import com.example.translation_poc_app.translate.TranslationOutcome
 import kotlinx.coroutines.delay
 import java.util.Locale
-
-/** 복사한 항목 표시. [ALL]은 전체 복사. */
-private const val ALL = -1
 
 /**
  * O-05 번역 결과 목록 (NA-19): 흰 하단 시트(상단 28dp)에 원문 · 번역문 카드.
@@ -72,8 +73,10 @@ internal fun ResultSheet(
     onCopy: (String) -> Unit,
     /** 원문의 단어를 탭했다 (AD-01). null이면 단어를 고를 수 없다. */
     onWord: ((WordTarget) -> Unit)? = null,
-    /** 카드의 "단어장에 추가"를 눌렀다: 원문 · 번역을 채운 편집 화면으로. null이면 버튼이 없다. */
+    /** "단어 저장"을 눌렀다: 고른 항목의 원문 · 번역을 채운 편집 화면으로. null이면 버튼이 없다. */
     onAdd: ((TranslatedItem) -> Unit)? = null,
+    /** "다시 번역"을 눌렀다: 화면을 다시 읽어 번역한다. null이면 버튼이 없다. */
+    onRetranslate: (() -> Unit)? = null,
 ) {
     val colors = OverlayTheme.colors
     val noRipple = remember { MutableInteractionSource() }
@@ -118,8 +121,8 @@ internal fun ResultSheet(
         .background(colors.scrim)
         .clickable(interactionSource = noRipple, indication = null, onClick = onDismiss)
     Box(modifier = frame, contentAlignment = Alignment.BottomCenter) {
-        SheetSurface {
-            ResultList(outcome, display, onDismiss, onCopy, onWord, onAdd)
+        SheetSurface(fullBleed = true) {
+            ResultList(outcome, display, onDismiss, onCopy, onWord, onAdd, onRetranslate)
         }
     }
 }
@@ -182,9 +185,14 @@ private fun MessageCard(symbol: Symbol, tone: MessageTone, title: String, body: 
     }
 }
 
-/** 아래에서 올라오는 흰 시트. 시트 안을 눌러도 닫히지 않는다. */
+/** 아래에서 올라오는 흰 시트. 시트 안을 눌러도 닫히지 않는다. [fullBleed]면 좌우 · 아래 여백을 내용이 직접 정한다. */
 @Composable
-internal fun SheetSurface(content: @Composable ColumnScope.() -> Unit) {
+internal fun SheetSurface(
+    fullBleed: Boolean = false,
+    /** 입력 시트는 앱의 시트처럼 옅은 면 위에 흰 칸을 둔다. */
+    muted: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     val colors = OverlayTheme.colors
     val shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
     val maxHeight = (LocalConfiguration.current.screenHeightDp * 0.75f).dp
@@ -201,15 +209,15 @@ internal fun SheetSurface(content: @Composable ColumnScope.() -> Unit) {
             .fillMaxWidth()
             .heightIn(max = maxHeight)
             .clip(shape)
-            .background(colors.surface)
+            .background(if (muted) colors.surfaceMuted else colors.surface)
             .clickable(interactionSource = swallow, indication = null) {}
             .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
+            .padding(start = if (fullBleed) 0.dp else 20.dp, end = if (fullBleed) 0.dp else 20.dp, bottom = if (fullBleed) 0.dp else 20.dp),
     ) {
         // 손잡이
         Box(
             Modifier
-                .padding(top = 10.dp, bottom = 12.dp)
+                .padding(top = 10.dp, bottom = if (fullBleed) 0.dp else 12.dp)
                 .align(Alignment.CenterHorizontally)
                 .size(width = 36.dp, height = 4.dp)
                 .clip(RoundedCornerShape(50))
@@ -227,78 +235,74 @@ private fun ColumnScope.ResultList(
     onCopy: (String) -> Unit,
     onWord: ((WordTarget) -> Unit)?,
     onAdd: ((TranslatedItem) -> Unit)?,
+    onRetranslate: (() -> Unit)?,
 ) {
     val colors = OverlayTheme.colors
     // 문단형: 번역된 블록을 나누지 않고 한 문단으로 잇는다. 번역된 게 없으면 목록으로 보여 준다.
-    val paragraphAll = if (display == ResultDisplay.PARAGRAPH) paragraphText(result.items, result.targetLanguage) else null
-    // 문단형은 원문이 안 보이므로, 단어를 고르려면 "원문에서 단어 고르기"로 원문 목록을 펼친다 (AD-01).
-    var pickingWords by remember { mutableStateOf(false) }
-    val paragraph = paragraphAll.takeUnless { pickingWords }
-    var copied by remember { mutableStateOf<Int?>(null) }
+    val paragraph = if (display == ResultDisplay.PARAGRAPH) paragraphItem(result.items, result.targetLanguage) else null
+    // "단어 저장"이 담을 항목. 고르기 전에는 번역된 첫 항목.
+    var picked by remember { mutableStateOf<Int?>(null) }
+    val selected = picked?.takeIf { result.items.getOrNull(it)?.translated != null }
+        ?: result.items.indexOfFirst { it.translated != null }
+    val target = paragraph ?: result.items.getOrNull(selected)
+    var copied by remember { mutableStateOf(false) }
     LaunchedEffect(copied) {
-        if (copied != null) {
+        if (copied) {
             delay(1_500)
-            copied = null
+            copied = false
         }
     }
 
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            // 새 시안: 맨 위 언어 방향 알약 + 엔진 배지, 그 아래 "번역 결과 N".
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                BasicText(
-                    stringResource(R.string.result_languages, languageName(result.targetLanguage)),
-                    style = OverlayTheme.badge.copy(color = colors.onPrimaryContainer, fontWeight = FontWeight.Bold),
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(colors.primaryContainer)
-                        .padding(horizontal = 10.dp, vertical = 5.dp),
-                )
-                Spacer(Modifier.width(8.dp))
-                OverlayBadge(engineName(result.engine))
-            }
-            Spacer(Modifier.height(8.dp))
-            BasicText(
-                stringResource(R.string.result_count, result.items.size),
-                style = OverlayTheme.badge.copy(color = colors.primary, fontWeight = FontWeight.Bold),
-            )
-            if (onWord != null && paragraph == null) {
-                Spacer(Modifier.height(2.dp))
-                BasicText(
-                    stringResource(R.string.word_hint),
-                    style = OverlayTheme.caption.copy(color = colors.onSurfaceVariant),
-                )
-            }
-        }
-        PlainIconButton(Symbol.CLOSE, stringResource(R.string.result_close), colors.onSurface, onDismiss)
-    }
-    if (onWord != null && paragraphAll != null) {
-        Spacer(Modifier.height(12.dp))
-        PillButton(
-            text = stringResource(if (pickingWords) R.string.word_pick_paragraph_off else R.string.word_pick_paragraph),
-            style = PillStyle.SECONDARY,
-            onClick = { pickingWords = !pickingWords },
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Spacer(Modifier.height(8.dp))
-    }
-    Spacer(Modifier.height(16.dp))
-
-    LazyColumn(
-        modifier = Modifier.weight(1f, fill = false),
-        verticalArrangement = Arrangement.spacedBy(0.dp),
+    // 머리글: 언어 방향 알약, 오른쪽에 전체 복사 · 닫기.
+    Row(
+        modifier = Modifier.fillMaxWidth().height(52.dp).padding(start = 20.dp, end = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
+        val source = commonSource(result.items)
+        BasicText(
+            if (source == null) {
+                stringResource(R.string.result_languages, languageName(result.targetLanguage))
+            } else {
+                stringResource(R.string.result_languages_from, languageName(source), languageName(result.targetLanguage))
+            },
+            style = OverlayTheme.badge.copy(color = colors.primary, fontSize = 11.sp, fontWeight = FontWeight.Bold),
+            modifier = Modifier
+                .clip(RoundedCornerShape(8.dp))
+                .background(colors.primaryContainer)
+                .padding(horizontal = 10.dp, vertical = 4.dp),
+        )
+        Spacer(Modifier.weight(1f))
+        val copyLabel = stringResource(if (copied) R.string.result_copied else R.string.result_copy_all)
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(colors.primaryContainer)
+                .pressable {
+                    onCopy(paragraph?.translated ?: copyAllText(result.items))
+                    copied = true
+                }
+                .semantics { contentDescription = copyLabel },
+            contentAlignment = Alignment.Center,
+        ) {
+            SymbolIcon(if (copied) Symbol.CHECK else Symbol.CONTENT_COPY, colors.primary, size = 20.dp)
+        }
+        Spacer(Modifier.width(2.dp))
+        PlainIconButton(Symbol.CLOSE, stringResource(R.string.result_close), colors.onSurfaceVariant, onDismiss)
+    }
+    BasicText(
+        if (paragraph != null) stringResource(R.string.result_title) else stringResource(R.string.result_count, result.items.size),
+        style = OverlayTheme.caption.copy(color = colors.primary, fontWeight = FontWeight.Bold),
+        modifier = Modifier.fillMaxWidth().background(colors.surfaceMuted).padding(horizontal = 20.dp, vertical = 12.dp),
+    )
+
+    LazyColumn(modifier = Modifier.weight(1f, fill = false).fillMaxWidth()) {
         if (paragraph != null) {
-            item { ParagraphCard(paragraph, copied = copied == 0) { onCopy(paragraph); copied = 0 } }
+            item { ResultRow(paragraph, selected = true, paragraph = true, onSelect = {}, onWord = onWord) }
         } else {
             itemsIndexed(result.items) { index, item ->
-                if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(colors.outline))
-                ResultCard(item, copied = copied == index, onWord = onWord, onAdd = onAdd) {
-                    item.translated?.let {
-                        onCopy(it)
-                        copied = index
-                    }
-                }
+                if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(colors.divider))
+                ResultRow(item, selected = index == selected, paragraph = false, onSelect = { picked = index }, onWord = onWord)
             }
         }
         if (result.skipped > 0) {
@@ -306,67 +310,91 @@ private fun ColumnScope.ResultList(
                 BasicText(
                     stringResource(R.string.result_skipped, result.skipped, languageName(result.targetLanguage)),
                     style = OverlayTheme.caption.copy(color = colors.onSurfaceVariant),
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
                 )
             }
         }
     }
+    Box(Modifier.fillMaxWidth().height(1.dp).background(colors.divider))
 
-    Spacer(Modifier.height(16.dp))
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        PillButton(
-            text = stringResource(if (copied == ALL) R.string.result_copied else R.string.result_copy_all),
-            icon = if (copied == ALL) Symbol.CHECK else Symbol.CONTENT_COPY,
-            onClick = {
-                onCopy(paragraphAll ?: copyAllText(result.items))
-                copied = ALL
-            },
-            modifier = Modifier.weight(1f),
-        )
-        // AI로 다시 번역은 AI 엔진(NA-13)이 생기면 연결한다. ML Kit 결과일 때만 보인다.
-        if (result.engine == EngineId.ML_KIT) {
-            PillButton(
-                text = stringResource(R.string.result_retranslate_ai),
-                icon = Symbol.AUTO_AWESOME,
-                style = PillStyle.SECONDARY,
-                enabled = false,
-                onClick = {},
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 22.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (onAdd != null) {
+            SheetButton(
+                stringResource(R.string.result_save_word),
+                filled = false,
+                enabled = target?.translated != null,
                 modifier = Modifier.weight(1f),
-            )
+            ) { target?.let(onAdd) }
+        }
+        if (onRetranslate != null) {
+            SheetButton(stringResource(R.string.result_retranslate), filled = true, modifier = Modifier.weight(1f), onClick = onRetranslate)
         }
     }
-    if (result.engine == EngineId.ML_KIT) {
-        Spacer(Modifier.height(8.dp))
+}
+
+/** 결과 시트 아래 버튼: 높이 48, 모서리 14. [filled]면 주색 면, 아니면 주색 테두리. */
+@Composable
+private fun SheetButton(text: String, filled: Boolean, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
+    val colors = OverlayTheme.colors
+    val shape = RoundedCornerShape(14.dp)
+    Box(
+        modifier = modifier
+            .alpha(if (enabled) 1f else 0.4f)
+            .height(48.dp)
+            .clip(shape)
+            .background(if (filled) colors.primary else colors.surface)
+            .border(1.5.dp, colors.primary, shape)
+            .pressable(enabled = enabled, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
         BasicText(
-            stringResource(R.string.result_ai_coming_soon),
-            style = OverlayTheme.caption.copy(color = colors.onSurfaceVariant),
-            modifier = Modifier.align(Alignment.End).padding(end = 8.dp),
+            text,
+            style = OverlayTheme.caption.copy(color = if (filled) colors.onPrimary else colors.primary, fontWeight = FontWeight.Bold),
         )
     }
 }
 
-/** 번역문(본문) · 원문(회색 작은 글자) 평면 행. 오른쪽 위 복사. */
+/** 결과 한 줄: 고름 표시 원 + 번역문(굵게) · 원문(회색 작은 글자). 누르면 "단어 저장"의 대상이 된다. */
 @Composable
-private fun ResultCard(
+private fun ResultRow(
     item: TranslatedItem,
-    copied: Boolean,
+    selected: Boolean,
+    paragraph: Boolean,
+    onSelect: () -> Unit,
     onWord: ((WordTarget) -> Unit)?,
-    onAdd: ((TranslatedItem) -> Unit)?,
-    onCopy: () -> Unit,
 ) {
     val colors = OverlayTheme.colors
-    // 번역문이 먼저, 원문은 한 단계 낮춰 아래에. 항목은 카드 대신 평면 행 + 구분선으로 둔다 (리디자인 #188).
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 0.dp, top = 12.dp, bottom = 12.dp, end = 0.dp),
+            .background(if (selected) colors.selectedRow else colors.surface)
+            .then(if (item.translated != null) Modifier.pressable(onClick = onSelect) else Modifier)
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Column(Modifier.weight(1f).padding(top = 2.dp)) {
-            val originalStyle = OverlayTheme.caption.copy(color = colors.onSurfaceVariant)
+        Box(
+            modifier = Modifier
+                .size(22.dp)
+                .clip(CircleShape)
+                .then(if (selected) Modifier.background(colors.primary) else Modifier.border(1.5.dp, colors.outline, CircleShape)),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (selected) SymbolIcon(Symbol.CHECK, colors.onPrimary, size = 16.dp)
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(if (paragraph) 10.dp else 3.dp)) {
             if (item.translated != null) {
                 BasicText(
                     item.translated,
-                    style = OverlayTheme.translated.copy(color = colors.onSurface, fontSize = 17.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold),
+                    style = OverlayTheme.translated.copy(
+                        color = colors.onSurface,
+                        fontSize = 17.sp,
+                        lineHeight = if (paragraph) 26.sp else 24.sp,
+                        fontWeight = FontWeight.Bold,
+                    ),
                 )
             } else {
                 BasicText(
@@ -378,33 +406,19 @@ private fun ResultCard(
                     style = OverlayTheme.caption.copy(color = colors.onSurfaceVariant, fontStyle = FontStyle.Italic),
                 )
             }
-            Spacer(Modifier.height(6.dp))
+            val originalStyle = OverlayTheme.caption.copy(
+                color = colors.onSurfaceVariant,
+                fontSize = 12.sp,
+                lineHeight = if (paragraph) 19.sp else 17.sp,
+            )
             if (onWord != null) {
-                WordPickText(item.original, originalStyle) { word ->
+                // 원문의 단어를 누르면 사전 카드 (AD-01). 단어가 아닌 곳은 줄 고르기로 친다.
+                WordPickText(item.original, originalStyle, onMiss = onSelect) { word ->
                     onWord(WordTarget(word, item.original, item.sourceLanguage))
                 }
             } else {
                 BasicText(item.original, style = originalStyle)
             }
-            if (onAdd != null && item.translated != null) {
-                Spacer(Modifier.height(8.dp))
-                BasicText(
-                    stringResource(R.string.word_add_block),
-                    style = OverlayTheme.caption.copy(color = colors.primary, fontWeight = FontWeight.SemiBold),
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .pressable(onClick = { onAdd(item) })
-                        .padding(vertical = 4.dp),
-                )
-            }
-        }
-        if (item.translated != null) {
-            PlainIconButton(
-                if (copied) Symbol.CHECK else Symbol.CONTENT_COPY,
-                stringResource(R.string.result_copy),
-                if (copied) colors.primary else colors.onSurfaceVariant,
-                onCopy,
-            )
         }
     }
 }
@@ -414,7 +428,7 @@ private fun ResultCard(
  * 줄 끝 빈 곳이나 멀리 떨어진 곳은 무시한다.
  */
 @Composable
-private fun WordPickText(text: String, style: TextStyle, onWord: (String) -> Unit) {
+private fun WordPickText(text: String, style: TextStyle, onMiss: () -> Unit, onWord: (String) -> Unit) {
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val slop = with(LocalDensity.current) { 12.dp.toPx() }
     BasicText(
@@ -427,46 +441,12 @@ private fun WordPickText(text: String, style: TextStyle, onWord: (String) -> Uni
                 val offset = result.getOffsetForPosition(position).coerceIn(0, text.length - 1)
                 val box = result.getBoundingBox(offset)
                 val near = position.x in (box.left - slop)..(box.right + slop) && position.y in (box.top - slop)..(box.bottom + slop)
-                if (near) WordSelection.wordAt(text, offset)?.let(onWord)
+                val word = if (near) WordSelection.wordAt(text, offset) else null
+                if (word != null) onWord(word) else onMiss()
             }
         },
     )
 }
-
-/** 문단형 카드: 번역문만 한 덩어리로. 오른쪽 위 복사. */
-@Composable
-private fun ParagraphCard(text: String, copied: Boolean, onCopy: () -> Unit) {
-    val colors = OverlayTheme.colors
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(colors.background)
-            .padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
-    ) {
-        BasicText(
-            text,
-            style = OverlayTheme.translated.copy(color = colors.onSurface),
-            modifier = Modifier.weight(1f).padding(top = 2.dp),
-        )
-        PlainIconButton(
-            if (copied) Symbol.CHECK else Symbol.CONTENT_COPY,
-            stringResource(R.string.result_copy),
-            if (copied) colors.primary else colors.onSurfaceVariant,
-            onCopy,
-        )
-    }
-}
-
-@Composable
-private fun engineName(engine: EngineId): String = stringResource(
-    when (engine) {
-        EngineId.ML_KIT -> R.string.engine_ml_kit
-        EngineId.GEMINI -> R.string.engine_gemini
-        EngineId.GROQ -> R.string.engine_groq
-        EngineId.GEMMA -> R.string.engine_gemma
-    },
-)
 
 /** 엔진이 알려 준 실패 이유 → 제목 · 설명. 언어 모델 문제는 사용자가 할 수 있는 일을 알려 준다. */
 internal fun translationFailureText(error: TranslationError?): Pair<Int, Int> = when (error) {
@@ -497,6 +477,19 @@ internal fun paragraphText(items: List<TranslatedItem>, targetLanguage: String):
     if (parts.isEmpty()) return null
     return parts.joinToString(if (targetLanguage in NO_SPACE_LANGUAGES) "" else " ")
 }
+
+/** 문단형 결과의 한 줄: 번역문 · 원문을 각각 한 문단으로 이은 항목. 번역된 블록이 없으면 null. */
+internal fun paragraphItem(items: List<TranslatedItem>, targetLanguage: String): TranslatedItem? {
+    val translated = paragraphText(items, targetLanguage) ?: return null
+    val done = items.filter { !it.translated.isNullOrBlank() }
+    val source = done.first().sourceLanguage
+    val original = done.joinToString(if (source in NO_SPACE_LANGUAGES) "" else " ") { it.original.trim() }
+    return TranslatedItem(original, translated, source)
+}
+
+/** 모든 항목의 원문 언어가 같으면 그 코드, 섞였거나 모르면 null. */
+internal fun commonSource(items: List<TranslatedItem>): String? =
+    items.map { it.sourceLanguage }.distinct().singleOrNull()?.takeUnless { it.isBlank() || it == "und" }
 
 /** 전체 복사: 번역문을 빈 줄로 잇는다. 번역하지 못한 블록은 원문. */
 internal fun copyAllText(items: List<TranslatedItem>): String =

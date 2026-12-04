@@ -7,6 +7,7 @@ import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_tokens.dart';
 import 'app_notice.dart';
 import 'pressable.dart';
+import '../../app/theme/app_type.dart';
 
 /// 잠깐 떴다 사라지는 한 줄 결과 메시지 (시안 "토스트 · 확인창 · 로딩").
 /// 어두운 면 + 흰 글자 + 성격별 색 네모 아이콘, 모서리 8. 하단에서 올라와 2.5초 뒤 사라진다.
@@ -82,7 +83,7 @@ class _ToastView extends StatelessWidget {
     final media = MediaQuery.of(context);
     final text = theme.textTheme.bodyMedium?.copyWith(
       color: AppColors.lightBackground,
-      fontSize: 14,
+      fontSize: AppType.bodyL,
       fontWeight: FontWeight.w600,
     );
 

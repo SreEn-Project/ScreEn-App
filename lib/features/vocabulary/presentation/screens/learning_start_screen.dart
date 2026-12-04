@@ -1,21 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/router.dart';
 import '../../../../app/theme/app_tokens.dart';
+import '../../../../app/theme/app_type.dart';
+import '../../../../core/l10n/korean.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/vocabulary.dart';
 import '../view_models/wordbooks_view_model.dart';
-import '../widgets/vocabulary_sheets.dart';
 import '../view_models/wrong_words_view_model.dart';
+import '../widgets/vocabulary_sheets.dart';
 import '../widgets/word_edit_sheet.dart';
-import '../widgets/wordbook_selector.dart';
+import '../widgets/wordbook_card.dart';
 
-/// 학습 시작 (L-01, AD-07, 새 시안): 학습할 단어장을 고르고, 학습 방식 타일을 골라 아래 버튼으로 시작한다.
-/// 암기 테스트(AD-09) · 카드 학습(AD-08)이 열려 있고 선 잇기(AD-11) · 하강형 타이핑(AD-12) · 단어 조립(AD-13)이 열려 있다.
+/// 학습 시작 (L-01, AD-07, 시안 "학습 시작"): 위에는 고른 단어장 목록, 아래에는 고정된
+/// 학습 범위 · 학습 방식 타일(AD-08 · 09 · 11 · 12 · 13) · 시작 버튼.
 class LearningStartScreen extends ConsumerStatefulWidget {
   const LearningStartScreen({super.key, this.initialWordbookId});
 
@@ -63,7 +66,7 @@ class _LearningStartScreenState extends ConsumerState<LearningStartScreen> {
       context,
       books: books,
       selectedIds: selection.ids.toSet(),
-      title: AppLocalizations.of(context).learnPickBook,
+      samples: ref.read(wordbookSamplesProvider).value ?? const {},
       wrongCount: wrong,
     );
     if (picked != null && mounted) {
@@ -97,6 +100,7 @@ class _LearningStartScreenState extends ConsumerState<LearningStartScreen> {
     final books = ref.watch(wordbooksViewModelProvider).value;
     final selection = books == null ? null : _selection(books);
     final wrongCount = ref.watch(wrongWordCountProvider).value ?? 0;
+    final samples = ref.watch(wordbookSamplesProvider).value ?? const {};
     final Wordbook? selected = books == null
         ? null
         : selection!.isWrongBook
@@ -110,35 +114,35 @@ class _LearningStartScreenState extends ConsumerState<LearningStartScreen> {
         : selection.summarize(books);
     final modes = [
       _Mode(
-        icon: Symbols.style_rounded,
+        icon: LucideIcons.layers,
         pastel: AppPastel.mint,
         title: l10n.learnCards,
         hint: l10n.learnCardsHint,
         path: AppRoutes.flashcardsPath,
       ),
       _Mode(
-        icon: Symbols.checklist_rounded,
+        icon: LucideIcons.listChecks,
         pastel: AppPastel.peach,
         title: l10n.learnTest,
         hint: l10n.learnTestHint,
         path: AppRoutes.wordTestPath,
       ),
       _Mode(
-        icon: Symbols.link_rounded,
+        icon: LucideIcons.link,
         pastel: AppPastel.sky,
         title: l10n.learnMatch,
         hint: l10n.learnMatchHint,
         path: AppRoutes.lineMatchPath,
       ),
       _Mode(
-        icon: Symbols.arrow_downward_rounded,
+        icon: LucideIcons.arrowDownToLine,
         pastel: AppPastel.lilac,
         title: l10n.learnFall,
         hint: l10n.learnFallHint,
         path: AppRoutes.fallingPath,
       ),
       _Mode(
-        icon: Symbols.extension_rounded,
+        icon: LucideIcons.puzzle,
         pastel: AppPastel.butter,
         title: l10n.learnAssemble,
         hint: l10n.learnAssembleHint,
@@ -146,12 +150,12 @@ class _LearningStartScreenState extends ConsumerState<LearningStartScreen> {
       ),
     ];
 
-    Widget body;
+    final Widget body;
     if (books == null) {
       body = const SizedBox.shrink();
     } else if (books.isEmpty) {
       body = Padding(
-        padding: const EdgeInsets.only(top: AppTokens.sectionGap),
+        padding: const EdgeInsets.all(AppTokens.pagePadding),
         child: Column(
           children: [
             const IconBadge(icon: Symbols.menu_book_rounded, size: 48),
@@ -167,85 +171,182 @@ class _LearningStartScreenState extends ConsumerState<LearningStartScreen> {
         ),
       );
     } else {
-      final count = selected?.wordCount ?? 0;
-      body = Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      final picked = [
+        for (final (i, book) in books.indexed)
+          if (selection!.ids.contains(book.id)) (i, book),
+      ];
+      final colors = theme.colorScheme;
+      void pick() => _pick(books, selection!);
+      body = ListView(
+        padding: const EdgeInsets.only(top: AppTokens.space12),
         children: [
-          SectionTitle(l10n.learnBook),
-          const SizedBox(height: AppTokens.sectionTitleGap),
-          WordbookSelector(
-            label: selected?.name ?? '',
-            count: selected?.wordCount,
-            onTap: () => _pick(books, selection!),
+          _BooksHeader(
+            books: selection!.isWrongBook ? 1 : picked.length,
+            words: selected?.wordCount ?? 0,
+            onChange: pick,
           ),
-          if (selected != null) ...[
-            const SizedBox(height: AppTokens.space12),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppTokens.sectionTitleIndent,
-              ),
-              child: Text(
-                l10n.learnBookStats(
-                  selected.wordCount,
-                  selected.memorizedCount,
-                ),
-                style: theme.textTheme.bodySmall,
+          DecoratedBox(
+            decoration: BoxDecoration(
+              border: Border.symmetric(
+                horizontal: BorderSide(color: colors.outlineVariant),
               ),
             ),
-          ],
-          const SizedBox(height: AppTokens.sectionGap),
-          SectionTitle(l10n.learnRange),
-          const SizedBox(height: AppTokens.sectionTitleGap),
-          _RangePicker(
-            total: count,
-            part: _part,
-            count: _count.clamp(1, count < 1 ? 1 : count),
-            onPart: (v) => setState(() => _part = v),
-            onCount: (v) => setState(() => _count = v),
-          ),
-          const SizedBox(height: AppTokens.sectionGap),
-          SectionTitle(l10n.learnTypes),
-          const SizedBox(height: AppTokens.sectionTitleGap),
-          _ModeGrid(
-            modes: modes,
-            selected: _mode,
-            enabled: count > 0,
-            onSelect: (i) => setState(() => _mode = i),
-            trailing: _MakeWordTile(
-              title: l10n.learnMakeWord,
-              hint: l10n.learnMakeWordHint,
-              onTap: () => _makeWord(books),
+            child: Column(
+              children: [
+                if (selection.isWrongBook)
+                  WrongBookRow(
+                    count: wrongCount,
+                    verticalPadding: 10,
+                    onTap: pick,
+                  )
+                else
+                  for (final (n, (i, book)) in picked.indexed) ...[
+                    if (n > 0)
+                      Container(height: 1, color: colors.outlineVariant),
+                    WordbookCard(
+                      book: book,
+                      pastel: wordbookPastel(book, i),
+                      samples: samples[book.id] ?? const [],
+                      swatchSize: 44,
+                      ringSize: 36,
+                      verticalPadding: 10,
+                      onTap: pick,
+                    ),
+                  ],
+              ],
             ),
           ),
-          if (count == 0) ...[
-            const SizedBox(height: AppTokens.space12),
-            Text(l10n.learnTestNeedWords, style: theme.textTheme.bodySmall),
-          ],
         ],
       );
     }
 
-    final ready = books != null && selected != null && (selected.wordCount) > 0;
-    return AppPage(
-      title: l10n.learnTitle,
-      bottom: books == null || books.isEmpty
-          ? null
-          : AppButton(
-              label: l10n.learnStartWith(modes[_mode].title),
-              onPressed: ready
-                  ? () {
-                      final total = selected.wordCount;
-                      final n = _count.clamp(1, total);
-                      final path = modes[_mode].path(selection!.ids);
-                      // 일부만: ?n=개수 (전체보다 적을 때만).
-                      context.push(_part && n < total ? '$path?n=$n' : path);
-                    }
-                  : null,
-            ),
-      children: [body],
+    final total = selected?.wordCount ?? 0;
+    final ready = selected != null && total > 0;
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: AppHeaderColumn(
+          children: [
+            AppHeader(title: l10n.learnStartTitle),
+            Expanded(child: body),
+            if (books != null && books.isNotEmpty)
+              AppBottomBar(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _RangePicker(
+                      total: total,
+                      part: _part,
+                      count: _count.clamp(1, total < 1 ? 1 : total),
+                      onPart: (v) => setState(() => _part = v),
+                      onCount: (v) => setState(() => _count = v),
+                    ),
+                    const SizedBox(height: AppTokens.space12),
+                    _ModeGrid(
+                      modes: modes,
+                      selected: _mode,
+                      enabled: ready,
+                      onSelect: (i) => setState(() => _mode = i),
+                      trailing: _ModeTile(
+                        icon: LucideIcons.pencilLine,
+                        pastel: AppPastel.rose,
+                        title: l10n.learnMakeWord,
+                        hint: l10n.learnMakeWordHint,
+                        onTap: () => _makeWord(books),
+                      ),
+                    ),
+                    const SizedBox(height: AppTokens.space12),
+                    AppButton(
+                      label: l10n.learnStartWith(
+                        _withParticle(context, modes[_mode].title),
+                      ),
+                      height: 52,
+                      onPressed: ready
+                          ? () {
+                              final n = _count.clamp(1, total);
+                              final path = modes[_mode].path(selection!.ids);
+                              // 일부만: ?n=개수 (전체보다 적을 때만).
+                              context.push(
+                                _part && n < total ? '$path?n=$n' : path,
+                              );
+                            }
+                          : null,
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }
+
+/// "학습할 단어장 · 2개 · 150단어 | 변경 ›".
+class _BooksHeader extends StatelessWidget {
+  const _BooksHeader({
+    required this.books,
+    required this.words,
+    required this.onChange,
+  });
+
+  final int books;
+  final int words;
+  final VoidCallback onChange;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final style = theme.textTheme.bodySmall?.copyWith(
+      fontSize: AppType.body,
+      color: theme.colorScheme.primary,
+    );
+    return Pressable(
+      onTap: onChange,
+      scale: 1,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppTokens.pagePadding,
+          0,
+          AppTokens.pagePadding,
+          AppTokens.space12,
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text.rich(
+                TextSpan(
+                  text: '${l10n.learnBooksHeader} ',
+                  style: style?.copyWith(fontWeight: FontWeight.w700),
+                  children: [
+                    TextSpan(
+                      text: l10n.learnBooksSummary(books, words),
+                      style: style?.copyWith(fontWeight: FontWeight.w500),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            AppMoreLink(
+              l10n.learnChange,
+              fontSize: AppType.body,
+              weight: FontWeight.w400,
+              padding: EdgeInsets.zero,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 한국어는 "카드로 시작"처럼 조사를 붙인다.
+String _withParticle(BuildContext context, String mode) =>
+    Localizations.localeOf(context).languageCode == 'ko'
+    ? '$mode${directionParticle(mode)}'
+    : mode;
 
 class _Mode {
   const _Mode({
@@ -263,7 +364,7 @@ class _Mode {
   final String Function(List<int> ids) path;
 }
 
-/// 학습 방식 2열 파스텔 타일 (새 시안 "학습 시작"): 이름 · 짧은 설명 + 오른쪽 아래 흐린 큰 아이콘.
+/// 학습 방식 2열 파스텔 타일 (시안 `.mc`): 높이 80, 이름 16 · 설명 12 + 오른쪽 아래 흐린 큰 아이콘.
 /// 고른 타일은 초록 2dp 테두리 + 오른쪽 위 체크.
 class _ModeGrid extends StatelessWidget {
   const _ModeGrid({
@@ -271,7 +372,7 @@ class _ModeGrid extends StatelessWidget {
     required this.selected,
     required this.enabled,
     required this.onSelect,
-    this.trailing,
+    required this.trailing,
   });
 
   final List<_Mode> modes;
@@ -280,109 +381,128 @@ class _ModeGrid extends StatelessWidget {
   final ValueChanged<int> onSelect;
 
   /// 고르지 않고 누르면 바로 동작하는 마지막 타일 (단어 만들기).
-  final Widget? trailing;
+  final Widget trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final tiles = [
+      for (final (i, mode) in modes.indexed)
+        Opacity(
+          opacity: enabled ? 1 : 0.45,
+          child: _ModeTile(
+            icon: mode.icon,
+            pastel: mode.pastel,
+            title: mode.title,
+            hint: mode.hint,
+            selected: enabled && i == selected,
+            onTap: enabled ? () => onSelect(i) : null,
+          ),
+        ),
+      trailing,
+    ];
+    return Column(
+      children: [
+        for (var i = 0; i < tiles.length; i += 2) ...[
+          if (i > 0) const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(child: tiles[i]),
+              const SizedBox(width: 10),
+              Expanded(
+                child: i + 1 < tiles.length ? tiles[i + 1] : const SizedBox(),
+              ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _ModeTile extends StatelessWidget {
+  const _ModeTile({
+    required this.icon,
+    required this.pastel,
+    required this.title,
+    required this.hint,
+    required this.onTap,
+    this.selected = false,
+  });
+
+  final IconData icon;
+  final AppPastel pastel;
+  final String title;
+  final String hint;
+  final bool selected;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final tokens = context.tokens;
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = (constraints.maxWidth - AppTokens.space12) / 2;
-        return Wrap(
-          spacing: AppTokens.space12,
-          runSpacing: AppTokens.space12,
-          children: [
-            for (final (i, mode) in modes.indexed)
-              SizedBox(
-                width: width,
-                height: 88,
-                child: Opacity(
-                  opacity: enabled ? 1 : 0.45,
-                  child: AppPastelCard(
-                    pastel: mode.pastel,
-                    selected: enabled && i == selected,
-                    onTap: enabled ? () => onSelect(i) : null,
-                    padding: EdgeInsets.zero,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(
-                        AppTokens.radiusCard - 2,
-                      ),
-                      child: Stack(
-                        children: [
-                          Positioned(
-                            right: -12,
-                            bottom: -12,
-                            child: Transform.rotate(
-                              angle: -0.17,
-                              child: Icon(
-                                mode.icon,
-                                size: 72,
-                                color: tokens
-                                    .pastel(mode.pastel)
-                                    .text
-                                    .withValues(alpha: 0.18),
-                              ),
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 12,
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  mode.title,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  mode.hint,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.bodySmall,
-                                ),
-                              ],
-                            ),
-                          ),
-                          if (enabled && i == selected)
-                            Positioned(
-                              top: 10,
-                              right: 10,
-                              child: Container(
-                                width: 22,
-                                height: 22,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: tokens.accentFill,
-                                ),
-                                child: Icon(
-                                  Symbols.check_rounded,
-                                  size: 14,
-                                  weight: 700,
-                                  color: theme.colorScheme.onTertiary,
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
+    final style = context.tokens.pastel(pastel);
+    final scaler = MediaQuery.textScalerOf(context);
+    return SizedBox(
+      height: 80 + (scaler.scale(AppType.titleL) - AppType.titleL) * 2,
+      child: AppPastelCard(
+        pastel: pastel,
+        selected: selected,
+        onTap: onTap,
+        padding: EdgeInsets.zero,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(AppTokens.radiusCard - 2),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Positioned(
+                right: -16,
+                bottom: -14,
+                child: Transform.rotate(
+                  angle: -0.17,
+                  child: Icon(
+                    icon,
+                    size: 70,
+                    color: style.text.withValues(alpha: 0.18),
                   ),
                 ),
               ),
-            if (trailing != null)
-              SizedBox(width: width, height: 88, child: trailing),
-          ],
-        );
-      },
+              Padding(
+                padding: EdgeInsets.all(selected ? 10 : 12)
+                    .copyWith(left: selected ? 12 : 14),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontSize: AppType.titleL,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      hint,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontSize: AppType.caption,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (selected)
+                const Positioned(
+                  top: 10,
+                  right: 10,
+                  child: AppCheckDot(size: 22),
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -407,33 +527,30 @@ class _RangePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     void step(int delta) =>
         onCount((count + delta).clamp(1, total < 1 ? 1 : total));
 
-    // 좁은 칸이라 버튼 컴포넌트의 안쪽 여백 없이 글자만 둔 알약 모양 (−10 · − · + · +10).
+    // 시안 `.rstep i`: ±10은 46폭 연초록, ±1은 40폭 회녹색.
     Widget stepButton(String label, int delta) {
-      final enabled = part && total > 0;
-      final colors = theme.colorScheme;
-      return Expanded(
-        child: Opacity(
-          opacity: enabled ? 1 : 0.4,
-          child: Pressable(
-            onTap: enabled ? () => step(delta) : null,
-            semanticLabel: label,
-            child: Container(
-              height: 44,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: colors.surfaceContainer,
-                borderRadius: BorderRadius.circular(AppTokens.radiusButton),
-              ),
-              child: Text(
-                label,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: colors.primary,
-                ),
-              ),
+      final one = delta.abs() == 1;
+      return Pressable(
+        onTap: total > 0 ? () => step(delta) : null,
+        semanticLabel: label,
+        child: Container(
+          width: one ? 40 : 46,
+          height: 36,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: one ? colors.surfaceContainer : colors.primaryContainer,
+            borderRadius: BorderRadius.circular(AppTokens.radiusS),
+          ),
+          child: Text(
+            label,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontSize: one ? AppType.tile : AppType.bodyL,
+              fontWeight: FontWeight.w700,
+              color: colors.primary,
             ),
           ),
         ),
@@ -443,14 +560,25 @@ class _RangePicker extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppTokens.sectionTitleIndent,
-          ),
-          child: Text(
-            l10n.learnRangeOf(total, part ? count : total),
-            style: theme.textTheme.bodySmall,
-          ),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.learnRange,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontSize: AppType.body,
+                  fontWeight: FontWeight.w700,
+                  color: colors.primary,
+                ),
+              ),
+            ),
+            Text(
+              l10n.learnRangeOf(total, part ? count : total),
+              style: theme.textTheme.bodySmall?.copyWith(
+                fontSize: AppType.body,
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: AppTokens.space8),
         AppSegmented<bool>(
@@ -461,19 +589,19 @@ class _RangePicker extends StatelessWidget {
           enabled: total > 0,
         ),
         if (part) ...[
-          const SizedBox(height: AppTokens.space12),
+          const SizedBox(height: AppTokens.space8),
           Row(
             children: [
               stepButton('−10', -10),
               const SizedBox(width: AppTokens.space8),
               stepButton('−', -1),
               Expanded(
-                child: Center(
-                  child: Text(
-                    l10n.learnRangeCount(count),
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                    ),
+                child: Text(
+                  l10n.learnRangeCount(count),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontSize: AppType.heading,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
               ),
@@ -484,50 +612,6 @@ class _RangePicker extends StatelessWidget {
           ),
         ],
       ],
-    );
-  }
-}
-
-/// "단어 만들기 · 새 단어 추가" 타일: 학습 방식이 아니라 눌러서 바로 새 단어를 추가한다.
-class _MakeWordTile extends StatelessWidget {
-  const _MakeWordTile({
-    required this.title,
-    required this.hint,
-    required this.onTap,
-  });
-
-  final String title;
-  final String hint;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return AppPastelCard(
-      pastel: AppPastel.rose,
-      onTap: onTap,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            hint,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodySmall,
-          ),
-        ],
-      ),
     );
   }
 }

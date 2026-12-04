@@ -15,7 +15,8 @@ class DisplaySettingsViewModel extends _$DisplaySettingsViewModel {
     yield* ref.watch(watchSettingsProvider)().map(DisplaySettings.of);
   }
 
-  Future<void> setMode(DisplayMode mode) =>
+  /// 표시 방식을 바꾼다. 켜져 있던 자동 번역이 이 때문에 꺼졌으면 true (D-092).
+  Future<bool> setMode(DisplayMode mode) =>
       ref.read(changeDisplayModeProvider)(mode);
 
   Future<void> setButtonSize(int dp) => ref.read(changeButtonSizeProvider)(dp);

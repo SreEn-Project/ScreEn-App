@@ -34,39 +34,37 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingStart => '시작하기';
 
   @override
-  String get onboardingIntro1Title => '보이는 그대로 번역해요';
+  String get onboardingIntro1Title => '화면의 글자를\n바로 번역해요';
 
   @override
-  String get onboardingIntro1Highlight => '번역';
+  String get onboardingIntro1Highlight => '바로 번역';
 
   @override
-  String get onboardingIntro1Body =>
-      '게임, 만화, SNS처럼 글자를 복사할 수 없는 화면도 찍어서 바로 번역해요.';
+  String get onboardingIntro1Body => '다른 앱 위에서 영역을 고르면 그 자리에서 번역 결과를 보여줘요.';
 
   @override
-  String get onboardingIntro2Title => '버튼 하나면 충분해요';
+  String get onboardingIntro2Title => '번역할 곳만\n골라서 번역해요';
 
   @override
-  String get onboardingIntro2Highlight => '버튼';
+  String get onboardingIntro2Highlight => '골라서';
 
   @override
-  String get onboardingIntro2Body => '다른 앱 위에 떠 있는 버튼을 누르면 지금 화면의 글자를 읽어 번역해요.';
+  String get onboardingIntro2Body => '끌어서 영역을 고르거나, 화면 전체를 한 번에 번역할 수 있어요.';
 
   @override
-  String get onboardingIntro3Title => '기기 안에서 안전하게';
+  String get onboardingIntro3Title => '모르는 단어는\n단어장에 담아요';
 
   @override
-  String get onboardingIntro3Highlight => '안전';
+  String get onboardingIntro3Highlight => '단어장';
 
   @override
-  String get onboardingIntro3Body =>
-      '기본 번역은 기기 안에서 처리돼요. 화면 이미지는 저장하거나 보내지 않아요.';
+  String get onboardingIntro3Body => '번역한 단어를 단어장에 저장하고, 뜻과 예문을 함께 모아 둘 수 있어요.';
 
   @override
-  String get onboardingLanguageTitle => '어떤 언어로 번역할까요?';
+  String get onboardingLanguageTitle => '어떤 언어로\n번역할까요?';
 
   @override
-  String get onboardingLanguageHighlight => '언어';
+  String get onboardingLanguageHighlight => '번역';
 
   @override
   String get onboardingLanguageBody => '나중에 설정에서 바꿀 수 있어요.';
@@ -84,35 +82,34 @@ class AppLocalizationsKo extends AppLocalizations {
   String get languagePickerTitle => '대상 언어';
 
   @override
-  String get permissionTitle => '두 가지만 허용해 주세요';
+  String get permissionTitle => '번역을 위해\n권한이 필요해요';
 
   @override
-  String get permissionHighlight => '허용';
+  String get permissionHighlight => '권한';
 
   @override
-  String get permissionBody => '번역 버튼을 띄우고 실행 중임을 알리는 데 필요해요.';
+  String get permissionBody => '번역 중에만 쓰고, 화면 내용은 기기 밖으로 보내지 않아요.';
 
   @override
   String get permissionOverlayTitle => '다른 앱 위에 표시';
 
   @override
-  String get permissionOverlayBody => '어떤 앱을 쓰든 번역 버튼과 결과를 화면 위에 띄워요.';
+  String get permissionOverlayBody => '번역 결과를 앱 위에 띄워요 (필수)';
 
   @override
   String get permissionNotificationTitle => '알림';
 
   @override
-  String get permissionNotificationBody =>
-      '번역 서비스가 켜져 있는 동안 알림으로 알려 주고, 거기서 바로 끌 수 있어요.';
+  String get permissionNotificationBody => '번역 서비스가 실행 중임을 알려요';
 
   @override
-  String get permissionAllow => '허용하기';
+  String get permissionAllow => '허용';
 
   @override
-  String get permissionContinue => '계속하기';
+  String get permissionContinue => '다음';
 
   @override
-  String get permissionPending => '모두 허용하면 계속할 수 있어요';
+  String get permissionPending => '다른 앱 위에 표시를 허용하면 계속할 수 있어요';
 
   @override
   String get homeGreeting => '안녕하세요';
@@ -269,7 +266,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get captureModeFull => '전체 화면';
 
   @override
-  String get captureModeRegion => '영역 선택';
+  String get captureModeRegion => '드래그';
 
   @override
   String get captureModeFixed => '고정 영역';
@@ -333,7 +330,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsAiSetupDetail => 'Gemini · Groq API 키 등록';
 
   @override
-  String get apiKeyTitle => 'AI 번역 설정';
+  String get apiKeyTitle => '외부 AI 키';
 
   @override
   String get apiKeyHint => 'Gemini API 키를 붙여 넣으세요';
@@ -563,16 +560,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAutoTranslateUnavailable =>
-      '결과 표시가 \'본문 위에 표시\'이고 캡처 영역이 전체 화면이나 고정 영역일 때만 쓸 수 있어요.';
+      '캡처 영역이 전체 화면이나 고정 영역일 때만 쓸 수 있어요.';
 
   @override
-  String get settingsHideOverlayOnly => '본문 위에 표시에서만';
+  String get settingsAutoTranslateOverlayOnly =>
+      '원문 위에 덮기(오버레이) 표시에서만 사용할 수 있어요.';
 
   @override
-  String get settingsAutoShowDelay => '새 번역을 보여 줄 시점 (조작이 끝난 뒤)';
+  String get settingsAutoTranslateTurnedOff => '결과 표시를 바꿔서 자동 번역을 껐어요';
 
   @override
-  String get settingsHideAfterInteraction => '화면을 조작하면 번역 결과를 닫기까지';
+  String get settingsHideOverlayOnly => '원문 위에 덮기에서만';
+
+  @override
+  String get settingsAutoShowDelay => '새 번역을 보여 줄 시점';
+
+  @override
+  String get settingsHideAfterInteraction => '화면을 조작하면 결과 닫기';
 
   @override
   String get settingsAutoInstant => '바로';
@@ -651,7 +655,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get aboutVersion => '버전';
 
   @override
-  String get aboutPrivacy => '개인정보처리방침';
+  String get aboutPrivacy => '개인정보 처리방침';
 
   @override
   String get aboutLicenses => '오픈소스 라이선스';
@@ -707,16 +711,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String vocabDeleteBookTitle(String name) {
-    return '‘$name’ 단어장을 삭제할까요?';
+    return '$name 삭제할까요?';
   }
 
   @override
-  String vocabDeleteBookBody(int count) {
-    return '안의 단어 $count개도 함께 지워져요.';
-  }
+  String get vocabDeleteBookBody =>
+      '단어장에서만 사라져요. 다른 단어장에도 있는 단어는 그대로 남고, 어디에도 없는 단어는 함께 삭제돼요.';
 
   @override
-  String get vocabSearchHint => '단어 · 뜻 검색';
+  String get vocabSearchHint => '단어 검색';
 
   @override
   String get vocabSortNewest => '최신순';
@@ -773,6 +776,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get vocabNoWords => '이 단어장은 비어 있어요';
 
   @override
+  String get vocabSearchBooks => '단어장';
+
+  @override
+  String get vocabSearchWords => '단어';
+
+  @override
   String get vocabNoResult => '찾는 단어가 없어요';
 
   @override
@@ -824,7 +833,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get vocabAddDuplicate => '그 단어장에 같은 단어가 이미 있어요';
 
   @override
-  String get vocabRemoveFromBook => '이 단어장에서 빼기';
+  String get vocabRemoveFromBook => '단어장에서 빼기';
 
   @override
   String get vocabRemoveFromBookTitle => '이 단어장에서 뺄까요?';
@@ -981,7 +990,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String learnPickBookDone(int count) {
-    return '$count개 선택해 학습';
+    return '$count개 선택 완료';
   }
 
   @override
@@ -996,25 +1005,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String get learnTypes => '학습 유형';
 
   @override
-  String get learnTest => '암기 테스트';
+  String get learnTest => '테스트';
 
   @override
-  String get learnTestHint => '뜻을 보고 단어를 쓰거나, 보기에서 고르기';
+  String get learnTestHint => '객관식 · 입력';
 
   @override
   String get learnTestNeedWords => '단어를 하나 이상 저장하면 볼 수 있어요';
 
   @override
-  String get learnCards => '카드 학습';
+  String get learnCards => '카드';
 
   @override
   String get learnGames => '미니게임';
 
   @override
-  String get learnMatch => '선 잇기';
+  String get learnMatch => '짝 맞추기';
 
   @override
-  String get learnCardsHint => '카드를 뒤집어 뜻을 보고, 밀어서 외웠는지 나눠요';
+  String get learnCardsHint => '뒤집어서 외우기';
 
   @override
   String get cardsTitle => '카드 학습';
@@ -1035,7 +1044,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get cardsFlipHint => '카드를 탭하면 뒤집혀요';
+  String get cardsFlipHint => '탭하면 뒤집혀요';
 
   @override
   String get cardsSwipeHint => '왼쪽으로 밀면 못 외움, 오른쪽으로 밀면 외움';
@@ -1044,7 +1053,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardsKnown => '외웠어요';
 
   @override
-  String get cardsUnknown => '못 외웠어요';
+  String get cardsUnknown => '아직 몰라요';
 
   @override
   String get cardsResultTitle => '카드 학습 결과';
@@ -1070,16 +1079,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardsUnknownWords => '못 외운 단어';
 
   @override
-  String get learnMatchHint => '단어에서 뜻으로 선을 이어요';
+  String get learnMatchHint => '선 잇기';
 
   @override
-  String get learnFall => '하강형 타이핑';
+  String get learnFall => '떨어지는 단어';
 
   @override
   String get learnAssemble => '단어 조립';
 
   @override
-  String get matchTitle => '선 잇기';
+  String get matchTitle => '짝 맞추기';
 
   @override
   String matchScore(int score) {
@@ -1101,10 +1110,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get matchRetry => '다시 하기';
 
   @override
-  String get learnFallHint => '떨어지는 단어를 입력해서 없애요';
+  String get learnFallHint => '타이핑 게임';
 
   @override
-  String get fallTitle => '하강형 타이핑';
+  String get fallTitle => '떨어지는 단어';
 
   @override
   String get fallRules => '블록이 바닥에 닿으면 목숨이 줄어요. 목숨 3개, 점점 빨라져요';
@@ -1161,7 +1170,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fallMissedWords => '놓친 단어';
 
   @override
-  String get learnAssembleHint => '조각이나 글자 카드로 단어를 완성해요';
+  String get learnAssembleHint => '조각 맞추기';
 
   @override
   String get assembleTitle => '단어 조립';
@@ -1203,6 +1212,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get assembleResultTitle => '단어 조립 결과';
+
+  @override
+  String get wotdSpeak => '발음 듣기';
 
   @override
   String get wotdTitle => '오늘의 단어';
@@ -1261,10 +1273,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get testPromptMeaning => '이 뜻의 단어는?';
+  String get testPromptMeaning => '뜻에 맞는 단어를 입력하세요';
 
   @override
-  String get testPromptWord => '이 단어의 뜻은?';
+  String get testPromptWord => '단어의 뜻은?';
 
   @override
   String get testAnswerHint => '단어를 입력하세요';
@@ -1273,7 +1285,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get testSubmit => '확인';
 
   @override
-  String get testNext => '다음 문제';
+  String get testNext => '다음';
 
   @override
   String get testSeeResult => '결과 보기';
@@ -1320,7 +1332,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get testRetry => '다시 풀기';
 
   @override
-  String get testDone => '끝내기';
+  String get testRetryWrong => '틀린 단어 다시 풀기';
+
+  @override
+  String get testDone => '확인';
 
   @override
   String get vocabStudy => '단어 학습';
@@ -1344,7 +1359,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsGemmaDetail => '기기 안 AI 번역 모델 받기 · 삭제';
 
   @override
-  String get gemmaTitle => 'Gemma (기기 안 AI)';
+  String get gemmaTitle => '전용 번역 AI';
 
   @override
   String get gemmaIntro =>
@@ -1367,7 +1382,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get gemmaCancel => '받기 멈추기';
+  String get gemmaCancel => '받기 취소';
 
   @override
   String get gemmaResume => '이어서 받기';
@@ -1435,7 +1450,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get gemmaFootnote =>
-      'Gemma는 Google의 오픈 모델이에요. 작은 모델이라 번역 품질은 Gemini · Groq보다 낮을 수 있고, 처음 번역할 때 모델을 불러오느라 몇 초 걸려요.';
+      '모델 파일은 기기 안에만 저장되고, 번역은 인터넷 없이 기기에서 처리돼요. 모델에는 Gemma 이용 약관이 적용돼요.';
 
   @override
   String get navVocabulary => '단어장';
@@ -1448,7 +1463,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String homeStudySummary(int books, int words) {
-    return '단어장 $books권 · 단어 $words개';
+    return '단어장 $books개 · $words개';
   }
 
   @override
@@ -1579,6 +1594,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get recordNextMonth => '다음 달';
 
   @override
+  String get recordPickMonth => '연 · 월 고르기';
+
+  @override
+  String get recordYearWheel => '연도';
+
+  @override
+  String get recordMonthWheel => '월';
+
+  @override
   String goalDayTitle(String date) {
     return '$date 목표';
   }
@@ -1670,13 +1694,31 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get goalSettingsNote =>
-      '여기서 정한 목표는 매일 똑같이 적용돼요. 바꾼 값은 오늘부터 적용되고, 지난 기록은 그대로예요. 특정한 날만의 목표는 기록에서 그 날짜를 눌러 추가해요.';
+      '매일 목표는 바꾼 값이 오늘부터 적용되고 지난 기록은 그대로예요. 점이 있는 날은 그 날만의 목표가 있어요.';
 
   @override
   String get goalNone => '아직 목표가 없어요. 목표 설정에서 정해 보세요.';
 
   @override
-  String get goalTitleHint => '목표 (예: 예문 5개 읽기)';
+  String get goalTitleHint => '예) 단어 15개 외우기';
+
+  @override
+  String get goalTargetHintWords => '하루에 몇 개를 외우면 달성인지 정해요.';
+
+  @override
+  String get goalTargetHintTime => '하루에 앱을 몇 분 사용하면 달성인지 정해요.';
+
+  @override
+  String get goalTargetHintCount => '카드 · 테스트 · 게임을 하루에 몇 번 끝내면 달성인지 정해요.';
+
+  @override
+  String get goalHourUnit => '시간';
+
+  @override
+  String get goalMinuteUnit => '분';
+
+  @override
+  String get goalTimeWheelHint => '시간과 분을 각각 돌려서 골라요 · 분은 5분 단위';
 
   @override
   String get goalTargetHint => '하루에 얼마나 하면 달성인지 정해요.';
@@ -1686,7 +1728,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String homeGoalToday(int done, int total) {
-    return '오늘 $done/$total 달성';
+    return '오늘 $done / $total 달성';
   }
 
   @override
@@ -1707,7 +1749,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get vocabColor => '색 바꾸기';
 
   @override
-  String get wordbookEditTitle => '단어장 편집';
+  String get wordbookEditTitle => '단어장 수정';
 
   @override
   String get wordbookFieldName => '이름';
@@ -1731,7 +1773,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get wordbookTagNone => '정하지 않음';
 
   @override
-  String get vocabMenuEdit => '이름 · 색 · 아이콘 편집';
+  String get vocabMenuEdit => '단어장 수정';
 
   @override
   String get vocabMenuSort => '단어 정렬';
@@ -1752,7 +1794,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get vocabViewMeaningOnly => '뜻만';
 
   @override
-  String get vocabViewHint => '가려진 쪽은 눌러서 확인해요';
+  String get vocabViewHint => '모든 단어 목록에 똑같이 적용돼요. 가려진 쪽은 눌러서 뒤집어 볼 수 있어요.';
 
   @override
   String get vocabSortSheetTitle => '단어 정렬';
@@ -1773,7 +1815,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get translateSettingsTitle => '번역 설정';
 
   @override
-  String get translateSettingsHint => '엔진 · 캡처 · 표시 · 자동 번역';
+  String get translateSettingsHint => '번역 엔진 · 캡처 · 표시 · 자동 번역';
 
   @override
   String get learnRange => '학습 범위';
@@ -1798,11 +1840,912 @@ class AppLocalizationsKo extends AppLocalizations {
   String get learnWrongBook => '오답 단어장';
 
   @override
-  String get learnWrongBookHint => '자동 · 틀린 적 있는 단어만 · 외우면 빠져요';
+  String get learnWrongBookHint => '틀린 적 있는 단어만 · 외우면 빠져요';
 
   @override
   String get learnMakeWord => '단어 만들기';
 
   @override
   String get learnMakeWordHint => '새 단어 추가';
+
+  @override
+  String get settingsSheetConfirm => '확인';
+
+  @override
+  String get captureHintFull => '화면 전체를 한 번에 번역해요';
+
+  @override
+  String get captureHintRegion => '번역할 영역을 끌어서 골라요';
+
+  @override
+  String get captureHintFixed => '저장해 둔 영역만 번역해요';
+
+  @override
+  String get displayHintList => '블록마다 원문과 번역을 나눠 보여요';
+
+  @override
+  String get displayHintParagraph => '한 문단으로 이어서 보여요';
+
+  @override
+  String get displayHintOverlay => '화면 글자 위치에 번역을 덮어요';
+
+  @override
+  String get onboardingIntro4Title => '카드와 게임으로\n꾸준히 외워요';
+
+  @override
+  String get onboardingIntro4Highlight => '꾸준히';
+
+  @override
+  String get onboardingIntro4Body => '카드, 테스트, 게임으로 외우고 목표를 달성해 매일 기록을 이어가요.';
+
+  @override
+  String get onboardingGoalTitle => '하루 학습 목표를\n정해요';
+
+  @override
+  String get onboardingGoalHighlight => '학습 목표';
+
+  @override
+  String get onboardingGoalBody =>
+      '자동으로 세어 주는 목표를 켜 보세요. 직접 체크할 목표는 나중에 추가할 수 있어요.';
+
+  @override
+  String get onboardingGoalAuto => '자동 집계 · 추천';
+
+  @override
+  String get onboardingGoalManual => '직접 체크 · 추천';
+
+  @override
+  String get onboardingGoalSample => '예문 5개 읽기';
+
+  @override
+  String get onboardingGoalLater => '나중에 하기';
+
+  @override
+  String get adLabel => '광고';
+
+  @override
+  String adBanner(String size) {
+    return '배너 광고 · $size';
+  }
+
+  @override
+  String homeWeekRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get homeWeekPick => '주 고르기';
+
+  @override
+  String get homeWeekPrev => '이전 주';
+
+  @override
+  String get homeWeekNext => '다음 주';
+
+  @override
+  String get homeWrongEmpty => '아직 틀린 단어가 없어요';
+
+  @override
+  String adLargeBanner(String size) {
+    return '대형 배너 · $size';
+  }
+
+  @override
+  String vocabWordsShort(int count) {
+    return '$count단어';
+  }
+
+  @override
+  String get vocabBuiltIn => '기본 제공';
+
+  @override
+  String get vocabBuiltInEmpty => '아직 기본 제공 단어장이 없어요';
+
+  @override
+  String get vocabBuiltInEmptyHint => '준비되면 여기에서 바로 외울 수 있어요';
+
+  @override
+  String get vocabSeeAll => '전체 보기';
+
+  @override
+  String vocabBuiltInMemorized(int memorized, int words) {
+    return '외움 $memorized / $words';
+  }
+
+  @override
+  String get vocabNoSample => '아직 단어가 없어요';
+
+  @override
+  String get vocabGroupByBook => '단어장별';
+
+  @override
+  String get vocabMineRecent => '최근 학습순';
+
+  @override
+  String get vocabMineName => '이름순';
+
+  @override
+  String get vocabMineCount => '단어 많은 순';
+
+  @override
+  String get searchHint => '단어 · 단어장 검색';
+
+  @override
+  String searchLanguages(int count) {
+    return '언어 · 인기순 $count개';
+  }
+
+  @override
+  String get searchAll => '전체';
+
+  @override
+  String get searchRecent => '최근 검색';
+
+  @override
+  String get searchClearAll => '전체 삭제';
+
+  @override
+  String get searchRecentEmpty => '최근 검색어가 없어요';
+
+  @override
+  String searchBooksBand(int count) {
+    return '단어장 $count';
+  }
+
+  @override
+  String searchWordsBand(int count) {
+    return '단어 $count';
+  }
+
+  @override
+  String get searchRemove => '지우기';
+
+  @override
+  String get vocabModeWordOnly => '단어만 보기';
+
+  @override
+  String get vocabModeMeaningOnly => '뜻만 보기';
+
+  @override
+  String get sourceAuto => '자동 감지';
+
+  @override
+  String get pairSource => '번역할 언어';
+
+  @override
+  String get pairTarget => '번역될 언어';
+
+  @override
+  String get pairSwap => '언어 바꾸기';
+
+  @override
+  String get seeDetail => '자세히 보기';
+
+  @override
+  String settingsGoalCount(int count) {
+    return '목표 $count개';
+  }
+
+  @override
+  String get settingsWordAlarm => '오늘의 단어 알림';
+
+  @override
+  String get settingsWordView => '단어 보기 방식';
+
+  @override
+  String get settingsSectionData => '데이터';
+
+  @override
+  String get settingsSaveHistory => '기록 저장';
+
+  @override
+  String get cacheTitle => '캐시 정리';
+
+  @override
+  String get cacheHeadline => '번역 캐시';
+
+  @override
+  String get cacheBody => '같은 문장을 다시 번역할 때 시간을 아껴 줘요.';
+
+  @override
+  String get cacheUsage => '사용량';
+
+  @override
+  String get cacheCurrent => '현재 용량';
+
+  @override
+  String get cacheLimit => '최대 용량';
+
+  @override
+  String get cacheAuto => '자동 정리';
+
+  @override
+  String get cacheAutoTrim => '한도를 넘으면 오래된 것부터 지우기';
+
+  @override
+  String get cacheClear => '캐시 비우기';
+
+  @override
+  String get cacheCleared => '캐시를 비웠어요';
+
+  @override
+  String get backupTitle => '백업 · 복원';
+
+  @override
+  String get backupSection => '백업';
+
+  @override
+  String get backupExport => '파일로 내보내기';
+
+  @override
+  String get backupExportHint => '단어장 · 학습 기록 · 설정';
+
+  @override
+  String get backupImport => '파일에서 가져오기';
+
+  @override
+  String get backupImportHint => '내보낸 파일로 복원해요';
+
+  @override
+  String get backupKeyNote => 'API 키는 백업에 포함되지 않아요.';
+
+  @override
+  String get notReady => '아직 준비 중이에요';
+
+  @override
+  String get aboutTagline => '화면 속 글자를 바로 번역해요.';
+
+  @override
+  String get aboutSectionLegal => '약관 · 라이선스';
+
+  @override
+  String get aboutTerms => '이용 약관';
+
+  @override
+  String get aboutGemmaTerms => 'Gemma 이용 약관';
+
+  @override
+  String quickLanguagesNote(int max) {
+    return '플로팅 버튼 메뉴와 설정의 언어 메뉴에 먼저 보여요. 받은 언어에서 골라 추가해요. 최대 $max개까지 고를 수 있어요.';
+  }
+
+  @override
+  String get quickRemove => '빼기';
+
+  @override
+  String get quickAdd => '언어 추가';
+
+  @override
+  String get quickAddTitle => '빠른 언어 추가';
+
+  @override
+  String get quickAddHint =>
+      '받은 언어 중에서 골라요. 여러 개를 고를 수 있어요. 다른 언어를 쓰려면 먼저 \"받을 수 있는 언어\"에서 받아 주세요.';
+
+  @override
+  String get quickAddEmpty =>
+      '추가할 수 있는 받은 언어가 없어요. 먼저 \"받을 수 있는 언어\"에서 받아 주세요.';
+
+  @override
+  String quickAddConfirm(int count) {
+    return '$count개 추가';
+  }
+
+  @override
+  String countItems(int count) {
+    return '$count개';
+  }
+
+  @override
+  String get modelsBase => '기본';
+
+  @override
+  String get modelsBaseLanguage => '기본 언어';
+
+  @override
+  String modelsSizeShort(int size) {
+    return '${size}MB';
+  }
+
+  @override
+  String modelsTotal(int size) {
+    return '받은 언어 용량 ${size}MB';
+  }
+
+  @override
+  String get modelsDownloadFailedShort => '받지 못했어요';
+
+  @override
+  String get enginePickTitle => '사용할 엔진';
+
+  @override
+  String get enginePickHint =>
+      '위에서부터 차례로 번역을 시도하고, 실패하면 다음 엔진으로 넘어가요. 손잡이를 끌어 순서를 바꾸고, 쓰지 않을 AI는 끄세요.';
+
+  @override
+  String get enginePriority => '우선순위';
+
+  @override
+  String get engineAlways => '항상 사용';
+
+  @override
+  String get engineMlKitShort => '기본 · 무료 · 오프라인';
+
+  @override
+  String get engineInUse => '사용 중';
+
+  @override
+  String get engineReady => '준비됨';
+
+  @override
+  String get engineOff => '꺼짐';
+
+  @override
+  String get engineNotDownloaded => '받기 전';
+
+  @override
+  String get engineKeyNeeded => '키 필요';
+
+  @override
+  String get enginePrivateAi => '전용 번역 AI';
+
+  @override
+  String get enginePrivateAiHint => '기기 안에서 빠르게 번역';
+
+  @override
+  String get externalKeysTitle => '외부 AI 키';
+
+  @override
+  String get externalKeysHint => 'Gemini · Groq · 연령 확인';
+
+  @override
+  String get vocabViewBothShort => '단어 + 뜻';
+
+  @override
+  String get vocabViewBothHint => '한 줄에 둘 다 보여요';
+
+  @override
+  String get vocabViewWordOnlyHint => '뜻은 가려져요. 눌러서 확인해요';
+
+  @override
+  String get vocabViewMeaningOnlyHint => '단어는 가려져요. 눌러서 확인해요';
+
+  @override
+  String get vocabSortSheetHint =>
+      '모든 단어 목록에 똑같이 적용돼요. 정답률은 테스트 · 게임에서 맞힌 비율이고, 아직 안 푼 단어는 맨 뒤로 가요.';
+
+  @override
+  String vocabMeaningsBand(int count) {
+    return '뜻 $count';
+  }
+
+  @override
+  String get vocabStudyingShort => '학습 중';
+
+  @override
+  String vocabProgressSolved(String status, int attempt, int correct) {
+    return '$status · $attempt회 중 $correct회 정답';
+  }
+
+  @override
+  String vocabProgressUnsolved(String status) {
+    return '$status · 아직 안 풀었어요';
+  }
+
+  @override
+  String vocabSourceFrom(String app) {
+    return '번역 · $app';
+  }
+
+  @override
+  String get vocabAddBook => '단어장 추가';
+
+  @override
+  String get vocabKeepOneBook => '단어장 하나에는 들어 있어야 해요';
+
+  @override
+  String get aiAgeBand => '연령 확인';
+
+  @override
+  String get aiAgeRow => '만 18세 이상이에요';
+
+  @override
+  String get aiAgeRowSub => 'Gemini · Groq 이용 약관 때문에 필요해요';
+
+  @override
+  String get apiKeyRow => 'API 키';
+
+  @override
+  String get apiKeyNone => '등록 안 됨';
+
+  @override
+  String get apiKeySet => '등록됨';
+
+  @override
+  String get apiKeyFootnote => '키는 이 기기에만 암호화해서 저장돼요. 서버로 보내지 않아요.';
+
+  @override
+  String get aiAgeNeeded => '연령 확인을 먼저 켜 주세요';
+
+  @override
+  String get aiAdvancedBand => '추가 설정';
+
+  @override
+  String get aiAdvancedRow => '고급 설정';
+
+  @override
+  String get aiAdvancedRowSub => '말투 · 용어집 · 키 PIN';
+
+  @override
+  String apiKeySheetTitle(String brand) {
+    return '$brand API 키';
+  }
+
+  @override
+  String get apiKeySheetHintGemini =>
+      'Google AI Studio에서 발급한 키를 붙여 넣어 주세요. 번역할 글은 Google 서버로 보내져요.';
+
+  @override
+  String get apiKeySheetHintGroq =>
+      'Groq Console에서 발급한 키를 붙여 넣어 주세요. 번역할 글은 Groq 서버로 보내져요.';
+
+  @override
+  String get apiKeyDelete => '키 삭제';
+
+  @override
+  String apiKeyDeleteTitle(String brand) {
+    return '$brand API 키를 삭제할까요?';
+  }
+
+  @override
+  String apiKeyDeleteBody(String brand) {
+    return '이 기기에 저장된 키가 지워져요. $brand 번역을 쓰려면 키를 다시 넣어야 해요.';
+  }
+
+  @override
+  String get apiKeySavedTested => '키를 저장했고 연결도 확인했어요';
+
+  @override
+  String apiKeySavedUntested(String reason) {
+    return '키를 저장했지만 연결 확인에 실패했어요: $reason';
+  }
+
+  @override
+  String get gemmaHeading => 'ScreEn 번역 AI';
+
+  @override
+  String get gemmaTagline => '게임 · UI 문장에 맞춘 기기 내 번역 모델이에요.';
+
+  @override
+  String get gemmaBadgeNone => '받기 전';
+
+  @override
+  String get gemmaBadgeLoading => '받는 중';
+
+  @override
+  String get gemmaBadgeReady => '받음';
+
+  @override
+  String get gemmaBadgeInUse => '사용 중';
+
+  @override
+  String get gemmaDeviceBand => '내 기기';
+
+  @override
+  String get gemmaRecommended => '추천 모델';
+
+  @override
+  String gemmaRamBasis(String gb) {
+    return 'RAM ${gb}GB 기준';
+  }
+
+  @override
+  String get gemmaTierStandard => '표준';
+
+  @override
+  String get gemmaTierUnsupported => '메모리 부족';
+
+  @override
+  String get gemmaSizeRow => '모델 크기';
+
+  @override
+  String gemmaAbout(String size) {
+    return '약 $size';
+  }
+
+  @override
+  String get gemmaFreeRow => '남은 저장공간';
+
+  @override
+  String get gemmaDownloadBand => '받기';
+
+  @override
+  String get gemmaWifiOnly => 'Wi-Fi에서만 받기';
+
+  @override
+  String gemmaDownloadButton(String size) {
+    return '모델 받기 · 약 $size';
+  }
+
+  @override
+  String get gemmaProgressRow => '모델 받는 중';
+
+  @override
+  String get gemmaModelBand => '모델';
+
+  @override
+  String get gemmaVersionRow => '버전';
+
+  @override
+  String get gemmaVersionValue => 'Gemma 3 1B · 표준';
+
+  @override
+  String get gemmaUsedRow => '사용 용량';
+
+  @override
+  String get gemmaUpdateRow => '업데이트 확인';
+
+  @override
+  String get gemmaUpToDate => '최신 버전';
+
+  @override
+  String get gemmaManageBand => '관리';
+
+  @override
+  String get gemmaDeleteRow => '모델 삭제';
+
+  @override
+  String get gemmaDeleteRowSub => '다시 받으면 또 사용할 수 있어요';
+
+  @override
+  String get learnStartTitle => '학습 시작';
+
+  @override
+  String get learnBooksHeader => '학습할 단어장';
+
+  @override
+  String learnBooksSummary(int books, int words) {
+    return '· $books개 · $words단어';
+  }
+
+  @override
+  String get learnChange => '변경';
+
+  @override
+  String get learnPickSheetTitle => '학습할 단어장 선택';
+
+  @override
+  String get learnSelectAll => '전체 선택';
+
+  @override
+  String get learnAuto => '자동';
+
+  @override
+  String get learnWordsUnit => '단어';
+
+  @override
+  String get resultTitle => '학습 결과';
+
+  @override
+  String get resultPerfect => '완벽해요!';
+
+  @override
+  String get resultGood => '잘했어요!';
+
+  @override
+  String get resultKeepGoing => '다시 도전해 봐요';
+
+  @override
+  String resultStreak(int days) {
+    return '연속 $days일째';
+  }
+
+  @override
+  String resultCorrect(int count) {
+    return '맞힌 단어 $count';
+  }
+
+  @override
+  String resultWrong(int count) {
+    return '틀린 단어 $count';
+  }
+
+  @override
+  String get resultMemorizeAll => '전체 외움 표시';
+
+  @override
+  String get resultMemorized => '외움';
+
+  @override
+  String get cardsFlipBackHint => '탭하면 앞면으로';
+
+  @override
+  String get cardsKnownLabel => '외움';
+
+  @override
+  String get cardsSpeak => '발음 듣기';
+
+  @override
+  String get testCorrectLabel => '정답';
+
+  @override
+  String get testPickAnswer => '정답을 골라 주세요';
+
+  @override
+  String testChoiceCorrect(String text) {
+    return '$text · 정답';
+  }
+
+  @override
+  String testLetterHint(int count, String first) {
+    return '$count글자 · 첫 글자 $first';
+  }
+
+  @override
+  String get testSkip => '모르겠어요';
+
+  @override
+  String get gameMatchBand => '단어와 뜻을 끌어서 이어 주세요';
+
+  @override
+  String get gameRemaining => '남은';
+
+  @override
+  String get gameScoreLabel => '점수';
+
+  @override
+  String get gameFloor => '바닥';
+
+  @override
+  String get assemblePrompt => '뜻에 맞는 단어를 완성하세요';
+
+  @override
+  String get assemblePick => '조각 고르기';
+
+  @override
+  String get assembleTrap => '함정 조각이 섞여 있어요';
+
+  @override
+  String goalRemainWords(int n) {
+    return '$n단어 남음';
+  }
+
+  @override
+  String goalRemainMinutes(int n) {
+    return '$n분 남음';
+  }
+
+  @override
+  String goalRemainSessions(int n) {
+    return '$n회 남음';
+  }
+
+  @override
+  String goalDayOnlyTitle(String date) {
+    return '$date 목표 · 이 날만';
+  }
+
+  @override
+  String get goalAddTitle => '목표 추가';
+
+  @override
+  String get goalAddHintDaily => '오늘 하고 싶은 일을 자유롭게 적어요.';
+
+  @override
+  String get goalAddHintDay => '이 날 하고 싶은 일을 자유롭게 적어요.';
+
+  @override
+  String get goalAdd => '추가';
+
+  @override
+  String recordTotal(int n) {
+    return '총 $n개';
+  }
+
+  @override
+  String get historyPauseSave => '기록 저장 멈추기';
+
+  @override
+  String get historyResumeSave => '기록 저장 다시 하기';
+
+  @override
+  String get historyClearTitle => '번역 기록을 모두 지울까요?';
+
+  @override
+  String get historyClearBody => '지운 기록은 되돌릴 수 없어요.';
+
+  @override
+  String historyDayToday(String date) {
+    return '오늘 · $date';
+  }
+
+  @override
+  String historyDayYesterday(String date) {
+    return '어제 · $date';
+  }
+
+  @override
+  String get goalMemorizedToday => '오늘 외운 단어';
+
+  @override
+  String get onboardingArtLangs => 'English → 한국어';
+
+  @override
+  String get onboardingArtTranslated => '가장 가까운 역이 어디예요?';
+
+  @override
+  String get onboardingArtDrag => '드래그';
+
+  @override
+  String get onboardingArtFull => '전체 화면';
+
+  @override
+  String get onboardingArtWordHint => '빌리다 · 동사';
+
+  @override
+  String get onboardingSessionsHint => '카드 · 테스트 · 게임을 끝낸 횟수';
+
+  @override
+  String get onboardingMemorizedHint => '외움으로 표시하면 세어져요';
+
+  @override
+  String get onboardingLanguageSection => '번역 언어';
+
+  @override
+  String get permissionCaptureTitle => '화면 캡처';
+
+  @override
+  String get permissionCaptureBody => '번역할 때마다 시스템 안내가 떠요';
+
+  @override
+  String get permissionCaptureAction => '안내';
+
+  @override
+  String get permissionNote =>
+      '화면 캡처는 번역을 시작할 때 Android 안내 창에서 허용해요. 접근성 권한은 쓰지 않아요.';
+
+  @override
+  String get onboardingSource => '원문';
+
+  @override
+  String get onboardingTarget => '번역';
+
+  @override
+  String get captureModeRegionLong => '드래그로 지정';
+
+  @override
+  String secondsAfter(String value) {
+    return '$value초 뒤';
+  }
+
+  @override
+  String secondsLater(String value) {
+    return '$value초 후';
+  }
+
+  @override
+  String get settingsShowDelayInstantHint => '화면이 바뀌면 곧바로';
+
+  @override
+  String settingsShowDelayHint(String value) {
+    return '조작이 끝나고 $value초 뒤';
+  }
+
+  @override
+  String get settingsCloseManualHint => '닫을 때까지 화면을 막아요';
+
+  @override
+  String get homeWeekPickHint => '날짜를 누르면 그 주를 보여 줘요';
+
+  @override
+  String get vocabAddSentence => '예문 추가';
+
+  @override
+  String get vocabRemoveSentence => '예문 빼기';
+
+  @override
+  String get contactTitle => '문의하기';
+
+  @override
+  String get contactType => '문의 종류';
+
+  @override
+  String get contactTypeBug => '오류 신고';
+
+  @override
+  String get contactTypeQuality => '번역 품질';
+
+  @override
+  String get contactTypeIdea => '기능 제안';
+
+  @override
+  String get contactTypeOther => '기타';
+
+  @override
+  String get contactMessage => '내용';
+
+  @override
+  String get contactHint => '어떤 점이 불편했는지 알려 주세요.';
+
+  @override
+  String get contactAttachBand => '함께 보내기';
+
+  @override
+  String get contactDeviceInfo => '기기 정보';
+
+  @override
+  String get contactDeviceInfoSub => '앱 버전 · Android 버전 · 기기 모델';
+
+  @override
+  String get contactShots => '스크린샷';
+
+  @override
+  String get contactShotsAdd => '추가';
+
+  @override
+  String get contactShotsRemove => '스크린샷 빼기';
+
+  @override
+  String get contactSendHint => '메일 앱이 열려요. 거기서 보내기를 눌러야 전달돼요.';
+
+  @override
+  String get contactSend => '메일로 보내기';
+
+  @override
+  String get contactNoMailApp => '메일 앱을 찾지 못했어요.';
+
+  @override
+  String get contactReplyTo => '답장 받을 이메일 (선택)';
+
+  @override
+  String get contactReplyToHint => 'name@example.com';
+
+  @override
+  String get contactReplyToInvalid => '메일 주소를 확인해 주세요.';
+
+  @override
+  String get contactSendOnline => '보내기';
+
+  @override
+  String get contactSendOnlineHint => '앱에서 바로 보내요. 보내지 못하면 메일 앱이 열려요.';
+
+  @override
+  String get contactSending => '보내는 중…';
+
+  @override
+  String get contactSent => '문의를 보냈어요.';
+
+  @override
+  String get contactFailedOpenedMail => '전송에 실패해 메일 앱을 열었어요.';
+
+  @override
+  String get contactLimited => '오늘 보낼 수 있는 횟수를 넘었어요.';
+
+  @override
+  String get contactOpenMail => '메일 앱';
+
+  @override
+  String get contactPrivacy =>
+      '보내기를 누르면 적은 내용, 붙인 사진, 답장 이메일, 기기 정보(켠 경우)를 개발자에게 전달하려고 Google Apps Script 서버로 보내고, 개발자의 메일함에 보관돼요. 사진에 개인정보가 없는지 확인해 주세요.';
+
+  @override
+  String get contactCopyAddress => '주소 복사';
+
+  @override
+  String get contactAddressCopied => '받는 주소를 복사했어요.';
+
+  @override
+  String contactShotsSub(int max) {
+    return '선택 · 최대 $max장';
+  }
+
+  @override
+  String contactShotsCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String contactCount(int count, int max) {
+    return '$count / $max';
+  }
 }

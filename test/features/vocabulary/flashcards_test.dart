@@ -90,19 +90,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('사과'), findsOneWidget);
 
-    await tester.tap(find.text('못 외웠어요'));
+    await tester.tap(find.text('아직 몰라요'));
     await tester.pumpAndSettle();
-    expect(find.text('카드 학습 결과'), findsOneWidget);
-    expect(find.text('못 외운 단어만 다시 보기'), findsOneWidget);
+    expect(find.text('학습 결과'), findsOneWidget);
+    expect(find.text('틀린 단어 다시 풀기'), findsOneWidget);
 
-    await tester.tap(find.text('못 외운 단어만 다시 보기'));
+    await tester.tap(find.text('틀린 단어 다시 풀기'));
     await tester.pumpAndSettle();
     expect(find.text('apple'), findsOneWidget);
 
     // 오른쪽으로 밀면 외움.
     await tester.drag(find.text('apple'), const Offset(500, 0));
     await tester.pumpAndSettle();
-    expect(find.text('모두 외웠어요!'), findsOneWidget);
+    expect(find.text('완벽해요!'), findsOneWidget);
     expect(repository.savedWords.single.memorized, isTrue);
   });
 }

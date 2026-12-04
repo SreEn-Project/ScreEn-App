@@ -23,6 +23,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     required this.barShadow,
     required this.glowShadow,
     required this.pastels,
+    required this.week,
   });
 
   /// 화면 배경 (--bg).
@@ -63,8 +64,11 @@ class AppTokens extends ThemeExtension<AppTokens> {
 
   PastelStyle pastel(AppPastel p) => pastels[p]!;
 
+  /// 홈 주간 칸 색.
+  final WeekCellColors week;
+
   /// 모서리: XS 8(토스트 · 안내 띠 · 작은 배지) · S 12(입력 · 아이콘 네모 · 확인창)
-  /// · 버튼 14 · M 16(카드) · 시트 18 · L 20(하단 탭바).
+  /// · 버튼 14 · M 16(카드) · 시트 18(아래 시트 22) · L 20(하단 탭바).
   static const double radiusXs = 8;
   static const double radiusChip = 10;
   static const double radiusS = 12;
@@ -73,8 +77,24 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const double radiusL = 20;
   static const double radiusCard = 16;
   static const double radiusSheet = 18;
+
+  /// 아래 시트의 윗모서리 (시안 `.sh` 22).
+  static const double radiusBottomSheet = 22;
   static const double radiusInput = 12;
+
+  /// 작은 링크("전체 보기")의 › 아이콘 크기와 글자 사이 (시안 14).
+  static const double linkIconSize = 14;
+  static const double linkIconGap = 2;
+
   static const double pagePadding = 20;
+
+  /// 플로팅 버튼 미리보기 색 (라이트 · 다크 공통).
+  static const hostScreen = AppColors.hostScreen;
+  static const floatingFill = AppColors.floatingFill;
+  static const floatingInk = AppColors.floatingInk;
+
+  /// 입력 화면(단어장 · 단어 편집)의 칸 · 버튼 좌우 여백 (시안: 40).
+  static const double formInset = 40;
 
   /// 간격 토큰 (8 배수 기준, 4 보조). margin · gap · padding은 이 값만 쓴다.
   static const double space4 = 4;
@@ -88,6 +108,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
 
   /// 카드 사이 간격 (시안: 14).
   static const double cardGap = 14;
+
+  /// 설정 줄 최소 높이 (시안 `.st` 54).
+  static const double rowHeight = 54;
 
   /// 카드 안 목록 한 줄의 좌우 · 위아래 패딩, 카드 위아래 패딩, 구분선 들여쓰기.
   static const double rowPaddingH = pagePadding;
@@ -145,6 +168,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     ],
     glowShadow: const [],
     pastels: AppPastels.light,
+    week: WeekCellColors.light,
   );
 
   static final dark = AppTokens(
@@ -164,6 +188,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     barShadow: const [],
     glowShadow: const [],
     pastels: AppPastels.dark,
+    week: WeekCellColors.dark,
   );
 
   /// 다크 모드면 그림자 대신 테두리를 그린다.
@@ -184,6 +209,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     List<BoxShadow>? barShadow,
     List<BoxShadow>? glowShadow,
     Map<AppPastel, PastelStyle>? pastels,
+    WeekCellColors? week,
   }) {
     return AppTokens(
       background: background ?? this.background,
@@ -199,6 +225,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
       barShadow: barShadow ?? this.barShadow,
       glowShadow: glowShadow ?? this.glowShadow,
       pastels: pastels ?? this.pastels,
+      week: week ?? this.week,
     );
   }
 
@@ -220,6 +247,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
       barShadow: BoxShadow.lerpList(barShadow, other.barShadow, t)!,
       glowShadow: BoxShadow.lerpList(glowShadow, other.glowShadow, t)!,
       pastels: near.pastels,
+      week: near.week,
     );
   }
 }
@@ -232,3 +260,37 @@ extension AppTokensContext on BuildContext {
 Color barLineColor(ColorScheme colors) => colors.brightness == Brightness.light
     ? const Color(0xFFDFE7E2)
     : colors.outline;
+
+/// 입력칸 선 (시안 `.fld2` #cfdcd4).
+Color fieldLineColor(ColorScheme colors) =>
+    colors.brightness == Brightness.light
+    ? AppColors.lightFieldLine
+    : colors.outline;
+
+/// 흰 면 버튼의 회녹색 선 (시안 `.dlg` 취소 #c9d6ce).
+Color quietLineColor(ColorScheme colors) =>
+    colors.brightness == Brightness.light
+    ? AppColors.lightQuietLine
+    : colors.outline;
+
+/// 입력칸이 살짝 떠 보이는 그림자 (시안 `.fld2`, 라이트만).
+List<BoxShadow> fieldShadow(ColorScheme colors) =>
+    colors.brightness == Brightness.light
+    ? [
+        BoxShadow(
+          color: AppColors.shadowGreen.withValues(alpha: 0.06),
+          offset: const Offset(0, 2),
+          blurRadius: 4,
+        ),
+        BoxShadow(
+          color: AppColors.shadowGreen.withValues(alpha: 0.12),
+          offset: const Offset(0, 6),
+          blurRadius: 16,
+        ),
+      ]
+    : const [];
+
+/// 예문 · 설명처럼 본문보다 한 단계 옅은 글자 (시안 #555).
+Color bodyInkColor(ColorScheme colors) => colors.brightness == Brightness.light
+    ? AppColors.lightBodyInk
+    : colors.onSurfaceVariant;

@@ -118,6 +118,7 @@ data class WordbookRow(
     val language: String?,
     val wordCount: Int,
     val memorizedCount: Int,
+    val lastStudiedAt: Long? = null,
     val correctCount: Int,
     val attemptCount: Int,
 )
@@ -158,7 +159,8 @@ interface VocabularyDao {
     @Query(
         "SELECT b.id AS id, b.name AS name, b.createdAt AS createdAt, b.color AS color, b.icon AS icon, " +
             "b.language AS language, COUNT(l.wordId) AS wordCount, COALESCE(SUM(l.memorized), 0) AS memorizedCount, " +
-            "COALESCE(SUM(l.correctCount), 0) AS correctCount, COALESCE(SUM(l.attemptCount), 0) AS attemptCount " +
+            "COALESCE(SUM(l.correctCount), 0) AS correctCount, COALESCE(SUM(l.attemptCount), 0) AS attemptCount, " +
+            "MAX(MAX(COALESCE(l.memorizedAt, 0), COALESCE(l.lastWrongAt, 0))) AS lastStudiedAt " +
             "FROM wordbooks b LEFT JOIN wordbook_words l ON l.wordbookId = b.id " +
             "GROUP BY b.id ORDER BY b.createdAt ASC, b.id ASC",
     )

@@ -1,5 +1,8 @@
+import 'wordbook_card.dart';
+import '../../../../app/theme/app_type.dart';
+
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
@@ -127,132 +130,13 @@ class _WordbookNameSheetState extends State<_WordbookNameSheet> {
   }
 }
 
-/// [showWordbookPickerSheet]에서 "새 단어장"을 골랐을 때 돌려주는 값.
-const pickNewWordbook = -1;
-
-/// 단어장 고르기 (AD-03, AD-05, AD-06, AD-07). [books]에서 [exceptId]는 뺀다.
-/// 고르면 그 id를, [allowCreate]에서 "새 단어장"을 고르면 [pickNewWordbook]을 돌려준다.
-/// [selectedId]인 줄에는 체크 표시를 한다. 단어장이 늘어나도 세로로 훑어 고를 수 있다.
-Future<int?> showWordbookPickerSheet(
-  BuildContext context, {
-  required List<Wordbook> books,
-  int? exceptId,
-  int? selectedId,
-  String? title,
-  bool allowCreate = false,
-}) {
-  return showModalBottomSheet<int>(
-    context: context,
-    useRootNavigator: true,
-    isScrollControlled: true,
-    useSafeArea: true,
-    builder: (sheetContext) {
-      final l10n = AppLocalizations.of(sheetContext);
-      final theme = Theme.of(sheetContext);
-      final colors = theme.colorScheme;
-      final others = [
-        for (final book in books)
-          if (book.id != exceptId) book,
-      ];
-
-      Widget row({
-        required IconData icon,
-        required String name,
-        String? count,
-        bool selected = false,
-        required VoidCallback onTap,
-      }) {
-        return AppCard(
-          onTap: onTap,
-          color: selected ? colors.primaryContainer : null,
-          shadow: !selected,
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppTokens.rowPaddingH,
-            vertical: AppTokens.space12,
-          ),
-          child: Row(
-            children: [
-              IconBadge(icon: icon, size: 40),
-              const SizedBox(width: AppTokens.space12),
-              Expanded(
-                child: Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleMedium,
-                ),
-              ),
-              if (count != null) Text(count, style: theme.textTheme.bodySmall),
-              if (selected) ...[
-                const SizedBox(width: AppTokens.space8),
-                Icon(Symbols.check_rounded, color: colors.primary, size: 22),
-              ],
-            ],
-          ),
-        );
-      }
-
-      return SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppTokens.pagePadding,
-            0,
-            AppTokens.pagePadding,
-            AppTokens.sectionGap,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title ?? l10n.vocabMoveTitle,
-                style: theme.textTheme.titleLarge,
-              ),
-              const SizedBox(height: AppTokens.space16),
-              if (others.isEmpty && !allowCreate)
-                Text(l10n.vocabMoveNoOther, style: theme.textTheme.bodySmall)
-              else
-                Flexible(
-                  child: ListView(
-                    shrinkWrap: true,
-                    children: [
-                      for (final book in others) ...[
-                        row(
-                          icon: Symbols.menu_book_rounded,
-                          name: book.name,
-                          count: l10n.vocabWordCount(book.wordCount),
-                          selected: book.id == selectedId,
-                          onTap: () => Navigator.of(sheetContext).pop(book.id),
-                        ),
-                        const SizedBox(height: AppTokens.space8),
-                      ],
-                      if (allowCreate)
-                        row(
-                          icon: Symbols.add_rounded,
-                          name: l10n.vocabNewBook,
-                          selected: selectedId == pickNewWordbook,
-                          onTap: () =>
-                              Navigator.of(sheetContext).pop(pickNewWordbook),
-                        ),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-        ),
-      );
-    },
-  );
-}
-
-/// 학습할 단어장을 여러 개 고르기 (AD-07). 적어도 하나는 골라야 한다.
-/// 확인을 누르면 고른 id들을, 그냥 닫으면 null을 돌려준다.
+/// 학습할 단어장을 여러 개 고르기 (AD-07, 시안 "단어장 선택 시트"). 적어도 하나는 골라야 한다.
+/// 완료를 누르면 고른 id들을, 그냥 닫으면 null을 돌려준다.
 Future<List<int>?> showWordbookMultiPickerSheet(
   BuildContext context, {
   required List<Wordbook> books,
   required Set<int> selectedIds,
-  required String title,
+  Map<int, List<String>> samples = const {},
 
   /// 오답 단어장의 단어 수. 0이면 항목을 보이지 않는다.
   int wrongCount = 0,
@@ -262,10 +146,11 @@ Future<List<int>?> showWordbookMultiPickerSheet(
     useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
-    builder: (sheetContext) => _WordbookMultiPicker(
+    backgroundColor: Theme.of(context).colorScheme.surface,
+    builder: (_) => _WordbookMultiPicker(
       books: books,
       initial: selectedIds,
-      title: title,
+      samples: samples,
       wrongCount: wrongCount,
     ),
   );
@@ -275,13 +160,13 @@ class _WordbookMultiPicker extends StatefulWidget {
   const _WordbookMultiPicker({
     required this.books,
     required this.initial,
-    required this.title,
+    required this.samples,
     required this.wrongCount,
   });
 
   final List<Wordbook> books;
   final Set<int> initial;
-  final String title;
+  final Map<int, List<String>> samples;
   final int wrongCount;
 
   @override
@@ -305,6 +190,12 @@ class _WordbookMultiPickerState extends State<_WordbookMultiPicker> {
     });
   }
 
+  void _selectAll() => setState(() {
+    _picked
+      ..clear()
+      ..addAll([for (final book in widget.books) book.id]);
+  });
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -312,133 +203,200 @@ class _WordbookMultiPickerState extends State<_WordbookMultiPicker> {
     final colors = theme.colorScheme;
     return SafeArea(
       top: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppTokens.pagePadding,
-          0,
-          AppTokens.pagePadding,
-          AppTokens.sectionGap,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(widget.title, style: theme.textTheme.titleLarge),
-            const SizedBox(height: AppTokens.space4),
-            Text(l10n.learnPickBookHint, style: theme.textTheme.bodySmall),
-            const SizedBox(height: AppTokens.space16),
-            Flexible(
-              child: ListView(
-                shrinkWrap: true,
-                children: [
-                  if (widget.wrongCount > 0) ...[
-                    AppCard(
-                      onTap: () => _toggle(WordbookSelection.wrongBookId),
-                      color: _picked.contains(WordbookSelection.wrongBookId)
-                          ? colors.primaryContainer
-                          : null,
-                      shadow: !_picked.contains(WordbookSelection.wrongBookId),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppTokens.rowPaddingH,
-                        vertical: AppTokens.space12,
-                      ),
-                      child: Row(
-                        children: [
-                          const IconBadge(
-                            icon: Symbols.replay_rounded,
-                            size: 40,
-                          ),
-                          const SizedBox(width: AppTokens.space12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  l10n.learnWrongBook,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.titleMedium,
-                                ),
-                                Text(
-                                  l10n.learnWrongBookHint,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.bodySmall,
-                                ),
-                              ],
-                            ),
-                          ),
-                          Text(
-                            l10n.vocabWordCount(widget.wrongCount),
-                            style: theme.textTheme.bodySmall,
-                          ),
-                          if (_picked.contains(
-                            WordbookSelection.wrongBookId,
-                          )) ...[
-                            const SizedBox(width: AppTokens.space8),
-                            Icon(
-                              Symbols.check_rounded,
-                              color: colors.primary,
-                              size: 22,
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: AppTokens.space8),
-                  ],
-                  for (final book in widget.books) ...[
-                    AppCard(
-                      onTap: () => _toggle(book.id),
-                      color: _picked.contains(book.id)
-                          ? colors.primaryContainer
-                          : null,
-                      shadow: !_picked.contains(book.id),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppTokens.rowPaddingH,
-                        vertical: AppTokens.space12,
-                      ),
-                      child: Row(
-                        children: [
-                          const IconBadge(
-                            icon: Symbols.menu_book_rounded,
-                            size: 40,
-                          ),
-                          const SizedBox(width: AppTokens.space12),
-                          Expanded(
-                            child: Text(
-                              book.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.titleMedium,
-                            ),
-                          ),
-                          Text(
-                            l10n.vocabWordCount(book.wordCount),
-                            style: theme.textTheme.bodySmall,
-                          ),
-                          if (_picked.contains(book.id)) ...[
-                            const SizedBox(width: AppTokens.space8),
-                            Icon(
-                              Symbols.check_rounded,
-                              color: colors.primary,
-                              size: 22,
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: AppTokens.space8),
-                  ],
-                ],
-              ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: const EdgeInsets.fromLTRB(
+              AppTokens.pagePadding,
+              6,
+              AppTokens.pagePadding,
+              AppTokens.space12,
             ),
-            const SizedBox(height: AppTokens.space8),
-            AppButton(
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: colors.outlineVariant)),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.learnPickSheetTitle,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontSize: AppType.titleL,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                Pressable(
+                  onTap: _selectAll,
+                  child: Text(
+                    l10n.learnSelectAll,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      fontSize: AppType.body,
+                      fontWeight: FontWeight.w500,
+                      color: colors.primary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Flexible(
+            child: ListView(
+              shrinkWrap: true,
+              padding: EdgeInsets.zero,
+              children: [
+                if (widget.wrongCount > 0) ...[
+                  WrongBookRow(
+                    count: widget.wrongCount,
+                    selected: _picked.contains(WordbookSelection.wrongBookId),
+                    onTap: () => _toggle(WordbookSelection.wrongBookId),
+                  ),
+                  Container(height: 6, color: colors.surfaceContainer),
+                ],
+                for (final (i, book) in widget.books.indexed) ...[
+                  if (i > 0) Container(height: 1, color: colors.outlineVariant),
+                  WordbookCard(
+                    book: book,
+                    pastel: wordbookPastel(book, i),
+                    samples: widget.samples[book.id] ?? const [],
+                    ringSize: 36,
+                    verticalPadding: AppTokens.space12,
+                    selected: _picked.contains(book.id),
+                    onTap: () => _toggle(book.id),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppTokens.pagePadding,
+              14,
+              AppTokens.pagePadding,
+              AppTokens.pagePadding,
+            ),
+            child: AppButton(
               label: l10n.learnPickBookDone(_picked.length),
+              height: 52,
               onPressed: _picked.isEmpty
                   ? null
                   : () => Navigator.of(context).pop(_picked.toList()),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 오답 단어장 한 줄 (AD-07, 시안): 붉은 × 네모 + "자동" 배지 + 오른쪽에 틀린 단어 수.
+class WrongBookRow extends StatelessWidget {
+  const WrongBookRow({
+    super.key,
+    required this.count,
+    required this.onTap,
+    this.selected = false,
+    this.verticalPadding = AppTokens.space12,
+  });
+
+  final int count;
+  final bool selected;
+  final double verticalPadding;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    Widget swatch = Container(
+      width: 52,
+      height: 52,
+      decoration: BoxDecoration(
+        color: colors.errorContainer,
+        borderRadius: BorderRadius.circular(AppTokens.radiusButton),
+      ),
+      child: Icon(LucideIcons.circleX, size: 24, color: colors.error),
+    );
+    if (selected) {
+      swatch = Stack(
+        clipBehavior: Clip.none,
+        children: [
+          swatch,
+          const Positioned(right: -5, bottom: -5, child: AppCheckDot()),
+        ],
+      );
+    }
+    return Pressable(
+      onTap: onTap,
+      scale: 0.99,
+      selected: selected,
+      semanticLabel: l10n.learnWrongBook,
+      child: Container(
+        color: selected ? colors.primaryContainer : null,
+        padding: EdgeInsets.symmetric(
+          horizontal: AppTokens.pagePadding,
+          vertical: verticalPadding,
+        ),
+        child: Row(
+          children: [
+            swatch,
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          l10n.learnWrongBook,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontSize: AppType.bodyL,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: AppTokens.space8),
+                      AppTag(label: l10n.learnAuto),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    l10n.learnWrongBookHint,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      fontSize: AppType.caption,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: AppTokens.space12),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '$count',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontSize: AppType.title,
+                    fontWeight: FontWeight.w800,
+                    color: colors.error,
+                  ),
+                ),
+                const SizedBox(height: AppTokens.space4),
+                Text(
+                  l10n.learnWordsUnit,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    fontSize: AppType.micro,
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -464,4 +422,4 @@ Future<bool> showDeleteConfirmSheet(
   );
 }
 
-enum WordAction { detail, memorize, edit, move, addTo, delete }
+enum WordAction { detail, memorize, delete }

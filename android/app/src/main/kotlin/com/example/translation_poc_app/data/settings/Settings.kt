@@ -24,6 +24,16 @@ enum class CaptureRange { FULL_SCREEN, DRAG_REGION, FIXED_REGION }
 /** 결과 표시 방식 (FL-07). PARAGRAPH = 블록 · 문장으로 나누지 않고 번역문을 한 문단으로 잇는다. */
 enum class ResultDisplay { LIST, PARAGRAPH, OVERLAY }
 
+/**
+ * 자동 번역을 쓸 수 있는 설정인가: 원문 위에 덮기에서만 (목록 · 문단 시트는 화면을 가려 계속 다시 뜬다, D-092),
+ * 드래그 영역은 번역마다 영역을 새로 고르므로 제외 (D-042).
+ */
+fun autoTranslateAllowed(range: CaptureRange, display: ResultDisplay): Boolean =
+    display == ResultDisplay.OVERLAY && range != CaptureRange.DRAG_REGION
+
+/** 앱 테마. 네이티브 화면(플로팅 버튼 · 오버레이 · 선택 번역 팝업)도 앱에서 고른 테마를 따른다. */
+enum class ThemeChoice { SYSTEM, LIGHT, DARK }
+
 /** AI 번역 말투 (FL-11). STANDARD = 지정하지 않음. */
 enum class AiTone { STANDARD, FORMAL, INFORMAL }
 
@@ -36,7 +46,6 @@ data class GlossaryEntry(val source: String, val target: String)
  */
 data class Settings(
     val targetLanguage: String = DEFAULT_TARGET_LANGUAGE,
-    val engine: Engine = Engine.ML_KIT,
     val captureRange: CaptureRange = CaptureRange.FULL_SCREEN,
     val resultDisplay: ResultDisplay = ResultDisplay.LIST,
     val onboardingCompleted: Boolean = false,
@@ -67,8 +76,56 @@ data class Settings(
     val aiTone: AiTone = AiTone.STANDARD,
     /** AI 번역 용어집 (FL-11). */
     val glossary: List<GlossaryEntry> = emptyList(),
+    /** 번역 기록 저장 (NA-23). 끄면 새 기록을 남기지 않는다. */
+    val saveHistory: Boolean = true,
+    /** 번역 엔진 우선순위. 항상 모든 엔진(ML Kit 포함)을 한 번씩 담는다 ([normalizeEngineOrder]). */
+    val engineOrder: List<Engine> = DEFAULT_ENGINE_ORDER,
+    /** 사용자가 꺼 둔 AI 엔진. ML Kit은 끌 수 없다. */
+    val disabledEngines: Set<Engine> = emptySet(),
+    /** 앱에서 고른 테마. 앱 기본은 라이트다 (D-071). */
+    val theme: ThemeChoice = ThemeChoice.LIGHT,
 ) {
+    /** 우선순위에서 쓰기로 한 엔진: 꺼 둔 AI와 연령 확인(FL-09) 전의 클라우드 AI를 뺀다. ML Kit은 늘 남는다. */
+    val allowedEngines: List<Engine>
+        get() = engineOrder.filter { !it.isAi || (it !in disabledEngines && (ageConfirmed || !it.needsApiKey)) }
+
+    /** 1순위 번역 엔진. */
+    val engine: Engine get() = allowedEngines.firstOrNull() ?: Engine.ML_KIT
+
+    /** 실제로 번역을 시도할 순서: [allowedEngines]에서 준비되지 않은 AI(키 · 모델 없음)를 뺀다. */
+    fun usableEngines(isReady: (Engine) -> Boolean): List<Engine> =
+        allowedEngines.filter { !it.isAi || isReady(it) }.ifEmpty { listOf(Engine.ML_KIT) }
+
+    /** 우선순위와 켜짐 상태. */
+    data class EnginePlan(val order: List<Engine>, val disabled: Set<Engine>) {
+        /** [engine]을 1순위로 올리고 켠다. */
+        fun promote(engine: Engine) = EnginePlan(listOf(engine) + (order - engine), disabled - engine)
+
+        fun enable(engine: Engine, enabled: Boolean) =
+            if (!engine.isAi) this else copy(disabled = if (enabled) disabled - engine else disabled + engine)
+    }
+
     companion object {
+        private val AI_ENGINES = listOf(Engine.GEMMA, Engine.GEMINI, Engine.GROQ)
+        val DEFAULT_ENGINE_ORDER = listOf(Engine.ML_KIT) + AI_ENGINES
+
+        /** 중복 없이, 빠진 엔진은 뒤에 붙인다. */
+        fun normalizeEngineOrder(order: List<Engine>): List<Engine> = (order + DEFAULT_ENGINE_ORDER).distinct()
+
+        /**
+         * 예전 저장 값(1순위 엔진 + AI 우선순위, ML Kit은 항상 마지막)을 옮긴다. 동작은 그대로다:
+         * AI를 쓰던 사람은 그 AI가 맨 위 · ML Kit이 맨 아래, ML Kit을 고른 사람은 ML Kit이 맨 위이고 AI는 꺼 둔다.
+         * 엔진을 고른 적이 없으면([engine] = null) 모두 켜 둔다.
+         */
+        fun migrateEnginePlan(engine: Engine?, aiOrder: List<Engine>): EnginePlan {
+            val ai = (aiOrder.filter { it.isAi } + AI_ENGINES).distinct()
+            return when {
+                engine == null -> EnginePlan(listOf(Engine.ML_KIT) + ai, emptySet())
+                !engine.isAi -> EnginePlan(listOf(Engine.ML_KIT) + ai, ai.toSet())
+                else -> EnginePlan(listOf(engine) + (ai - engine) + Engine.ML_KIT, emptySet())
+            }
+        }
+
         const val DEFAULT_TARGET_LANGUAGE = "ko"
         const val SOURCE_LANGUAGE_AUTO = "auto"
         val DEFAULT_QUICK_LANGUAGES = listOf("ko", "en", "ja", "zh")

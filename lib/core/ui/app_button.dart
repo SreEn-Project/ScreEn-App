@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/app_tokens.dart';
+import '../../app/theme/app_type.dart';
 import 'pressable.dart';
 
 enum AppButtonVariant {
@@ -12,6 +13,9 @@ enum AppButtonVariant {
 
   /// 빨간 면 + 흰 글자. 되돌릴 수 없는 삭제 확인에만.
   danger,
+
+  /// 흰 면 + 회녹색 선 + 빨간 글자 ("키 삭제" · "받기 취소").
+  dangerOutline,
 
   /// 연한 회녹색 면 + 회색 글자. 확인창의 취소처럼 가벼운 동작.
   tonal,
@@ -34,7 +38,8 @@ class AppButton extends StatelessWidget {
     this.trailingIcon,
     this.expand = true,
     this.height = AppTokens.largeButtonHeight,
-  });
+  }) : quietBorder = false,
+       mutedLabel = false;
 
   const AppButton.secondary({
     super.key,
@@ -44,6 +49,8 @@ class AppButton extends StatelessWidget {
     this.trailingIcon,
     this.expand = true,
     this.height = AppTokens.largeButtonHeight,
+    this.quietBorder = false,
+    this.mutedLabel = false,
   }) : variant = AppButtonVariant.secondary;
 
   const AppButton.danger({
@@ -54,7 +61,21 @@ class AppButton extends StatelessWidget {
     this.trailingIcon,
     this.expand = true,
     this.height = AppTokens.largeButtonHeight,
-  }) : variant = AppButtonVariant.danger;
+  }) : variant = AppButtonVariant.danger,
+       quietBorder = false,
+       mutedLabel = false;
+
+  const AppButton.dangerOutline({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.leading,
+    this.trailingIcon,
+    this.expand = true,
+    this.height = AppTokens.largeButtonHeight,
+  }) : variant = AppButtonVariant.dangerOutline,
+       quietBorder = false,
+       mutedLabel = false;
 
   const AppButton.tonal({
     super.key,
@@ -64,7 +85,9 @@ class AppButton extends StatelessWidget {
     this.trailingIcon,
     this.expand = true,
     this.height = AppTokens.largeButtonHeight,
-  }) : variant = AppButtonVariant.tonal;
+  }) : variant = AppButtonVariant.tonal,
+       quietBorder = false,
+       mutedLabel = false;
 
   const AppButton.dangerTonal({
     super.key,
@@ -74,7 +97,9 @@ class AppButton extends StatelessWidget {
     this.trailingIcon,
     this.expand = true,
     this.height = AppTokens.largeButtonHeight,
-  }) : variant = AppButtonVariant.dangerTonal;
+  }) : variant = AppButtonVariant.dangerTonal,
+       quietBorder = false,
+       mutedLabel = false;
 
   const AppButton.text({
     super.key,
@@ -84,7 +109,9 @@ class AppButton extends StatelessWidget {
     this.trailingIcon,
     this.expand = false,
     this.height = 40,
-  }) : variant = AppButtonVariant.text;
+  }) : variant = AppButtonVariant.text,
+       quietBorder = false,
+       mutedLabel = false;
 
   final String label;
   final VoidCallback? onPressed;
@@ -95,6 +122,12 @@ class AppButton extends StatelessWidget {
   final IconData? trailingIcon;
   final bool expand;
   final double height;
+
+  /// secondary의 테두리를 회색 1dp로 (시안 "단어장 상세"의 단어 추가).
+  final bool quietBorder;
+
+  /// secondary의 글자를 회색으로 (시트의 "취소").
+  final bool mutedLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +143,11 @@ class AppButton extends StatelessWidget {
       ),
       AppButtonVariant.secondary => (
         colors.surface,
-        enabled ? colors.primary : tokens.mute,
+        !enabled
+            ? tokens.mute
+            : mutedLabel
+            ? colors.onSurfaceVariant
+            : colors.primary,
       ),
       AppButtonVariant.danger => (
         enabled ? colors.error : colors.surfaceContainerHighest,
@@ -119,6 +156,10 @@ class AppButton extends StatelessWidget {
       AppButtonVariant.tonal => (
         colors.surfaceContainerHigh,
         enabled ? colors.onSurfaceVariant : tokens.mute,
+      ),
+      AppButtonVariant.dangerOutline => (
+        colors.surface,
+        enabled ? colors.error : tokens.mute,
       ),
       AppButtonVariant.dangerTonal => (
         colors.errorContainer,
@@ -139,7 +180,7 @@ class AppButton extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.labelLarge?.copyWith(
               color: foreground,
-              fontSize: variant == AppButtonVariant.text ? 15 : 16,
+              fontSize: AppType.title,
             ),
           ),
         ),
@@ -166,7 +207,11 @@ class AppButton extends StatelessWidget {
                   ? AppTokens.radiusS
                   : AppTokens.radiusButton,
             ),
-            side: variant == AppButtonVariant.secondary
+            side:
+                variant == AppButtonVariant.dangerOutline ||
+                    variant == AppButtonVariant.secondary && quietBorder
+                ? BorderSide(color: quietLineColor(colors), width: 1.5)
+                : variant == AppButtonVariant.secondary
                 ? BorderSide(
                     color: enabled ? colors.primary : colors.outline,
                     width: 1.5,

@@ -125,3 +125,31 @@ ClearApiKeyPin clearApiKeyPin(Ref ref) =>
 @riverpod
 ResetApiKeyProtection resetApiKeyProtection(Ref ref) =>
     ResetApiKeyProtection(ref.watch(settingsRepositoryProvider));
+
+@riverpod
+ChangeSourceLanguage changeSourceLanguage(Ref ref) =>
+    ChangeSourceLanguage(ref.watch(settingsRepositoryProvider));
+
+@riverpod
+ChangeNativeTheme changeNativeTheme(Ref ref) =>
+    ChangeNativeTheme(ref.watch(settingsRepositoryProvider));
+
+@riverpod
+ChangeSaveHistory changeSaveHistory(Ref ref) =>
+    ChangeSaveHistory(ref.watch(settingsRepositoryProvider));
+
+@riverpod
+ChangeEngineOrder changeEngineOrder(Ref ref) =>
+    ChangeEngineOrder(ref.watch(settingsRepositoryProvider));
+
+@riverpod
+ChangeEngineEnabled changeEngineEnabled(Ref ref) =>
+    ChangeEngineEnabled(ref.watch(settingsRepositoryProvider));
+
+@riverpod
+GetCacheSize getCacheSize(Ref ref) =>
+    GetCacheSize(ref.watch(settingsRepositoryProvider));
+
+@riverpod
+ClearCache clearCache(Ref ref) =>
+    ClearCache(ref.watch(settingsRepositoryProvider));

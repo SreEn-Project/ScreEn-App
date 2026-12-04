@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 import 'app_tokens.dart';
+import 'app_type.dart';
 
 /// 흰 바탕 + 초록 주색 + 파스텔 면 테마 (docs/design.md, 새 시안).
 /// 화면은 `lib/core/ui/` 자체 컴포넌트로 그린다 (D-015). 여기 Material 컴포넌트 테마는
@@ -20,11 +21,13 @@ abstract final class AppTheme {
       borderSide: BorderSide(color: colors.outline),
     );
     // 컴포넌트 글자 스타일은 textTheme에서 파생해 글꼴 설정을 물려받게 한다.
-    final textTheme = ThemeData(
-      useMaterial3: true,
-      brightness: colors.brightness,
-    ).textTheme.merge(_textTheme(colors));
-    final buttonText = textTheme.labelLarge!.copyWith(fontSize: 16);
+    final textTheme = _noTracking(
+      ThemeData(
+        useMaterial3: true,
+        brightness: colors.brightness,
+      ).textTheme.merge(_textTheme(colors)),
+    );
+    final buttonText = textTheme.labelLarge!.copyWith(fontSize: AppType.titleL);
 
     return ThemeData(
       useMaterial3: true,
@@ -43,7 +46,7 @@ abstract final class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: textTheme.titleLarge!.copyWith(
-          fontSize: 20,
+          fontSize: AppType.heading,
           fontWeight: FontWeight.w700,
         ),
       ),
@@ -56,12 +59,15 @@ abstract final class AppTheme {
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: colors.surface,
+        backgroundColor: colors.surfaceContainer,
         elevation: 0,
         showDragHandle: true,
+        modalBarrierColor: AppColors.scrim,
+        dragHandleColor: colors.surfaceContainerHighest,
+        dragHandleSize: const Size(36, 4),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(
-            top: Radius.circular(AppTokens.radiusSheet),
+            top: Radius.circular(AppTokens.radiusBottomSheet),
           ),
         ),
       ),
@@ -104,9 +110,9 @@ abstract final class AppTheme {
         side: BorderSide.none,
         backgroundColor: colors.surface,
         selectedColor: colors.primaryContainer,
-        labelStyle: textTheme.bodyMedium!.copyWith(fontSize: 14),
+        labelStyle: textTheme.bodyMedium!.copyWith(fontSize: AppType.bodyL),
         secondaryLabelStyle: textTheme.labelLarge!.copyWith(
-          fontSize: 14,
+          fontSize: AppType.bodyL,
           color: colors.onPrimaryContainer,
         ),
         showCheckmark: false,
@@ -138,35 +144,68 @@ abstract final class AppTheme {
     );
   }
 
+  /// 시안은 자간을 주지 않는다: Material 기본 자간(0.1~0.5)을 모두 0으로 둔다.
+  static TextTheme _noTracking(TextTheme t) {
+    TextStyle? flat(TextStyle? s) => s?.copyWith(letterSpacing: 0);
+    return t.copyWith(
+      displayLarge: flat(t.displayLarge),
+      displayMedium: flat(t.displayMedium),
+      displaySmall: flat(t.displaySmall),
+      headlineLarge: flat(t.headlineLarge),
+      headlineMedium: flat(t.headlineMedium),
+      headlineSmall: flat(t.headlineSmall),
+      titleLarge: flat(t.titleLarge),
+      titleMedium: flat(t.titleMedium),
+      titleSmall: flat(t.titleSmall),
+      bodyLarge: flat(t.bodyLarge),
+      bodyMedium: flat(t.bodyMedium),
+      bodySmall: flat(t.bodySmall),
+      labelLarge: flat(t.labelLarge),
+      labelMedium: flat(t.labelMedium),
+      labelSmall: flat(t.labelSmall),
+    );
+  }
+
   static TextTheme _textTheme(ColorScheme colors) {
     return TextTheme(
       headlineLarge: TextStyle(
-        fontSize: 32,
+        fontSize: AppType.headline,
         height: 1.25,
         fontWeight: FontWeight.w700,
         color: colors.onSurface,
       ),
       headlineSmall: TextStyle(
-        fontSize: 24,
+        fontSize: AppType.h1,
         height: 1.3,
         fontWeight: FontWeight.w700,
         color: colors.onSurface,
       ),
       titleLarge: TextStyle(
-        fontSize: 18,
+        fontSize: AppType.tile,
         fontWeight: FontWeight.w600,
         color: colors.onSurface,
       ),
       titleMedium: TextStyle(
-        fontSize: 16,
+        fontSize: AppType.titleL,
         fontWeight: FontWeight.w600,
         color: colors.onSurface,
       ),
-      bodyLarge: TextStyle(fontSize: 15, height: 1.5, color: colors.onSurface),
-      bodyMedium: TextStyle(fontSize: 15, height: 1.5, color: colors.onSurface),
-      bodySmall: TextStyle(fontSize: 13, color: colors.onSurfaceVariant),
+      bodyLarge: TextStyle(
+        fontSize: AppType.title,
+        height: 1.5,
+        color: colors.onSurface,
+      ),
+      bodyMedium: TextStyle(
+        fontSize: AppType.title,
+        height: 1.5,
+        color: colors.onSurface,
+      ),
+      bodySmall: TextStyle(
+        fontSize: AppType.body,
+        color: colors.onSurfaceVariant,
+      ),
       labelLarge: TextStyle(
-        fontSize: 15,
+        fontSize: AppType.title,
         fontWeight: FontWeight.w600,
         color: colors.onSurface,
       ),

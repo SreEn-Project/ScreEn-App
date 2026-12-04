@@ -1,46 +1,80 @@
-# 디자인 시안 대조표 (#201)
+# 디자인 시안 대조표 (redesign/188-overall)
 
-시안 캔버스 90장(제목 · 설명 글 · 주석 포함)을 앱 코드와 한 장씩 맞춰 본 결과.
-기준은 보이는 모양이 아니라 **보드 제목이 말하는 구성**(화면 / 시트 / 팝업 / 확인창)과 **진입 경로**다.
+시안 캔버스 "ScreEn 와이어프레임"의 보드 90장을 화면별로 보드 요소와 앱을 대조한 결과 (2026-12-03).
+기능만 없는 모양은 [ui-only.md](ui-only.md)에 따로 정리한다.
 
-- **고침**: 이번 PR(#201)에서 시안대로 바꿈
-- **맞음**: 코드를 시안 글과 대조해 이미 맞음 (이전 라운드 반영)
-- **후속**: 시안엔 있으나 앱에 아직 그 기능(데이터 · 네이티브)이 없어 이번엔 못 만듦 — 결정 필요 항목은 맨 아래
+**확인 방법** — Flutter 화면: 헤드리스 스크린샷(`flutter test --run-skipped -t screenshot test/screenshots`)을 시안 보드 이미지와 나란히 비교.
+네이티브 오버레이(Overlay* · Float*): 보드 HTML/CSS 값과 Compose 코드를 대조하고 빌드 · 단위 테스트만 했다. **기기 화면 확인은 아직**이다.
 
-## 이번에 고친 것 (사용자 지적 4건 + 감사에서 찾은 것)
+## 홈
+| 보드 | 대조한 요소 | 결과 · 남은 차이 |
+|---|---|---|
+| Main · HomeScroll | 학습 기록(연속 일수 · 링 · 주간 칸) · 광고 · 오늘의 단어(가로 넘김 · 아이콘 버튼 2) · 바로가기 · 모르는 단어 | 일치. 광고는 빈 자리. 링은 외운 단어 수. "주 고르기" 시트는 보드가 없어 기록 달력을 재사용(D-080) |
+| HomeBubble | 번역 버튼 버블 2개 · 막 | 일치 (번역 설정 → 번역 설정 화면) |
 
-| 보드 | 시안 | 이전 앱 | 고침 |
-|---|---|---|---|
-| WordbookDetail (요약 타일) | 단어장의 파스텔 색 면 | 항상 민트 | 단어장 색(`Wordbook.color`)으로 칠함 |
-| WordEdit 단어 수정 | 전체 화면 + 아래 고정 저장 바 | 바텀시트 | 전체 화면(`showWordEditSheet`, 번역 기록에서 바로 담을 때만 시트 유지) |
-| WordbookNew / WordbookEdit | 전체 화면: 이름 · 색 6 · 아이콘 6 · 태그(언어) + 아래 고정 만들기/저장 | 이름만 받는 바텀시트 | `WordbookFormScreen` (`/vocabulary/new`, `/vocabulary/book/:id/edit`), 목록 네모에 아이콘 표시 |
-| WordbookMenu (popup) | ⋮ 아래 흰 카드 팝업: 이름·색·아이콘 편집 / 단어 정렬(현재값) / 보기 방식(현재값) / 단어장 삭제(빨강) | 바텀시트(이름 변경 · 색 · 삭제) | `AppMenu` 팝업 신설, 삭제는 가운데 확인창 |
-| WordRowMenu (more_vert) | 단어 상세 보기 / 외움 표시·해제 / 수정 / 이동 / 다른 단어장에도 / 빼기 | 바텀시트 + 줄마다 체크 버튼 | 팝업 메뉴로 교체, 체크 버튼 제거(외움은 줄 초록 면 + 체크 아이콘으로 표시) |
-| SheetWordSort | 정렬 시트 | 상세 화면 안 칩 2개 + 검색칸 | 시트(정렬 + 필터)로 이동, 상세 화면의 칩 · 검색칸 제거 |
-| WordbookView / DetailWord / DetailMeaning | 단어와 뜻 모두 / 단어만 / 뜻만, 가린 쪽은 눌러 확인 | 없음 | `WordViewMode` + 보기 방식 시트, 줄에서 가린 쪽 탭으로 확인 |
-| Settings / TranslateSettings / (Scroll) | 설정은 테마 · 번역(언어 · "번역 설정" 줄) · 학습 · 기타. 번역 설정은 **따로 있는 화면** | 번역 항목을 설정에 모두 나열 | 설정 허브 + `TranslateSettingsScreen`(`/settings/translate`: 엔진 · 캡처 · 표시 · 빠른 언어 · 자동 번역) |
-| StudyGoal (달력) | 칸 안을 아래에서 위로 채우는 달성률, 100%는 민트 면 | 원형 채움이 잘림 | 둥근 사각 칸 + 하단 정렬 채움(`GoalCalendar`), 범례 0%–100% 막대 |
-| AppHeader(.abar) · HomeBubble | 높이 64 · 왼쪽 제목 · ‹ 뒤로 / 번역 탭은 버블(번역 실행 · 번역 설정) 먼저 | 가운데 제목 · 바로 번역 | #199에서 수정 완료 |
+## 단어장
+| 보드 | 대조한 요소 | 결과 · 남은 차이 |
+|---|---|---|
+| Wordbooks · WordbooksScroll | 검색 칸 · 전체 단어 · 기본 제공 · 내 단어장 "전체 보기" · "N단어" · 광고 | 일치. 기본 제공은 빈 화면, 광고는 빈 자리 |
+| WordbookSearch | 검색창이 상단 바 · 최근 검색 · 언어 격자 | 일치 |
+| WordListAll · WordListSearch | 단어장별 묶음, 검색 결과 두 묶음 | 일치 |
+| WordListMine | 내 단어장 전체 목록 | 일치 |
+| WordbookDetail · DetailWord · DetailMeaning · WordbookView | 요약(링) · "단어 N" 띠 · 가리기 · 아래 버튼 | 아래 버튼은 화면 아래 고정 (시안은 목록 끝). 띠 위에 정렬 · 보기 방식 칩(D-082 · D-086, 보드에도 반영). "테스트 보기"는 이 단어장을 고른 학습 시작을 연다(D-084, 보드에 이동 대상 표시 없음) |
+| WordbookMenu · WordRowMenu · WordbookDelete | ⋮ 팝업 · 삭제 확인창 | 단어장 ⋮ 메뉴는 편집 · 삭제만(D-082, 보드에는 정렬 · 보기 방식이 남아 있음) |
+| WordbookNew · WordbookEdit | 이름 · 색 · 아이콘 · 언어 · 하단 버튼 | 일치 |
+| WordDetail · WordEdit | 상세 카드 · 편집 화면 | 상세 일치. 수정은 단어 정보 → 단어장 → 뜻(뜻마다 예문) 순서, 단어장은 내 단어장 목록에서 고름(D-081 · D-089). WordEdit 보드는 예전 순서 · 예문 한 칸 |
+| SheetWordSort | 설명 · 정렬 5줄 · 동그란 표시 | 일치. 설정 화면에서만 연다(D-082) |
 
-## 맞음 (코드 대조)
+## 학습
+| 보드 | 대조한 요소 | 결과 · 남은 차이 |
+|---|---|---|
+| LearnStart · LearnPick | 단어장 선택 · 학습 방식 타일 · 선택 시트 | 일치. 학습 방식의 설정 화면(테스트 · 떨어지는 단어 · 조립)은 보드가 없지만 남김 |
+| Cards · CardFront · CardBack | 카드 앞 · 뒤 · 아래 버튼 | 일치. 모르는 카드가 없으면 "처음부터 다시" |
+| TestType · Result | 입력형 · 결과 | 일치 |
+| GameMatch | 안내 띠 · 점수 · 곡선 잇기 · 광고 | 맞힌 짝은 새 단어로 바뀜. 광고는 빈 자리 |
+| GameFalling | 점수 · 하트 · 콤보 · 블록 · 바닥 · 입력 | 일치. 시계는 지난 시간 |
+| GameAssemble | 문제 띠 · 칸 · 조각 · 되돌리기 · 확인 | 일치 |
 
-Style · StyleFeedback · StyleDark · StylePastel(토큰 · 토스트 · 확인창 · 로딩 · 다크), Main · HomeScroll · HomeBubble, Wordbooks · WordbooksScroll(검색칸 → 전체 단어 카드 → 내 단어장 묶음), History · HistoryScroll, LearnStart · LearnPick · Cards · Result · GameMatch · GameFalling · GameAssemble · CardFront · CardBack · TestType, WordDetail, WordbookDelete · DialogKeyDelete(가운데 확인창), AiModel · AiModelLoading · AiModelReady(Gemma 화면), EnginePick · ExtKeys · ExtKeyInput(엔진 · AI 키 화면), SheetCapture · SheetDisplay · SheetSize · SheetOpacity · SheetShowDelay · SheetCloseDelay(번역 설정 안 항목 — 값 선택 방식은 현재 분절 버튼, 시트 형태는 후속), AppInfo, Overlay · OverlayPara · OverlayErr*(네이티브 Compose 오버레이), FloatMenu · FloatCapture · FloatLang · FloatSetting · FloatBtn(오버레이 플로팅 메뉴), OnboardLang · OnboardPerm, LangSettings · LangSettingsAdd · LangSettingsTo · LangSettingsFrom · LangSettingsFold · LangSettingsScroll(언어 · 모델 화면, 빠른 언어 편집), GoalWord · GoalAuto · GoalTime · GoalCount(학습 목표 화면).
+## 기록 · 학습 목표
+| 보드 | 대조한 요소 | 결과 · 남은 차이 |
+|---|---|---|
+| History · HistoryScroll | 달력 · 고른 날 목표 · 광고 · 번역 기록 미리보기 | 직접 만든 목표의 × 없음(설정 화면에서 삭제) |
+| HistoryAll | 날짜 접기 · 밀어서 삭제 · 저장 일시정지 · 전체 삭제 | 시안에 없는 검색 · 기간 칩은 뺐다 |
+| StudyGoal · StudyGoalScroll | 달력 선택 · 그 날 목표 · 자동 · 직접 | 일치 |
+| GoalWord · GoalCount · GoalTime · GoalAuto | 목표치 시트 · 휠 · 추가 시트 | 일치 |
 
-## 후속 (기능이 없어 제외 — 이유)
+## 설정 · AI
+| 보드 | 대조한 요소 | 결과 · 남은 차이 |
+|---|---|---|
+| Settings · SettingsScroll | 묶음 · 줄 값 | 일치. 알림 · 백업 일부는 모양만. 기타에 문의하기 줄(D-085) |
+| Contact · ContactFilled | 종류 · 내용 · 함께 보내기 · 아래 단추 | 받는 주소는 `contactEmail`. 앱은 붙인 사진을 미리보기 타일과 "n/3"으로 보인다 — ContactFilled 보드는 아직 "1장" 글자만(타일 없음). 답장 이메일 칸 · 서버 전송 안내 · "보내기" · 보내는 중 표시도 보드에 없다(D-094) |
+| TranslateSettings · Scroll | 언어 카드 · 엔진 · 캡처 · 표시 · 자동 번역 | 모양 일치. 보드는 표시가 "목록" · 캡처가 "드래그"인데 자동 번역 · 닫기 줄이 켤 수 있는 모습 — 앱은 흐리게 + 안내(D-092) |
+| SheetCapture · SheetDisplay · SheetShowDelay · SheetCloseDelay | 제목 · 항목 · 설명 · 고른 줄 | 일치 (뒤 배경의 언어 줄은 TranslateSettings 보드를 따름) |
+| SheetSize · SheetOpacity | 버튼 미리보기 · 값 · 슬라이더 · 확인 | 일치 |
+| LangSettings · Add · To · From · Fold · Scroll · SettingsLangFrom · SettingsLangTo | 언어 선택 · 모델 · 빠른 언어 | ML Kit은 받는 비율 · 중간 취소 없음, 크기 30MB 고정 |
+| EnginePick · ExtKeys · ExtKeyInput · DialogKeyDelete | 우선순위 · 키 · 시트 · 삭제 확인 | ExtKeys에 시안에 없는 "고급 설정"이 남음(결정 필요). 키 시트에 전송 안내 문장. EnginePick은 ML Kit도 순서에 넣고 AI 스위치 · 준비 전 흐림 추가(D-083, 보드는 ML Kit이 "마지막 대체"로 고정) |
+| AiModel · AiModelLoading · AiModelReady | 받기 전 · 중 · 후 | 버전 · 크기 고정 표시. 토큰 칸은 막혔을 때만 |
+| CacheClear · Backup · AppInfo | 캐시 · 백업 · 앱 정보 | 모양만인 항목은 ui-only.md |
 
-| 보드 | 이유 |
+## 온보딩 · 권한
+| 보드 | 대조한 요소 | 결과 · 남은 차이 |
+|---|---|---|
+| Onboarding · 2 · 3 · 4 | 그림 · 제목 · 점 · 뒤로/건너뛰기 | 일치 |
+| OnboardLang | 원문 · 번역 카드 · 언어 목록 | 목록은 모든 언어(한 · 영 · 일 · 중 · 스페인어 먼저) |
+| OnboardPerm | 권한 3줄 · 안내 · 건너뛰기 | 필수는 "다른 앱 위에 표시"만 |
+| OnboardGoal | 자동 목표 · 추천 · 나중에 | 일치 |
+
+## 오버레이 (네이티브) — 기기 확인 전
+| 보드 | 대조한 요소 | 결과 · 남은 차이 |
+|---|---|---|
+| Overlay | 언어 알약 · 전체 복사 · × · "번역 결과 N" 띠 · 고름 원 줄 · 단어 저장 · 다시 번역 | 맞춤. 한 줄만 고름. 원문 단어를 누르면 사전 카드(시안에 없는 동작). 건너뛴 글 수 안내가 있을 때 한 줄 추가 |
+| OverlayPara | 문단 한 줄 | 맞춤. "단어 저장"은 문단 전체 |
+| OverlayErrBlocked · Network · NoModel · NoText | 떠 있는 안내 카드 | 맞춤 |
+| FloatBtn | 대기 · 번역 중 · 자동 · 끄기 · 닫기 영역 | 맞춤 |
+| FloatMenu · FloatCapture · FloatLang · FloatSetting | 버블 4 · 선택 카드 · 언어 카드 · 설정 줄(이름 + 값) | 맞춤 |
+
+## 규칙 보드
+| 보드 | 반영 위치 |
 |---|---|
-| WordbookSearch · WordListAll · WordListSearch · WordListMine | 전용 검색/목록 화면 3종은 아직 없음(검색칸은 전체 단어 화면으로 이동) |
-| 기본 제공 단어장 | 데이터 · 기능 없음 |
-| (#203에서 구현) 학습 범위 · 오답 단어장 · 단어 만들기 타일 | 학습 시작 · 단어장 선택 시트에 반영. 결과 화면의 "틀린 단어 다시 풀기"는 후속 |
-| 오늘의 단어 알림 · 기록 저장 토글 · CacheClear · Backup | 해당 기능 미구현 |
-| SettingsLangFrom/To(설정 안 언어 메뉴) | 현재 언어는 별도 화면(`/languages`)에서 고름. 번역할(source) 언어 선택 기능 없음 |
-| Onboarding 2~4 · OnboardGoal | 온보딩은 1장 + 권한까지만 구현 |
-| StudyGoal 통합 달력 화면 · 시간 목표 시/분 휠 | 목표 설정 화면은 있으나 달력 · 휠 UI 통합은 후속 |
-| 단어 정렬 · 보기 방식 영속화 | 보기 방식은 앱 실행 중에만 유지(DataStore 저장은 후속) |
-| 번역 설정의 값 선택 시트화 | 현재는 분절 버튼 · 슬라이더로 직접 조절 |
-
-## 확인 상태
-
-- `flutter analyze` 경고 0, `flutter test` 전체 통과, `flutter build apk --debug` 성공.
-- 기기 확인: APK는 R3CR200X50V에 설치했으나 화면이 잠금(PIN) 상태라 열어 보지 못했다. 잠금 해제 후 확인 필요.
+| Style · StyleDark · StylePastel | design.md 색 · 파스텔 · 수치 표, `lib/app/theme/`, 네이티브 `colors.xml` |
+| StyleFeedback | `AppToast` · `AppNotice` · `showAppConfirm` · 로딩 컴포넌트 |

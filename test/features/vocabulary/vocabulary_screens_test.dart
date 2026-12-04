@@ -81,7 +81,7 @@ void main() {
 
     expect(repository.books.map((b) => b.name), ['일본어']);
     expect(find.text('일본어'), findsOneWidget);
-    expect(find.text('단어 0개'), findsOneWidget);
+    expect(find.text('0단어'), findsOneWidget);
   });
 
   testWidgets('겹치는 이름으로 바꾸면 시트가 열린 채 안내한다', (tester) async {
@@ -103,7 +103,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('단어장 메뉴').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('이름 · 색 · 아이콘 편집'));
+    await tester.tap(find.text('단어장 수정'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, '일본어');
     await tester.pumpAndSettle();
@@ -120,7 +120,7 @@ void main() {
       books: [_book],
       words: [_word(1, 'apple', '사과')],
     );
-    expect(find.text('단어 1개'), findsOneWidget);
+    expect(find.text('1단어'), findsOneWidget);
 
     await tester.tap(find.text('영어'));
     await tester.pumpAndSettle();
@@ -128,7 +128,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('단어장 삭제'));
     await tester.pumpAndSettle();
-    expect(find.text('안의 단어 1개도 함께 지워져요.'), findsOneWidget);
+    expect(find.text('영어를 삭제할까요?'), findsOneWidget);
+    expect(find.textContaining('단어장에서만 사라져요'), findsOneWidget);
     await tester.tap(find.text('삭제'));
     await tester.pumpAndSettle();
 
@@ -150,17 +151,13 @@ void main() {
 
     await tester.tap(find.text('apple'));
     await tester.pumpAndSettle();
-    expect(find.text('단어 상세'), findsOneWidget);
-    expect(find.text('/ˈæp.əl/'), findsOneWidget);
-    expect(find.text('(과일) 사과'), findsOneWidget);
+    expect(find.text('/ˈæp.əl/ · noun'), findsOneWidget);
+    expect(find.text('뜻 1'), findsOneWidget);
     expect(find.text('An apple a day keeps the doctor away.'), findsOneWidget);
-    expect(find.text('Chrome'), findsOneWidget);
+    expect(find.text('번역 · Chrome'), findsOneWidget);
 
-    await tester.scrollUntilVisible(
-      find.text('단어 삭제'),
-      200,
-      scrollable: find.byType(Scrollable).last,
-    );
+    await tester.tap(find.byTooltip('단어장 메뉴').last);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('단어 삭제'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('삭제'));
@@ -168,7 +165,7 @@ void main() {
 
     expect(repository.savedWords, isEmpty);
     // 상세는 닫히고 단어장 상세의 목록에서도 사라진다.
-    expect(find.text('단어 상세'), findsNothing);
+    expect(find.text('뜻 1'), findsNothing);
     expect(find.text('이 단어장은 비어 있어요'), findsOneWidget);
   });
 

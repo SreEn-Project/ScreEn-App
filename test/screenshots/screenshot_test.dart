@@ -4,6 +4,8 @@
 @Tags(['screenshot'])
 library;
 
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -12,19 +14,26 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:translation_poc_app/app/router.dart';
 import 'package:translation_poc_app/features/settings/domain/entities/translator_settings.dart';
 import 'package:translation_poc_app/features/service/domain/entities/service_status.dart';
 import 'package:translation_poc_app/app/theme/app_theme.dart';
+import 'package:translation_poc_app/core/ui/ui.dart';
 import 'package:translation_poc_app/l10n/app_localizations.dart';
 
 import 'package:translation_poc_app/features/vocabulary/domain/entities/vocabulary.dart';
 
+import 'package:translation_poc_app/features/study_goal/domain/entities/study_goal.dart';
 import 'package:translation_poc_app/features/study_log/di.dart';
 import 'package:translation_poc_app/features/study_log/domain/entities/study_streak.dart';
 import 'package:translation_poc_app/features/study_log/domain/usecases/study_log_usecases.dart';
 
 import 'package:translation_poc_app/features/history/domain/entities/history_entry.dart';
+
+import 'package:translation_poc_app/features/gemma/di.dart';
+import 'package:translation_poc_app/features/gemma/domain/entities/gemma_status.dart';
+import 'package:translation_poc_app/features/gemma/domain/repositories/gemma_repository.dart';
 
 import '../fakes.dart';
 
@@ -71,6 +80,85 @@ String _pubCacheFont(String packagePrefix, String file) {
 }
 
 /// 실제 라우터(하단 탭 포함)로 [location] 화면을 연다.
+class _FakeGemma implements GemmaRepository {
+  const _FakeGemma(this.value);
+
+  final GemmaStatus value;
+
+  @override
+  Future<GemmaStatus> status() async => value;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => Future<void>.value();
+}
+
+FakeVocabularyRepository _studyRepository() => FakeVocabularyRepository(
+  books: [
+    for (final (i, name) in ['영어 회화', '일본어 기초'].indexed)
+      Wordbook(
+        id: i + 1,
+        name: name,
+        wordCount: i == 0 ? 8 : 4,
+        memorizedCount: i == 0 ? 5 : 2,
+        createdAt: DateTime(2026, 10, 1),
+      ),
+  ],
+  words: [
+    for (final (i, w) in [
+      ('borrow', '빌리다'),
+      ('lend', '빌려주다'),
+      ('return', '돌려주다'),
+      ('purchase', '구매하다'),
+      ('reluctant', '꺼리는'),
+      ('sustain', '유지하다'),
+      ('agenda', '안건'),
+      ('invoice', '청구서'),
+    ].indexed)
+      VocabularyWord(
+        id: i + 1,
+        wordbookId: i < 6 ? 1 : 2,
+        word: w.$1,
+        meaning: w.$2,
+        pronunciation: 'ˈbɒrəʊ',
+        partOfSpeech: '동사',
+        sentence: 'Can I borrow your pen?',
+        contextMeaning: '펜 좀 빌려도 될까요?',
+        sourceLanguage: 'en',
+        targetLanguage: 'ko',
+        memorized: i.isEven,
+        savedAt: DateTime(2026, 10, 6, 9, 30 + i),
+      ),
+  ],
+);
+
+Future<FakeStudyGoalRepository> _goalRepository() async {
+  final repo = FakeStudyGoalRepository();
+  await repo.setAutoGoal(GoalKind.memorized, 40, true);
+  await repo.setAutoGoal(GoalKind.minutes, 20, true);
+  await repo.setAutoGoal(GoalKind.sessions, 3, true);
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final daily = await repo.addCustomGoal('예문 5개 읽기');
+  await repo.addCustomGoal('어제 틀린 단어 복습', date: today);
+  repo.checks[today] = {daily!};
+  repo.dayData[today] = StudyDay(
+    date: today,
+    memorized: 38,
+    seconds: 18 * 60,
+    sessions: 3,
+  );
+  for (final (back, words) in [(1, 40), (2, 24), (4, 40), (5, 10), (8, 30)]) {
+    final d = DateTime(now.year, now.month, now.day - back);
+    repo.dayData[d] = StudyDay(
+      date: d,
+      memorized: words,
+      seconds: words * 30,
+      sessions: words ~/ 12,
+    );
+  }
+  return repo;
+}
+
 Widget _route(
   String location, {
   ThemeMode mode = ThemeMode.light,
@@ -79,15 +167,20 @@ Widget _route(
   FakeVocabularyRepository? vocabulary,
   StudyStreak? streak,
   FakeHistoryRepository? history,
+  GemmaStatus? gemma,
+  FakeStudyGoalRepository? study,
 }) => ProviderScope(
   overrides: [
     ...fakeNativeOverrides(
+      study: study,
       service: service,
       settings: settings,
       vocabulary: vocabulary,
       history: history,
       permissionsGranted: location != AppRoutes.permission,
     ),
+    if (gemma != null)
+      gemmaRepositoryProvider.overrideWithValue(_FakeGemma(gemma)),
     if (streak != null)
       getStudyStreakProvider.overrideWithValue(_FakeStreak(streak)),
   ],
@@ -114,8 +207,10 @@ Future<void> _shoot(
   WidgetTester tester,
   String name, {
   String dir = _outDir,
+  bool settle = true,
 }) async {
-  await tester.pumpAndSettle(const Duration(milliseconds: 100));
+  // 게임처럼 끝없이 움직이는 화면은 settle: false.
+  if (settle) await tester.pumpAndSettle(const Duration(milliseconds: 100));
   final boundary = tester.renderObject(
     find.byType(RepaintBoundary).first,
   ) as RenderRepaintBoundary;
@@ -147,6 +242,9 @@ Future<void> _setSize(WidgetTester tester, Size size) async {
 
 void main() {
   setUpAll(() async {
+    SharedPreferences.setMockInitialValues({
+      'recent_searches': ['borrow', '冒険', '여행 회화'],
+    });
     const fonts = 'C:/Windows/Fonts';
     const korean = ['$fonts/malgun.ttf', '$fonts/malgunbd.ttf'];
     await _loadFont('Roboto', korean);
@@ -170,14 +268,22 @@ void main() {
     await _setSize(tester, _phone);
     await tester.pumpWidget(_route(AppRoutes.onboarding));
     await _shoot(tester, '01_onboarding_intro');
+    for (var i = 2; i <= 4; i++) {
+      await tester.tap(find.text('다음'));
+      await _shoot(tester, '01_onboarding_intro$i');
+    }
 
     await tester.tap(find.text('건너뛰기'));
     await _shoot(tester, '02_onboarding_language');
 
     await tester.pumpWidget(_route(AppRoutes.permission));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('설정 열기'));
+    await tester.tap(find.text('허용').first);
     await _shoot(tester, '03_permission');
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(_route(AppRoutes.onboardingGoal));
+    await _shoot(tester, '03_onboarding_goal');
 
     await _setSize(tester, const Size(412, 1100));
     await tester.pumpWidget(_route(AppRoutes.home));
@@ -301,6 +407,19 @@ void main() {
     );
     await _shoot(tester, '15_word_detail');
 
+    await _setSize(tester, _phone);
+    for (final (name, path) in [
+      ('22_all_words', AppRoutes.allWords),
+      ('23_my_wordbooks', AppRoutes.myWordbooks),
+      ('24_search', AppRoutes.wordSearch),
+    ]) {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(_route(path, vocabulary: vocabulary));
+      await _shoot(tester, name);
+    }
+    await tester.enterText(find.byType(TextField), 'a');
+    await _shoot(tester, '25_search_results');
+
     // 홈 학습 기록 달력 칸 (오늘 학습 전 / 후)
     await _setSize(tester, const Size(412, 2000));
     await tester.pumpWidget(const SizedBox());
@@ -328,7 +447,7 @@ void main() {
     );
     await _shoot(tester, '16_home_study_done');
     // 달력 칸을 오른쪽으로 넘겨 이전 주를 본다(한 주씩 딱 멈춤).
-    await tester.drag(find.byType(PageView), const Offset(300, 0));
+    await tester.drag(find.byType(PageView).first, const Offset(300, 0));
     await _shoot(tester, '18_home_study_scrolled');
 
     await tester.pumpWidget(const SizedBox());
@@ -428,6 +547,16 @@ void main() {
       ('03_history', AppRoutes.history),
       ('04_settings', AppRoutes.settings),
       ('05_languages', AppRoutes.languages),
+      ('26_translate_settings', AppRoutes.translateSettings),
+      ('27_engines', AppRoutes.engines),
+      ('28_cache', AppRoutes.cache),
+      ('29_backup', AppRoutes.backup),
+      ('30_about', AppRoutes.about),
+      ('31_word_detail', AppRoutes.wordPath(1)),
+      ('32_word_edit', AppRoutes.wordEditPath(1)),
+      ('33_book_new', AppRoutes.wordbookNew),
+      ('34_book_edit', AppRoutes.wordbookEditPath(1)),
+      ('35_book_detail', AppRoutes.wordbookPath(1)),
     ]) {
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(
@@ -443,6 +572,284 @@ void main() {
         await tester.pumpWidget(const SizedBox());
         await tester.pump(const Duration(seconds: 10));
       }
+    }
+
+    // AI: 외부 AI 키 · 키 입력 시트 · 전용 번역 AI (받기 전 · 받는 중 · 받음).
+    final adult = FakeSettingsRepository(
+      const TranslatorSettings(onboardingCompleted: true, ageConfirmed: true),
+    );
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(
+      RepaintBoundary(child: _route(AppRoutes.aiSetup, settings: adult)),
+    );
+    await _shoot(tester, '40_ext_keys');
+    await tester.tap(find.text('API 키').first);
+    await tester.pumpAndSettle();
+    await _shoot(tester, '41_ext_key_input');
+    const giga = 1024 * 1024 * 1024;
+    for (final (name, state, got) in [
+      ('42_gemma', GemmaModelState.notDownloaded, 0),
+      ('43_gemma_loading', GemmaModelState.downloading, 420 * 1024 * 1024),
+      ('44_gemma_ready', GemmaModelState.ready, giga),
+    ]) {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        RepaintBoundary(
+          child: _route(
+            AppRoutes.gemma,
+            gemma: GemmaStatus(
+              state: state,
+              downloadedBytes: got,
+              totalBytes: giga,
+              deviceRamMb: 8192,
+              minRamMb: 3500,
+              freeBytes: 24 * giga,
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 300));
+      await _shoot(tester, name);
+    }
+    await tester.pumpWidget(const SizedBox());
+
+    // 학습: 시작 · 단어장 고르기 · 카드 · 테스트 · 게임.
+    await _setSize(tester, _phone);
+    Future<void> openStudy(String location) async {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        RepaintBoundary(
+          child: _route(location, vocabulary: _studyRepository()),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+
+    final records = FakeHistoryRepository([
+      for (final (i, t) in [
+        ('Where is the nearest station?', '가장 가까운 역이 어디예요?'),
+        ('Press any key to continue', '계속하려면 아무 키나 누르세요'),
+        ('Inventory full', '인벤토리가 가득 찼습니다'),
+        ('Quest completed', '퀘스트 완료'),
+        ('Save before you leave', '나가기 전 저장하세요'),
+        ('Welcome back', '돌아오신 것을 환영합니다'),
+      ].indexed)
+        HistoryEntry(
+          id: i + 1,
+          original: t.$1,
+          translated: t.$2,
+          sourceLanguage: 'en',
+          targetLanguage: 'ko',
+          translatedAt: DateTime.now().subtract(Duration(hours: i * 11)),
+        ),
+    ]);
+    Future<void> openRecord(String location) async {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        RepaintBoundary(
+          child: _route(
+            location,
+            history: records,
+            study: await _goalRepository(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await openRecord(AppRoutes.history);
+    await _shoot(tester, '57_record_top');
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -560));
+    await _shoot(tester, '58_record_scroll');
+    await openRecord(AppRoutes.translations);
+    await _shoot(tester, '59_history_all');
+    await openRecord(AppRoutes.goals);
+    await _shoot(tester, '60_goals');
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
+    await _shoot(tester, '61_goals_scroll');
+    for (final (name, label) in [
+      ('62_sheet_words', '오늘 외운 단어'),
+      ('63_sheet_time', '학습 시간'),
+      ('64_sheet_count', '학습 횟수'),
+      ('65_sheet_add', '매일 목표 추가'),
+    ]) {
+      await openRecord(AppRoutes.goals);
+      await tester.scrollUntilVisible(
+        find.text(label),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(find.text(label));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label));
+      await tester.pump(const Duration(seconds: 1));
+      await _shoot(tester, name);
+    }
+
+    // 번역 설정의 선택 · 슬라이더 시트.
+    for (final (name, label) in [
+      ('66_sheet_capture', '기본 캡처 모드'),
+      ('67_sheet_display', '결과 표시 방식'),
+      ('68_sheet_size', '플로팅 버튼 크기'),
+      ('69_sheet_opacity', '플로팅 버튼 투명도'),
+      ('70_sheet_show_delay', '새 번역을 보여 줄 시점'),
+      ('71_sheet_close_delay', '화면을 조작하면 결과 닫기'),
+    ]) {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        RepaintBoundary(
+          child: _route(
+            AppRoutes.translateSettings,
+            settings: FakeSettingsRepository(
+              const TranslatorSettings(
+                onboardingCompleted: true,
+                displayMode: DisplayMode.overlay,
+                captureMode: CaptureMode.fixedRegion,
+                autoTranslate: true,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text(label),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(find.text(label));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label));
+      await tester.pump(const Duration(seconds: 1));
+      await _shoot(tester, name);
+    }
+
+    await openStudy(AppRoutes.learning);
+    await tester.tap(find.text('일부만'));
+    await _shoot(tester, '45_learn_start');
+    await tester.tap(find.text('변경'));
+    await _shoot(tester, '46_learn_pick');
+    await tester.pumpWidget(const SizedBox());
+    await openStudy(AppRoutes.flashcardsPath([1]));
+    await _shoot(tester, '47_card_front');
+    await tester.tap(find.byIcon(LucideIcons.refreshCw));
+    await _shoot(tester, '48_card_back');
+    await openStudy(AppRoutes.wordTestPath([1]));
+    await tester.tap(find.text('시작하기'));
+    await _shoot(tester, '49_test_choice');
+    for (var i = 0; i < 20; i++) {
+      if (find.text('결과 보기').evaluate().isNotEmpty) break;
+      if (find.text('다음').evaluate().isNotEmpty) {
+        await tester.tap(find.text('다음'));
+      } else {
+        // 첫 번째 보기를 고른다.
+        await tester.tapAt(const Offset(60, 400));
+      }
+      await tester.pumpAndSettle();
+      if (i == 0) await _shoot(tester, '49b_test_revealed');
+    }
+    if (find.text('결과 보기').evaluate().isNotEmpty) {
+      await tester.tap(find.text('결과 보기'));
+      await tester.pumpAndSettle();
+      await _shoot(tester, '51_result');
+    }
+    await openStudy(AppRoutes.wordTestPath([1]));
+    await tester.tap(find.text('직접 입력'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('시작하기'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'bor');
+    await _shoot(tester, '50_test_typing');
+    await openStudy(AppRoutes.lineMatchPath([1]));
+    await _shoot(tester, '52_match');
+    await openStudy(AppRoutes.fallingPath([1]));
+    await _shoot(tester, '53_falling_setup');
+    await tester.tap(find.text('시작하기'));
+    for (var i = 0; i < 45; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await _shoot(tester, '55_falling_play', settle: false);
+    await tester.pumpWidget(const SizedBox());
+    await openStudy(AppRoutes.assemblyPath([1]));
+    await _shoot(tester, '54_assemble_setup');
+    await tester.tap(find.text('시작하기'));
+    await tester.pump(const Duration(milliseconds: 600));
+    await _shoot(tester, '56_assemble_play');
+    await tester.pumpWidget(const SizedBox());
+
+    // 단어장 상세의 메뉴 · 삭제 확인.
+    Future<void> openBook() async {
+      await tester.pumpWidget(const SizedBox());
+      // 팝업 · 확인창까지 찍도록 앱 전체를 한 겹 감싼다.
+      await tester.pumpWidget(
+        RepaintBoundary(
+          child: _route(AppRoutes.wordbookPath(1), vocabulary: vocabulary),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await openBook();
+    await tester.tap(find.byTooltip('단어장 메뉴').first);
+    await tester.pumpAndSettle();
+    await _shoot(tester, '36_book_menu');
+    await tester.tap(find.text('단어장 삭제'));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '37_book_delete');
+    await openBook();
+    await tester.tap(find.byTooltip('단어장 메뉴').at(2));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '38_word_menu');
+    await openBook();
+    await tester.tap(find.text('단어 + 뜻'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('단어만').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('journey'));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '39_word_only');
+
+    await openBook();
+    await tester.tap(find.text('최신순'));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '72_book_sort_popup');
+    // 다른 화면에 영향이 없게 팝업을 닫는다.
+    await tester.tap(find.text('최신순').last);
+    await tester.pumpAndSettle();
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(RepaintBoundary(child: _route(AppRoutes.home)));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byWidgetPredicate(
+        (w) => w is Pressable && w.semanticLabel == '주 고르기',
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _shoot(tester, '73_sheet_week');
+
+    for (final (name, route) in [
+      ('74_dark_record', AppRoutes.history),
+      ('75_dark_settings', AppRoutes.settings),
+      ('76_dark_wordbooks', AppRoutes.vocabulary),
+      ('77_dark_week', AppRoutes.home),
+    ]) {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        RepaintBoundary(child: _route(route, mode: ThemeMode.dark)),
+      );
+      await tester.pumpAndSettle();
+      if (name == '77_dark_week') {
+        await tester.tap(
+          find.byWidgetPredicate(
+            (w) => w is Pressable && w.semanticLabel == '주 고르기',
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+      await _shoot(tester, name);
     }
 
     debugDisableShadows = true;

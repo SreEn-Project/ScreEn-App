@@ -62,3 +62,49 @@ abstract class _$WordbooksViewModel extends $AsyncNotifier<List<Wordbook>> {
     return element.handleCreate(ref, build);
   }
 }
+
+/// 단어장 줄에서 넘겨 보여 줄 "단어 · 뜻" (단어장마다 최근 것 3개).
+
+@ProviderFor(wordbookSamples)
+final wordbookSamplesProvider = WordbookSamplesProvider._();
+
+/// 단어장 줄에서 넘겨 보여 줄 "단어 · 뜻" (단어장마다 최근 것 3개).
+
+final class WordbookSamplesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Map<int, List<String>>>,
+          Map<int, List<String>>,
+          FutureOr<Map<int, List<String>>>
+        >
+    with
+        $FutureModifier<Map<int, List<String>>>,
+        $FutureProvider<Map<int, List<String>>> {
+  /// 단어장 줄에서 넘겨 보여 줄 "단어 · 뜻" (단어장마다 최근 것 3개).
+  WordbookSamplesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'wordbookSamplesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$wordbookSamplesHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<Map<int, List<String>>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Map<int, List<String>>> create(Ref ref) {
+    return wordbookSamples(ref);
+  }
+}
+
+String _$wordbookSamplesHash() => r'31e4f6dcc70f1e1040b2c7a31ed7234d2c9c97b7';

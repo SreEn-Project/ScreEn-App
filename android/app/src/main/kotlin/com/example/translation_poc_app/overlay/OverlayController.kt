@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.example.translation_poc_app.autotranslate.autoWatchAllowed
 import com.example.translation_poc_app.autotranslate.AutoTranslateConfig
 import com.example.translation_poc_app.autotranslate.AutoTranslateWatcher
 import com.example.translation_poc_app.autotranslate.FrameSignature
@@ -32,9 +33,9 @@ import com.example.translation_poc_app.data.settings.Engine
 import com.example.translation_poc_app.data.settings.NormalizedRegion
 import com.example.translation_poc_app.data.settings.ResultDisplay
 import com.example.translation_poc_app.data.settings.Settings as AppSettings
+import com.example.translation_poc_app.data.settings.autoTranslateAllowed
 import com.example.translation_poc_app.data.settings.SettingsRepository
 import com.example.translation_poc_app.data.vocabulary.VocabularyRepository
-import com.example.translation_poc_app.data.vocabulary.WordDraft
 import com.example.translation_poc_app.translate.EngineId
 import com.example.translation_poc_app.translate.toEngineId
 import com.example.translation_poc_app.translate.WordLookupOutcome
@@ -76,6 +77,8 @@ class OverlayController(
     private val vocabulary: VocabularyRepository? = null,
     /** 고른 단어의 사전 카드 내용을 만든다 (AD-02). 두 번째 값은 대상 언어. */
     private val lookupWord: suspend (WordTarget, String) -> WordLookupOutcome = { _, _ -> WordLookupOutcome.Failed(null) },
+    /** 짧은 안내 한 줄 (오버레이 토스트). */
+    private val onNotice: (Int) -> Unit = {},
 ) {
     private val windowManager = context.getSystemService(WindowManager::class.java)
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -199,8 +202,7 @@ class OverlayController(
     /** 단어를 고르는 중 (AD-01): 덮어쓰기 막을 길게 눌러 연 한 글 목록, 사전 카드 창, 카드 상태. */
     private var blockWindow: OverlayWindow? = null
     private var wordWindow: OverlayWindow? = null
-    /** 지금 단어 창이 결과 카드의 "단어장에 추가"로 열렸다 (사전 카드를 거치지 않음). */
-    private var wordDirectAdd = false
+    private var savingWord = false
     private var wordState by mutableStateOf<WordCardState?>(null)
     private var wordJob: Job? = null
 
@@ -247,10 +249,15 @@ class OverlayController(
                 display = it.resultDisplay
                 targetLanguage = it.targetLanguage
                 quickLanguages = it.quickLanguages
-                engine = it.engine
+                // 메뉴에 보이는 엔진은 실제로 1순위인 것: 준비되지 않은 AI는 건너뛴다.
+                val ready = withContext(Dispatchers.IO) {
+                    it.allowedEngines.filter { choice -> choice.isAi && runCatching { hasAiKey(choice) }.getOrDefault(false) }
+                }
+                engine = it.usableEngines { choice -> choice in ready }.first()
                 // 자동 번역은 결과가 '본문 위에 표시'일 때만 쓴다. 설정 값은 그대로 두어, 다시 덮어쓰기로 바꾸면 이어진다.
                 autoTranslate = it.autoTranslate && it.resultDisplay == ResultDisplay.OVERLAY
                 sourceLanguage = it.sourceLanguage
+                OverlayAppearance.theme = it.theme
                 storedHideMs = it.hideAfterInteractionMs
                 storedShowDelayMs = it.autoShowDelayMs
                 buttonOpacity = it.buttonOpacityPercent / 100f
@@ -427,7 +434,7 @@ class OverlayController(
      * 번역은 바로 하되, 화면에 올리는 것은 [showNotBefore](조작이 끝난 시각 + 표시 시점 설정)까지 기다린다 (#35).
      */
     private suspend fun autoTranslateOnce(showNotBefore: Long): Boolean {
-        if (busy || menu != null || picker != null || dragging) {
+        if (busy || menu != null || picker != null || dragging || forceList || listSheetShown || wordWindow != null) {
             Log.i(TAG, "자동 번역 보류: busy=$busy menu=${menu != null} picker=${picker != null} dragging=$dragging")
             return false
         }
@@ -470,6 +477,8 @@ class OverlayController(
             // 보안 화면 · 실패: 있던 결과를 그대로 둔다.
             else -> Unit
         }
+        // 자리를 몰라 목록 시트로 보였다: 닫을 때까지 지켜보지 않는다. 지금 도는 감시 작업 안이라 다음 차례에 멈춘다.
+        if (sheetIsList) post { if (sheetIsList) watcher.stop() }
         return true
     }
 
@@ -484,8 +493,13 @@ class OverlayController(
      * 번역한 화면의 변화를 지켜볼지: 자동 번역은 절전 모드가 아닐 때만 (배터리), 닫힘 시간만 쓰는 덮기는 절전이어도 지켜본다
      * (지켜보지 않으면 결과가 닫히지 않는다).
      */
-    private fun shouldWatch(): Boolean =
-        (autoTranslate && !powerManager.isPowerSaveMode) || (passthrough && autoConfig.hideMs >= 0)
+    private fun shouldWatch(): Boolean = autoWatching() || (passthrough && autoConfig.hideMs >= 0)
+
+    /** 목록 · 문단 시트(덮어쓰기 막을 길게 눌러 연 것 포함)가 떠 있다. */
+    private val listSheetShown get() = sheetIsList || blockWindow != null
+
+    private fun autoWatching(): Boolean =
+        autoWatchAllowed(autoTranslate, powerManager.isPowerSaveMode, forceList, listSheetShown)
 
     /** 자동 번역 감시가 부른다: 화면이 바뀌어 낡은 결과를 숨기거나(true), 바뀐 화면이 번역한 화면으로 돌아와 다시 보인다(false). */
     private fun setStaleHidden(hidden: Boolean) {
@@ -670,6 +684,8 @@ class OverlayController(
             }
             OptionKind.DISPLAY -> DisplayMenuItem.entries.map { item ->
                 MenuOption(item.symbol, context.getString(item.label), item.display == display) {
+                    // 자동 번역은 덮어쓰기에서만 쓴다: 다른 표시로 바꾸면 설정 저장소가 끄고, 여기서 알린다 (D-092).
+                    if (autoTranslate && item.display != ResultDisplay.OVERLAY) onNotice(R.string.auto_translate_turned_off)
                     scope.launch { settingsRepository.setResultDisplay(item.display) }
                     post(::dismissMenu)
                 }
@@ -685,18 +701,24 @@ class OverlayController(
 
     /** '설정' 버블: 지금은 자동 번역 켜기 · 끄기만. 항목은 나중에 늘린다. 저장은 앱 설정과 같은 DataStore. */
     private fun settingsOptions(): List<MenuOption> {
-        // 드래그 영역이나 덮어쓰기가 아닌 표시에서는 자동 번역을 쓸 수 없다: 끈 채로 비활성으로 보인다 (#71).
-        val available = mode != CaptureRange.DRAG_REGION && display == ResultDisplay.OVERLAY
-        val autoLabel = if (available) {
-            context.getString(
-                R.string.overlay_setting_auto_translate,
-                context.getString(if (autoTranslate) R.string.overlay_on else R.string.overlay_off),
-            )
-        } else {
-            context.getString(R.string.overlay_setting_auto_translate_drag)
-        }
+        // 드래그 영역이나 덮어쓰기가 아닌 표시에서는 자동 번역을 쓸 수 없다: 끈 채로 비활성으로 보인다 (#71, D-092).
+        val available = autoTranslateAllowed(mode, display)
+        val autoValue = context.getString(
+            when {
+                display != ResultDisplay.OVERLAY -> R.string.overlay_overlay_only
+                !available -> R.string.overlay_unavailable
+                autoTranslate -> R.string.overlay_on
+                else -> R.string.overlay_off
+            },
+        )
         val options = mutableListOf(
-            MenuOption(Symbol.AUTO_AWESOME, autoLabel, autoTranslate, enabled = available) {
+            MenuOption(
+                Symbol.AUTO_AWESOME,
+                context.getString(R.string.overlay_setting_auto_translate),
+                autoTranslate,
+                enabled = available,
+                value = autoValue,
+            ) {
                 val enable = !autoTranslate
                 // 저장된 설정이 돌아오기 전에 바로 번역을 시작하므로 켜진 상태를 먼저 반영한다 (끝난 번역이 감시를 시작하도록).
                 autoTranslate = enable
@@ -711,13 +733,10 @@ class OverlayController(
         val shownHideMs = if (autoTranslate && storedHideMs < 0) AppSettings.DEFAULT_HIDE_AFTER_INTERACTION_MS else storedHideMs
         options += MenuOption(
             Symbol.VISIBILITY_OFF,
-            if (overlayDisplay) {
-                context.getString(R.string.overlay_setting_hide, hideLabel(shownHideMs))
-            } else {
-                context.getString(R.string.overlay_setting_hide_overlay_only)
-            },
+            context.getString(R.string.overlay_setting_hide),
             selected = false,
             enabled = overlayDisplay,
+            value = if (overlayDisplay) hideLabel(shownHideMs) else context.getString(R.string.overlay_overlay_only),
         ) {
             showChoices(QuickSettingChoices.hide(autoTranslate), shownHideMs, settingsRepository::setHideAfterInteractionMs)
         }
@@ -725,8 +744,9 @@ class OverlayController(
         if (autoTranslate) {
             options += MenuOption(
                 Symbol.AUTO_AWESOME,
-                context.getString(R.string.overlay_setting_show_delay, hideLabel(storedShowDelayMs)),
+                context.getString(R.string.overlay_setting_show_delay),
                 selected = false,
+                value = durationLabel(storedShowDelayMs),
             ) {
                 showChoices(QuickSettingChoices.showDelay(), storedShowDelayMs, settingsRepository::setAutoShowDelayMs)
             }
@@ -734,8 +754,9 @@ class OverlayController(
         // AI 번역 엔진: 누르면 ML Kit · Gemini AI · Groq AI · Gemma(기기 안) 목록이 열린다. 저장은 앱 설정과 같은 엔진 설정이라 서로 맞는다.
         options += MenuOption(
             Symbol.AUTO_AWESOME,
-            context.getString(R.string.overlay_setting_engine, engineLabel(engine)),
+            context.getString(R.string.overlay_setting_engine),
             selected = false,
+            value = engineLabel(engine),
         ) { showEngineChoices() }
         return options
     }
@@ -800,11 +821,17 @@ class OverlayController(
         }
     }
 
+    /** 기다리는 시간의 이름표: 0 = 바로, 그 외 "1초". */
+    private fun durationLabel(ms: Long): String =
+        if (ms <= 0) hideLabel(ms) else context.getString(R.string.overlay_time_duration, secondsText(ms))
+
+    private fun secondsText(ms: Long): String = (ms / 1000.0).let { if (ms % 1000 == 0L) it.toInt().toString() else it.toString() }
+
     /** 시간 값의 이름표: 0 = 바로, 음수 = 직접 닫기, 그 외 초. */
     private fun hideLabel(ms: Long): String = when {
         ms < 0 -> context.getString(R.string.overlay_time_manual)
         ms == 0L -> context.getString(R.string.overlay_time_instant)
-        else -> context.getString(R.string.overlay_time_seconds, (ms / 1000.0).let { if (ms % 1000 == 0L) it.toInt().toString() else it.toString() })
+        else -> context.getString(R.string.overlay_time_seconds, secondsText(ms))
     }
 
     /**
@@ -1016,6 +1043,7 @@ class OverlayController(
                         onCopy = ::copy,
                         onWord = if (vocabulary != null) ({ target -> post { openWord(target) } }) else null,
                         onAdd = if (vocabulary != null) ({ item -> post { openBlockAdd(item) } }) else null,
+                        onRetranslate = { post(::retranslate) },
                     )
                 }
             }
@@ -1069,7 +1097,6 @@ class OverlayController(
         if (vocabulary == null) return
         val translated = item.translated ?: return
         dismissWordWindow()
-        wordDirectAdd = true
         val original = item.original.trim()
         val entry = com.example.translation_poc_app.translate.WordEntry(
             word = original,
@@ -1080,7 +1107,7 @@ class OverlayController(
             sourceLanguage = item.sourceLanguage.ifBlank { "und" },
             targetLanguage = targetLanguage,
         )
-        wordState = WordCardState.Editing(WordTarget(original, null, entry.sourceLanguage), entry)
+        showWordEditor(WordCardState.Editing(WordTarget(original, null, entry.sourceLanguage), entry, fromCard = false))
         showWordWindow()
     }
 
@@ -1100,7 +1127,6 @@ class OverlayController(
     private fun openWord(target: WordTarget) {
         if (vocabulary == null) return
         dismissWordWindow()
-        wordDirectAdd = false
         wordState = WordCardState.Loading(target)
         showWordWindow()
         wordJob = scope.launch {
@@ -1122,90 +1148,74 @@ class OverlayController(
     private val wordActions = WordCardActions(
         onClose = { post(::dismissWordWindow) },
         onSave = {
-            (wordState as? WordCardState.Ready)?.let { wordState = WordCardState.Editing(it.target, it.entry) }
+            (wordState as? WordCardState.Ready)?.let { showWordEditor(WordCardState.Editing(it.target, it.entry)) }
         },
         onEditBack = {
-            // 결과 카드에서 바로 연 편집 화면은 돌아갈 사전 카드가 없다: 닫는다.
-            if (wordDirectAdd) post(::dismissWordWindow)
-            else (wordState as? WordCardState.Editing)?.let { wordState = WordCardState.Ready(it.target, it.entry) }
+            (wordState as? WordCardState.Editing)?.let { wordState = WordCardState.Ready(it.target, it.entry) }
         },
-        onEdited = ::chooseWordbook,
+        onChooseBook = { edit ->
+            (wordState as? WordCardState.Editing)?.let { wordState = WordCardState.Picking(it.copy(edit = edit)) }
+        },
         onBack = {
-            (wordState as? WordCardState.Picking)?.let { wordState = WordCardState.Editing(it.target, it.entry, it.edit) }
+            (wordState as? WordCardState.Picking)?.let { wordState = it.editing }
         },
-        onPick = { id -> saveWord(id) },
-        onCreate = { name ->
-            val repository = vocabulary
-            val current = wordState as? WordCardState.Picking
-            if (repository != null && current != null) {
-                scope.launch {
-                    val book = try {
-                        repository.createWordbook(name)
-                    } catch (e: Exception) {
-                        Log.w(TAG, "단어장 만들기 실패", e)
-                        null
-                    }
-                    if (book == null) {
-                        wordState = WordCardState.Editing(current.target, current.entry, current.edit, saveFailed = true)
-                    } else {
-                        saveWord(book.id, book.name)
-                    }
-                }
-            }
+        onPick = { id ->
+            (wordState as? WordCardState.Picking)?.let { wordState = it.editing.copy(bookId = id, newBookName = null) }
         },
+        onNewBook = { name ->
+            val clean = VocabularyRepository.cleanName(name)
+            (wordState as? WordCardState.Picking)?.takeIf { clean != null }?.let { wordState = it.editing.copy(newBookName = clean) }
+        },
+        onSubmit = ::saveWord,
     )
 
-    /** 편집을 마쳤다: 저장할 단어장을 고르는 화면(X-02)으로. */
-    private fun chooseWordbook(edit: WordEdit) {
+    /** 단어 담기 화면을 열고 저장할 단어장 목록을 읽어 온다. */
+    private fun showWordEditor(editing: WordCardState.Editing) {
         val repository = vocabulary ?: return
-        val current = wordState as? WordCardState.Editing ?: return
+        wordState = editing
         scope.launch {
-            wordState = try {
-                WordCardState.Picking(current.target, current.entry, edit, repository.wordbooks())
+            val books = try {
+                repository.wordbooks()
             } catch (e: Exception) {
                 Log.w(TAG, "단어장 목록 읽기 실패", e)
-                WordCardState.Editing(current.target, current.entry, edit, saveFailed = true)
+                emptyList()
             }
+            // 그 사이 닫았거나 다른 단어로 넘어갔으면 버린다.
+            val current = wordState as? WordCardState.Editing ?: return@launch
+            if (current.target == editing.target) wordState = current.copy(books = books)
         }
     }
 
-    /** 고른 단어장에 단어를 저장한다 (AD-03). 출처 앱은 알아낼 권한이 없어 비워 둔다 (D-051). */
-    private fun saveWord(wordbookId: Long, knownName: String? = null) {
+    /** 고른 단어장(또는 새 단어장)에 단어와 뜻들을 저장한다 (AD-03). 출처 앱은 알아낼 권한이 없어 비워 둔다 (D-051). */
+    private fun saveWord(edit: WordEdit, firstBookName: String?) {
         val repository = vocabulary ?: return
-        val state = wordState
-        val target: WordTarget
-        val entry: com.example.translation_poc_app.translate.WordEntry
-        val edit: WordEdit
-        val books: List<com.example.translation_poc_app.data.vocabulary.WordbookRow>
-        when (state) {
-            is WordCardState.Picking -> { target = state.target; entry = state.entry; edit = state.edit; books = state.books }
-            else -> return
-        }
+        val state = wordState as? WordCardState.Editing ?: return
+        if (savingWord) return
+        savingWord = true
         scope.launch {
-            val saved = try {
-                repository.saveWord(
-                    wordbookId,
-                    WordDraft(
-                        word = edit.word,
-                        meaning = edit.meaning,
-                        pronunciation = edit.pronunciation,
-                        partOfSpeech = edit.partOfSpeech,
-                        contextMeaning = edit.contextMeaning,
-                        sentence = edit.sentence,
-                        sourceApp = null,
-                        sourceLanguage = entry.sourceLanguage,
-                        targetLanguage = entry.targetLanguage,
-                    ),
-                ) != null
+            val bookName = try {
+                val newName = state.newBookName ?: firstBookName
+                val book = if (newName != null) {
+                    repository.createWordbook(newName)?.let { it.id to it.name }
+                } else {
+                    state.selectedBook?.let { it.id to it.name }
+                }
+                val (first, more) = edit.drafts(state.entry.sourceLanguage, state.entry.targetLanguage)
+                val wordId = book?.let { repository.saveWord(it.first, first) }
+                if (wordId != null) more.forEach { repository.addMeaning(wordId, it) }
+                book?.second?.takeIf { wordId != null }
             } catch (e: Exception) {
                 Log.w(TAG, "단어 저장 실패", e)
-                false
+                null
+            } finally {
+                savingWord = false
             }
-            wordState = if (saved) {
-                val name = knownName ?: books.firstOrNull { it.id == wordbookId }?.name.orEmpty()
-                WordCardState.Saved(target, entry, edit.word.trim(), name)
+            // 저장하는 동안 닫았으면 그대로 둔다.
+            if (wordState == null) return@launch
+            wordState = if (bookName != null) {
+                WordCardState.Saved(state.target, state.entry, edit.word.trim(), bookName)
             } else {
-                WordCardState.Editing(target, entry, edit, saveFailed = true)
+                state.copy(edit = edit, saveFailed = true)
             }
         }
     }
@@ -1225,9 +1235,21 @@ class OverlayController(
      */
     private fun closeByUser() {
         removeSheet()
-        val resume = autoTranslate && !powerManager.isPowerSaveMode
+        val resume = autoWatching()
         Log.i(TAG, "결과를 닫음: 자동 번역=$autoTranslate 절전=${powerManager.isPowerSaveMode} → ${if (resume) "감시 이어감" else "감시 중지"}")
         if (resume) watcher.arm() else watcher.stop()
+    }
+
+    /** 결과 시트의 "다시 번역": 시트를 걷고 같은 영역의 화면을 다시 읽어 번역한다. */
+    private fun retranslate() {
+        val region = lastRegion
+        val wordMode = forceList
+        dismissSheet()
+        scope.launch {
+            // 시트가 화면에서 사라진 뒤에 캡처한다.
+            delay(RETRANSLATE_DELAY_MS)
+            translate(region, wordMode)
+        }
     }
 
     /** 결과를 걷고 감시도 멈춘다 (새 번역 · 영역 선택을 시작할 때). */
@@ -1271,6 +1293,7 @@ class OverlayController(
         const val TAG = "OverlayController"
         const val MENU_CLOSE_GRACE_MS = 300L
         const val MOVE_CHECK_MS = 250L
+        const val RETRANSLATE_DELAY_MS = 250L
         const val MOVE_SETTLE_MS = 700L
 
         /** 번역 중 화면 이동으로 보는 바뀐 칸 비율. 스크롤 · 화면 전환은 이보다 훨씬 크다. */

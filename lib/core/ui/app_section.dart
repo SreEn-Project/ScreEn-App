@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/app_tokens.dart';
+import '../../app/theme/app_type.dart';
 import 'app_card.dart';
 import 'pressable.dart';
 
@@ -10,9 +11,18 @@ const double _bandHeight = 44;
 /// 화면 끝까지 닿는 섹션 띠 (리디자인 #188): 회녹색 바탕 + 위아래 가는 선 + 초록 작은 제목.
 /// 오른쪽에 "전체 보기" 같은 [trailing]을 둘 수 있다. 화면 좌우 여백 밖으로 넓힌다.
 class AppSectionBand extends StatelessWidget {
-  const AppSectionBand(this.title, {super.key, this.trailing, this.onTap});
+  const AppSectionBand(
+    this.title, {
+    super.key,
+    this.count,
+    this.trailing,
+    this.onTap,
+  });
 
   final String title;
+
+  /// 제목 옆 회색 보통 굵기 글자 ("3개").
+  final String? count;
   final Widget? trailing;
 
   /// 띠 전체를 눌러 접기 · 펴기 같은 동작을 할 때.
@@ -32,9 +42,22 @@ class AppSectionBand extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Text(
-              title,
+            child: Text.rich(
+              TextSpan(
+                text: title,
+                children: [
+                  if (count != null)
+                    TextSpan(
+                      text: ' $count',
+                      style: TextStyle(
+                        color: colors.onSurfaceVariant,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                ],
+              ),
               style: theme.textTheme.labelMedium?.copyWith(
+                fontSize: AppType.caption,
                 color: colors.primary,
                 fontWeight: FontWeight.w700,
               ),
@@ -92,9 +115,11 @@ class AppPastelCard extends StatelessWidget {
     this.onTap,
     this.padding = const EdgeInsets.all(AppTokens.space16),
     this.selected = false,
+    this.radius = AppTokens.radiusCard,
   });
 
   final AppPastel pastel;
+  final double radius;
   final Widget child;
   final VoidCallback? onTap;
   final EdgeInsetsGeometry padding;
@@ -110,11 +135,8 @@ class AppPastelCard extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         gradient: style.surface,
-        borderRadius: BorderRadius.circular(AppTokens.radiusCard),
-        border: Border.all(
-          color: selected ? colors.primary : Colors.transparent,
-          width: 2,
-        ),
+        borderRadius: BorderRadius.circular(radius),
+        border: selected ? Border.all(color: colors.primary, width: 2) : null,
         boxShadow: style.shadow,
       ),
       child: child,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/app_tokens.dart';
+import '../../app/theme/app_type.dart';
 
 /// 작은 배지 (secondaryContainer). 예: "대상 언어 전용".
 class AppBadge extends StatelessWidget {
@@ -22,9 +23,39 @@ class AppBadge extends StatelessWidget {
       child: Text(
         label,
         style: theme.textTheme.labelSmall?.copyWith(
-          fontSize: 11,
+          fontSize: AppType.micro,
           fontWeight: FontWeight.w700,
           color: colors.onSecondaryContainer,
+        ),
+      ),
+    );
+  }
+}
+
+/// 제목 옆 아주 작은 표시 (시안 "자동" · "매일"): 연초록 면 + 초록 10, 모서리 6.
+/// [muted]면 회색.
+class AppTag extends StatelessWidget {
+  const AppTag({super.key, required this.label, this.muted = false});
+
+  final String label;
+  final bool muted;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: muted ? colors.surfaceContainerHigh : colors.primaryContainer,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        label,
+        style: theme.textTheme.labelSmall?.copyWith(
+          fontSize: AppType.tiny,
+          fontWeight: FontWeight.w700,
+          color: muted ? colors.onSurfaceVariant : colors.primary,
         ),
       ),
     );
@@ -60,7 +91,7 @@ class AppStatusPill extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.labelSmall?.copyWith(
-                fontSize: 12,
+                fontSize: AppType.caption,
                 fontWeight: FontWeight.w700,
                 color: active
                     ? colors.onPrimaryContainer

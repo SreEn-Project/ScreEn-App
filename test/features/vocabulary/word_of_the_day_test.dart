@@ -34,49 +34,45 @@ FakeVocabularyRepository _repo(List<VocabularyWord> words) =>
 void main() {
   final day = DateTime(2026, 10, 7);
 
-  test('같은 날에는 같은 단어, skip을 올리면 다른 단어', () async {
-    final useCase = GetWordOfTheDay(
-      _repo([
-        _word(1, 'a', 'A'),
-        _word(2, 'b', 'B'),
-        _word(3, 'c', 'C'),
-        _word(4, 'd', 'D'),
-        _word(5, 'e', 'E'),
-      ]),
+  test('같은 날에는 같은 단어 3개, skip을 올리면 다음 단어들', () async {
+    final useCase = GetWordsOfTheDay(
+      _repo([for (var i = 1; i <= 6; i++) _word(i, 'w$i', 'm$i')]),
     );
-    final first = await useCase(GetWordOfTheDayParams(day));
-    final again = await useCase(GetWordOfTheDayParams(day));
-    expect(again!.word.id, first!.word.id);
-    final other = await useCase(GetWordOfTheDayParams(day, skip: 1));
-    expect(other!.word.id, isNot(first.word.id));
-    // 보기는 정답을 포함하고 서로 다르다.
-    expect(first.hasQuiz, isTrue);
-    expect(first.choices, contains(first.word.meaning));
-    expect(first.choices.toSet().length, first.choices.length);
-    expect(first.choices.length, lessThanOrEqualTo(4));
+    List<int> ids(List<VocabularyWord> words) => [for (final w in words) w.id];
+
+    final first = await useCase(GetWordsOfTheDayParams(day));
+    final again = await useCase(GetWordsOfTheDayParams(day));
+    final next = await useCase(GetWordsOfTheDayParams(day, skip: 1));
+
+    expect(first, hasLength(3));
+    expect(ids(again), ids(first));
+    expect(ids(next).toSet().intersection(ids(first).toSet()), isEmpty);
   });
 
-  test('단어가 없으면 null, 하나뿐이면 보기가 없다', () async {
+  test('단어가 없으면 비고, 하나면 하나만', () async {
     expect(
-      await GetWordOfTheDay(_repo([]))(GetWordOfTheDayParams(day)),
-      isNull,
+      await GetWordsOfTheDay(_repo([]))(GetWordsOfTheDayParams(day)),
+      isEmpty,
     );
-    final single = await GetWordOfTheDay(_repo([_word(1, 'a', 'A')]))(
-      GetWordOfTheDayParams(day),
+    expect(
+      await GetWordsOfTheDay(_repo([_word(1, 'a', 'A')]))(
+        GetWordsOfTheDayParams(day),
+      ),
+      hasLength(1),
     );
-    expect(single!.hasQuiz, isFalse);
   });
 
   Future<void> pumpHome(
     WidgetTester tester,
-    FakeVocabularyRepository repo,
-  ) async {
+    FakeVocabularyRepository repo, {
+    FakeSpeechRepository? speech,
+  }) async {
     tester.view.physicalSize = const Size(1080, 4800);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: fakeNativeOverrides(vocabulary: repo),
+        overrides: fakeNativeOverrides(vocabulary: repo, speech: speech),
         child: MaterialApp.router(
           theme: AppTheme.light,
           locale: const Locale('ko'),
@@ -89,19 +85,24 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('홈의 오늘의 단어 카드에서 보기를 골라 답한다', (tester) async {
+  testWidgets('홈의 오늘의 단어는 옆으로 넘기고 발음 버튼이 그 단어를 읽는다', (tester) async {
+    final speech = FakeSpeechRepository();
     await pumpHome(
       tester,
-      _repo([
-        _word(1, 'apple', '사과'),
-        _word(2, 'pear', '배'),
-        _word(3, 'plum', '자두'),
-      ]),
+      _repo([_word(1, 'apple', '사과'), _word(2, 'pear', '배')]),
+      speech: speech,
     );
     expect(find.text('오늘의 단어'), findsOneWidget);
-    await tester.tap(find.text('사과').first);
+    expect(find.byTooltip('다른 단어'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('발음 듣기'));
+    await tester.drag(find.byType(PageView).last, const Offset(-400, 0));
     await tester.pumpAndSettle();
-    expect(find.textContaining('정답'), findsOneWidget);
+    await tester.tap(find.byTooltip('발음 듣기'));
+    await tester.pumpAndSettle();
+
+    expect(speech.spoken, hasLength(2));
+    expect(speech.spoken[0].$1, isNot(speech.spoken[1].$1));
   });
 
   testWidgets('저장한 단어가 없으면 카드가 없다', (tester) async {

@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../app/theme/app_tokens.dart';
 import 'app_icon_button.dart';
+import '../../app/theme/app_type.dart';
 
 /// 화면 맨 위 바 (새 시안 `.abar`): 높이 64 · 흰 바탕 · 아래 가는 선 + 옅은 그림자.
 /// 왼쪽에 뒤로가기(‹), 그 옆에 제목(17 · 굵게, 왼쪽 정렬), 오른쪽 끝에 [trailing].
@@ -14,21 +15,36 @@ class AppHeader extends StatelessWidget {
   const AppHeader({
     super.key,
     required this.title,
+    this.count,
     this.leading,
     this.trailing,
     this.showBack = true,
     this.large = false,
   }) : content = null;
 
+  /// 제목 없이 흰 바만 (시안 "홈" · "설정"의 맨 위).
+  const AppHeader.blank({super.key})
+    : title = '',
+      count = null,
+      leading = null,
+      trailing = null,
+      showBack = false,
+      large = false,
+      content = const SizedBox.shrink();
+
   /// 제목 대신 [content](예: 검색 칸)를 바 안에 넣는다 (시안 "단어장": 검색 칸이 바).
   const AppHeader.custom({super.key, required Widget this.content})
     : title = '',
+      count = null,
       leading = null,
       trailing = null,
       showBack = false,
       large = false;
 
   final String title;
+
+  /// 제목 옆 작은 회색 숫자 (시안 "전체 단어 460").
+  final int? count;
   final Widget? leading;
   final Widget? trailing;
   final bool showBack;
@@ -80,12 +96,24 @@ class AppHeader extends StatelessWidget {
                   children: [
                     if (start != null) ...[start, const SizedBox(width: 4)],
                     Expanded(
-                      child: Text(
-                        title,
+                      child: Text.rich(
+                        TextSpan(
+                          text: title,
+                          children: [
+                            if (count != null)
+                              TextSpan(
+                                text: '  $count',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  fontSize: AppType.caption,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                          ],
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.titleLarge?.copyWith(
-                          fontSize: 17,
+                          fontSize: AppType.appBar,
                           fontWeight: FontWeight.w700,
                         ),
                       ),

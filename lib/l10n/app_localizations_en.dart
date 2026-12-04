@@ -34,41 +34,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingStart => 'Get started';
 
   @override
-  String get onboardingIntro1Title => 'Translate what you see';
+  String get onboardingIntro1Title => 'Translate what\'s on screen instantly';
 
   @override
-  String get onboardingIntro1Highlight => 'Translate';
+  String get onboardingIntro1Highlight => 'instantly';
 
   @override
   String get onboardingIntro1Body =>
-      'Games, comics, social feeds — even text you can\'t copy gets captured and translated.';
+      'Pick an area over any app and see the translation right there.';
 
   @override
-  String get onboardingIntro2Title => 'One button is all it takes';
+  String get onboardingIntro2Title => 'Pick just the part to translate';
 
   @override
-  String get onboardingIntro2Highlight => 'button';
+  String get onboardingIntro2Highlight => 'Pick';
 
   @override
   String get onboardingIntro2Body =>
-      'Tap the button floating over any app to read and translate the text on screen.';
+      'Drag to choose an area, or translate the whole screen at once.';
 
   @override
-  String get onboardingIntro3Title => 'Private, on your device';
+  String get onboardingIntro3Title => 'Save unknown words to a wordbook';
 
   @override
-  String get onboardingIntro3Highlight => 'Private';
+  String get onboardingIntro3Highlight => 'wordbook';
 
   @override
   String get onboardingIntro3Body =>
-      'Basic translation runs on your device. Screenshots are never saved or sent.';
+      'Save translated words with their meanings and examples.';
 
   @override
   String get onboardingLanguageTitle =>
       'Which language should we translate into?';
 
   @override
-  String get onboardingLanguageHighlight => 'language';
+  String get onboardingLanguageHighlight => 'translate';
 
   @override
   String get onboardingLanguageBody => 'You can change this later in Settings.';
@@ -86,37 +86,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languagePickerTitle => 'Target language';
 
   @override
-  String get permissionTitle => 'Just two permissions';
+  String get permissionTitle => 'Permissions\nfor translation';
 
   @override
-  String get permissionHighlight => 'permissions';
+  String get permissionHighlight => 'Permissions';
 
   @override
   String get permissionBody =>
-      'Needed to show the translate button and let you know it\'s running.';
+      'Used only while translating. Screen content never leaves your device.';
 
   @override
   String get permissionOverlayTitle => 'Display over other apps';
 
   @override
   String get permissionOverlayBody =>
-      'Shows the translate button and results on top of any app.';
+      'Shows results over other apps (required)';
 
   @override
   String get permissionNotificationTitle => 'Notifications';
 
   @override
   String get permissionNotificationBody =>
-      'Lets you know while the service is on, and lets you stop it from there.';
+      'Tells you the translation service is running';
 
   @override
   String get permissionAllow => 'Allow';
 
   @override
-  String get permissionContinue => 'Continue';
+  String get permissionContinue => 'Next';
 
   @override
-  String get permissionPending => 'Allow both to continue';
+  String get permissionPending => 'Allow display over other apps to continue';
 
   @override
   String get homeGreeting => 'Hello';
@@ -343,7 +343,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAiSetupDetail => 'Gemini · Groq API keys';
 
   @override
-  String get apiKeyTitle => 'AI translation setup';
+  String get apiKeyTitle => 'External AI keys';
 
   @override
   String get apiKeyHint => 'Paste your Gemini API key';
@@ -577,7 +577,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAutoTranslateUnavailable =>
-      'Only available when results are shown over the text and the capture area is full screen or a fixed area.';
+      'Only available when the capture area is full screen or a fixed area.';
+
+  @override
+  String get settingsAutoTranslateOverlayOnly =>
+      'Only available when results are shown over the text (overlay).';
+
+  @override
+  String get settingsAutoTranslateTurnedOff =>
+      'Auto translate was turned off for this display';
 
   @override
   String get settingsHideOverlayOnly => 'Over-text display only';
@@ -724,16 +732,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String vocabDeleteBookTitle(String name) {
-    return 'Delete “$name”?';
+    return 'Delete $name?';
   }
 
   @override
-  String vocabDeleteBookBody(int count) {
-    return 'Words inside will be deleted too ($count).';
-  }
+  String get vocabDeleteBookBody =>
+      'Only this wordbook goes away. Words that are also in other wordbooks stay; words found nowhere else are deleted too.';
 
   @override
-  String get vocabSearchHint => 'Search words or meanings';
+  String get vocabSearchHint => 'Search words';
 
   @override
   String get vocabSortNewest => 'Newest';
@@ -790,6 +797,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vocabNoWords => 'This list is empty';
 
   @override
+  String get vocabSearchBooks => 'Wordbooks';
+
+  @override
+  String get vocabSearchWords => 'Words';
+
+  @override
   String get vocabNoResult => 'No matching words';
 
   @override
@@ -841,7 +854,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vocabAddDuplicate => 'That list already has this word';
 
   @override
-  String get vocabRemoveFromBook => 'Remove from this list';
+  String get vocabRemoveFromBook => 'Remove from wordbook';
 
   @override
   String get vocabRemoveFromBookTitle => 'Remove from this list?';
@@ -1001,7 +1014,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String learnPickBookDone(int count) {
-    return 'Study $count selected';
+    return 'Done · $count selected';
   }
 
   @override
@@ -1016,27 +1029,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get learnTypes => 'Study type';
 
   @override
-  String get learnTest => 'Word test';
+  String get learnTest => 'Test';
 
   @override
-  String get learnTestHint =>
-      'Type the word from its meaning, or pick from choices';
+  String get learnTestHint => 'Choices · typing';
 
   @override
   String get learnTestNeedWords => 'Save at least one word to take it';
 
   @override
-  String get learnCards => 'Flashcards';
+  String get learnCards => 'Cards';
 
   @override
   String get learnGames => 'Mini games';
 
   @override
-  String get learnMatch => 'Line match';
+  String get learnMatch => 'Matching';
 
   @override
-  String get learnCardsHint =>
-      'Flip cards to see meanings and swipe to sort what you know';
+  String get learnCardsHint => 'Flip to memorize';
 
   @override
   String get cardsTitle => 'Flashcards';
@@ -1057,13 +1068,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get cardsFlipHint => 'Tap the card to flip it';
+  String get cardsFlipHint => 'Tap to flip';
 
   @override
   String get cardsSwipeHint => 'Swipe left if not yet, right if you know it';
 
   @override
-  String get cardsKnown => 'I know it';
+  String get cardsKnown => 'Got it';
 
   @override
   String get cardsUnknown => 'Not yet';
@@ -1092,7 +1103,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardsUnknownWords => 'Words to review';
 
   @override
-  String get learnMatchHint => 'Drag lines from words to meanings';
+  String get learnMatchHint => 'Draw lines';
 
   @override
   String get learnFall => 'Falling words';
@@ -1101,7 +1112,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get learnAssemble => 'Word assembly';
 
   @override
-  String get matchTitle => 'Line match';
+  String get matchTitle => 'Matching';
 
   @override
   String matchScore(int score) {
@@ -1123,7 +1134,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get matchRetry => 'Play again';
 
   @override
-  String get learnFallHint => 'Type to destroy the falling words';
+  String get learnFallHint => 'Typing game';
 
   @override
   String get fallTitle => 'Falling words';
@@ -1186,7 +1197,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fallMissedWords => 'Missed words';
 
   @override
-  String get learnAssembleHint => 'Build words from pieces or letter cards';
+  String get learnAssembleHint => 'Put pieces together';
 
   @override
   String get assembleTitle => 'Word assembly';
@@ -1230,6 +1241,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assembleResultTitle => 'Word assembly results';
+
+  @override
+  String get wotdSpeak => 'Listen';
 
   @override
   String get wotdTitle => 'Word of the day';
@@ -1291,10 +1305,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get testPromptMeaning => 'Which word means this?';
+  String get testPromptMeaning => 'Type the matching word';
 
   @override
-  String get testPromptWord => 'What does this word mean?';
+  String get testPromptWord => 'What does it mean?';
 
   @override
   String get testAnswerHint => 'Type the word';
@@ -1303,7 +1317,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get testSubmit => 'Check';
 
   @override
-  String get testNext => 'Next question';
+  String get testNext => 'Next';
 
   @override
   String get testSeeResult => 'See result';
@@ -1350,6 +1364,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get testRetry => 'Try again';
 
   @override
+  String get testRetryWrong => 'Retry wrong words';
+
+  @override
   String get testDone => 'Done';
 
   @override
@@ -1375,7 +1392,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsGemmaDetail => 'Download or delete the on-device AI model';
 
   @override
-  String get gemmaTitle => 'Gemma (on-device AI)';
+  String get gemmaTitle => 'On-device AI';
 
   @override
   String get gemmaIntro =>
@@ -1398,7 +1415,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get gemmaCancel => 'Stop download';
+  String get gemmaCancel => 'Cancel download';
 
   @override
   String get gemmaResume => 'Resume download';
@@ -1470,7 +1487,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gemmaFootnote =>
-      'Gemma is Google\'s open model. It is small, so quality can be lower than Gemini or Groq, and the first translation takes a few seconds while the model loads.';
+      'The model stays on this device and translates offline. The Gemma Terms of Use apply.';
 
   @override
   String get navVocabulary => 'Words';
@@ -1615,6 +1632,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordNextMonth => 'Next month';
 
   @override
+  String get recordPickMonth => 'Pick month';
+
+  @override
+  String get recordYearWheel => 'Year';
+
+  @override
+  String get recordMonthWheel => 'Month';
+
+  @override
   String goalDayTitle(String date) {
     return 'Goals for $date';
   }
@@ -1706,13 +1732,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goalSettingsNote =>
-      'These goals apply every day. Changes apply from today and past records stay the same. To add a goal for one day, tap that date in Records.';
+      'Changes to daily goals apply from today; past records stay. Days with a dot have their own goals.';
 
   @override
   String get goalNone => 'No goals yet. Set them in goal settings.';
 
   @override
-  String get goalTitleHint => 'Goal (e.g. read 5 example sentences)';
+  String get goalTitleHint => 'e.g. Memorize 15 words';
+
+  @override
+  String get goalTargetHintWords => 'Set how many words to memorize per day.';
+
+  @override
+  String get goalTargetHintTime =>
+      'Set how many minutes to use the app per day.';
+
+  @override
+  String get goalTargetHintCount =>
+      'Set how many cards, tests or games to finish per day.';
+
+  @override
+  String get goalHourUnit => 'h';
+
+  @override
+  String get goalMinuteUnit => 'min';
+
+  @override
+  String get goalTimeWheelHint => 'Spin hours and minutes · minutes step by 5';
 
   @override
   String get goalTargetHint => 'Choose how much counts as done each day.';
@@ -1722,7 +1768,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String homeGoalToday(int done, int total) {
-    return 'Today $done/$total done';
+    return '$done / $total done today';
   }
 
   @override
@@ -1768,7 +1814,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wordbookTagNone => 'Not set';
 
   @override
-  String get vocabMenuEdit => 'Edit name, color, icon';
+  String get vocabMenuEdit => 'Edit wordbook';
 
   @override
   String get vocabMenuSort => 'Sort words';
@@ -1789,7 +1835,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vocabViewMeaningOnly => 'Meaning only';
 
   @override
-  String get vocabViewHint => 'Tap the hidden side to reveal it';
+  String get vocabViewHint =>
+      'Applies to every word list. Tap the hidden side to reveal it.';
 
   @override
   String get vocabSortSheetTitle => 'Sort words';
@@ -1811,7 +1858,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get translateSettingsHint =>
-      'Engine, capture, display, auto-translate';
+      'Engine · capture · display · auto translate';
 
   @override
   String get learnRange => 'Range';
@@ -1837,11 +1884,917 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get learnWrongBookHint =>
-      'Auto · only words you got wrong · drops out once memorized';
+      'Only words you got wrong · drops out once memorized';
 
   @override
   String get learnMakeWord => 'Make a word';
 
   @override
   String get learnMakeWordHint => 'Add a new word';
+
+  @override
+  String get settingsSheetConfirm => 'OK';
+
+  @override
+  String get captureHintFull => 'Translate the whole screen at once';
+
+  @override
+  String get captureHintRegion => 'Drag to pick the area to translate';
+
+  @override
+  String get captureHintFixed => 'Translate only the saved area';
+
+  @override
+  String get displayHintList => 'Show original and translation per block';
+
+  @override
+  String get displayHintParagraph => 'Show as one continuous paragraph';
+
+  @override
+  String get displayHintOverlay =>
+      'Cover the on-screen text with the translation';
+
+  @override
+  String get onboardingIntro4Title => 'Memorize steadily with cards and games';
+
+  @override
+  String get onboardingIntro4Highlight => 'steadily';
+
+  @override
+  String get onboardingIntro4Body =>
+      'Memorize with cards, tests and games, hit your goals and keep a daily streak.';
+
+  @override
+  String get onboardingGoalTitle => 'Set a daily study goal';
+
+  @override
+  String get onboardingGoalHighlight => 'study goal';
+
+  @override
+  String get onboardingGoalBody =>
+      'Turn on goals that count automatically. You can add goals to check off yourself later.';
+
+  @override
+  String get onboardingGoalAuto => 'Auto-counted · Recommended';
+
+  @override
+  String get onboardingGoalManual => 'Check yourself · Recommended';
+
+  @override
+  String get onboardingGoalSample => 'Read 5 example sentences';
+
+  @override
+  String get onboardingGoalLater => 'Maybe later';
+
+  @override
+  String get adLabel => 'Ad';
+
+  @override
+  String adBanner(String size) {
+    return 'Banner ad · $size';
+  }
+
+  @override
+  String homeWeekRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get homeWeekPick => 'Pick a week';
+
+  @override
+  String get homeWeekPrev => 'Previous week';
+
+  @override
+  String get homeWeekNext => 'Next week';
+
+  @override
+  String get homeWrongEmpty => 'No missed words yet';
+
+  @override
+  String adLargeBanner(String size) {
+    return 'Large banner · $size';
+  }
+
+  @override
+  String vocabWordsShort(int count) {
+    return '$count words';
+  }
+
+  @override
+  String get vocabBuiltIn => 'Built-in';
+
+  @override
+  String get vocabBuiltInEmpty => 'No built-in wordbooks yet';
+
+  @override
+  String get vocabBuiltInEmptyHint => 'They will show up here when ready';
+
+  @override
+  String get vocabSeeAll => 'See all';
+
+  @override
+  String vocabBuiltInMemorized(int memorized, int words) {
+    return 'Memorized $memorized / $words';
+  }
+
+  @override
+  String get vocabNoSample => 'No words yet';
+
+  @override
+  String get vocabGroupByBook => 'By wordbook';
+
+  @override
+  String get vocabMineRecent => 'Recently studied';
+
+  @override
+  String get vocabMineName => 'By name';
+
+  @override
+  String get vocabMineCount => 'Most words';
+
+  @override
+  String get searchHint => 'Search words and wordbooks';
+
+  @override
+  String searchLanguages(int count) {
+    return 'Languages · $count by popularity';
+  }
+
+  @override
+  String get searchAll => 'All';
+
+  @override
+  String get searchRecent => 'Recent searches';
+
+  @override
+  String get searchClearAll => 'Clear all';
+
+  @override
+  String get searchRecentEmpty => 'No recent searches';
+
+  @override
+  String searchBooksBand(int count) {
+    return 'Wordbooks $count';
+  }
+
+  @override
+  String searchWordsBand(int count) {
+    return 'Words $count';
+  }
+
+  @override
+  String get searchRemove => 'Remove';
+
+  @override
+  String get vocabModeWordOnly => 'Words only';
+
+  @override
+  String get vocabModeMeaningOnly => 'Meanings only';
+
+  @override
+  String get sourceAuto => 'Auto detect';
+
+  @override
+  String get pairSource => 'From';
+
+  @override
+  String get pairTarget => 'To';
+
+  @override
+  String get pairSwap => 'Swap languages';
+
+  @override
+  String get seeDetail => 'Details';
+
+  @override
+  String settingsGoalCount(int count) {
+    return '$count goals';
+  }
+
+  @override
+  String get settingsWordAlarm => 'Word of the day reminder';
+
+  @override
+  String get settingsWordView => 'Word display';
+
+  @override
+  String get settingsSectionData => 'Data';
+
+  @override
+  String get settingsSaveHistory => 'Save history';
+
+  @override
+  String get cacheTitle => 'Cache';
+
+  @override
+  String get cacheHeadline => 'Translation cache';
+
+  @override
+  String get cacheBody => 'Saves time when the same text is translated again.';
+
+  @override
+  String get cacheUsage => 'Usage';
+
+  @override
+  String get cacheCurrent => 'Current size';
+
+  @override
+  String get cacheLimit => 'Size limit';
+
+  @override
+  String get cacheAuto => 'Auto cleanup';
+
+  @override
+  String get cacheAutoTrim => 'Delete oldest when over the limit';
+
+  @override
+  String get cacheClear => 'Clear cache';
+
+  @override
+  String get cacheCleared => 'Cache cleared';
+
+  @override
+  String get backupTitle => 'Backup & restore';
+
+  @override
+  String get backupSection => 'Backup';
+
+  @override
+  String get backupExport => 'Export to file';
+
+  @override
+  String get backupExportHint => 'Wordbooks · study records · settings';
+
+  @override
+  String get backupImport => 'Import from file';
+
+  @override
+  String get backupImportHint => 'Restore from an exported file';
+
+  @override
+  String get backupKeyNote => 'API keys are not included in backups.';
+
+  @override
+  String get notReady => 'Not available yet';
+
+  @override
+  String get aboutTagline => 'Translate the text on your screen.';
+
+  @override
+  String get aboutSectionLegal => 'Terms & licenses';
+
+  @override
+  String get aboutTerms => 'Terms of service';
+
+  @override
+  String get aboutGemmaTerms => 'Gemma terms of use';
+
+  @override
+  String quickLanguagesNote(int max) {
+    return 'Shown first in the floating button menu and the language menus. Add from downloaded languages, up to $max.';
+  }
+
+  @override
+  String get quickRemove => 'Remove';
+
+  @override
+  String get quickAdd => 'Add language';
+
+  @override
+  String get quickAddTitle => 'Add quick languages';
+
+  @override
+  String get quickAddHint =>
+      'Choose from downloaded languages. To use another language, download it first.';
+
+  @override
+  String get quickAddEmpty =>
+      'No downloaded languages to add. Download one first.';
+
+  @override
+  String quickAddConfirm(int count) {
+    return 'Add $count';
+  }
+
+  @override
+  String countItems(int count) {
+    return '$count';
+  }
+
+  @override
+  String get modelsBase => 'Default';
+
+  @override
+  String get modelsBaseLanguage => 'Default language';
+
+  @override
+  String modelsSizeShort(int size) {
+    return '${size}MB';
+  }
+
+  @override
+  String modelsTotal(int size) {
+    return 'Downloaded languages: ${size}MB';
+  }
+
+  @override
+  String get modelsDownloadFailedShort => 'Download failed';
+
+  @override
+  String get enginePickTitle => 'Engine';
+
+  @override
+  String get enginePickHint =>
+      'Engines are tried from the top; if one fails the next takes over. Drag to reorder, and turn off any AI you don’t want.';
+
+  @override
+  String get enginePriority => 'Priority';
+
+  @override
+  String get engineAlways => 'Always on';
+
+  @override
+  String get engineMlKitShort => 'Default · free · offline';
+
+  @override
+  String get engineInUse => 'In use';
+
+  @override
+  String get engineReady => 'Ready';
+
+  @override
+  String get engineOff => 'Off';
+
+  @override
+  String get engineNotDownloaded => 'Not downloaded';
+
+  @override
+  String get engineKeyNeeded => 'Key needed';
+
+  @override
+  String get enginePrivateAi => 'Translation AI';
+
+  @override
+  String get enginePrivateAiHint => 'Fast on-device translation';
+
+  @override
+  String get externalKeysTitle => 'External AI keys';
+
+  @override
+  String get externalKeysHint => 'Gemini · Groq · age check';
+
+  @override
+  String get vocabViewBothShort => 'Word + meaning';
+
+  @override
+  String get vocabViewBothHint => 'Show both in one row';
+
+  @override
+  String get vocabViewWordOnlyHint => 'Meaning is hidden. Tap to check';
+
+  @override
+  String get vocabViewMeaningOnlyHint => 'Word is hidden. Tap to check';
+
+  @override
+  String get vocabSortSheetHint =>
+      'Applies to every word list. Accuracy comes from tests and games; unsolved words go last.';
+
+  @override
+  String vocabMeaningsBand(int count) {
+    return 'Meanings $count';
+  }
+
+  @override
+  String get vocabStudyingShort => 'Learning';
+
+  @override
+  String vocabProgressSolved(String status, int attempt, int correct) {
+    return '$status · $correct of $attempt correct';
+  }
+
+  @override
+  String vocabProgressUnsolved(String status) {
+    return '$status · Not tested yet';
+  }
+
+  @override
+  String vocabSourceFrom(String app) {
+    return 'Translated · $app';
+  }
+
+  @override
+  String get vocabAddBook => 'Add to wordbook';
+
+  @override
+  String get vocabKeepOneBook => 'A word must stay in at least one wordbook';
+
+  @override
+  String get aiAgeBand => 'Age check';
+
+  @override
+  String get aiAgeRow => 'I\'m 18 or older';
+
+  @override
+  String get aiAgeRowSub => 'Required by the Gemini · Groq terms';
+
+  @override
+  String get apiKeyRow => 'API key';
+
+  @override
+  String get apiKeyNone => 'Not set';
+
+  @override
+  String get apiKeySet => 'Saved';
+
+  @override
+  String get apiKeyFootnote =>
+      'Keys are encrypted and stored only on this device. They are never sent to our servers.';
+
+  @override
+  String get aiAgeNeeded => 'Turn on the age check first';
+
+  @override
+  String get aiAdvancedBand => 'More';
+
+  @override
+  String get aiAdvancedRow => 'Advanced';
+
+  @override
+  String get aiAdvancedRowSub => 'Tone · glossary · key PIN';
+
+  @override
+  String apiKeySheetTitle(String brand) {
+    return '$brand API key';
+  }
+
+  @override
+  String get apiKeySheetHintGemini =>
+      'Paste a key from Google AI Studio. Text to translate is sent to Google.';
+
+  @override
+  String get apiKeySheetHintGroq =>
+      'Paste a key from the Groq Console. Text to translate is sent to Groq.';
+
+  @override
+  String get apiKeyDelete => 'Delete key';
+
+  @override
+  String apiKeyDeleteTitle(String brand) {
+    return 'Delete the $brand API key?';
+  }
+
+  @override
+  String apiKeyDeleteBody(String brand) {
+    return 'The key stored on this device is erased. Enter it again to use $brand.';
+  }
+
+  @override
+  String get apiKeySavedTested => 'Key saved and verified';
+
+  @override
+  String apiKeySavedUntested(String reason) {
+    return 'Key saved, but the check failed: $reason';
+  }
+
+  @override
+  String get gemmaHeading => 'ScreEn Translation AI';
+
+  @override
+  String get gemmaTagline => 'An on-device model tuned for game and UI text.';
+
+  @override
+  String get gemmaBadgeNone => 'Not downloaded';
+
+  @override
+  String get gemmaBadgeLoading => 'Downloading';
+
+  @override
+  String get gemmaBadgeReady => 'Ready';
+
+  @override
+  String get gemmaBadgeInUse => 'In use';
+
+  @override
+  String get gemmaDeviceBand => 'This device';
+
+  @override
+  String get gemmaRecommended => 'Recommended model';
+
+  @override
+  String gemmaRamBasis(String gb) {
+    return 'Based on ${gb}GB RAM';
+  }
+
+  @override
+  String get gemmaTierStandard => 'Standard';
+
+  @override
+  String get gemmaTierUnsupported => 'Not enough RAM';
+
+  @override
+  String get gemmaSizeRow => 'Model size';
+
+  @override
+  String gemmaAbout(String size) {
+    return 'About $size';
+  }
+
+  @override
+  String get gemmaFreeRow => 'Free storage';
+
+  @override
+  String get gemmaDownloadBand => 'Download';
+
+  @override
+  String get gemmaWifiOnly => 'Download on Wi-Fi only';
+
+  @override
+  String gemmaDownloadButton(String size) {
+    return 'Download model · about $size';
+  }
+
+  @override
+  String get gemmaProgressRow => 'Downloading model';
+
+  @override
+  String get gemmaModelBand => 'Model';
+
+  @override
+  String get gemmaVersionRow => 'Version';
+
+  @override
+  String get gemmaVersionValue => 'Gemma 3 1B · Standard';
+
+  @override
+  String get gemmaUsedRow => 'Space used';
+
+  @override
+  String get gemmaUpdateRow => 'Check for updates';
+
+  @override
+  String get gemmaUpToDate => 'Up to date';
+
+  @override
+  String get gemmaManageBand => 'Manage';
+
+  @override
+  String get gemmaDeleteRow => 'Delete model';
+
+  @override
+  String get gemmaDeleteRowSub => 'You can download it again later';
+
+  @override
+  String get learnStartTitle => 'Start studying';
+
+  @override
+  String get learnBooksHeader => 'Wordbooks';
+
+  @override
+  String learnBooksSummary(int books, int words) {
+    return '· $books books · $words words';
+  }
+
+  @override
+  String get learnChange => 'Change';
+
+  @override
+  String get learnPickSheetTitle => 'Choose wordbooks';
+
+  @override
+  String get learnSelectAll => 'Select all';
+
+  @override
+  String get learnAuto => 'Auto';
+
+  @override
+  String get learnWordsUnit => 'words';
+
+  @override
+  String get resultTitle => 'Results';
+
+  @override
+  String get resultPerfect => 'Perfect!';
+
+  @override
+  String get resultGood => 'Well done!';
+
+  @override
+  String get resultKeepGoing => 'Give it another go';
+
+  @override
+  String resultStreak(int days) {
+    return 'Day $days in a row';
+  }
+
+  @override
+  String resultCorrect(int count) {
+    return 'Correct $count';
+  }
+
+  @override
+  String resultWrong(int count) {
+    return 'Missed $count';
+  }
+
+  @override
+  String get resultMemorizeAll => 'Mark all memorized';
+
+  @override
+  String get resultMemorized => 'Memorized';
+
+  @override
+  String get cardsFlipBackHint => 'Tap to flip back';
+
+  @override
+  String get cardsKnownLabel => 'Memorized';
+
+  @override
+  String get cardsSpeak => 'Play pronunciation';
+
+  @override
+  String get testCorrectLabel => 'Correct';
+
+  @override
+  String get testPickAnswer => 'Pick the answer';
+
+  @override
+  String testChoiceCorrect(String text) {
+    return '$text · Correct';
+  }
+
+  @override
+  String testLetterHint(int count, String first) {
+    return '$count letters · starts with $first';
+  }
+
+  @override
+  String get testSkip => 'I don\'t know';
+
+  @override
+  String get gameMatchBand => 'Drag from word to meaning';
+
+  @override
+  String get gameRemaining => 'Left';
+
+  @override
+  String get gameScoreLabel => 'Score';
+
+  @override
+  String get gameFloor => 'Floor';
+
+  @override
+  String get assemblePrompt => 'Complete the word';
+
+  @override
+  String get assemblePick => 'Pick pieces';
+
+  @override
+  String get assembleTrap => 'Some pieces are traps';
+
+  @override
+  String goalRemainWords(int n) {
+    return '$n words left';
+  }
+
+  @override
+  String goalRemainMinutes(int n) {
+    return '$n min left';
+  }
+
+  @override
+  String goalRemainSessions(int n) {
+    return '$n left';
+  }
+
+  @override
+  String goalDayOnlyTitle(String date) {
+    return '$date · this day only';
+  }
+
+  @override
+  String get goalAddTitle => 'Add goal';
+
+  @override
+  String get goalAddHintDaily => 'Write what you want to do each day.';
+
+  @override
+  String get goalAddHintDay => 'Write what you want to do on this day.';
+
+  @override
+  String get goalAdd => 'Add';
+
+  @override
+  String recordTotal(int n) {
+    return '$n total';
+  }
+
+  @override
+  String get historyPauseSave => 'Pause saving history';
+
+  @override
+  String get historyResumeSave => 'Resume saving history';
+
+  @override
+  String get historyClearTitle => 'Delete all translation history?';
+
+  @override
+  String get historyClearBody => 'This cannot be undone.';
+
+  @override
+  String historyDayToday(String date) {
+    return 'Today · $date';
+  }
+
+  @override
+  String historyDayYesterday(String date) {
+    return 'Yesterday · $date';
+  }
+
+  @override
+  String get goalMemorizedToday => 'Words memorized today';
+
+  @override
+  String get onboardingArtLangs => 'English → Korean';
+
+  @override
+  String get onboardingArtTranslated => 'Where is the nearest station?';
+
+  @override
+  String get onboardingArtDrag => 'Drag';
+
+  @override
+  String get onboardingArtFull => 'Full screen';
+
+  @override
+  String get onboardingArtWordHint => 'verb';
+
+  @override
+  String get onboardingSessionsHint => 'Cards, tests and games finished';
+
+  @override
+  String get onboardingMemorizedHint => 'Counted when marked memorized';
+
+  @override
+  String get onboardingLanguageSection => 'Translate into';
+
+  @override
+  String get permissionCaptureTitle => 'Screen capture';
+
+  @override
+  String get permissionCaptureBody => 'Android asks each time you translate';
+
+  @override
+  String get permissionCaptureAction => 'Info';
+
+  @override
+  String get permissionNote =>
+      'You allow screen capture in the Android dialog when translation starts. Accessibility permission is not used.';
+
+  @override
+  String get onboardingSource => 'From';
+
+  @override
+  String get onboardingTarget => 'To';
+
+  @override
+  String get captureModeRegionLong => 'Drag to select';
+
+  @override
+  String secondsAfter(String value) {
+    return 'After ${value}s';
+  }
+
+  @override
+  String secondsLater(String value) {
+    return 'After ${value}s';
+  }
+
+  @override
+  String get settingsShowDelayInstantHint => 'As soon as the screen changes';
+
+  @override
+  String settingsShowDelayHint(String value) {
+    return '${value}s after you stop';
+  }
+
+  @override
+  String get settingsCloseManualHint => 'Blocks the screen until you close it';
+
+  @override
+  String get homeWeekPickHint => 'Tap a date to show that week';
+
+  @override
+  String get vocabAddSentence => 'Add example';
+
+  @override
+  String get vocabRemoveSentence => 'Remove example';
+
+  @override
+  String get contactTitle => 'Contact us';
+
+  @override
+  String get contactType => 'Topic';
+
+  @override
+  String get contactTypeBug => 'Bug';
+
+  @override
+  String get contactTypeQuality => 'Translation';
+
+  @override
+  String get contactTypeIdea => 'Idea';
+
+  @override
+  String get contactTypeOther => 'Other';
+
+  @override
+  String get contactMessage => 'Message';
+
+  @override
+  String get contactHint => 'Tell us what went wrong.';
+
+  @override
+  String get contactAttachBand => 'Attachments';
+
+  @override
+  String get contactDeviceInfo => 'Device info';
+
+  @override
+  String get contactDeviceInfoSub => 'App version · Android version · model';
+
+  @override
+  String get contactShots => 'Screenshots';
+
+  @override
+  String get contactShotsAdd => 'Add';
+
+  @override
+  String get contactShotsRemove => 'Remove screenshots';
+
+  @override
+  String get contactSendHint =>
+      'Your mail app opens. Press send there to deliver it.';
+
+  @override
+  String get contactSend => 'Send by email';
+
+  @override
+  String get contactNoMailApp => 'No mail app found.';
+
+  @override
+  String get contactReplyTo => 'Reply email (optional)';
+
+  @override
+  String get contactReplyToHint => 'name@example.com';
+
+  @override
+  String get contactReplyToInvalid => 'Check the email address.';
+
+  @override
+  String get contactSendOnline => 'Send';
+
+  @override
+  String get contactSendOnlineHint =>
+      'Sent from the app. If that fails, your mail app opens.';
+
+  @override
+  String get contactSending => 'Sending…';
+
+  @override
+  String get contactSent => 'Inquiry sent.';
+
+  @override
+  String get contactFailedOpenedMail => 'Sending failed. Opened your mail app.';
+
+  @override
+  String get contactLimited => 'You reached today\'s limit.';
+
+  @override
+  String get contactOpenMail => 'Mail app';
+
+  @override
+  String get contactPrivacy =>
+      'Send delivers your text, attached images, reply email and device info (if on) to the developer through a Google Apps Script server, and they are kept in the developer’s mailbox. Check your images for personal information.';
+
+  @override
+  String get contactCopyAddress => 'Copy address';
+
+  @override
+  String get contactAddressCopied => 'Address copied.';
+
+  @override
+  String contactShotsSub(int max) {
+    return 'Optional · up to $max';
+  }
+
+  @override
+  String contactShotsCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String contactCount(int count, int max) {
+    return '$count / $max';
+  }
 }

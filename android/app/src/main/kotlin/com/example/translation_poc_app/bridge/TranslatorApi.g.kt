@@ -271,6 +271,19 @@ enum class ServiceState(val raw: Int) {
   }
 }
 
+/** 앱 테마. 네이티브 화면(플로팅 버튼 · 오버레이)이 같은 테마를 쓰도록 넘긴다. */
+enum class ThemeSetting(val raw: Int) {
+  SYSTEM(0),
+  LIGHT(1),
+  DARK(2);
+
+  companion object {
+    fun ofRaw(raw: Int): ThemeSetting? {
+      return values().firstOrNull { it.raw == raw }
+    }
+  }
+}
+
 /** Gemma 온디바이스 모델 상태 (#174). */
 enum class GemmaState(val raw: Int) {
   NOT_DOWNLOADED(0),
@@ -298,6 +311,20 @@ enum class GemmaError(val raw: Int) {
 
   companion object {
     fun ofRaw(raw: Int): GemmaError? {
+      return values().firstOrNull { it.raw == raw }
+    }
+  }
+}
+
+/** 문의를 앱에서 바로 보낸 결과. unavailable = 보낼 주소(Apps Script 웹 앱)를 빌드에 넣지 않았다. */
+enum class ContactOnlineResult(val raw: Int) {
+  SENT(0),
+  UNAVAILABLE(1),
+  FAILED(2),
+  LIMITED(3);
+
+  companion object {
+    fun ofRaw(raw: Int): ContactOnlineResult? {
       return values().firstOrNull { it.raw == raw }
     }
   }
@@ -396,7 +423,15 @@ data class AppSettings (
   /** AI 번역 말투 (FL-11). */
   val aiTone: AiTone,
   /** AI 번역 용어집 (FL-11). 입력 순서 유지. */
-  val glossary: List<GlossaryEntry>
+  val glossary: List<GlossaryEntry>,
+  /** 번역할(원문) 언어. "auto" = 자동 감지. */
+  val sourceLanguage: String,
+  /** 번역 기록을 저장할지 (NA-23). 기본 켜짐. */
+  val saveHistory: Boolean,
+  /** 번역 엔진 우선순위 (ML Kit 포함). 위에서부터 시도한다. */
+  val engineOrder: List<EngineType>,
+  /** 꺼 둔 AI 엔진. ML Kit은 끌 수 없다. */
+  val disabledEngines: List<EngineType>
 )
  {
   companion object {
@@ -417,7 +452,11 @@ data class AppSettings (
       val ageConfirmed = pigeonVar_list[13] as Boolean
       val aiTone = pigeonVar_list[14] as AiTone
       val glossary = pigeonVar_list[15] as List<GlossaryEntry>
-      return AppSettings(targetLanguage, engine, captureMode, displayMode, onboardingCompleted, quickLanguages, autoTranslate, autoShowDelayMs, hideAfterInteractionMs, wifiOnlyModelDownload, buttonSizeDp, buttonOpacityPercent, hasFixedRegion, ageConfirmed, aiTone, glossary)
+      val sourceLanguage = pigeonVar_list[16] as String
+      val saveHistory = pigeonVar_list[17] as Boolean
+      val engineOrder = pigeonVar_list[18] as List<EngineType>
+      val disabledEngines = pigeonVar_list[19] as List<EngineType>
+      return AppSettings(targetLanguage, engine, captureMode, displayMode, onboardingCompleted, quickLanguages, autoTranslate, autoShowDelayMs, hideAfterInteractionMs, wifiOnlyModelDownload, buttonSizeDp, buttonOpacityPercent, hasFixedRegion, ageConfirmed, aiTone, glossary, sourceLanguage, saveHistory, engineOrder, disabledEngines)
     }
   }
   fun toList(): List<Any?> {
@@ -438,6 +477,10 @@ data class AppSettings (
       ageConfirmed,
       aiTone,
       glossary,
+      sourceLanguage,
+      saveHistory,
+      engineOrder,
+      disabledEngines,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -448,7 +491,7 @@ data class AppSettings (
       return true
     }
     val other = other as AppSettings
-    return TranslatorApiPigeonUtils.deepEquals(this.targetLanguage, other.targetLanguage) && TranslatorApiPigeonUtils.deepEquals(this.engine, other.engine) && TranslatorApiPigeonUtils.deepEquals(this.captureMode, other.captureMode) && TranslatorApiPigeonUtils.deepEquals(this.displayMode, other.displayMode) && TranslatorApiPigeonUtils.deepEquals(this.onboardingCompleted, other.onboardingCompleted) && TranslatorApiPigeonUtils.deepEquals(this.quickLanguages, other.quickLanguages) && TranslatorApiPigeonUtils.deepEquals(this.autoTranslate, other.autoTranslate) && TranslatorApiPigeonUtils.deepEquals(this.autoShowDelayMs, other.autoShowDelayMs) && TranslatorApiPigeonUtils.deepEquals(this.hideAfterInteractionMs, other.hideAfterInteractionMs) && TranslatorApiPigeonUtils.deepEquals(this.wifiOnlyModelDownload, other.wifiOnlyModelDownload) && TranslatorApiPigeonUtils.deepEquals(this.buttonSizeDp, other.buttonSizeDp) && TranslatorApiPigeonUtils.deepEquals(this.buttonOpacityPercent, other.buttonOpacityPercent) && TranslatorApiPigeonUtils.deepEquals(this.hasFixedRegion, other.hasFixedRegion) && TranslatorApiPigeonUtils.deepEquals(this.ageConfirmed, other.ageConfirmed) && TranslatorApiPigeonUtils.deepEquals(this.aiTone, other.aiTone) && TranslatorApiPigeonUtils.deepEquals(this.glossary, other.glossary)
+    return TranslatorApiPigeonUtils.deepEquals(this.targetLanguage, other.targetLanguage) && TranslatorApiPigeonUtils.deepEquals(this.engine, other.engine) && TranslatorApiPigeonUtils.deepEquals(this.captureMode, other.captureMode) && TranslatorApiPigeonUtils.deepEquals(this.displayMode, other.displayMode) && TranslatorApiPigeonUtils.deepEquals(this.onboardingCompleted, other.onboardingCompleted) && TranslatorApiPigeonUtils.deepEquals(this.quickLanguages, other.quickLanguages) && TranslatorApiPigeonUtils.deepEquals(this.autoTranslate, other.autoTranslate) && TranslatorApiPigeonUtils.deepEquals(this.autoShowDelayMs, other.autoShowDelayMs) && TranslatorApiPigeonUtils.deepEquals(this.hideAfterInteractionMs, other.hideAfterInteractionMs) && TranslatorApiPigeonUtils.deepEquals(this.wifiOnlyModelDownload, other.wifiOnlyModelDownload) && TranslatorApiPigeonUtils.deepEquals(this.buttonSizeDp, other.buttonSizeDp) && TranslatorApiPigeonUtils.deepEquals(this.buttonOpacityPercent, other.buttonOpacityPercent) && TranslatorApiPigeonUtils.deepEquals(this.hasFixedRegion, other.hasFixedRegion) && TranslatorApiPigeonUtils.deepEquals(this.ageConfirmed, other.ageConfirmed) && TranslatorApiPigeonUtils.deepEquals(this.aiTone, other.aiTone) && TranslatorApiPigeonUtils.deepEquals(this.glossary, other.glossary) && TranslatorApiPigeonUtils.deepEquals(this.sourceLanguage, other.sourceLanguage) && TranslatorApiPigeonUtils.deepEquals(this.saveHistory, other.saveHistory) && TranslatorApiPigeonUtils.deepEquals(this.engineOrder, other.engineOrder) && TranslatorApiPigeonUtils.deepEquals(this.disabledEngines, other.disabledEngines)
   }
 
   override fun hashCode(): Int {
@@ -469,10 +512,14 @@ data class AppSettings (
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.ageConfirmed)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.aiTone)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.glossary)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.sourceLanguage)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.saveHistory)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.engineOrder)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.disabledEngines)
     return result
   }
   override fun toString(): String {
-    return "AppSettings(targetLanguage=$targetLanguage, engine=$engine, captureMode=$captureMode, displayMode=$displayMode, onboardingCompleted=$onboardingCompleted, quickLanguages=$quickLanguages, autoTranslate=$autoTranslate, autoShowDelayMs=$autoShowDelayMs, hideAfterInteractionMs=$hideAfterInteractionMs, wifiOnlyModelDownload=$wifiOnlyModelDownload, buttonSizeDp=$buttonSizeDp, buttonOpacityPercent=$buttonOpacityPercent, hasFixedRegion=$hasFixedRegion, ageConfirmed=$ageConfirmed, aiTone=$aiTone, glossary=$glossary)"
+    return "AppSettings(targetLanguage=$targetLanguage, engine=$engine, captureMode=$captureMode, displayMode=$displayMode, onboardingCompleted=$onboardingCompleted, quickLanguages=$quickLanguages, autoTranslate=$autoTranslate, autoShowDelayMs=$autoShowDelayMs, hideAfterInteractionMs=$hideAfterInteractionMs, wifiOnlyModelDownload=$wifiOnlyModelDownload, buttonSizeDp=$buttonSizeDp, buttonOpacityPercent=$buttonOpacityPercent, hasFixedRegion=$hasFixedRegion, ageConfirmed=$ageConfirmed, aiTone=$aiTone, glossary=$glossary, sourceLanguage=$sourceLanguage, saveHistory=$saveHistory, engineOrder=$engineOrder, disabledEngines=$disabledEngines)"
   }
 }
 
@@ -492,7 +539,9 @@ data class GemmaStatus (
   val hasToken: Boolean,
   /** 기기 전체 메모리와 모델을 돌리는 데 필요한 최소 메모리 (MB). 모자라면 받기를 막는다. */
   val deviceRamMb: Long,
-  val minRamMb: Long
+  val minRamMb: Long,
+  /** 모델을 둘 저장공간의 남은 크기 (바이트). */
+  val freeBytes: Long
 )
  {
   companion object {
@@ -504,7 +553,8 @@ data class GemmaStatus (
       val hasToken = pigeonVar_list[4] as Boolean
       val deviceRamMb = pigeonVar_list[5] as Long
       val minRamMb = pigeonVar_list[6] as Long
-      return GemmaStatus(state, downloadedBytes, totalBytes, error, hasToken, deviceRamMb, minRamMb)
+      val freeBytes = pigeonVar_list[7] as Long
+      return GemmaStatus(state, downloadedBytes, totalBytes, error, hasToken, deviceRamMb, minRamMb, freeBytes)
     }
   }
   fun toList(): List<Any?> {
@@ -516,6 +566,7 @@ data class GemmaStatus (
       hasToken,
       deviceRamMb,
       minRamMb,
+      freeBytes,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -526,7 +577,7 @@ data class GemmaStatus (
       return true
     }
     val other = other as GemmaStatus
-    return TranslatorApiPigeonUtils.deepEquals(this.state, other.state) && TranslatorApiPigeonUtils.deepEquals(this.downloadedBytes, other.downloadedBytes) && TranslatorApiPigeonUtils.deepEquals(this.totalBytes, other.totalBytes) && TranslatorApiPigeonUtils.deepEquals(this.error, other.error) && TranslatorApiPigeonUtils.deepEquals(this.hasToken, other.hasToken) && TranslatorApiPigeonUtils.deepEquals(this.deviceRamMb, other.deviceRamMb) && TranslatorApiPigeonUtils.deepEquals(this.minRamMb, other.minRamMb)
+    return TranslatorApiPigeonUtils.deepEquals(this.state, other.state) && TranslatorApiPigeonUtils.deepEquals(this.downloadedBytes, other.downloadedBytes) && TranslatorApiPigeonUtils.deepEquals(this.totalBytes, other.totalBytes) && TranslatorApiPigeonUtils.deepEquals(this.error, other.error) && TranslatorApiPigeonUtils.deepEquals(this.hasToken, other.hasToken) && TranslatorApiPigeonUtils.deepEquals(this.deviceRamMb, other.deviceRamMb) && TranslatorApiPigeonUtils.deepEquals(this.minRamMb, other.minRamMb) && TranslatorApiPigeonUtils.deepEquals(this.freeBytes, other.freeBytes)
   }
 
   override fun hashCode(): Int {
@@ -538,10 +589,129 @@ data class GemmaStatus (
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.hasToken)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.deviceRamMb)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.minRamMb)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.freeBytes)
     return result
   }
   override fun toString(): String {
-    return "GemmaStatus(state=$state, downloadedBytes=$downloadedBytes, totalBytes=$totalBytes, error=$error, hasToken=$hasToken, deviceRamMb=$deviceRamMb, minRamMb=$minRamMb)"
+    return "GemmaStatus(state=$state, downloadedBytes=$downloadedBytes, totalBytes=$totalBytes, error=$error, hasToken=$hasToken, deviceRamMb=$deviceRamMb, minRamMb=$minRamMb, freeBytes=$freeBytes)"
+  }
+}
+
+/**
+ * 문의 메일 한 통. [recipient]가 비면 메일 앱에서 직접 넣는다.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class ContactMail (
+  val recipient: String,
+  val subject: String,
+  val body: String,
+  /** 본문 끝에 앱 버전 · Android 버전 · 기기 모델을 붙인다. */
+  val includeDeviceInfo: Boolean,
+  /** [ContactHostApi.pickScreenshots]가 돌려준 파일 경로. */
+  val screenshots: List<String>
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): ContactMail {
+      val recipient = pigeonVar_list[0] as String
+      val subject = pigeonVar_list[1] as String
+      val body = pigeonVar_list[2] as String
+      val includeDeviceInfo = pigeonVar_list[3] as Boolean
+      val screenshots = pigeonVar_list[4] as List<String>
+      return ContactMail(recipient, subject, body, includeDeviceInfo, screenshots)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      recipient,
+      subject,
+      body,
+      includeDeviceInfo,
+      screenshots,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as ContactMail
+    return TranslatorApiPigeonUtils.deepEquals(this.recipient, other.recipient) && TranslatorApiPigeonUtils.deepEquals(this.subject, other.subject) && TranslatorApiPigeonUtils.deepEquals(this.body, other.body) && TranslatorApiPigeonUtils.deepEquals(this.includeDeviceInfo, other.includeDeviceInfo) && TranslatorApiPigeonUtils.deepEquals(this.screenshots, other.screenshots)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.recipient)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.subject)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.body)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.includeDeviceInfo)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.screenshots)
+    return result
+  }
+  override fun toString(): String {
+    return "ContactMail(recipient=$recipient, subject=$subject, body=$body, includeDeviceInfo=$includeDeviceInfo, screenshots=$screenshots)"
+  }
+}
+
+/**
+ * 앱에서 바로 보내는 문의 한 통. 기기 정보와 사진 압축은 네이티브가 한다.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class OnlineInquiry (
+  val subject: String,
+  val message: String,
+  /** 답장 받을 이메일. 비어 있을 수 있다. */
+  val replyTo: String,
+  val includeDeviceInfo: Boolean,
+  /** [ContactHostApi.pickScreenshots]가 돌려준 파일 경로. */
+  val screenshots: List<String>
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): OnlineInquiry {
+      val subject = pigeonVar_list[0] as String
+      val message = pigeonVar_list[1] as String
+      val replyTo = pigeonVar_list[2] as String
+      val includeDeviceInfo = pigeonVar_list[3] as Boolean
+      val screenshots = pigeonVar_list[4] as List<String>
+      return OnlineInquiry(subject, message, replyTo, includeDeviceInfo, screenshots)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      subject,
+      message,
+      replyTo,
+      includeDeviceInfo,
+      screenshots,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as OnlineInquiry
+    return TranslatorApiPigeonUtils.deepEquals(this.subject, other.subject) && TranslatorApiPigeonUtils.deepEquals(this.message, other.message) && TranslatorApiPigeonUtils.deepEquals(this.replyTo, other.replyTo) && TranslatorApiPigeonUtils.deepEquals(this.includeDeviceInfo, other.includeDeviceInfo) && TranslatorApiPigeonUtils.deepEquals(this.screenshots, other.screenshots)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.subject)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.message)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.replyTo)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.includeDeviceInfo)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.screenshots)
+    return result
+  }
+  override fun toString(): String {
+    return "OnlineInquiry(subject=$subject, message=$message, replyTo=$replyTo, includeDeviceInfo=$includeDeviceInfo, screenshots=$screenshots)"
   }
 }
 
@@ -628,7 +798,9 @@ data class Wordbook (
   /** 파스텔 색 번호 0~5 · 아이콘 이름 · 언어 코드 (AD-23). 정하지 않았으면 null. */
   val color: Long? = null,
   val icon: String? = null,
-  val language: String? = null
+  val language: String? = null,
+  /** 마지막으로 외우거나 틀린 시각 (내 단어장 "최근 학습순"). 학습한 적 없으면 null. */
+  val lastStudiedAtMs: Long? = null
 )
  {
   companion object {
@@ -643,7 +815,8 @@ data class Wordbook (
       val color = pigeonVar_list[7] as Long?
       val icon = pigeonVar_list[8] as String?
       val language = pigeonVar_list[9] as String?
-      return Wordbook(id, name, wordCount, memorizedCount, correctCount, attemptCount, createdAtMs, color, icon, language)
+      val lastStudiedAtMs = pigeonVar_list[10] as Long?
+      return Wordbook(id, name, wordCount, memorizedCount, correctCount, attemptCount, createdAtMs, color, icon, language, lastStudiedAtMs)
     }
   }
   fun toList(): List<Any?> {
@@ -658,6 +831,7 @@ data class Wordbook (
       color,
       icon,
       language,
+      lastStudiedAtMs,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -668,7 +842,7 @@ data class Wordbook (
       return true
     }
     val other = other as Wordbook
-    return TranslatorApiPigeonUtils.deepEquals(this.id, other.id) && TranslatorApiPigeonUtils.deepEquals(this.name, other.name) && TranslatorApiPigeonUtils.deepEquals(this.wordCount, other.wordCount) && TranslatorApiPigeonUtils.deepEquals(this.memorizedCount, other.memorizedCount) && TranslatorApiPigeonUtils.deepEquals(this.correctCount, other.correctCount) && TranslatorApiPigeonUtils.deepEquals(this.attemptCount, other.attemptCount) && TranslatorApiPigeonUtils.deepEquals(this.createdAtMs, other.createdAtMs) && TranslatorApiPigeonUtils.deepEquals(this.color, other.color) && TranslatorApiPigeonUtils.deepEquals(this.icon, other.icon) && TranslatorApiPigeonUtils.deepEquals(this.language, other.language)
+    return TranslatorApiPigeonUtils.deepEquals(this.id, other.id) && TranslatorApiPigeonUtils.deepEquals(this.name, other.name) && TranslatorApiPigeonUtils.deepEquals(this.wordCount, other.wordCount) && TranslatorApiPigeonUtils.deepEquals(this.memorizedCount, other.memorizedCount) && TranslatorApiPigeonUtils.deepEquals(this.correctCount, other.correctCount) && TranslatorApiPigeonUtils.deepEquals(this.attemptCount, other.attemptCount) && TranslatorApiPigeonUtils.deepEquals(this.createdAtMs, other.createdAtMs) && TranslatorApiPigeonUtils.deepEquals(this.color, other.color) && TranslatorApiPigeonUtils.deepEquals(this.icon, other.icon) && TranslatorApiPigeonUtils.deepEquals(this.language, other.language) && TranslatorApiPigeonUtils.deepEquals(this.lastStudiedAtMs, other.lastStudiedAtMs)
   }
 
   override fun hashCode(): Int {
@@ -683,10 +857,11 @@ data class Wordbook (
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.color)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.icon)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.language)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.lastStudiedAtMs)
     return result
   }
   override fun toString(): String {
-    return "Wordbook(id=$id, name=$name, wordCount=$wordCount, memorizedCount=$memorizedCount, correctCount=$correctCount, attemptCount=$attemptCount, createdAtMs=$createdAtMs, color=$color, icon=$icon, language=$language)"
+    return "Wordbook(id=$id, name=$name, wordCount=$wordCount, memorizedCount=$memorizedCount, correctCount=$correctCount, attemptCount=$attemptCount, createdAtMs=$createdAtMs, color=$color, icon=$icon, language=$language, lastStudiedAtMs=$lastStudiedAtMs)"
   }
 }
 
@@ -1312,90 +1487,110 @@ private open class TranslatorApiPigeonCodec : StandardMessageCodec() {
       }
       134.toByte() -> {
         return (readValue(buffer) as Long?)?.let {
-          GemmaState.ofRaw(it.toInt())
+          ThemeSetting.ofRaw(it.toInt())
         }
       }
       135.toByte() -> {
         return (readValue(buffer) as Long?)?.let {
-          GemmaError.ofRaw(it.toInt())
+          GemmaState.ofRaw(it.toInt())
         }
       }
       136.toByte() -> {
         return (readValue(buffer) as Long?)?.let {
-          VocabSort.ofRaw(it.toInt())
+          GemmaError.ofRaw(it.toInt())
         }
       }
       137.toByte() -> {
-        return (readValue(buffer) as? List<Any?>)?.let {
-          GlossaryEntry.fromList(it)
+        return (readValue(buffer) as Long?)?.let {
+          ContactOnlineResult.ofRaw(it.toInt())
         }
       }
       138.toByte() -> {
-        return (readValue(buffer) as? List<Any?>)?.let {
-          AppSettings.fromList(it)
+        return (readValue(buffer) as Long?)?.let {
+          VocabSort.ofRaw(it.toInt())
         }
       }
       139.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          GemmaStatus.fromList(it)
+          GlossaryEntry.fromList(it)
         }
       }
       140.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          TranslationRecord.fromList(it)
+          AppSettings.fromList(it)
         }
       }
       141.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          Wordbook.fromList(it)
+          GemmaStatus.fromList(it)
         }
       }
       142.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WrongWord.fromList(it)
+          ContactMail.fromList(it)
         }
       }
       143.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordMeaning.fromList(it)
+          OnlineInquiry.fromList(it)
         }
       }
       144.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordbookProgress.fromList(it)
+          TranslationRecord.fromList(it)
         }
       }
       145.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          VocabWord.fromList(it)
+          Wordbook.fromList(it)
         }
       }
       146.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordAnswer.fromList(it)
+          WrongWord.fromList(it)
         }
       }
       147.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          VocabWordInput.fromList(it)
+          WordMeaning.fromList(it)
         }
       }
       148.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          StudyGoal.fromList(it)
+          WordbookProgress.fromList(it)
         }
       }
       149.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          StudyDay.fromList(it)
+          VocabWord.fromList(it)
         }
       }
       150.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          ServiceStateChanged.fromList(it)
+          WordAnswer.fromList(it)
         }
       }
       151.toByte() -> {
+        return (readValue(buffer) as? List<Any?>)?.let {
+          VocabWordInput.fromList(it)
+        }
+      }
+      152.toByte() -> {
+        return (readValue(buffer) as? List<Any?>)?.let {
+          StudyGoal.fromList(it)
+        }
+      }
+      153.toByte() -> {
+        return (readValue(buffer) as? List<Any?>)?.let {
+          StudyDay.fromList(it)
+        }
+      }
+      154.toByte() -> {
+        return (readValue(buffer) as? List<Any?>)?.let {
+          ServiceStateChanged.fromList(it)
+        }
+      }
+      155.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
           SettingsChanged.fromList(it)
         }
@@ -1425,76 +1620,92 @@ private open class TranslatorApiPigeonCodec : StandardMessageCodec() {
         stream.write(133)
         writeValue(stream, value.raw.toLong())
       }
-      is GemmaState -> {
+      is ThemeSetting -> {
         stream.write(134)
         writeValue(stream, value.raw.toLong())
       }
-      is GemmaError -> {
+      is GemmaState -> {
         stream.write(135)
         writeValue(stream, value.raw.toLong())
       }
-      is VocabSort -> {
+      is GemmaError -> {
         stream.write(136)
         writeValue(stream, value.raw.toLong())
       }
-      is GlossaryEntry -> {
+      is ContactOnlineResult -> {
         stream.write(137)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is AppSettings -> {
+      is VocabSort -> {
         stream.write(138)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is GemmaStatus -> {
+      is GlossaryEntry -> {
         stream.write(139)
         writeValue(stream, value.toList())
       }
-      is TranslationRecord -> {
+      is AppSettings -> {
         stream.write(140)
         writeValue(stream, value.toList())
       }
-      is Wordbook -> {
+      is GemmaStatus -> {
         stream.write(141)
         writeValue(stream, value.toList())
       }
-      is WrongWord -> {
+      is ContactMail -> {
         stream.write(142)
         writeValue(stream, value.toList())
       }
-      is WordMeaning -> {
+      is OnlineInquiry -> {
         stream.write(143)
         writeValue(stream, value.toList())
       }
-      is WordbookProgress -> {
+      is TranslationRecord -> {
         stream.write(144)
         writeValue(stream, value.toList())
       }
-      is VocabWord -> {
+      is Wordbook -> {
         stream.write(145)
         writeValue(stream, value.toList())
       }
-      is WordAnswer -> {
+      is WrongWord -> {
         stream.write(146)
         writeValue(stream, value.toList())
       }
-      is VocabWordInput -> {
+      is WordMeaning -> {
         stream.write(147)
         writeValue(stream, value.toList())
       }
-      is StudyGoal -> {
+      is WordbookProgress -> {
         stream.write(148)
         writeValue(stream, value.toList())
       }
-      is StudyDay -> {
+      is VocabWord -> {
         stream.write(149)
         writeValue(stream, value.toList())
       }
-      is ServiceStateChanged -> {
+      is WordAnswer -> {
         stream.write(150)
         writeValue(stream, value.toList())
       }
-      is SettingsChanged -> {
+      is VocabWordInput -> {
         stream.write(151)
+        writeValue(stream, value.toList())
+      }
+      is StudyGoal -> {
+        stream.write(152)
+        writeValue(stream, value.toList())
+      }
+      is StudyDay -> {
+        stream.write(153)
+        writeValue(stream, value.toList())
+      }
+      is ServiceStateChanged -> {
+        stream.write(154)
+        writeValue(stream, value.toList())
+      }
+      is SettingsChanged -> {
+        stream.write(155)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -1507,6 +1718,7 @@ val TranslatorApiPigeonMethodCodec = StandardMethodCodec(TranslatorApiPigeonCode
 
 /** Generated interface from Pigeon that represents a handler of messages from Flutter. */
 interface SettingsHostApi {
+  suspend fun setTheme(theme: ThemeSetting)
   suspend fun getSettings(): AppSettings
   suspend fun setTargetLanguage(languageCode: String)
   suspend fun setEngine(engine: EngineType)
@@ -1525,6 +1737,14 @@ interface SettingsHostApi {
   /** 만 18세 이상 확인을 기록한다 (FL-09). */
   suspend fun setAgeConfirmed(confirmed: Boolean)
   suspend fun setAiTone(tone: AiTone)
+  suspend fun setSourceLanguage(languageCode: String)
+  suspend fun setSaveHistory(enabled: Boolean)
+  suspend fun setEngineOrder(order: List<EngineType>)
+  suspend fun setEngineEnabled(engine: EngineType, enabled: Boolean)
+  /** 앱 캐시 폴더 용량 (바이트). */
+  suspend fun getCacheBytes(): Long
+  /** 앱 캐시를 비운다. 기록 · 단어장 · 설정 · 받은 모델은 건드리지 않는다. */
+  suspend fun clearCache()
   /** 용어집 전체를 바꾼다 (FL-11). 네이티브가 빈 칸 · 중복 · 개수를 정리해 저장한다. */
   suspend fun setGlossary(entries: List<GlossaryEntry>)
   /** 저장된 AI 번역 API 키 (NA-13). 없으면 null. 설정 화면에서 가려서 보여 주고 고치게 하려고 내보낸다. */
@@ -1554,6 +1774,26 @@ interface SettingsHostApi {
     @JvmOverloads
     fun setUp(binaryMessenger: BinaryMessenger, api: SettingsHostApi?, messageChannelSuffix: String = "") {
       val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setTheme$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val themeArg = args[0] as ThemeSetting
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                api.setTheme(themeArg)
+                listOf(null)
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
       run {
         val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.SettingsHostApi.getSettings$separatedMessageChannelSuffix", codec)
         if (api != null) {
@@ -1858,6 +2098,122 @@ interface SettingsHostApi {
             CoroutineScope(Dispatchers.Main).launch {
               val wrapped: List<Any?> = try {
                 api.setAiTone(toneArg)
+                listOf(null)
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setSourceLanguage$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val languageCodeArg = args[0] as String
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                api.setSourceLanguage(languageCodeArg)
+                listOf(null)
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setSaveHistory$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val enabledArg = args[0] as Boolean
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                api.setSaveHistory(enabledArg)
+                listOf(null)
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setEngineOrder$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val orderArg = args[0] as List<EngineType>
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                api.setEngineOrder(orderArg)
+                listOf(null)
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setEngineEnabled$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val engineArg = args[0] as EngineType
+            val enabledArg = args[1] as Boolean
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                api.setEngineEnabled(engineArg, enabledArg)
+                listOf(null)
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.SettingsHostApi.getCacheBytes$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.getCacheBytes())
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.SettingsHostApi.clearCache$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                api.clearCache()
                 listOf(null)
               } catch (exception: Throwable) {
                 TranslatorApiPigeonUtils.wrapError(exception)
@@ -2282,6 +2638,145 @@ interface GemmaHostApi {
               }
               reply.reply(wrapped)
             }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+    }
+  }
+}
+/**
+ * 문의하기: 이미지 고르기, 바로 보내기, 메일 앱 열기.
+ *
+ * Generated interface from Pigeon that represents a handler of messages from Flutter.
+ */
+interface ContactHostApi {
+  /** 이 빌드에 문의를 바로 보낼 주소가 들어 있다. */
+  fun canSendOnline(): Boolean
+  /** 사진을 줄여 문의 서버(Apps Script 웹 앱)로 보낸다. 하루 보내는 횟수를 넘으면 limited. */
+  suspend fun sendOnline(inquiry: OnlineInquiry): ContactOnlineResult
+  /** 사용자가 고른 이미지를 앱 캐시에 복사해 경로를 돌려준다. 취소하면 빈 목록. */
+  suspend fun pickScreenshots(max: Long): List<String>
+  /** 메일 작성 화면을 연다. 메일 앱이 없으면 false. */
+  suspend fun composeEmail(mail: ContactMail): Boolean
+
+  companion object {
+    /** The codec used by ContactHostApi. */
+    val codec: MessageCodec<Any?> by lazy {
+      TranslatorApiPigeonCodec()
+    }
+    /** Sets up an instance of `ContactHostApi` to handle messages through the `binaryMessenger`. */
+    @JvmOverloads
+    fun setUp(binaryMessenger: BinaryMessenger, api: ContactHostApi?, messageChannelSuffix: String = "") {
+      val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.ContactHostApi.canSendOnline$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              listOf(api.canSendOnline())
+            } catch (exception: Throwable) {
+              TranslatorApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.ContactHostApi.sendOnline$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val inquiryArg = args[0] as OnlineInquiry
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.sendOnline(inquiryArg))
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.ContactHostApi.pickScreenshots$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val maxArg = args[0] as Long
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.pickScreenshots(maxArg))
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.ContactHostApi.composeEmail$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val mailArg = args[0] as ContactMail
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.composeEmail(mailArg))
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+    }
+  }
+}
+/**
+ * 발음 듣기: 기기의 음성 합성(Android TextToSpeech).
+ *
+ * Generated interface from Pigeon that represents a handler of messages from Flutter.
+ */
+interface SpeechHostApi {
+  /** [languageTag]는 BCP-47 코드. 그 언어 음성이 없으면 기기 기본 음성으로 읽는다. */
+  fun speak(text: String, languageTag: String)
+
+  companion object {
+    /** The codec used by SpeechHostApi. */
+    val codec: MessageCodec<Any?> by lazy {
+      TranslatorApiPigeonCodec()
+    }
+    /** Sets up an instance of `SpeechHostApi` to handle messages through the `binaryMessenger`. */
+    @JvmOverloads
+    fun setUp(binaryMessenger: BinaryMessenger, api: SpeechHostApi?, messageChannelSuffix: String = "") {
+      val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.SpeechHostApi.speak$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val textArg = args[0] as String
+            val languageTagArg = args[1] as String
+            val wrapped: List<Any?> = try {
+              api.speak(textArg, languageTagArg)
+              listOf(null)
+            } catch (exception: Throwable) {
+              TranslatorApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
           }
         } else {
           channel.setMessageHandler(null)

@@ -40,7 +40,7 @@ final class QuickLanguagesViewModelProvider
 }
 
 String _$quickLanguagesViewModelHash() =>
-    r'af1000ae714b2bd185b822f9d990608858dc9f3e';
+    r'5700c0d81e3a479149523aaeff7479602c1059fa';
 
 /// 플로팅 버튼 "빠른 언어" 목록 편집 (FL-04). 네이티브 설정(DataStore)이 원본이라
 /// 바꾸면 이벤트로 다시 돌아와 화면이 갱신된다.

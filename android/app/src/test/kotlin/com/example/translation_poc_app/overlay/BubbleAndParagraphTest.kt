@@ -62,4 +62,17 @@ class BubbleAndParagraphTest {
     fun `문단형 - 번역된 블록이 없으면 null`() {
         assertNull(paragraphText(listOf(item(null)), "ko"))
     }
+
+    @Test
+    fun `문단형 줄은 번역된 블록의 원문과 번역문을 각각 잇는다`() {
+        val line = paragraphItem(listOf(item("안녕하세요"), item(null), item("반갑습니다")), "ko")
+        assertEquals("안녕하세요 반갑습니다", line?.translated)
+        assertEquals("원문 원문", line?.original)
+    }
+
+    @Test
+    fun `머리글 원문 언어는 모두 같을 때만 정해진다`() {
+        assertEquals("en", commonSource(listOf(item("가"), item("나"))))
+        assertNull(commonSource(listOf(item("가"), item("나").copy(sourceLanguage = "ja"))))
+    }
 }

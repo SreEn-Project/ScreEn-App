@@ -28,6 +28,7 @@ class AutoTranslateSettings {
     this.enabled = false,
     this.showDelayMs = defaultAutoShowDelayMs,
     this.available = true,
+    this.overlay = true,
   });
 
   factory AutoTranslateSettings.of(TranslatorSettings s) =>
@@ -37,6 +38,7 @@ class AutoTranslateSettings {
         available:
             s.captureMode != CaptureMode.dragRegion &&
             s.displayMode == DisplayMode.overlay,
+        overlay: s.displayMode == DisplayMode.overlay,
       );
 
   final bool enabled;
@@ -45,13 +47,17 @@ class AutoTranslateSettings {
   /// 드래그 영역이거나 결과 표시가 '본문 위에 표시'가 아니면 자동 번역을 쓸 수 없다 (#71).
   final bool available;
 
+  /// 결과 표시가 '본문 위에 표시'(덮어쓰기)다. 못 쓰는 까닭을 가려 안내한다.
+  final bool overlay;
+
   @override
   bool operator ==(Object other) =>
       other is AutoTranslateSettings &&
       other.enabled == enabled &&
       other.showDelayMs == showDelayMs &&
-      other.available == available;
+      other.available == available &&
+      other.overlay == overlay;
 
   @override
-  int get hashCode => Object.hash(enabled, showDelayMs, available);
+  int get hashCode => Object.hash(enabled, showDelayMs, available, overlay);
 }

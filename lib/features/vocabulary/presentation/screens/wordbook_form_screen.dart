@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/ui/ui.dart';
@@ -21,8 +20,18 @@ const wordbookIcons = <String, IconData>{
   'food': LucideIcons.utensils,
 };
 
+/// 색 칸을 보여 주는 순서 (시안: 민트 · 라일락 · 피치 · 하늘 · 버터 · 장미). 저장하는 번호는 그대로다.
+const _swatchOrder = [
+  AppPastel.mint,
+  AppPastel.lilac,
+  AppPastel.peach,
+  AppPastel.sky,
+  AppPastel.butter,
+  AppPastel.rose,
+];
+
 /// 새 단어장 · 단어장 편집 (시안 "새 단어장" · "단어장 편집", 전체 화면).
-/// 이름 · 색(파스텔 6) · 아이콘(6) · 태그(언어) + 아래 고정 "만들기 / 저장" 바.
+/// 이름 · 색(파스텔 6) · 아이콘(6, 선택 안 해도 됨) · 태그(언어) + 아래 고정 "만들기 / 저장" 바.
 /// [wordbookId]가 있으면 편집, 없으면 새로 만든다.
 class WordbookFormScreen extends ConsumerStatefulWidget {
   const WordbookFormScreen({super.key, this.wordbookId});
@@ -36,7 +45,9 @@ class WordbookFormScreen extends ConsumerStatefulWidget {
 class _WordbookFormScreenState extends ConsumerState<WordbookFormScreen> {
   final _name = TextEditingController();
   int _color = 0;
-  String _icon = 'book';
+
+  /// 아이콘은 고르지 않아도 된다 (null). 새 단어장은 고르지 않은 채 시작한다.
+  String? _icon;
   String? _language;
   bool _loaded = false;
   bool _busy = false;
@@ -61,7 +72,7 @@ class _WordbookFormScreenState extends ConsumerState<WordbookFormScreen> {
     _loaded = true;
     _name.text = book.name;
     _color = (book.color ?? 0).clamp(0, 5);
-    _icon = book.icon ?? 'book';
+    _icon = book.icon;
     _language = book.language;
   }
 
@@ -149,18 +160,6 @@ class _WordbookFormScreenState extends ConsumerState<WordbookFormScreen> {
         ? l10n.wordbookTagNone
         : SupportedLanguage.byCode(_language!).displayName(locale);
 
-    Widget label(String text, {double top = 14}) => Padding(
-      padding: EdgeInsets.fromLTRB(AppTokens.pagePadding, top, 20, 6),
-      child: Text(
-        text,
-        style: theme.textTheme.labelLarge?.copyWith(
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-          color: colors.primary,
-        ),
-      ),
-    );
-
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -173,10 +172,10 @@ class _WordbookFormScreenState extends ConsumerState<WordbookFormScreen> {
               child: ListView(
                 padding: EdgeInsets.zero,
                 children: [
-                  label(l10n.wordbookFieldName),
+                  AppFormLabel(l10n.wordbookFieldName),
                   Padding(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: AppTokens.pagePadding,
+                      horizontal: AppTokens.formInset,
                     ),
                     child: AppTextField(
                       controller: _name,
@@ -188,7 +187,7 @@ class _WordbookFormScreenState extends ConsumerState<WordbookFormScreen> {
                   ),
                   if (_nameTaken)
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+                      padding: const EdgeInsets.fromLTRB(40, 4, 40, 0),
                       child: Text(
                         l10n.vocabNameTaken,
                         style: theme.textTheme.bodySmall?.copyWith(
@@ -196,74 +195,44 @@ class _WordbookFormScreenState extends ConsumerState<WordbookFormScreen> {
                         ),
                       ),
                     ),
-                  label(l10n.wordbookFieldColor),
+                  AppFormLabel(l10n.wordbookFieldColor),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 6, 20, 14),
+                    padding: const EdgeInsets.fromLTRB(40, 6, 40, 14),
                     child: Wrap(
                       spacing: 12,
                       runSpacing: 12,
                       children: [
-                        for (final p in AppPastel.values)
-                          Pressable(
-                            onTap: () => setState(() => _color = p.index),
+                        for (final p in _swatchOrder)
+                          _Swatch(
+                            selected: _color == p.index,
                             semanticLabel: p.name,
-                            child: Container(
-                              width: 44,
-                              height: 44,
-                              decoration: BoxDecoration(
-                                gradient: tokens.pastel(p).surface,
-                                borderRadius: BorderRadius.circular(
-                                  AppTokens.radiusButton,
-                                ),
-                                border: Border.all(
-                                  color: _color == p.index
-                                      ? tokens.accentFill
-                                      : colors.surface,
-                                  width: 2.5,
-                                ),
-                              ),
-                              child: _color == p.index
-                                  ? Icon(
-                                      Symbols.check_rounded,
-                                      color: tokens.pastel(p).text,
-                                    )
-                                  : null,
-                            ),
+                            gradient: tokens.pastel(p).surface,
+                            icon: _color == p.index ? LucideIcons.check : null,
+                            onTap: () => setState(() => _color = p.index),
                           ),
                       ],
                     ),
                   ),
-                  label(l10n.wordbookFieldIcon, top: 2),
+                  AppFormLabel(
+                    l10n.wordbookFieldIcon,
+                    padding: const EdgeInsets.fromLTRB(40, 2, 40, 6),
+                  ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 6, 20, 14),
+                    padding: const EdgeInsets.fromLTRB(40, 6, 40, 14),
                     child: Wrap(
                       spacing: 12,
                       runSpacing: 12,
                       children: [
                         for (final entry in wordbookIcons.entries)
-                          Pressable(
-                            onTap: () => setState(() => _icon = entry.key),
+                          _Swatch(
+                            selected: _icon == entry.key,
                             semanticLabel: entry.key,
-                            child: Container(
-                              width: 44,
-                              height: 44,
-                              decoration: BoxDecoration(
-                                color: colors.surfaceContainer,
-                                borderRadius: BorderRadius.circular(
-                                  AppTokens.radiusButton,
-                                ),
-                                border: Border.all(
-                                  color: _icon == entry.key
-                                      ? tokens.accentFill
-                                      : colors.surface,
-                                  width: 2.5,
-                                ),
-                              ),
-                              child: Icon(
-                                entry.value,
-                                size: 22,
-                                color: colors.primary,
-                              ),
+                            color: colors.surfaceContainer,
+                            icon: entry.value,
+                            // 고른 칸을 다시 누르면 해제된다.
+                            onTap: () => setState(
+                              () =>
+                                  _icon = _icon == entry.key ? null : entry.key,
                             ),
                           ),
                       ],
@@ -272,7 +241,7 @@ class _WordbookFormScreenState extends ConsumerState<WordbookFormScreen> {
                   AppSectionBand(l10n.wordbookSectionTag),
                   AppTileGroup(
                     children: [
-                      AppListTile(
+                      AppSettingRow(
                         title: l10n.wordbookTagLanguage,
                         subtitle: l10n.wordbookTagLanguageHint,
                         value: languageName,
@@ -283,9 +252,12 @@ class _WordbookFormScreenState extends ConsumerState<WordbookFormScreen> {
                 ],
               ),
             ),
-            _FormBar(
-              label: _editing ? l10n.vocabSave : l10n.vocabCreate,
-              onPressed: _name.text.trim().isEmpty || _busy ? null : _submit,
+            AppBottomBar(
+              child: AppButton(
+                label: _editing ? l10n.vocabSave : l10n.vocabCreate,
+                height: 52,
+                onPressed: _name.text.trim().isEmpty || _busy ? null : _submit,
+              ),
             ),
           ],
         ),
@@ -294,34 +266,48 @@ class _WordbookFormScreenState extends ConsumerState<WordbookFormScreen> {
   }
 }
 
-/// 아래 고정 바: 흰 면 + 위 선 + 위로 퍼지는 그림자 + 큰 초록 버튼 (시안 "만들기 / 저장").
-class _FormBar extends StatelessWidget {
-  const _FormBar({required this.label, required this.onPressed});
+/// 색 · 아이콘 고르는 칸 (시안 `.sw8`): 44 · 모서리 14, 고른 칸은 바깥에 흰 3 + 초록 2 고리.
+class _Swatch extends StatelessWidget {
+  const _Swatch({
+    required this.selected,
+    required this.semanticLabel,
+    required this.onTap,
+    this.gradient,
+    this.color,
+    this.icon,
+  });
 
-  final String label;
-  final VoidCallback? onPressed;
+  final bool selected;
+  final String semanticLabel;
+  final VoidCallback onTap;
+  final Gradient? gradient;
+  final Color? color;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(
-        AppTokens.pagePadding,
-        AppTokens.space12,
-        AppTokens.pagePadding,
-        AppTokens.space16,
-      ),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        border: Border(top: BorderSide(color: barLineColor(colors))),
-        boxShadow: [
-          for (final s in context.tokens.barShadow)
-            s.copyWith(offset: Offset(s.offset.dx, -s.offset.dy)),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: AppButton(label: label, height: 52, onPressed: onPressed),
+    return Pressable(
+      onTap: onTap,
+      semanticLabel: semanticLabel,
+      selected: selected,
+      child: Container(
+        width: 44,
+        height: 44,
+        decoration: BoxDecoration(
+          color: color,
+          gradient: gradient,
+          borderRadius: BorderRadius.circular(AppTokens.radiusButton),
+          boxShadow: selected
+              ? [
+                  BoxShadow(color: colors.tertiary, spreadRadius: 5),
+                  BoxShadow(color: colors.surface, spreadRadius: 3),
+                ]
+              : null,
+        ),
+        child: icon == null
+            ? null
+            : Icon(icon, size: 22, color: colors.primary),
       ),
     );
   }

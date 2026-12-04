@@ -40,7 +40,7 @@ final class DisplaySettingsViewModelProvider
 }
 
 String _$displaySettingsViewModelHash() =>
-    r'dcacddd3e73e507ccafe4a05e6f11b76b00f9228';
+    r'0e284404d8c43b13dd092a6619862216988acb35';
 
 /// 표시 설정 (FL-07): 결과 표시 방식 · 플로팅 버튼 크기 · 투명도. 네이티브 설정(DataStore)이 원본이라
 /// 바꾸면 실행 중인 플로팅 버튼에 바로 반영되고, 이벤트로 다시 돌아와 화면이 갱신된다.

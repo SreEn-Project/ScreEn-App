@@ -2,22 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../app/theme/app_tokens.dart';
+import '../../app/theme/app_type.dart';
 
 /// 정렬 · 필터처럼 항목 하나를 고르는 작은 팝업 메뉴. 흰 둥근 카드 + 그림자, 고른 항목에 체크.
 /// 닫혀 있을 때는 [label] 알약(+ 아래 화살표)이 보인다. [active]면 강조 색.
 class AppPopupMenu<T> extends StatelessWidget {
   const AppPopupMenu({
     super.key,
-    required this.icon,
+    this.icon,
     required this.label,
     required this.values,
     required this.selected,
     required this.itemLabel,
     required this.onSelected,
     this.active = false,
+    this.pillMargin = const EdgeInsets.only(right: AppTokens.space12),
   });
 
-  final IconData icon;
+  /// 없으면 테두리 알약 (시안 `.pill2`: 상단 바의 정렬 선택).
+  final IconData? icon;
   final String label;
   final List<T> values;
   final T selected;
@@ -26,6 +29,9 @@ class AppPopupMenu<T> extends StatelessWidget {
 
   /// 기본값이 아닌 조건이 걸려 있다 (필터가 켜진 상태 등).
   final bool active;
+
+  /// 알약 바깥 여백. 기본은 상단 바 오른쪽 끝에 둘 때의 값.
+  final EdgeInsets pillMargin;
 
   @override
   Widget build(BuildContext context) {
@@ -75,41 +81,58 @@ class AppPopupMenu<T> extends StatelessWidget {
           ),
         ],
       ],
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
-        decoration: ShapeDecoration(
-          shape: const StadiumBorder(),
-          color: active ? colors.primaryContainer : colors.surface,
+      child: icon == null ? _pill(theme) : _chip(theme),
+    );
+  }
+
+  Widget _pill(ThemeData theme) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+    margin: pillMargin,
+    decoration: BoxDecoration(
+      color: theme.colorScheme.surface,
+      border: Border.all(color: theme.colorScheme.outline),
+      borderRadius: BorderRadius.circular(AppTokens.radiusChip),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          label,
+          style: theme.textTheme.labelLarge?.copyWith(
+            fontSize: AppType.caption,
+            fontWeight: FontWeight.w500,
+            color: theme.colorScheme.onSurface,
+          ),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              icon,
-              size: 18,
-              color: active
-                  ? colors.onPrimaryContainer
-                  : colors.onSurfaceVariant,
+        const SizedBox(width: AppTokens.space4),
+        const Icon(Symbols.keyboard_arrow_down_rounded, size: 16),
+      ],
+    ),
+  );
+
+  Widget _chip(ThemeData theme) {
+    final colors = theme.colorScheme;
+    final color = active ? colors.onPrimaryContainer : colors.onSurfaceVariant;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+      decoration: ShapeDecoration(
+        shape: const StadiumBorder(),
+        color: active ? colors.primaryContainer : colors.surface,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 18, color: color),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: theme.textTheme.labelLarge?.copyWith(
+              fontSize: AppType.body,
+              color: color,
             ),
-            const SizedBox(width: 6),
-            Text(
-              label,
-              style: theme.textTheme.labelLarge?.copyWith(
-                fontSize: 13,
-                color: active
-                    ? colors.onPrimaryContainer
-                    : colors.onSurfaceVariant,
-              ),
-            ),
-            Icon(
-              Symbols.arrow_drop_down_rounded,
-              size: 20,
-              color: active
-                  ? colors.onPrimaryContainer
-                  : colors.onSurfaceVariant,
-            ),
-          ],
-        ),
+          ),
+          Icon(Symbols.arrow_drop_down_rounded, size: 20, color: color),
+        ],
       ),
     );
   }

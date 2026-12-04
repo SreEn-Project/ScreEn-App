@@ -214,6 +214,9 @@ class GemmaModelManager internal constructor(
 
     fun isReady(): Boolean = modelFile.exists() && modelFile.length() > 0
 
+    /** 모델을 둘 저장공간의 남은 크기. */
+    fun freeBytes(): Long = freeSpace()
+
     fun snapshot(): GemmaSnapshot {
         val downloading = job?.isActive == true
         return when {

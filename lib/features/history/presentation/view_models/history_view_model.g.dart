@@ -139,3 +139,41 @@ final class RecentHistoryFamily extends $Family
   @override
   String toString() => r'recentHistoryProvider';
 }
+
+/// 저장된 번역 기록 수 (기록 탭의 "총 n개").
+
+@ProviderFor(historyCount)
+final historyCountProvider = HistoryCountProvider._();
+
+/// 저장된 번역 기록 수 (기록 탭의 "총 n개").
+
+final class HistoryCountProvider
+    extends $FunctionalProvider<AsyncValue<int>, int, FutureOr<int>>
+    with $FutureModifier<int>, $FutureProvider<int> {
+  /// 저장된 번역 기록 수 (기록 탭의 "총 n개").
+  HistoryCountProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'historyCountProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$historyCountHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<int> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<int> create(Ref ref) {
+    return historyCount(ref);
+  }
+}
+
+String _$historyCountHash() => r'f5bd5d0c0787906709446ba905130f8fee234518';

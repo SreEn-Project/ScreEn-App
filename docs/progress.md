@@ -2,6 +2,74 @@
 
 최신 항목을 위에 추가한다. 형식: 날짜 · 기능 ID · 한 일 · 남은 일.
 
+## redesign/188-overall: 시안 캔버스를 앱에 맞춤 (PR #205)
+- 사용자 승인으로 캔버스 보드를 수정(33개) · 추가(ContactSending, YearMonthPicker)하고 canvas.json에 자리 · 메모를 더함. 지운 보드 없음.
+- 반영: 작은 링크의 화살표 · 달력 제목, 단어장 상세 하단 바와 메뉴(단어장 수정 · 삭제), 새 단어장 아이콘 선택 없음 · 제목 "단어장 수정", 단어 수정(뜻 묶음 맨 아래), 사용할 엔진, 번역 설정의 자동 번역 비활성, 문의하기(답장 이메일 · 안내 · 스크린샷 타일 · 보내는 중), 언어 화면 용량 위치, 규칙 보드(작은 링크 · 빈 화면 · 가운데 창).
+- 남은 일: 다크 모드 구분선(선택 대기), ExtKeys "고급 설정"(결정 대기). 빈 화면 전용 보드는 없고 규칙만 적음.
+
+## redesign/188-overall: 달력 제목에서 연 · 월 고르기 (AD-23, PR #205)
+- 달력(기록 탭 · 홈 "주 고르기" · 목표 설정)의 "2026년 12월" 제목을 누르면 가운데 창: 연도는 ‹ ›, 달은 12칸, 취소 / 확인. 확인창 틀을 `showAppDialog` · `AppDialogFrame`으로 떼어 같이 쓴다.
+- 고를 수 있는 달: 기록 탭은 이번 달까지, 주 고르기는 넘겨 볼 수 있는 주가 있는 달만, 목표 설정은 목표가 오늘부터라 이번 달부터(미래 허용). 기록 탭 · 주 고르기는 기록이 있는 달이 민트색, 없는 달은 흐리게(그래도 고를 수 있다).
+- 새 ARB: recordPickMonth · recordPrevYear · recordNextYear. 설정 파일 변경 없음. 테스트 `year_month_picker_test.dart`.
+- 남은 일: 시안에 YearMonthPicker 보드 추가.
+
+## redesign/188-overall: 단어장 아이콘 선택 안 함 · 상세 하단 고정 바 (AD-05, PR #205)
+- 단어장 아이콘은 선택 사항: 고른 칸을 다시 누르면 해제, 새 단어장은 고르지 않은 채 시작. 아이콘이 없으면 목록 · 선택 화면에 색 네모만 보인다. 저장된 아이콘은 그대로다. DB의 icon 열은 원래 비울 수 있어 마이그레이션 없음.
+- 단어장 상세의 "단어 추가" · "테스트 보기"를 `AppBottomBar`(좌우 20, 안전 영역 포함)로 묶어 고정. 단어가 없으면 테스트 보기는 비활성. 설정 파일 변경 없음.
+- 확인: analyze 0 · flutter test 통과 · 디버그 빌드.
+- 남은 일: 시안 WordbookNew · WordbookEdit · 단어장 상세 보드 반영.
+
+## redesign/188-overall: 빈 상태를 남은 영역 가운데로 (FL-06, AD-05, AD-07, PR #205)
+- 전체 단어 · 기본 제공 전체 보기 · 내 단어장(고르기) · 검색 결과 없음 · 빈 단어장 상세 · 카드 · 선 잇기의 "단어가 모자라요"를 `AppEmptyState` + `AppCentered`로. 번역 기록 · 언어 검색은 이미 가운데였고 같은 위젯으로 맞춤.
+- 홈 · 단어장 탭 · 학습 기록처럼 긴 화면 중간 구역의 빈 상태는 그 구역 자리에 둠. 설정 파일 변경 없음.
+- 확인: analyze 0 · flutter test 통과(가운데 정렬 테스트 추가).
+
+## redesign/188-overall: 단어장 "수정"으로 문구 통일 (AD-05, PR #205)
+- 단어장 상세 ⋮ 메뉴 "이름 · 색 · 아이콘 편집" → "단어장 수정", 화면 제목 "단어장 편집" → "단어장 수정"(영어는 "Edit wordbook"). 설정 파일 변경 없음.
+- 남은 일: 시안 WordbookMenu · WordbookEdit 보드 문구(사용자 결정). "빠른 언어 편집"은 단어장이 아니라 그대로.
+
+## redesign/188-overall: 받은 언어 용량 위치 (FL-05, PR #205)
+- 언어 화면의 "받은 언어 용량"을 화면 맨 아래에서 받은 언어 목록 바로 밑으로 옮김(사용자 지시). 구역 순서(빠른 언어 → 받은 언어 → 받을 수 있는 언어)는 시안과 같다. 설정 파일 변경 없음.
+- 남은 일: 시안 LangSettings 보드들은 용량 글이 아직 맨 아래(사용자 결정).
+
+## redesign/188-overall: "전체 보기" 링크의 화살표 (FL-05, FL-06, AD-05, PR #205)
+- 글자 `›`라 작게 보이던 것을 14 아이콘으로 바꾸고, 따로 만들던 링크를 `AppMoreLink` 하나로 합쳤다(홈 3곳 · 단어장 2곳 · 학습 기록 2곳 · 학습 시작 1곳). 설정 파일 변경 없음.
+- 홈 "전체 보기"는 시안 Main 보드에 화살표가 없지만 다른 링크와 같게 붙였다. 홈의 "단어장 ›" · "복습하기 ›"는 보드가 글자 ›지만 아이콘으로 통일.
+- 확인: analyze 0 · flutter test 통과 · 디버그 빌드.
+
+## redesign/188-overall: 문의를 앱에서 바로 보내기 (FL-06, PR #205)
+- Apps Script 웹 앱으로 전송하고 안 되면 메일 앱(D-094). 답장 이메일 칸, 개인정보 안내, 보내는 중 · 성공 · 실패 표시, 사진 압축, 횟수 제한. 스크립트와 설정 순서 문서 추가.
+- 설정 파일 변경: `android/app/build.gradle.kts`(`buildConfig` 켜기, `CONTACT_ENDPOINT`), `android/.gitignore`(`contact.properties`), `android/contact.properties.example` 추가, Pigeon(`canSendOnline` · `sendOnline` · `OnlineInquiry`). Manifest 변경 없음.
+- 확인: analyze 0 · flutter test 통과 · 네이티브 단위 테스트 256개 중 255개 통과(CancellableHttpTest 기존 실패 1개, GemmaModelManagerTest 제외) · Code.gs 로직을 Node 모의 환경에서 확인 · 화면 갈무리 · 디버그 빌드.
+- 남은 일: 사용자가 스크립트 배포 → 주소를 `contact.properties`에 넣고 빌드 → 폰에서 실제 전송 확인. 시안 ContactFilled 보드 반영 여부.
+
+## redesign/188-overall: 스크린샷을 붙인 문의 메일이 안 열리던 문제 (FL-06, PR #205)
+- 원인은 `selector` + image/* 조합(D-093). 메일 앱을 찾아 그 앱들만 보여 주게 고치고, 메일 앱이 없으면 "주소 복사"를 준다.
+- 설정 파일 변경: AndroidManifest `<queries>`에 `SENDTO mailto` · `SEND` · `SEND_MULTIPLE`(image/*) 추가. Gradle · Pigeon 변경 없음.
+- 확인: analyze 0 · flutter test 통과 · 네이티브 단위 테스트 250개 중 249개 통과(CancellableHttpTest 기존 실패 1개, GemmaModelManagerTest 제외) · 디버그 빌드 · 폰 설치.
+- 남은 일: 폰에서 스크린샷을 붙여 메일 작성 화면이 열리고 첨부가 들어가는지 확인.
+
+## redesign/188-overall: 문의하기 스크린샷 미리보기 (FL-06, PR #205)
+- 붙인 스크린샷을 타일로 보여 주고 하나씩 빼고 더한다. "n/3", 3장이면 추가 비활성. `AppImageStrip` 추가.
+- 설정 파일 변경 없음.
+- 확인: analyze 0 · flutter test 통과 · 화면 갈무리 · 디버그 빌드.
+- 남은 일: 기기에서 사진 고르기 확인, 시안 ContactFilled 보드에 타일 반영 여부.
+
+## redesign/188-overall: 자동 번역은 오버레이 표시에서만 (NA-26, FL-06, FL-07, PR #205)
+- 다른 표시에서는 스위치 비활성 + 안내, 표시를 바꾸면 끄고 토스트, 예전 저장 값은 마이그레이션으로 끔, 목록 시트가 있는 동안 화면 감시 안 함(D-092).
+- 설정 파일 변경 없음(Gradle · Manifest · Pigeon).
+- 확인: analyze 0 · flutter test 통과 · 네이티브 단위 테스트 246개 중 245개 통과(CancellableHttpTest 기존 실패 1개, 컴파일이 안 되는 GemmaModelManagerTest 제외) · 디버그 빌드.
+- 남은 일: 기기에서 목록 표시 · 덮어쓰기 전환과 자동 번역 확인. 시안 TranslateSettings 보드 반영 여부.
+
+## redesign/188-overall: 문의하기 · 단어 입력 · 오버레이 손보기 (FL-06, AD-03, AD-05, AD-06, NA-18, NA-19, PR #205)
+- 설정 → 기타 → 문의하기(메일 앱, D-085). 칩 위치(D-086), 고르는 시트 여백(D-087), 키보드 영문 고정 해결(D-088), 뜻 한 묶음(D-089), 번역 화면의 단어 담기 시트 통일(D-090), 오버레이가 앱 테마를 따름(D-091).
+- 결과 자동 닫기 · 눌러서 닫기 설정 점검: 오버레이 표시에서만 적용(D-043~047과 일치, 코드 변경 없음).
+- 설정 파일 변경: Pigeon(`ContactHostApi` · `setTheme`), AndroidManifest(첨부용 `FileProvider`), `res/xml/contact_file_paths.xml`.
+- 시안 보드 6장 갱신(단어장 칩 5, SettingsScroll에 문의하기 줄).
+- 확인: analyze 0 · flutter test 213 통과(1 건너뜀) · 네이티브 단위 테스트(기존 문제 2건 제외) · 디버그 빌드 · 폰 설치.
+- 문의 받는 메일 주소를 `contactEmail`에 넣음.
+- 남은 일: 오버레이 단어 담기 · 테마와 키보드의 기기 화면 확인, WordEdit 보드 반영 여부.
+
 ## 2026-11-30 · appBar 시안 맞춤 · 탭바 번역 버튼 버블 (이슈 #199, 브랜치 `fix/199-appbar-translate-bubble`)
 - 헤더를 시안 `.abar`대로: 높이 64 · 흰 바 · 아래 선 + 그림자(본문 위에 보이게 `AppHeaderColumn`이 헤더를 마지막에 그림) · ‹ 뒤로가기 + 왼쪽 정렬 제목 17 굵게 + 오른쪽 동작. 단어장 탭은 바 안에 검색 칸(`AppHeader.custom`). 상태 표시줄은 투명 + 테마에 맞는 아이콘 색.
 - 탭바 가운데 번역 버튼: 바로 실행하지 않고 어두운 막 + 버블 2개(번역 실행 · 번역 설정)를 먼저 띄운다 (시안 "홈 · 번역 탭 누르면 실행 · 설정 버블", D-076). 실행 중이면 "번역 끄기". 번역 설정은 설정 탭으로.
@@ -677,3 +745,68 @@
 - 코드 변경: `vocabulary.dart` · `vocabulary_usecases.dart` · `router.dart` · `learning_start_screen.dart` · `vocabulary_sheets.dart` · `selection_summary.dart`(신규) · `wrong_words_view_model.dart`(`wrongWordCount`), ARB 추가, 테스트 3개(`learning_scope_test.dart`). 새 의존성 · Pigeon · DB · Manifest 변경 없음.
 - 확인: analyze 0, test 통과, 디버그 APK 기기 설치 후 학습 시작 화면(범위 · 단어 만들기 → 저장 → 단어 수 갱신) 확인. 오답 단어장 항목은 기기에 틀린 기록이 없어 단위 테스트로 확인.
 - 남은 일: 결과 화면 "틀린 단어 다시 풀기"(틀린 단어만 재시험).
+
+## redesign/188-overall: 결과 화면 "틀린 단어 다시 풀기" (AD-09)
+- `WordTestViewModel.retryWrong()`: 틀린 문제만 다시 낸다. 결과 하단 버튼을 "틀린 단어 다시 풀기"(틀린 게 있을 때) + "확인"으로 시안에 맞춤.
+- 테스트: `learning_scope_test.dart` 추가. analyze 0 · test 통과.
+
+## redesign/188-overall: 전체 단어 화면 (WordListAll · WordListSearch)
+- 전체 단어: 단어장별 묶음(띠 제목 + 개수). 검색하면 "단어장 N"(탭하면 단어장) + "단어 N" 두 묶음, 일치 글자는 강조색.
+- 미구현: 최근 검색어 · 언어 칩(WordbookSearch), 내 단어장 전용 목록(WordListMine) — 저장소 · 결정 필요.
+
+## redesign/188-overall: 학습 목표 시트 (GoalTime · GoalAuto · GoalCount)
+- 학습 시간 목표는 시 · 분 휠(분 5분 단위, 최소 5분), 종류별 안내 문구. 달력 · 이 날만 목표는 기록 화면에 이미 있음.
+
+## redesign/188-overall: 번역 설정 값 선택 시트 (SheetCapture · Display · Size · Opacity · ShowDelay · CloseDelay)
+- 번역 설정의 분절 버튼 · 슬라이더를 "제목 + 현재 값 ›" 줄로 바꾸고, 누르면 선택 시트(설명 포함) 또는 슬라이더 시트(+확인)가 열린다. `setting_sheets.dart` 추가.
+
+## redesign/188-overall: 온보딩 4장 · 학습 목표 단계 (Onboarding2~4 · OnboardGoal)
+- 소개 4장(번역 · 영역 선택 · 단어장 · 학습, 마지막 장 "시작하기") → 언어 선택("다음") → 권한 → **학습 목표 단계**(`OnboardingGoalScreen`, `/onboarding/goal`: 자동 집계 3개 켜고 끔 · 목표치 5개/10분/1회, 추천 직접 체크 목표, "나중에 하기") → 홈.
+- 미구현: 언어 선택의 원문(번역할 언어) 선택 — 기능 없음, 사용자 결정 필요.
+
+## redesign/188-overall: 오늘의 단어 (AD-14, 시안 "홈")
+- 퀴즈형 카드 → 아이콘 버튼 둘(다른 단어 · 발음 듣기) + 가로로 넘기는 단어 3개 + 쪽 점. 외우지 않은 단어 먼저.
+- 발음 듣기: Pigeon `SpeechHostApi` 추가(Android TextToSpeech, Manifest에 TTS_SERVICE queries). 글자 크기 규격 `AppType` 추가.
+
+## redesign/188-overall: 시안 보드 1:1 재작업 (FL-01 ~ FL-13 · AD-04 ~ AD-23 · NA-13 · NA-17 · NA-19, PR #205)
+- 보드 HTML/CSS를 화면마다 대조해 홈 · 단어장 · 설정 · AI · 학습 · 게임 · 기록 · 학습 목표 · 온보딩 · 설정 시트 · 오버레이 결과 시트 · 플로팅 메뉴를 다시 맞췄다. 보드별 결과는 [design-audit.md](design-audit.md), 모양만 있는 항목은 [ui-only.md](ui-only.md), 결정은 D-078 · D-079.
+- 코드 변경: Flutter 화면 · core/ui · ARB, Pigeon(`SpeechHostApi` 등), Manifest(TTS queries), 네이티브 오버레이(Compose) · `colors.xml`. 앞 커밋별 내용은 PR 커밋 목록.
+- 확인: `flutter analyze` 0, `flutter test` 통과, `flutter build apk --debug` 성공, 네이티브 단위 테스트 234개 중 233개 통과.
+- 알려진 문제(이번 변경 전부터): `GemmaModelManagerTest.kt`가 `com.sun.net.httpserver`를 못 찾아 테스트 소스가 컴파일되지 않는다(그 파일을 빼고 실행). `CancellableHttpTest` 1개가 "Socket closed"로 실패.
+- 남은 일: 기기에서 오버레이(결과 시트 · 플로팅 메뉴) 화면 확인, 위 네이티브 테스트 2건 수정, 외부 AI 키의 "고급 설정" 유지 여부 결정.
+
+## redesign/188-overall: 주 고르기 시트를 공통 달력으로 (FL-01, AD-23, PR #205)
+- 홈 주간 칸의 "주 고르기" 시트가 주 목록 대신 기록 탭의 `GoalCalendar`를 그대로 쓴다. 날짜를 누르면 그 날이 속한 주로 넘어간다 (D-080).
+- 변경: `goal_widgets.dart`(`highlighted` · `enabled` · `firstWeekday` 인자 추가, 기본값은 전과 같음), `week_strip.dart`, ARB `homeWeekPickHint`.
+- 확인: analyze 0 · flutter test 통과(`week_pick_test.dart` 추가) · 스크린샷 `73_sheet_week`.
+- 기기(R3CR200X50V, USB) 업데이트 설치 후 확인: 시트의 달력 표시, 11월 18일을 누르면 11월 16–22일 주로 이동.
+
+## redesign/188-overall: 다크 모드 층 구분 확인 (FL-07, PR #205)
+- 시안 "다크 모드 색 토큰": 다크는 그림자를 빼고 표면 색 차이와 구분선(`#2F3A34`)으로 층을 나눈다. 떠 있는 카드 · 헤더 · 탭바 · 확인창 · 메뉴는 이 값 그대로였다.
+- 고침: 보통 `AppCard` 테두리가 옅은 `--line2`였던 것을 `--line`으로(`cardEdgeColor`), 언어 선택 팝업에 다크 테두리, 온보딩 모형의 흰 칸 두 곳에 다크 테두리.
+- 시안 값 자체의 한계(바꾸지 않음, 사용자 결정 필요): 대비가 카드/바탕 1.11:1, 구분선/카드 1.38:1로 낮고, 아래 시트(`--surface2`) 안의 카드(`--surface`)는 시트보다 어두워 가라앉아 보인다.
+- 확인: analyze 0 · flutter test 통과 · 다크 스크린샷 74~77.
+
+## redesign/188-overall: 단어 수정 · 단어장 상세 손보기 (AD-03, AD-05, AD-06, PR #205)
+- 예문을 뜻마다 선택으로(D-081), 첫 뜻 삭제 시 예문 덮어쓰기 버그 수정, 단어장 고르기를 내 단어장 목록 재사용으로, 단어장 상세의 정렬 · 보기 방식을 칩으로(D-082).
+- 확인: analyze 0 · flutter test 통과(예문 · 고르기 · 칩 테스트 추가) · 스크린샷.
+- 남은 일: 시안 캔버스의 WordEdit · WordbookDetail · WordbookMenu 보드 반영(사용자 결정).
+
+## redesign/188-overall: 번역 엔진 우선순위 (NA-11, FL-06, PR #205)
+- ML Kit도 순서 변경, AI 켜고 끄기, 준비 전 AI 흐리게(D-083). 네이티브 설정 · Pigeon(`setEngineOrder` · `setEngineEnabled`) · 엔진 연결 · 빠른 설정 표시.
+- 확인: analyze 0 · flutter test 통과 · 네이티브 테스트(EnginePlanTest 포함; 기존 문제 2건 제외) · 스크린샷.
+- 남은 일: 폰에서 실제 번역으로 ML Kit 우선 / AI 우선 확인, 시안 EnginePick 보드 반영.
+
+## redesign/188-overall: 단어장 상세 → 학습 시작 (AD-05, AD-07, PR #205)
+- "테스트 보기"가 그 단어장을 고른 학습 시작을 연다(D-084). 확인: analyze 0 · flutter test 통과 · debug 빌드.
+
+## redesign/188-overall: 연 · 월 고르기를 휠로 (AD-23, PR #205)
+- 화살표 + 12칸 대신 연도 · 월 휠 두 개. 휠은 `core/ui/app_wheel.dart`(`AppWheel`, `AppWheelRow`)로 꺼내 "학습 시간" 시트와 같이 쓴다.
+- 제한 규칙은 그대로: 기록 탭은 이번 달까지, 홈 주 고르기는 볼 주가 있는 달, 목표 설정은 이번 달부터. 고를 달이 없는 해는 휠에 없고, 못 고르는 달에서 멈추면 가까운 달로 간다. 연도 휠 범위는 2000년 ~ 올해+10.
+- 확인: analyze 0 · flutter test 통과(휠 테스트로 교체) · 스크린샷. pubspec · Gradle · Manifest · Pigeon 변경 없음. ARB `recordPrevYear/NextYear` → `recordYearWheel/MonthWheel`.
+- 다크 모드 층 구분은 지금 값(구분선 `#2F3A34`)을 유지하기로 함.
+- 시안 캔버스(버전 1796362175-dd03): "연 · 월 고르기" 보드를 휠로 바꾸고 메모 갱신, "학습 시간" 보드에 남아 있던 앱에 없는 120×120 네모 삭제.
+
+## 문의하기: 현재 상태 (FL-06, PR #205)
+- 메일 앱을 열어 보내는 방식이 기기에서 동작하는 것을 사용자가 확인함.
+- 앱에서 바로 보내기(Apps Script)는 서버를 도입할지 정할 때까지 보류. 스크립트 미배포, `contact.properties`의 `endpoint`가 비어 있으면 메일 앱 방식을 쓴다.

@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // 오버레이 UI를 Compose로 그린다 (NA-18, NA-19)
@@ -7,6 +9,13 @@ plugins {
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// 문의를 바로 보내는 Apps Script 웹 앱 주소 (FL-06). 저장소가 공개라 커밋하지 않는 android/contact.properties에서 읽는다.
+// 파일이 없으면 빈 값이고, 앱은 메일 앱으로 보낸다. 설정 방법: docs/contact-apps-script.md
+val contactEndpoint: String = Properties().apply {
+    val file = rootProject.file("contact.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}.getProperty("endpoint", "").trim()
 
 android {
     namespace = "com.example.translation_poc_app"
@@ -34,10 +43,12 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        buildConfigField("String", "CONTACT_ENDPOINT", "\"$contactEndpoint\"")
     }
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     buildTypes {

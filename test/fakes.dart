@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:translation_poc_app/features/settings/domain/entities/app_theme_choice.dart';
 import 'package:translation_poc_app/features/about/di.dart';
 import 'package:translation_poc_app/features/about/domain/entities/app_info.dart';
 import 'package:translation_poc_app/features/about/domain/repositories/app_info_repository.dart';
@@ -17,6 +18,7 @@ import 'package:translation_poc_app/features/study_goal/di.dart';
 import 'package:translation_poc_app/features/study_goal/domain/entities/study_goal.dart';
 import 'package:translation_poc_app/features/study_goal/domain/repositories/study_goal_repository.dart';
 import 'package:translation_poc_app/features/vocabulary/di.dart';
+import 'package:translation_poc_app/features/vocabulary/domain/repositories/speech_repository.dart';
 import 'package:translation_poc_app/features/vocabulary/domain/entities/vocabulary.dart';
 import 'package:translation_poc_app/features/vocabulary/domain/repositories/vocabulary_repository.dart';
 import 'package:translation_poc_app/features/service/di.dart';
@@ -77,8 +79,47 @@ class FakeSettingsRepository implements SettingsRepository {
       settings = settings.copyWith(targetLanguage: languageCode);
 
   @override
+  Future<void> setSourceLanguage(String languageCode) async =>
+      settings = settings.copyWith(sourceLanguage: languageCode);
+
+  @override
+  Future<void> setTheme(AppThemeChoice theme) async => nativeTheme = theme;
+
+  AppThemeChoice? nativeTheme;
+
+  @override
+  Future<void> setSaveHistory(bool enabled) async =>
+      settings = settings.copyWith(saveHistory: enabled);
+
+  @override
+  Future<void> setEngineOrder(List<EngineType> order) async =>
+      settings = settings.copyWith(engineOrder: order);
+
+  @override
+  Future<void> setEngineEnabled(EngineType engine, bool enabled) async {
+    final disabled = {...settings.disabledEngines};
+    enabled ? disabled.remove(engine) : disabled.add(engine);
+    settings = settings.copyWith(disabledEngines: disabled);
+  }
+
+  int cacheSize = 134217728;
+
+  @override
+  Future<int> cacheBytes() async => cacheSize;
+
+  @override
+  Future<void> clearCache() async => cacheSize = 0;
+
+  @override
   Future<void> setEngine(EngineType engine) async =>
-      settings = settings.copyWith(engine: engine);
+      settings = settings.copyWith(
+        engine: engine,
+        engineOrder: [
+          engine,
+          ...settings.engineOrder.where((e) => e != engine),
+        ],
+        disabledEngines: {...settings.disabledEngines}..remove(engine),
+      );
 
   @override
   Future<void> setCaptureMode(CaptureMode mode) async =>
@@ -86,7 +127,11 @@ class FakeSettingsRepository implements SettingsRepository {
 
   @override
   Future<void> setDisplayMode(DisplayMode mode) async =>
-      settings = settings.copyWith(displayMode: mode);
+      settings = settings.copyWith(
+        displayMode: mode,
+        // 네이티브처럼: 덮어쓰기가 아니면 자동 번역을 끈다.
+        autoTranslate: mode == DisplayMode.overlay && settings.autoTranslate,
+      );
 
   @override
   Future<void> setQuickLanguages(List<String> languageCodes) async =>
@@ -279,6 +324,9 @@ class FakeVocabularyRepository implements VocabularyRepository {
       wordCount: inBook.length,
       memorizedCount: inBook.where((w) => w.memorized).length,
       createdAt: book.createdAt,
+      color: book.color,
+      icon: book.icon,
+      language: book.language,
       correctCount: inBook.fold(0, (a, w) => a + w.correctCount),
       attemptCount: inBook.fold(0, (a, w) => a + w.attemptCount),
     );
@@ -320,6 +368,9 @@ class FakeVocabularyRepository implements VocabularyRepository {
       wordCount: old.wordCount,
       memorizedCount: old.memorizedCount,
       createdAt: old.createdAt,
+      color: old.color,
+      icon: old.icon,
+      language: old.language,
     );
     return true;
   }
@@ -855,6 +906,7 @@ List<Override> fakeNativeOverrides({
   FakeVocabularyRepository? vocabulary,
   FakeHistoryRepository? history,
   FakeStudyGoalRepository? study,
+  FakeSpeechRepository? speech,
 }) => [
   studyGoalRepositoryProvider.overrideWithValue(
     study ?? FakeStudyGoalRepository(),
@@ -874,6 +926,7 @@ List<Override> fakeNativeOverrides({
   vocabularyRepositoryProvider.overrideWithValue(
     vocabulary ?? FakeVocabularyRepository(),
   ),
+  speechRepositoryProvider.overrideWithValue(speech ?? FakeSpeechRepository()),
   permissionRepositoryProvider.overrideWithValue(
     FakePermissionRepository(
       overlay: permissionsGranted,
@@ -881,3 +934,11 @@ List<Override> fakeNativeOverrides({
     ),
   ),
 ];
+
+class FakeSpeechRepository implements SpeechRepository {
+  final spoken = <(String, String)>[];
+
+  @override
+  Future<void> speak(String text, String languageCode) async =>
+      spoken.add((text, languageCode));
+}

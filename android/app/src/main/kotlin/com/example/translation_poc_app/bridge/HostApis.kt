@@ -1,7 +1,13 @@
 package com.example.translation_poc_app.bridge
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import java.io.File
+import java.util.Locale
 import android.content.Context
+import android.speech.tts.TextToSpeech
 import com.example.translation_poc_app.data.history.HistoryRepository
+import com.example.translation_poc_app.data.settings.ThemeChoice
 import com.example.translation_poc_app.data.settings.ApiKeyStore
 import com.example.translation_poc_app.data.settings.Engine
 import com.example.translation_poc_app.data.settings.GlossaryEntry as NativeGlossaryEntry
@@ -26,6 +32,7 @@ import com.example.translation_poc_app.translate.LanguageModelManager
 class SettingsHostApiImpl(
     private val repository: SettingsRepository,
     private val apiKeys: ApiKeyStore,
+    private val cacheDir: File,
 ) : SettingsHostApi {
     override suspend fun getSettings(): AppSettings = repository.current().toPigeon()
 
@@ -63,6 +70,33 @@ class SettingsHostApiImpl(
 
     override suspend fun setAiTone(tone: com.example.translation_poc_app.bridge.AiTone) =
         repository.setAiTone(tone.toNative())
+
+    override suspend fun setSourceLanguage(languageCode: String) = repository.setSourceLanguage(languageCode)
+
+    override suspend fun setSaveHistory(enabled: Boolean) = repository.setSaveHistory(enabled)
+
+    override suspend fun setTheme(theme: ThemeSetting) = repository.setTheme(
+        when (theme) {
+            ThemeSetting.SYSTEM -> ThemeChoice.SYSTEM
+            ThemeSetting.LIGHT -> ThemeChoice.LIGHT
+            ThemeSetting.DARK -> ThemeChoice.DARK
+        },
+    )
+
+    override suspend fun setEngineOrder(order: List<EngineType>) =
+        repository.setEngineOrder(order.map { it.toNative() })
+
+    override suspend fun setEngineEnabled(engine: EngineType, enabled: Boolean) =
+        repository.setEngineEnabled(engine.toNative(), enabled)
+
+    override suspend fun getCacheBytes(): Long = withContext(Dispatchers.IO) {
+        cacheDir.walkBottomUp().filter { it.isFile }.sumOf { it.length() }
+    }
+
+    override suspend fun clearCache() = withContext(Dispatchers.IO) {
+        cacheDir.listFiles()?.forEach { it.deleteRecursively() }
+        Unit
+    }
 
     override suspend fun setGlossary(entries: List<GlossaryEntry>) =
         repository.setGlossary(entries.map { NativeGlossaryEntry(it.source, it.target) })
@@ -127,6 +161,7 @@ class GemmaHostApiImpl(
             hasToken = apiKeys.huggingFaceToken() != null,
             deviceRamMb = models.deviceRamMb().toLong(),
             minRamMb = models.minRamMb.toLong(),
+            freeBytes = models.freeBytes(),
         )
     }
 
@@ -258,6 +293,44 @@ class VocabularyHostApiImpl(private val repository: VocabularyRepository) : Voca
 }
 
 /** 서비스 상태 조회 · 시작 · 중지 (NA-01, NA-02). */
+/** 발음 듣기. 음성 합성은 처음 쓸 때 준비하고, 준비되기 전 요청은 마지막 것만 기억해 뒀다가 읽는다. */
+class SpeechHostApiImpl(private val context: Context) : SpeechHostApi {
+    private var engine: TextToSpeech? = null
+    private var ready = false
+    private var pending: Pair<String, String>? = null
+
+    override fun speak(text: String, languageTag: String) {
+        pending = text to languageTag
+        if (engine == null) {
+            engine = TextToSpeech(context) { status ->
+                ready = status == TextToSpeech.SUCCESS
+                if (ready) {
+                    flush()
+                } else {
+                    shutdown()
+                }
+            }
+        } else if (ready) {
+            flush()
+        }
+    }
+
+    private fun flush() {
+        val (text, tag) = pending ?: return
+        val tts = engine ?: return
+        pending = null
+        val locale = Locale.forLanguageTag(tag)
+        if (tts.isLanguageAvailable(locale) >= TextToSpeech.LANG_AVAILABLE) tts.language = locale
+        tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "word")
+    }
+
+    fun shutdown() {
+        engine?.shutdown()
+        engine = null
+        ready = false
+    }
+}
+
 class ServiceHostApiImpl(private val context: Context) : ServiceHostApi {
     override fun getServiceState(): ServiceState = TranslatorServiceState.state.value.toPigeon()
 

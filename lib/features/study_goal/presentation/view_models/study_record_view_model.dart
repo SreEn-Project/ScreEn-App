@@ -76,6 +76,23 @@ class StudyRecordViewModel extends _$StudyRecordViewModel {
     );
   }
 
+  /// [year]에서 기록(달성률 또는 그 날만의 목표)이 있는 달. 연 · 월 고르기에 쓴다.
+  Future<Set<int>> recordedMonths(int year) async {
+    final read = ref.read(getMonthGoalsProvider);
+    final now = DateTime.now();
+    final months = <int>{};
+    for (var m = 1; m <= 12; m++) {
+      final month = DateTime(year, m);
+      if (month.isAfter(now)) break;
+      final goals = await read(month);
+      if (goals.dayGoalDates.isNotEmpty ||
+          goals.ratios.values.any((r) => (r ?? 0) > 0)) {
+        months.add(m);
+      }
+    }
+    return months;
+  }
+
   Future<void> select(DateTime date) async {
     final current = state.value;
     if (current == null) return;
@@ -129,11 +146,75 @@ class StudyRecordViewModel extends _$StudyRecordViewModel {
   }
 }
 
-/// 목표 설정 화면 (AD-23): 지금 쓰는 매일 목표.
+/// 목표 설정 화면 상태: 매일 목표 + 달력에서 고른 날의 목표.
+class GoalSettingsState {
+  const GoalSettingsState({
+    required this.daily,
+    required this.month,
+    required this.selected,
+    required this.dayGoalDates,
+    required this.dayOnly,
+  });
+
+  final List<StudyGoal> daily;
+
+  /// 보고 있는 달의 1일.
+  final DateTime month;
+  final DateTime selected;
+
+  /// 그 달에서 그 날만의 목표가 있는 날.
+  final Set<DateTime> dayGoalDates;
+
+  /// 고른 날만의 목표.
+  final List<StudyGoal> dayOnly;
+}
+
+/// 목표 설정 화면 (AD-23): 날짜별 목표 · 매일 목표.
 @riverpod
 class GoalSettingsViewModel extends _$GoalSettingsViewModel {
   @override
-  Future<List<StudyGoal>> build() => ref.read(getDailyGoalsProvider)();
+  Future<GoalSettingsState> build() {
+    final now = _day(DateTime.now());
+    return _load(DateTime(now.year, now.month), now);
+  }
+
+  Future<GoalSettingsState> _load(DateTime month, DateTime selected) async {
+    final day = await ref.read(getDayGoalsProvider)(selected);
+    return GoalSettingsState(
+      daily: await ref.read(getDailyGoalsProvider)(),
+      month: month,
+      selected: selected,
+      dayGoalDates: (await ref.read(getMonthGoalsProvider)(month)).dayGoalDates,
+      dayOnly: [
+        for (final item in day.items)
+          if (!item.goal.isDaily) item.goal,
+      ],
+    );
+  }
+
+  Future<void> _reload({DateTime? month, DateTime? selected}) async {
+    final current = state.value;
+    if (current == null) return;
+    state = AsyncData(
+      await _load(month ?? current.month, selected ?? current.selected),
+    );
+  }
+
+  Future<void> select(DateTime date) => _reload(selected: _day(date));
+
+  /// 달을 옮긴다. 고른 날은 이번 달이면 오늘, 아니면 그 달 1일.
+  Future<void> moveMonth(int delta) async {
+    final current = state.value;
+    if (current == null) return;
+    final month = DateTime(current.month.year, current.month.month + delta);
+    final now = _day(DateTime.now());
+    await _reload(
+      month: month,
+      selected: month.year == now.year && month.month == now.month
+          ? now
+          : month,
+    );
+  }
 
   Future<void> setAuto(GoalKind kind, int target, {required bool enabled}) =>
       _run(
@@ -142,17 +223,20 @@ class GoalSettingsViewModel extends _$GoalSettingsViewModel {
         ),
       );
 
-  Future<bool> addDaily(String title) async {
-    final id = await ref.read(addCustomGoalProvider)(CustomGoalParams(title));
-    state = AsyncData(await ref.read(getDailyGoalsProvider)());
-    return id != null;
-  }
+  Future<void> addDaily(String title) =>
+      _run(() => ref.read(addCustomGoalProvider)(CustomGoalParams(title)));
+
+  Future<void> addForDay(String title) => _run(
+    () => ref.read(addCustomGoalProvider)(
+      CustomGoalParams(title, date: state.value?.selected),
+    ),
+  );
 
   Future<void> remove(int id) => _run(() => ref.read(removeGoalProvider)(id));
 
-  Future<void> _run(Future<void> Function() action) async {
+  Future<void> _run(Future<Object?> Function() action) async {
     await action();
-    state = AsyncData(await ref.read(getDailyGoalsProvider)());
+    await _reload();
   }
 }
 
@@ -168,3 +252,19 @@ int defaultGoalTarget(GoalKind kind) => switch (kind) {
 @riverpod
 Future<DayGoals> todayGoals(Ref ref) =>
     ref.read(getDayGoalsProvider)(DateTime.now());
+
+/// 홈 주간 칸: 최근 [weeks]주의 날짜별 목표 달성률 (목표가 없는 날은 null).
+@riverpod
+Future<Map<DateTime, double?>> recentGoalRatios(Ref ref, int weeks) async {
+  final now = DateTime.now();
+  final from = DateTime(now.year, now.month, now.day - weeks * 7);
+  final ratios = <DateTime, double?>{};
+  for (
+    var month = DateTime(from.year, from.month);
+    !month.isAfter(now);
+    month = DateTime(month.year, month.month + 1)
+  ) {
+    ratios.addAll((await ref.read(getMonthGoalsProvider)(month)).ratios);
+  }
+  return ratios;
+}

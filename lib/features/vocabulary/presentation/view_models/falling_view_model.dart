@@ -1,5 +1,3 @@
-import 'selection_summary.dart';
-
 import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -9,6 +7,7 @@ import '../../di.dart';
 import '../../domain/entities/falling_game.dart';
 import '../../domain/entities/vocabulary.dart';
 import '../../domain/usecases/vocabulary_usecases.dart';
+import 'selection_summary.dart';
 
 part 'falling_view_model.g.dart';
 
