@@ -166,6 +166,14 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
     super.dispose();
   }
 
+  /// 단어에 딸린 부가 항목. 문맥 뜻은 뜻 묶음 안에 있다.
+  static const _wordOptions = [_Option.pronunciation, _Option.partOfSpeech];
+
+  void _edited(String _) => setState(() {
+    _failed = false;
+    _alreadySaved = false;
+  });
+
   /// 저장할 단어장을 내 단어장 목록에서 고른다.
   Future<void> _pickBook(bool creating, int? selectedId) async {
     FocusScope.of(context).unfocus();
@@ -316,64 +324,46 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
     WidgetsBinding.instance.addPostFrameCallback((_) => removed.dispose());
   }
 
-  /// 처음 만들 때 더 넣는 뜻 하나: 뜻 · 문맥 뜻 · 선택 예문, 오른쪽 끝 ×로 뺀다.
+  /// 처음 만들 때 더 넣는 뜻 하나: 뜻(오른쪽 끝 ×로 뺀다) · 문맥 뜻 · 선택 예문.
   Widget _extraBlock(BuildContext context, int index) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final extra = _extras[index];
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppTokens.space12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(
-              left: AppTokens.sectionTitleIndent,
-              bottom: AppTokens.space4,
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.vocabMeaningN(index + 2),
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-                AppIconButton(
-                  icon: Symbols.close_rounded,
-                  tooltip: l10n.vocabOptRemove,
-                  plain: true,
-                  size: 32,
-                  onPressed: () => setState(() {
-                    _extras.removeAt(index).dispose();
-                  }),
-                ),
-              ],
-            ),
+    return Column(
+      key: ObjectKey(extra),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppTextField(
+          controller: extra.meaning,
+          hint: l10n.vocabMeaningN(index + 2),
+          maxLines: 2,
+          suffix: AppIconButton(
+            icon: Symbols.close_rounded,
+            tooltip: l10n.vocabOptRemove,
+            plain: true,
+            size: 40,
+            onPressed: () => _removeExtra(index),
           ),
-          AppTextField(
-            controller: extra.meaning,
-            hint: l10n.vocabMeaningHint,
-            maxLines: 2,
-          ),
-          const SizedBox(height: AppTokens.space8),
-          AppTextField(
-            controller: extra.contextMeaning,
-            hint: l10n.vocabContextMeaningHint,
-          ),
-          const SizedBox(height: AppTokens.space8),
-          ExampleField(
-            controller: extra.sentence,
-            onAdd: () =>
-                setState(() => extra.sentence = TextEditingController()),
-            onRemove: () =>
-                _removeSentence(extra.sentence!, () => extra.sentence = null),
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(height: AppTokens.space8),
+        AppTextField(
+          controller: extra.contextMeaning,
+          hint: l10n.vocabContextMeaningHint,
+        ),
+        const SizedBox(height: AppTokens.space8),
+        ExampleField(
+          controller: extra.sentence,
+          onAdd: () => setState(() => extra.sentence = TextEditingController()),
+          onRemove: () =>
+              _removeSentence(extra.sentence!, () => extra.sentence = null),
+        ),
+      ],
     );
+  }
+
+  void _removeExtra(int index) {
+    final removed = _extras[index];
+    setState(() => _extras.removeAt(index));
+    WidgetsBinding.instance.addPostFrameCallback((_) => removed.dispose());
   }
 
   @override
@@ -429,13 +419,15 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
             controller: c,
             hint: hint,
             maxLines: lines,
-            onChanged: (_) => setState(() {
-              _failed = false;
-              _alreadySaved = false;
-            }),
+            onChanged: _edited,
           ),
         ],
       ),
+    );
+
+    Widget addChip(_Option o) => AppAddChip(
+      label: o.label(l10n),
+      onTap: () => setState(() => _shown.add(o)),
     );
 
     final saveButton = AppButton(
@@ -487,20 +479,7 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
                   const SizedBox(height: AppTokens.space16),
                 ],
                 field(_word, l10n.vocabWordHint),
-                field(_meaning, l10n.vocabMeaningHint, lines: 3),
-                Padding(
-                  padding: const EdgeInsets.only(
-                    left: AppTokens.space16,
-                    bottom: AppTokens.space12,
-                  ),
-                  child: ExampleField(
-                    controller: _sentence,
-                    onAdd: () =>
-                        setState(() => _sentence = TextEditingController()),
-                    onRemove: () =>
-                        _removeSentence(_sentence!, () => _sentence = null),
-                  ),
-                ),
+                // 단어 정보(발음 · 품사 · 저장할 단어장)가 위, 뜻 묶음이 맨 아래.
                 AnimatedSize(
                   duration: const Duration(milliseconds: 220),
                   curve: Curves.easeOut,
@@ -508,10 +487,10 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      for (final o in _Option.values)
+                      for (final o in _wordOptions)
                         if (_shown.contains(o))
                           field(_controllerOf(o), o.hint(l10n), option: o),
-                      if (_Option.values.any((o) => !_shown.contains(o)))
+                      if (_wordOptions.any((o) => !_shown.contains(o)))
                         Padding(
                           padding: const EdgeInsets.only(
                             bottom: AppTokens.space12,
@@ -520,30 +499,14 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
                             spacing: AppTokens.space8,
                             runSpacing: AppTokens.space8,
                             children: [
-                              for (final o in _Option.values)
-                                if (!_shown.contains(o))
-                                  AppAddChip(
-                                    label: o.label(l10n),
-                                    onTap: () => setState(() => _shown.add(o)),
-                                  ),
+                              for (final o in _wordOptions)
+                                if (!_shown.contains(o)) addChip(o),
                             ],
                           ),
                         ),
                     ],
                   ),
                 ),
-                ...[
-                  for (var i = 0; i < _extras.length; i++)
-                    _extraBlock(context, i),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: AppAddChip(
-                      label: l10n.vocabAddMeaning,
-                      onTap: () => setState(() => _extras.add(_ExtraMeaning())),
-                    ),
-                  ),
-                  const SizedBox(height: AppTokens.space12),
-                ],
                 ...[
                   const SizedBox(height: AppTokens.space4),
                   Text(
@@ -579,6 +542,81 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
                     ),
                   ],
                 ],
+                const SizedBox(height: AppTokens.space16),
+                Text(
+                  l10n.vocabMeaningHint,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: AppTokens.space8),
+                AppFieldGroup(
+                  addLabel: l10n.vocabAddMeaning,
+                  onAdd: () => setState(() => _extras.add(_ExtraMeaning())),
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        AppTextField(
+                          controller: _meaning,
+                          hint: l10n.vocabMeaningHint,
+                          maxLines: 3,
+                          onChanged: _edited,
+                        ),
+                        if (_shown.contains(_Option.contextMeaning)) ...[
+                          const SizedBox(height: AppTokens.space8),
+                          AppTextField(
+                            controller: _contextMeaning,
+                            hint: _Option.contextMeaning.hint(l10n),
+                            onChanged: _edited,
+                            suffix: AppIconButton(
+                              icon: Symbols.close_rounded,
+                              tooltip: l10n.vocabOptRemove,
+                              plain: true,
+                              size: 40,
+                              onPressed: () => setState(() {
+                                _contextMeaning.clear();
+                                _shown.remove(_Option.contextMeaning);
+                              }),
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: AppTokens.space8),
+                        if (!_shown.contains(_Option.contextMeaning) ||
+                            _sentence == null)
+                          Wrap(
+                            spacing: AppTokens.space8,
+                            runSpacing: AppTokens.space8,
+                            children: [
+                              if (!_shown.contains(_Option.contextMeaning))
+                                addChip(_Option.contextMeaning),
+                              if (_sentence == null)
+                                AppAddChip(
+                                  label: l10n.vocabAddSentence,
+                                  onTap: () => setState(
+                                    () => _sentence = TextEditingController(),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        if (_sentence != null) ...[
+                          if (!_shown.contains(_Option.contextMeaning))
+                            const SizedBox(height: AppTokens.space8),
+                          ExampleField(
+                            controller: _sentence,
+                            onAdd: () {},
+                            onRemove: () => _removeSentence(
+                              _sentence!,
+                              () => _sentence = null,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                    for (var i = 0; i < _extras.length; i++)
+                      _extraBlock(context, i),
+                  ],
+                ),
                 if (_alreadySaved) ...[
                   const SizedBox(height: AppTokens.space12),
                   Text(

@@ -14,8 +14,8 @@ import '../view_models/wordbooks_view_model.dart';
 import '../widgets/example_field.dart';
 import 'my_wordbooks_screen.dart';
 
-/// 단어 수정 (AD-06, 시안 "단어 수정"): 단어 · 발음 · 품사 · 뜻 여러 개(뜻마다 선택 예문) ·
-/// 들어 있는 단어장 + 아래 고정 "저장". 바꾼 내용은 저장을 눌러야 반영된다.
+/// 단어 수정 (AD-06, 시안 "단어 수정"): 단어 · 발음 · 품사 · 들어 있는 단어장 · 맨 아래 뜻 묶음
+/// (뜻마다 선택 예문) + 아래 고정 "저장". 바꾼 내용은 저장을 눌러야 반영된다.
 class WordEditScreen extends ConsumerStatefulWidget {
   const WordEditScreen({super.key, required this.wordId});
 
@@ -266,70 +266,6 @@ class _WordEditScreenState extends ConsumerState<WordEditScreen> {
                         ),
                       ],
                     ),
-                    AppFormLabel(l10n.vocabMeaningHint),
-                    for (var i = 0; i < _meanings.length; i++)
-                      Column(
-                        key: ObjectKey(_meanings[i]),
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          inset(
-                            AppTextField(
-                              controller: _meanings[i].text,
-                              hint: l10n.vocabMeaningHint,
-                              onChanged: _changed,
-                              suffix: _meanings.length == 1
-                                  ? null
-                                  : AppIconButton(
-                                      icon: LucideIcons.x,
-                                      iconSize: 18,
-                                      tooltip: l10n.vocabOptRemove,
-                                      plain: true,
-                                      size: 40,
-                                      onPressed: () => _removeMeaning(i),
-                                    ),
-                            ),
-                            top: i == 0 ? 0 : AppTokens.space16,
-                          ),
-                          // 그 뜻의 예문은 바로 아래에 들여 쓴다.
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(
-                              AppTokens.formInset + AppTokens.space16,
-                              AppTokens.space8,
-                              AppTokens.formInset,
-                              0,
-                            ),
-                            child: ExampleField(
-                              controller: _meanings[i].sentence,
-                              onAdd: () => _addSentence(_meanings[i]),
-                              onRemove: () => _removeSentence(_meanings[i]),
-                              onChanged: _changed,
-                            ),
-                          ),
-                        ],
-                      ),
-                    inset(
-                      Pressable(
-                        onTap: () => setState(() => _meanings.add(_Meaning())),
-                        semanticLabel: l10n.vocabAddMeaning,
-                        child: Container(
-                          height: 48,
-                          alignment: Alignment.centerLeft,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppTokens.space16,
-                          ),
-                          decoration: BoxDecoration(
-                            color: colors.surface,
-                            borderRadius: BorderRadius.circular(
-                              AppTokens.radiusButton,
-                            ),
-                            border: Border.all(color: fieldLineColor(colors)),
-                            boxShadow: fieldShadow(colors),
-                          ),
-                          child: addLine(l10n.vocabAddMeaning),
-                        ),
-                      ),
-                      top: AppTokens.space16,
-                    ),
                     AppFormLabel(l10n.vocabTitle),
                     AppTileGroup(
                       children: [
@@ -361,6 +297,45 @@ class _WordEditScreenState extends ConsumerState<WordEditScreen> {
                           ),
                         ),
                       ],
+                    ),
+                    // 뜻은 맨 아래 한 묶음: 뜻마다 선택 예문, 마지막 줄이 "뜻 추가".
+                    AppFormLabel(l10n.vocabMeaningHint),
+                    inset(
+                      AppFieldGroup(
+                        addLabel: l10n.vocabAddMeaning,
+                        onAdd: () => setState(() => _meanings.add(_Meaning())),
+                        children: [
+                          for (var i = 0; i < _meanings.length; i++)
+                            Column(
+                              key: ObjectKey(_meanings[i]),
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                AppTextField(
+                                  controller: _meanings[i].text,
+                                  hint: l10n.vocabMeaningHint,
+                                  onChanged: _changed,
+                                  suffix: _meanings.length == 1
+                                      ? null
+                                      : AppIconButton(
+                                          icon: LucideIcons.x,
+                                          iconSize: 18,
+                                          tooltip: l10n.vocabOptRemove,
+                                          plain: true,
+                                          size: 40,
+                                          onPressed: () => _removeMeaning(i),
+                                        ),
+                                ),
+                                const SizedBox(height: AppTokens.space8),
+                                ExampleField(
+                                  controller: _meanings[i].sentence,
+                                  onAdd: () => _addSentence(_meanings[i]),
+                                  onRemove: () => _removeSentence(_meanings[i]),
+                                  onChanged: _changed,
+                                ),
+                              ],
+                            ),
+                        ],
+                      ),
                     ),
                     if (_failed)
                       inset(

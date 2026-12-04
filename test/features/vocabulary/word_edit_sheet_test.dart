@@ -86,7 +86,7 @@ void main() {
     // 펼친 항목은 칩에서 빠지고 입력칸 위에 이름 줄(+ ×)이 생긴다.
     expect(find.widgetWithText(AppAddChip, '발음'), findsNothing);
     expect(find.byTooltip('빼기'), findsOneWidget);
-    await tester.enterText(fields.at(2), '/ˈæp.əl/');
+    await tester.enterText(fields.at(1), '/ˈæp.əl/');
     // 추가한 항목은 ×로 비우고 접어 추가하기 전으로 돌릴 수 있다.
     await tester.tap(find.byTooltip('빼기'));
     await tester.pumpAndSettle();
@@ -94,8 +94,17 @@ void main() {
     expect(find.widgetWithText(AppAddChip, '발음'), findsOneWidget);
     await tester.tap(find.widgetWithText(AppAddChip, '발음'));
     await tester.pumpAndSettle();
-    await tester.enterText(fields.at(2), '/ˈæp.əl/');
+    await tester.enterText(fields.at(1), '/ˈæp.əl/');
     await tester.pump();
+    // 뜻 칸은 맨 아래 묶음에 있다.
+    expect(
+      tester.getTopLeft(fields.at(1)).dy,
+      lessThan(tester.getTopLeft(fields.at(2)).dy),
+    );
+    expect(
+      tester.getTopLeft(find.text('저장할 단어장')).dy,
+      lessThan(tester.getTopLeft(fields.at(2)).dy),
+    );
     await tester.tap(find.text('저장').last);
     await tester.pump(const Duration(milliseconds: 200));
     expect(find.text('‘영어’에 저장했어요'), findsOneWidget);
@@ -430,7 +439,8 @@ void main() {
     final (repository, fields) = await openAddSheet(tester, []);
     await tester.enterText(fields.at(0), 'bank');
     await tester.enterText(fields.at(1), '은행');
-    await tester.tap(find.widgetWithText(AppAddChip, '뜻 추가'));
+    await tester.ensureVisible(find.text('뜻 추가'));
+    await tester.tap(find.text('뜻 추가'));
     await tester.pumpAndSettle();
     // 새로 생긴 칸: 뜻 · 문맥 뜻. 예문은 뜻마다 "예문 추가"를 눌러야 생긴다.
     expect(fields, findsNWidgets(4));
