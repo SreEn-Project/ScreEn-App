@@ -799,3 +799,10 @@
 
 ## redesign/188-overall: 단어장 상세 → 학습 시작 (AD-05, AD-07, PR #205)
 - "테스트 보기"가 그 단어장을 고른 학습 시작을 연다(D-084). 확인: analyze 0 · flutter test 통과 · debug 빌드.
+
+## redesign/188-overall: 연 · 월 고르기를 휠로 (AD-23, PR #205)
+- 화살표 + 12칸 대신 연도 · 월 휠 두 개. 휠은 `core/ui/app_wheel.dart`(`AppWheel`, `AppWheelRow`)로 꺼내 "학습 시간" 시트와 같이 쓴다.
+- 제한 규칙은 그대로: 기록 탭은 이번 달까지, 홈 주 고르기는 볼 주가 있는 달, 목표 설정은 이번 달부터. 고를 달이 없는 해는 휠에 없고, 못 고르는 달에서 멈추면 가까운 달로 간다. 연도 휠 범위는 2000년 ~ 올해+10.
+- 확인: analyze 0 · flutter test 통과(휠 테스트로 교체) · 스크린샷. pubspec · Gradle · Manifest · Pigeon 변경 없음. ARB `recordPrevYear/NextYear` → `recordYearWheel/MonthWheel`.
+- 다크 모드 층 구분은 지금 값(구분선 `#2F3A34`)을 유지하기로 함.
+

@@ -34,6 +34,7 @@ export 'app_setting_row.dart';
 export 'app_sheet_parts.dart';
 export 'app_switch.dart';
 export 'app_toast.dart';
+export 'app_wheel.dart';
 export 'game_effects.dart';
 export 'icon_badge.dart';
 export 'pressable.dart';

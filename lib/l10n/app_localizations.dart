@@ -3032,17 +3032,17 @@ abstract class AppLocalizations {
   /// **'Pick month'**
   String get recordPickMonth;
 
-  /// No description provided for @recordPrevYear.
+  /// No description provided for @recordYearWheel.
   ///
   /// In en, this message translates to:
-  /// **'Previous year'**
-  String get recordPrevYear;
+  /// **'Year'**
+  String get recordYearWheel;
 
-  /// No description provided for @recordNextYear.
+  /// No description provided for @recordMonthWheel.
   ///
   /// In en, this message translates to:
-  /// **'Next year'**
-  String get recordNextYear;
+  /// **'Month'**
+  String get recordMonthWheel;
 
   /// No description provided for @goalDayTitle.
   ///

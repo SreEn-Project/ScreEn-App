@@ -37,43 +37,85 @@ void main() {
     return moved;
   }
 
-  testWidgets('제목을 누르면 연·월 창이 열리고, 지난해의 달을 골라 확인하면 그만큼 옮긴다', (tester) async {
+  Finder inWheel(String wheel, String label) => find.descendant(
+    of: find.byKey(ValueKey(wheel)),
+    matching: find.text(label),
+  );
+
+  Future<void> choose(WidgetTester tester, String wheel, String label) async {
+    await tester.tap(inWheel(wheel, label));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> confirm(WidgetTester tester) async {
+    await tester.tap(find.text('확인'));
+    await tester.pumpAndSettle();
+  }
+
+  /// 월 휠을 [steps]칸 뒤로(음수면 앞으로) 굴린다. 처음 20은 끌기 시작에 쓰인다.
+  Future<void> roll(WidgetTester tester, int steps) async {
+    await tester.drag(
+      find.byKey(const ValueKey('monthWheel')),
+      Offset(0, -(44.0 * steps + 20 * steps.sign)),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('제목을 누르면 연·월 휠이 열리고, 지난해의 달을 골라 확인하면 그만큼 옮긴다', (tester) async {
     final moved = await pump(tester);
     expect(find.text('연 · 월 고르기'), findsOneWidget);
 
-    await tester.tap(find.bySemanticsLabel('이전 해'));
-    await tester.pumpAndSettle();
-    expect(find.text('${now.year - 1}년'), findsOneWidget);
-    await tester.tap(find.text('3월'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('확인'));
-    await tester.pumpAndSettle();
+    await choose(tester, 'yearWheel', '${now.year - 1}년');
+    // 가운데에서 두 칸 안의 달만 화면에 있다.
+    final month = now.month > 2 ? now.month - 2 : now.month + 2;
+    await choose(tester, 'monthWheel', '$month월');
+    await confirm(tester);
 
-    expect(moved, [-12 + 3 - now.month]);
+    expect(moved, [-12 + month - now.month]);
     expect(find.text('연 · 월 고르기'), findsNothing);
+  });
+
+  testWidgets('월 휠을 굴려 고른다', (tester) async {
+    final moved = await pump(tester);
+    await choose(tester, 'yearWheel', '${now.year - 1}년');
+
+    final steps = now.month > 6 ? -3 : 3;
+    await roll(tester, steps);
+    await confirm(tester);
+
+    expect(moved, [-12 + steps]);
   });
 
   testWidgets('취소하면 옮기지 않는다', (tester) async {
     final moved = await pump(tester);
+    await choose(tester, 'yearWheel', '${now.year - 1}년');
 
-    await tester.tap(find.text('1월'));
     await tester.tap(find.text('취소'));
     await tester.pumpAndSettle();
 
     expect(moved, isEmpty);
   });
 
-  testWidgets('미래 달과 다음 해는 고를 수 없다', (tester) async {
+  testWidgets('다음 해는 휠에 없고, 미래 달에서 멈추면 이번 달로 돌아온다', (tester) async {
     final moved = await pump(tester);
+    expect(inWheel('yearWheel', '${now.year + 1}년'), findsNothing);
 
+    await roll(tester, 2);
     if (now.month < 12) {
-      await tester.tap(find.text('12월'));
+      expect(find.text('${now.month}월'), findsWidgets);
     }
-    await tester.tap(find.bySemanticsLabel('다음 해'));
-    await tester.pumpAndSettle();
-    expect(find.text('${now.year}년'), findsOneWidget);
-    await tester.tap(find.text('확인'));
-    await tester.pumpAndSettle();
+    await confirm(tester);
+
+    expect(moved, isEmpty);
+  });
+
+  testWidgets('해를 바꿔 못 고르는 달이 되면 가까운 달로 맞춘다', (tester) async {
+    final moved = await pump(tester);
+    await choose(tester, 'yearWheel', '${now.year - 1}년');
+    final later = now.month < 11 ? now.month + 2 : now.month;
+    await choose(tester, 'monthWheel', '$later월');
+    await choose(tester, 'yearWheel', '${now.year}년');
+    await confirm(tester);
 
     expect(moved, isEmpty);
   });

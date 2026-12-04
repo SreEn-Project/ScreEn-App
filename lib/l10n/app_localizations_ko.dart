@@ -1597,10 +1597,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get recordPickMonth => '연 · 월 고르기';
 
   @override
-  String get recordPrevYear => '이전 해';
+  String get recordYearWheel => '연도';
 
   @override
-  String get recordNextYear => '다음 해';
+  String get recordMonthWheel => '월';
 
   @override
   String goalDayTitle(String date) {

@@ -924,65 +924,6 @@ class _TimeWheelSheetState extends State<_TimeWheelSheet> {
     super.dispose();
   }
 
-  Widget _wheel({
-    required FixedExtentScrollController controller,
-    required int count,
-    required int selected,
-    required String Function(int) label,
-    required ValueChanged<int> onChanged,
-    required String unit,
-  }) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return Expanded(
-      child: ListWheelScrollView.useDelegate(
-        controller: controller,
-        itemExtent: 44,
-        diameterRatio: 100,
-        physics: const FixedExtentScrollPhysics(),
-        onSelectedItemChanged: onChanged,
-        childDelegate: ListWheelChildBuilderDelegate(
-          childCount: count,
-          builder: (context, i) {
-            final distance = (i - selected).abs();
-            final color = distance == 0
-                ? colors.onSurface
-                : distance == 1
-                ? colors.onSurfaceVariant
-                : context.tokens.mute;
-            return Center(
-              child: Text.rich(
-                TextSpan(
-                  text: label(i),
-                  children: [
-                    TextSpan(
-                      text: ' $unit',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontSize: AppType.bodyL,
-                        fontWeight: FontWeight.w700,
-                        color: color,
-                      ),
-                    ),
-                  ],
-                ),
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontSize: distance == 0
-                      ? AppType.display
-                      : distance == 1
-                      ? AppType.heading
-                      : AppType.tile,
-                  height: 1.2,
-                  fontWeight: distance == 0 ? FontWeight.w800 : FontWeight.w500,
-                  color: color,
-                ),
-              ),
-            );
-          },
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -999,41 +940,25 @@ class _TimeWheelSheetState extends State<_TimeWheelSheet> {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 40),
-          child: SizedBox(
-            height: 220,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Container(
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(AppTokens.radiusS),
-                  ),
-                ),
-                Row(
-                  children: [
-                    _wheel(
-                      controller: _hourController,
-                      count: _maxHours + 1,
-                      selected: _hours,
-                      label: (i) => '$i',
-                      onChanged: (i) => setState(() => _hours = i),
-                      unit: l10n.goalHourUnit,
-                    ),
-                    const SizedBox(width: AppTokens.space8),
-                    _wheel(
-                      controller: _minuteController,
-                      count: 60 ~/ _step,
-                      selected: _minutes ~/ _step,
-                      label: (i) => '${i * _step}',
-                      onChanged: (i) => setState(() => _minutes = i * _step),
-                      unit: l10n.goalMinuteUnit,
-                    ),
-                  ],
-                ),
-              ],
-            ),
+          child: AppWheelRow(
+            wheels: [
+              AppWheel(
+                controller: _hourController,
+                count: _maxHours + 1,
+                selected: _hours,
+                label: (i) => '$i',
+                onChanged: (i) => setState(() => _hours = i),
+                unit: l10n.goalHourUnit,
+              ),
+              AppWheel(
+                controller: _minuteController,
+                count: 60 ~/ _step,
+                selected: _minutes ~/ _step,
+                label: (i) => '${i * _step}',
+                onChanged: (i) => setState(() => _minutes = i * _step),
+                unit: l10n.goalMinuteUnit,
+              ),
+            ],
           ),
         ),
         const SizedBox(height: AppTokens.space8),

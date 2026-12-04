@@ -1635,10 +1635,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordPickMonth => 'Pick month';
 
   @override
-  String get recordPrevYear => 'Previous year';
+  String get recordYearWheel => 'Year';
 
   @override
-  String get recordNextYear => 'Next year';
+  String get recordMonthWheel => 'Month';
 
   @override
   String goalDayTitle(String date) {
