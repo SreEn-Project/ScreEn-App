@@ -31,7 +31,7 @@ const _swatchOrder = [
 ];
 
 /// 새 단어장 · 단어장 편집 (시안 "새 단어장" · "단어장 편집", 전체 화면).
-/// 이름 · 색(파스텔 6) · 아이콘(6) · 태그(언어) + 아래 고정 "만들기 / 저장" 바.
+/// 이름 · 색(파스텔 6) · 아이콘(6, 선택 안 해도 됨) · 태그(언어) + 아래 고정 "만들기 / 저장" 바.
 /// [wordbookId]가 있으면 편집, 없으면 새로 만든다.
 class WordbookFormScreen extends ConsumerStatefulWidget {
   const WordbookFormScreen({super.key, this.wordbookId});
@@ -45,7 +45,9 @@ class WordbookFormScreen extends ConsumerStatefulWidget {
 class _WordbookFormScreenState extends ConsumerState<WordbookFormScreen> {
   final _name = TextEditingController();
   int _color = 0;
-  String _icon = 'book';
+
+  /// 아이콘은 고르지 않아도 된다 (null). 새 단어장은 고르지 않은 채 시작한다.
+  String? _icon;
   String? _language;
   bool _loaded = false;
   bool _busy = false;
@@ -70,7 +72,7 @@ class _WordbookFormScreenState extends ConsumerState<WordbookFormScreen> {
     _loaded = true;
     _name.text = book.name;
     _color = (book.color ?? 0).clamp(0, 5);
-    _icon = book.icon ?? 'book';
+    _icon = book.icon;
     _language = book.language;
   }
 
@@ -227,7 +229,11 @@ class _WordbookFormScreenState extends ConsumerState<WordbookFormScreen> {
                             semanticLabel: entry.key,
                             color: colors.surfaceContainer,
                             icon: entry.value,
-                            onTap: () => setState(() => _icon = entry.key),
+                            // 고른 칸을 다시 누르면 해제된다.
+                            onTap: () => setState(
+                              () =>
+                                  _icon = _icon == entry.key ? null : entry.key,
+                            ),
                           ),
                       ],
                     ),
@@ -284,6 +290,7 @@ class _Swatch extends StatelessWidget {
     return Pressable(
       onTap: onTap,
       semanticLabel: semanticLabel,
+      selected: selected,
       child: Container(
         width: 44,
         height: 44,

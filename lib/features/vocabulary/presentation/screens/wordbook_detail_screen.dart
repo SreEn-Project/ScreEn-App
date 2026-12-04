@@ -56,6 +56,7 @@ class WordbookDetailScreen extends ConsumerWidget {
 
     return Scaffold(
       body: SafeArea(
+        bottom: false,
         child: AppHeaderColumn(
           children: [
             AppHeader(
@@ -198,20 +199,15 @@ class WordbookDetailScreen extends ConsumerWidget {
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                40,
-                AppTokens.space12,
-                40,
-                AppTokens.space16,
-              ),
+            // 단어 추가 · 테스트 보기는 목록과 따로 아래에 고정한다.
+            AppBottomBar(
               child: Row(
                 children: [
                   Expanded(
                     child: AppButton.secondary(
                       label: l10n.vocabAddWord,
                       quietBorder: true,
-                      height: 54,
+                      height: 52,
                       onPressed: () => _addWord(context, model),
                     ),
                   ),
@@ -219,7 +215,7 @@ class WordbookDetailScreen extends ConsumerWidget {
                   Expanded(
                     child: AppButton(
                       label: l10n.vocabTakeTest,
-                      height: 54,
+                      height: 52,
                       onPressed: total == 0
                           ? null
                           // 학습 시작에서 이 단어장을 골라 둔 채 학습 방식을 고른다.

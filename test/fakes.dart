@@ -324,6 +324,9 @@ class FakeVocabularyRepository implements VocabularyRepository {
       wordCount: inBook.length,
       memorizedCount: inBook.where((w) => w.memorized).length,
       createdAt: book.createdAt,
+      color: book.color,
+      icon: book.icon,
+      language: book.language,
       correctCount: inBook.fold(0, (a, w) => a + w.correctCount),
       attemptCount: inBook.fold(0, (a, w) => a + w.attemptCount),
     );
@@ -365,6 +368,9 @@ class FakeVocabularyRepository implements VocabularyRepository {
       wordCount: old.wordCount,
       memorizedCount: old.memorizedCount,
       createdAt: old.createdAt,
+      color: old.color,
+      icon: old.icon,
+      language: old.language,
     );
     return true;
   }
