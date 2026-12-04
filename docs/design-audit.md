@@ -19,10 +19,10 @@
 | WordbookSearch | 검색창이 상단 바 · 최근 검색 · 언어 격자 | 일치 |
 | WordListAll · WordListSearch | 단어장별 묶음, 검색 결과 두 묶음 | 일치 |
 | WordListMine | 내 단어장 전체 목록 | 일치 |
-| WordbookDetail · DetailWord · DetailMeaning · WordbookView | 요약(링) · "단어 N" 띠 · 가리기 · 아래 버튼 | 아래 버튼은 화면 아래 고정 (시안은 목록 끝). 띠 아래에 정렬 · 보기 방식 칩 추가(D-082, 보드에 없음). "테스트 보기"는 이 단어장을 고른 학습 시작을 연다(D-084, 보드에 이동 대상 표시 없음) |
+| WordbookDetail · DetailWord · DetailMeaning · WordbookView | 요약(링) · "단어 N" 띠 · 가리기 · 아래 버튼 | 아래 버튼은 화면 아래 고정 (시안은 목록 끝). 띠 위에 정렬 · 보기 방식 칩(D-082 · D-086, 보드에도 반영). "테스트 보기"는 이 단어장을 고른 학습 시작을 연다(D-084, 보드에 이동 대상 표시 없음) |
 | WordbookMenu · WordRowMenu · WordbookDelete | ⋮ 팝업 · 삭제 확인창 | 단어장 ⋮ 메뉴는 편집 · 삭제만(D-082, 보드에는 정렬 · 보기 방식이 남아 있음) |
 | WordbookNew · WordbookEdit | 이름 · 색 · 아이콘 · 언어 · 하단 버튼 | 일치 |
-| WordDetail · WordEdit | 상세 카드 · 편집 화면 | 상세 일치. 수정은 예문을 뜻마다 두고 단어장은 내 단어장 목록에서 고름(D-081, 보드는 예문 한 칸) |
+| WordDetail · WordEdit | 상세 카드 · 편집 화면 | 상세 일치. 수정은 단어 정보 → 단어장 → 뜻(뜻마다 예문) 순서, 단어장은 내 단어장 목록에서 고름(D-081 · D-089). WordEdit 보드는 예전 순서 · 예문 한 칸 |
 | SheetWordSort | 설명 · 정렬 5줄 · 동그란 표시 | 일치. 설정 화면에서만 연다(D-082) |
 
 ## 학습
@@ -46,7 +46,8 @@
 ## 설정 · AI
 | 보드 | 대조한 요소 | 결과 · 남은 차이 |
 |---|---|---|
-| Settings · SettingsScroll | 묶음 · 줄 값 | 일치. 알림 · 백업 일부는 모양만 |
+| Settings · SettingsScroll | 묶음 · 줄 값 | 일치. 알림 · 백업 일부는 모양만. 기타에 문의하기 줄(D-085) |
+| Contact · ContactFilled | 종류 · 내용 · 함께 보내기 · 아래 단추 | 일치. 받는 메일 주소는 아직 비어 있음 |
 | TranslateSettings · Scroll | 언어 카드 · 엔진 · 캡처 · 표시 · 자동 번역 | 일치 |
 | SheetCapture · SheetDisplay · SheetShowDelay · SheetCloseDelay | 제목 · 항목 · 설명 · 고른 줄 | 일치 (뒤 배경의 언어 줄은 TranslateSettings 보드를 따름) |
 | SheetSize · SheetOpacity | 버튼 미리보기 · 값 · 슬라이더 · 확인 | 일치 |

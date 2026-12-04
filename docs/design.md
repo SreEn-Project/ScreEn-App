@@ -175,6 +175,9 @@ Material 느낌을 줄이려고 앱 자체 컴포넌트를 `lib/core/ui/`에 두
 | `AppSpinner` · `AppLoadingRow` · `AppSkeleton` | 로딩: 1초 안에 끝나면 안 보임, 2초 넘으면 스피너(28, 초록 호) · 스피너 + 설명 칸, 용량이 있으면 `AppProgressBar`, 목록은 스켈레톤 막대 |
 | `AppPopupMenu` | 정렬 · 필터용 알약 메뉴: 흰 알약(켜지면 primaryContainer) + 아이콘 + 글자 + 화살표, 누르면 흰 둥근 카드 목록 팝업(고른 항목에 체크) |
 | `ExampleField` (vocabulary) | 뜻 칸 아래 들여 쓴 예문: "예문 추가" 칩 ↔ 여러 줄 칸 + × |
+| `AppChoiceBar` | 같은 폭의 고르기 칸 한 줄(문의 종류): 고른 칸 초록 면 + 흰 글자 |
+| `AppFieldGroup` | 여러 입력칸을 한 카드에 구분선으로 묶고 마지막 줄에 "+ 추가" (뜻 · 예문) |
+| `AppChoiceSheetBody` | 고르는 아래 시트의 몸통: 스크롤 + 안전 영역만, 마지막 줄 아래 여백 없음 (D-087) |
 | `AppAddChip` | 작은 "+ 발음" 칩(옅은 회색 알약 + 연두 + 아이콘). 눌러서 선택 항목 입력칸을 펼칠 때 |
 | `AppScrollBar` | 가로 스크롤 아래의 잡기 쉬운 막대(트랙 8dp · 막대 12dp, 끌기 · 트랙 누르기). 넘칠 때만 보인다 |
 | `ShakeEffect` · `PopEffect` · `BurstLayer` | 게임 효과: 좌우 흔들림(오답 · 목숨 잃음) / 커졌다 돌아오는 팝(점수 · 콤보) / 부서지는 조각(맞힘 · 결과 축하). 의존성 없이 Flutter 애니메이션만 |
