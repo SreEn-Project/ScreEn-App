@@ -712,3 +712,10 @@
 - 변경: `goal_widgets.dart`(`highlighted` · `enabled` · `firstWeekday` 인자 추가, 기본값은 전과 같음), `week_strip.dart`, ARB `homeWeekPickHint`.
 - 확인: analyze 0 · flutter test 통과(`week_pick_test.dart` 추가) · 스크린샷 `73_sheet_week`.
 - 기기(R3CR200X50V, USB) 업데이트 설치 후 확인: 시트의 달력 표시, 11월 18일을 누르면 11월 16–22일 주로 이동.
+
+## redesign/188-overall: 다크 모드 층 구분 확인 (FL-07, PR #205)
+- 시안 "다크 모드 색 토큰": 다크는 그림자를 빼고 표면 색 차이와 구분선(`#2F3A34`)으로 층을 나눈다. 떠 있는 카드 · 헤더 · 탭바 · 확인창 · 메뉴는 이 값 그대로였다.
+- 고침: 보통 `AppCard` 테두리가 옅은 `--line2`였던 것을 `--line`으로(`cardEdgeColor`), 언어 선택 팝업에 다크 테두리, 온보딩 모형의 흰 칸 두 곳에 다크 테두리.
+- 시안 값 자체의 한계(바꾸지 않음, 사용자 결정 필요): 대비가 카드/바탕 1.11:1, 구분선/카드 1.38:1로 낮고, 아래 시트(`--surface2`) 안의 카드(`--surface`)는 시트보다 어두워 가라앉아 보인다.
+- 확인: analyze 0 · flutter test 통과 · 다크 스크린샷 74~77.
+

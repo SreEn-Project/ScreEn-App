@@ -98,7 +98,11 @@ class _Phone extends StatelessWidget {
     Widget chip(String label, {required bool on}) => Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: ShapeDecoration(
-        shape: const StadiumBorder(),
+        shape: StadiumBorder(
+          side: !on && tokens.usesBorders
+              ? BorderSide(color: colors.outline)
+              : BorderSide.none,
+        ),
         color: on ? tokens.accentFill : colors.surface,
         shadows: tokens.cardShadow,
       ),
@@ -364,6 +368,9 @@ class _Progress extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: i == 0 ? colors.surface : colors.tertiary,
                   borderRadius: BorderRadius.circular(AppTokens.radiusChip),
+                  border: i == 0 && tokens.usesBorders
+                      ? Border.all(color: colors.outline)
+                      : null,
                   boxShadow: tokens.cardShadow,
                 ),
                 child: Text(

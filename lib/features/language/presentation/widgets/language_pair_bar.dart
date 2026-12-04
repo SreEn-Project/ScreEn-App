@@ -157,6 +157,10 @@ class _LanguageBoxState extends State<_LanguageBox> {
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppTokens.radiusM),
+        // 다크는 그림자가 안 보여 구분선으로 경계를 나눈다.
+        side: context.tokens.usesBorders
+            ? BorderSide(color: colors.outline)
+            : BorderSide.none,
       ),
       items: [
         for (final code in widget.codes)

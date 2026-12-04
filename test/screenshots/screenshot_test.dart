@@ -831,6 +831,28 @@ void main() {
     await tester.pumpAndSettle();
     await _shoot(tester, '73_sheet_week');
 
+    for (final (name, route) in [
+      ('74_dark_record', AppRoutes.history),
+      ('75_dark_settings', AppRoutes.settings),
+      ('76_dark_wordbooks', AppRoutes.vocabulary),
+      ('77_dark_week', AppRoutes.home),
+    ]) {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        RepaintBoundary(child: _route(route, mode: ThemeMode.dark)),
+      );
+      await tester.pumpAndSettle();
+      if (name == '77_dark_week') {
+        await tester.tap(
+          find.byWidgetPredicate(
+            (w) => w is Pressable && w.semanticLabel == '주 고르기',
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+      await _shoot(tester, name);
+    }
+
     debugDisableShadows = true;
   });
 }

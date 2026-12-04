@@ -68,7 +68,7 @@ Flutter 앱 화면과 네이티브 오버레이(Compose)가 같은 토큰을 쓴
 | 헤더 | 시안 `.abar`: 높이 64, 흰 바 + 아래 선 + `barShadow`(0 5 14 rgba(30,60,45,.13)), ‹ 뒤로가기 + 왼쪽 정렬 제목 17 굵게 + 오른쪽 동작. 그림자가 본문 위에 보이게 `AppHeaderColumn` 안 맨 위에 둔다. 단어장 탭은 바 안에 검색 칸 |
 | 하단 탭바 | 높이 72, 아래에 붙은 흰 면, 위 모서리 20 + 위 선 + 위로 퍼지는 `barShadow` |
 | 팝업 · 확인창 · 토스트 | `floatShadow` (라이트 0 8 22 / .28, 다크 검정 40%) |
-| 다크 모드 | `cardShadow` · `barShadow`는 빈 목록 → 테두리로 층을 나눈다 (`tokens.usesBorders`) |
+| 다크 모드 | `cardShadow` · `barShadow`는 빈 목록 → 테두리로 층을 나눈다 (`tokens.usesBorders`). 카드 · 메뉴 · 떠 있는 칸의 테두리는 `--line`(`outline`, 보통 카드는 `cardEdgeColor`), 옅은 `--line2`는 카드 안 줄 구분에만 |
 
 ## 글자
 시스템 기본 글꼴, 자간 0. 화면 · 컴포넌트는 숫자를 쓰지 않고 `AppType`(`lib/app/theme/app_type.dart`) 이름만 쓴다.
