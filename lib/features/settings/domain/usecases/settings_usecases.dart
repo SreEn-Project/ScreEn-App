@@ -346,14 +346,28 @@ final class ChangeSaveHistory implements UseCase<void, bool> {
   Future<void> call(bool enabled) => _repository.setSaveHistory(enabled);
 }
 
-/// AI 엔진 우선순위 변경.
-final class ChangeAiOrder implements UseCase<void, List<EngineType>> {
-  const ChangeAiOrder(this._repository);
+/// 번역 엔진 우선순위 변경.
+final class ChangeEngineOrder implements UseCase<void, List<EngineType>> {
+  const ChangeEngineOrder(this._repository);
 
   final SettingsRepository _repository;
 
   @override
-  Future<void> call(List<EngineType> order) => _repository.setAiOrder(order);
+  Future<void> call(List<EngineType> order) =>
+      _repository.setEngineOrder(order);
+}
+
+typedef EngineEnabledParams = ({EngineType engine, bool enabled});
+
+/// AI 엔진 켜기 · 끄기.
+final class ChangeEngineEnabled implements UseCase<void, EngineEnabledParams> {
+  const ChangeEngineEnabled(this._repository);
+
+  final SettingsRepository _repository;
+
+  @override
+  Future<void> call(EngineEnabledParams params) =>
+      _repository.setEngineEnabled(params.engine, params.enabled);
 }
 
 /// 앱 캐시 용량 (바이트).

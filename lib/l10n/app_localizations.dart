@@ -4013,7 +4013,7 @@ abstract class AppLocalizations {
   /// No description provided for @enginePickHint.
   ///
   /// In en, this message translates to:
-  /// **'Engines are tried from the top; on failure the next one is used. ML Kit is always last.'**
+  /// **'Engines are tried from the top; if one fails the next takes over. Drag to reorder, and turn off any AI you don’t want.'**
   String get enginePickHint;
 
   /// No description provided for @enginePriority.
@@ -4021,12 +4021,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Priority'**
   String get enginePriority;
-
-  /// No description provided for @engineLastResort.
-  ///
-  /// In en, this message translates to:
-  /// **'Final fallback'**
-  String get engineLastResort;
 
   /// No description provided for @engineAlways.
   ///
@@ -4051,6 +4045,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ready'**
   String get engineReady;
+
+  /// No description provided for @engineOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get engineOff;
 
   /// No description provided for @engineNotDownloaded.
   ///

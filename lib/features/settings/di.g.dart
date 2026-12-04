@@ -1361,46 +1361,100 @@ final class ChangeSaveHistoryProvider
 
 String _$changeSaveHistoryHash() => r'78057564c71d25daf868830b443cab74a2a2fb98';
 
-@ProviderFor(changeAiOrder)
-final changeAiOrderProvider = ChangeAiOrderProvider._();
+@ProviderFor(changeEngineOrder)
+final changeEngineOrderProvider = ChangeEngineOrderProvider._();
 
-final class ChangeAiOrderProvider
-    extends $FunctionalProvider<ChangeAiOrder, ChangeAiOrder, ChangeAiOrder>
-    with $Provider<ChangeAiOrder> {
-  ChangeAiOrderProvider._()
+final class ChangeEngineOrderProvider
+    extends
+        $FunctionalProvider<
+          ChangeEngineOrder,
+          ChangeEngineOrder,
+          ChangeEngineOrder
+        >
+    with $Provider<ChangeEngineOrder> {
+  ChangeEngineOrderProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'changeAiOrderProvider',
+        name: r'changeEngineOrderProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$changeAiOrderHash();
+  String debugGetCreateSourceHash() => _$changeEngineOrderHash();
 
   @$internal
   @override
-  $ProviderElement<ChangeAiOrder> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
+  $ProviderElement<ChangeEngineOrder> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
-  ChangeAiOrder create(Ref ref) {
-    return changeAiOrder(ref);
+  ChangeEngineOrder create(Ref ref) {
+    return changeEngineOrder(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(ChangeAiOrder value) {
+  Override overrideWithValue(ChangeEngineOrder value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<ChangeAiOrder>(value),
+      providerOverride: $SyncValueProvider<ChangeEngineOrder>(value),
     );
   }
 }
 
-String _$changeAiOrderHash() => r'48b001f164b36dd6474f5784e34714eaddfce76e';
+String _$changeEngineOrderHash() => r'0697dcfba43344a751a2fa90d895d21f37e3da0e';
+
+@ProviderFor(changeEngineEnabled)
+final changeEngineEnabledProvider = ChangeEngineEnabledProvider._();
+
+final class ChangeEngineEnabledProvider
+    extends
+        $FunctionalProvider<
+          ChangeEngineEnabled,
+          ChangeEngineEnabled,
+          ChangeEngineEnabled
+        >
+    with $Provider<ChangeEngineEnabled> {
+  ChangeEngineEnabledProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'changeEngineEnabledProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$changeEngineEnabledHash();
+
+  @$internal
+  @override
+  $ProviderElement<ChangeEngineEnabled> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ChangeEngineEnabled create(Ref ref) {
+    return changeEngineEnabled(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ChangeEngineEnabled value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ChangeEngineEnabled>(value),
+    );
+  }
+}
+
+String _$changeEngineEnabledHash() =>
+    r'da69f74cd528cd598ff64cc73dc37261a523c2e5';
 
 @ProviderFor(getCacheSize)
 final getCacheSizeProvider = GetCacheSizeProvider._();

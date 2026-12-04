@@ -247,7 +247,11 @@ class OverlayController(
                 display = it.resultDisplay
                 targetLanguage = it.targetLanguage
                 quickLanguages = it.quickLanguages
-                engine = it.engine
+                // 메뉴에 보이는 엔진은 실제로 1순위인 것: 준비되지 않은 AI는 건너뛴다.
+                val ready = withContext(Dispatchers.IO) {
+                    it.allowedEngines.filter { choice -> choice.isAi && runCatching { hasAiKey(choice) }.getOrDefault(false) }
+                }
+                engine = it.usableEngines { choice -> choice in ready }.first()
                 // 자동 번역은 결과가 '본문 위에 표시'일 때만 쓴다. 설정 값은 그대로 두어, 다시 덮어쓰기로 바꾸면 이어진다.
                 autoTranslate = it.autoTranslate && it.resultDisplay == ResultDisplay.OVERLAY
                 sourceLanguage = it.sourceLanguage

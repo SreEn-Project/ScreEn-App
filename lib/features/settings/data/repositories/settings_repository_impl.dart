@@ -29,8 +29,12 @@ class SettingsRepositoryImpl implements SettingsRepository {
       _dataSource.setSaveHistory(enabled);
 
   @override
-  Future<void> setAiOrder(List<EngineType> order) =>
-      _dataSource.setAiOrder([for (final e in order) e.toPigeon()]);
+  Future<void> setEngineOrder(List<EngineType> order) =>
+      _dataSource.setEngineOrder([for (final e in order) e.toPigeon()]);
+
+  @override
+  Future<void> setEngineEnabled(EngineType engine, bool enabled) =>
+      _dataSource.setEngineEnabled(engine.toPigeon(), enabled);
 
   @override
   Future<int> cacheBytes() => _dataSource.getCacheBytes();

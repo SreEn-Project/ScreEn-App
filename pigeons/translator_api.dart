@@ -59,7 +59,8 @@ class AppSettings {
     required this.glossary,
     required this.sourceLanguage,
     required this.saveHistory,
-    required this.aiOrder,
+    required this.engineOrder,
+    required this.disabledEngines,
   });
 
   /// BCP-47 언어 코드. 예: "ko", "en", "ja".
@@ -109,8 +110,11 @@ class AppSettings {
   /// 번역 기록을 저장할지 (NA-23). 기본 켜짐.
   bool saveHistory;
 
-  /// AI 엔진 우선순위. 위에서부터 시도하고 마지막은 항상 ML Kit.
-  List<EngineType> aiOrder;
+  /// 번역 엔진 우선순위 (ML Kit 포함). 위에서부터 시도한다.
+  List<EngineType> engineOrder;
+
+  /// 꺼 둔 AI 엔진. ML Kit은 끌 수 없다.
+  List<EngineType> disabledEngines;
 }
 
 @HostApi()
@@ -172,7 +176,10 @@ abstract class SettingsHostApi {
   void setSaveHistory(bool enabled);
 
   @async
-  void setAiOrder(List<EngineType> order);
+  void setEngineOrder(List<EngineType> order);
+
+  @async
+  void setEngineEnabled(EngineType engine, bool enabled);
 
   /// 앱 캐시 폴더 용량 (바이트).
   @async

@@ -26,7 +26,8 @@ extension AppSettingsMapper on pigeon.AppSettings {
     ],
     sourceLanguage: sourceLanguage,
     saveHistory: saveHistory,
-    aiOrder: [for (final e in aiOrder) e.toEntity()],
+    engineOrder: [for (final e in engineOrder) e.toEntity()],
+    disabledEngines: {for (final e in disabledEngines) e.toEntity()},
   );
 }
 

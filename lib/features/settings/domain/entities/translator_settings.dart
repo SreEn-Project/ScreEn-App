@@ -48,8 +48,13 @@ enum DisplayMode { list, paragraph, overlay }
 /// 원문 언어 자동 감지 (네이티브 `Settings.SOURCE_LANGUAGE_AUTO`와 같게).
 const sourceLanguageAuto = 'auto';
 
-/// AI 엔진 우선순위 기본값 (네이티브 `Settings.DEFAULT_AI_ORDER`와 같게).
-const defaultAiOrder = [EngineType.gemma, EngineType.gemini, EngineType.groq];
+/// 번역 엔진 우선순위 기본값 (네이티브 `Settings.DEFAULT_ENGINE_ORDER`와 같게).
+const defaultEngineOrder = [
+  EngineType.mlKit,
+  EngineType.gemma,
+  EngineType.gemini,
+  EngineType.groq,
+];
 
 /// 빠른 언어 기본값 (네이티브 `Settings.DEFAULT_QUICK_LANGUAGES`와 같게).
 const defaultQuickLanguages = ['ko', 'en', 'ja', 'zh'];
@@ -135,7 +140,10 @@ abstract class TranslatorSettings with _$TranslatorSettings {
     /// 번역 기록 저장 (NA-23).
     @Default(true) bool saveHistory,
 
-    /// AI 엔진 우선순위. 마지막은 항상 ML Kit이라 담지 않는다.
-    @Default(defaultAiOrder) List<EngineType> aiOrder,
+    /// 번역 엔진 우선순위 (ML Kit 포함).
+    @Default(defaultEngineOrder) List<EngineType> engineOrder,
+
+    /// 꺼 둔 AI 엔진. ML Kit은 끌 수 없다.
+    @Default(<EngineType>{}) Set<EngineType> disabledEngines,
   }) = _TranslatorSettings;
 }

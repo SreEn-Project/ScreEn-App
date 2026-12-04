@@ -36,7 +36,7 @@ final class GemmaViewModelProvider
   GemmaViewModel create() => GemmaViewModel();
 }
 
-String _$gemmaViewModelHash() => r'fb53001184234ae4dcec840f90b236e7303db3eb';
+String _$gemmaViewModelHash() => r'adbd8d24766d7a9bd069ad93870fa6784487e792';
 
 /// Gemma 온디바이스 모델 화면 상태 (#174). 원본은 네이티브라 받는 중에는 [pollInterval]마다 다시 읽어 진행률을 갱신한다.
 

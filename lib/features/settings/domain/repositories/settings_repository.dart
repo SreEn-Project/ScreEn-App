@@ -25,7 +25,9 @@ abstract interface class SettingsRepository {
   Future<void> setAiTone(AiTone tone);
   Future<void> setSourceLanguage(String languageCode);
   Future<void> setSaveHistory(bool enabled);
-  Future<void> setAiOrder(List<EngineType> order);
+  Future<void> setEngineOrder(List<EngineType> order);
+
+  Future<void> setEngineEnabled(EngineType engine, bool enabled);
 
   /// 앱 캐시 용량(바이트) · 비우기.
   Future<int> cacheBytes();

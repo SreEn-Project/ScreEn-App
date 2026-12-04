@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:translation_poc_app/core/ui/ui.dart';
 import 'package:translation_poc_app/app/router.dart';
 import 'package:translation_poc_app/app/theme/app_theme.dart';
 import 'package:translation_poc_app/features/settings/domain/entities/translator_settings.dart';
@@ -66,18 +67,47 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
   });
 
-  testWidgets('사용할 엔진에서 우선순위가 보이고 ML Kit은 항상 마지막이다', (tester) async {
+  testWidgets('사용할 엔진: ML Kit도 순서에 들어가고, 준비 안 된 AI는 흐리게 보인다', (tester) async {
     final settings = FakeSettingsRepository(
       const TranslatorSettings(
-        aiOrder: [EngineType.groq, EngineType.gemini, EngineType.gemma],
+        engineOrder: [
+          EngineType.groq,
+          EngineType.mlKit,
+          EngineType.gemini,
+          EngineType.gemma,
+        ],
       ),
     );
     await _open(tester, settings, AppRoutes.engines);
 
     final groq = tester.getTopLeft(find.text('Groq')).dy;
-    final gemini = tester.getTopLeft(find.text('Gemini')).dy;
     final mlKit = tester.getTopLeft(find.text('ML Kit')).dy;
-    expect(groq < gemini && gemini < mlKit, isTrue);
+    final gemini = tester.getTopLeft(find.text('Gemini')).dy;
+    expect(groq < mlKit && mlKit < gemini, isTrue);
     expect(find.text('항상 사용'), findsOneWidget);
+    // 키도 모델도 없으니 AI 세 줄이 흐리고 스위치가 없다.
+    expect(
+      find.byWidgetPredicate((w) => w is Opacity && w.opacity == 0.45),
+      findsNWidgets(3),
+    );
+    expect(find.byType(AppSwitch), findsNothing);
+  });
+
+  testWidgets('사용할 엔진: 준비된 AI는 스위치로 끄고, 누르면 1순위가 되며 켜진다', (tester) async {
+    final settings = FakeSettingsRepository(
+      const TranslatorSettings(ageConfirmed: true),
+    )..apiKey = 'key';
+    await _open(tester, settings, AppRoutes.engines);
+
+    expect(find.byType(AppSwitch), findsOneWidget);
+    await tester.tap(find.byType(AppSwitch));
+    await tester.pumpAndSettle();
+    expect(settings.settings.disabledEngines, {EngineType.gemini});
+    expect(find.text('꺼짐'), findsOneWidget);
+
+    await tester.tap(find.text('Gemini'));
+    await tester.pumpAndSettle();
+    expect(settings.settings.engineOrder.first, EngineType.gemini);
+    expect(settings.settings.disabledEngines, isEmpty);
   });
 }

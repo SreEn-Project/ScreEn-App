@@ -11,10 +11,9 @@ import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/translator_settings.dart';
 import '../view_models/engine_order_view_model.dart';
-import '../view_models/engine_view_model.dart';
 
-/// 사용할 엔진 (시안 "사용할 엔진"): 위에서부터 차례로 시도하고 마지막은 항상 ML Kit.
-/// 손잡이를 끌어 순서를 바꾼다. 아직 쓸 수 없는 엔진을 누르면 준비하는 화면으로 간다.
+/// 사용할 엔진 (시안 "사용할 엔진"): 위에서부터 차례로 시도한다. 손잡이를 끌어 ML Kit을 포함한 순서를 바꾸고,
+/// AI는 스위치로 켜고 끈다. 아직 쓸 수 없는 AI는 흐리게 보이며 누르면 준비하는 화면으로 간다.
 class EnginePickScreen extends ConsumerWidget {
   const EnginePickScreen({super.key});
 
@@ -23,20 +22,58 @@ class EnginePickScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final order =
-        ref.watch(engineOrderViewModelProvider).value ?? defaultAiOrder;
-    final current =
-        ref.watch(engineViewModelProvider).value ?? EngineType.mlKit;
+    final plan =
+        ref.watch(engineOrderViewModelProvider).value ?? defaultEnginePlan;
+    final active = ref.watch(activeEngineProvider);
     final ready = ref.watch(readyAiEnginesProvider);
     final model = ref.read(engineOrderViewModelProvider.notifier);
 
-    String status(EngineType engine) => engine == current
+    bool usable(EngineType engine) =>
+        engine == EngineType.mlKit || ready.contains(engine);
+
+    String status(EngineType engine) => engine == active
         ? l10n.engineInUse
-        : ready.contains(engine)
-        ? l10n.engineReady
-        : engine == EngineType.gemma
-        ? l10n.engineNotDownloaded
-        : l10n.engineKeyNeeded;
+        : engine == EngineType.mlKit
+        ? l10n.engineMlKitShort
+        : !ready.contains(engine)
+        ? (engine == EngineType.gemma
+              ? l10n.engineNotDownloaded
+              : l10n.engineKeyNeeded)
+        : plan.disabled.contains(engine)
+        ? l10n.engineOff
+        : l10n.engineReady;
+
+    Widget trailing(int index, EngineType engine) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (engine == EngineType.mlKit)
+          Text(
+            l10n.engineAlways,
+            style: theme.textTheme.labelLarge?.copyWith(
+              fontSize: AppType.body,
+              fontWeight: FontWeight.w700,
+              color: colors.primary,
+            ),
+          )
+        else if (usable(engine))
+          AppSwitch(
+            value: !plan.disabled.contains(engine),
+            onChanged: (value) => model.setEnabled(engine, value),
+          ),
+        const SizedBox(width: AppTokens.space8),
+        ReorderableDragStartListener(
+          index: index,
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Icon(
+              LucideIcons.gripVertical,
+              size: 18,
+              color: context.tokens.mute,
+            ),
+          ),
+        ),
+      ],
+    );
 
     return Scaffold(
       body: SafeArea(
@@ -63,7 +100,7 @@ class EnginePickScreen extends ConsumerWidget {
                         buildDefaultDragHandles: false,
                         onReorderItem: model.move,
                         children: [
-                          for (final (i, engine) in order.indexed)
+                          for (final (i, engine) in plan.order.indexed)
                             DecoratedBox(
                               key: ValueKey(engine),
                               decoration: BoxDecoration(
@@ -80,20 +117,12 @@ class EnginePickScreen extends ConsumerWidget {
                                 number: i + 1,
                                 title: l10n.engineShortName(engine),
                                 subtitle: status(engine),
-                                trailing: ReorderableDragStartListener(
-                                  index: i,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8),
-                                    child: Icon(
-                                      LucideIcons.gripVertical,
-                                      size: 18,
-                                      color: context.tokens.mute,
-                                    ),
-                                  ),
-                                ),
+                                dimmed: !usable(engine),
+                                trailing: trailing(i, engine),
                                 onTap: () {
-                                  if (ready.contains(engine)) {
-                                    model.move(i, 0);
+                                  // 쓸 수 있으면 1순위로 올리고(꺼져 있으면 켠다), 아니면 준비하는 화면으로.
+                                  if (usable(engine)) {
+                                    model.useFirst(engine);
                                   } else {
                                     context.push(
                                       engine == EngineType.gemma
@@ -105,27 +134,6 @@ class EnginePickScreen extends ConsumerWidget {
                               ),
                             ),
                         ],
-                      ),
-                    ],
-                  ),
-                  AppSectionBand(l10n.engineLastResort),
-                  AppTileGroup(
-                    children: [
-                      _EngineRow(
-                        number: order.length + 1,
-                        title: l10n.engineShortName(EngineType.mlKit),
-                        subtitle: l10n.engineMlKitShort,
-                        trailing: Text(
-                          l10n.engineAlways,
-                          style: theme.textTheme.labelLarge?.copyWith(
-                            fontSize: AppType.body,
-                            fontWeight: FontWeight.w700,
-                            color: colors.primary,
-                          ),
-                        ),
-                        onTap: () => ref
-                            .read(engineViewModelProvider.notifier)
-                            .select(EngineType.mlKit),
                       ),
                     ],
                   ),
@@ -146,6 +154,7 @@ class _EngineRow extends StatelessWidget {
     required this.subtitle,
     required this.trailing,
     required this.onTap,
+    this.dimmed = false,
   });
 
   final int number;
@@ -153,6 +162,9 @@ class _EngineRow extends StatelessWidget {
   final String subtitle;
   final Widget trailing;
   final VoidCallback onTap;
+
+  /// 아직 쓸 수 없는 엔진: 번호와 글을 흐리게 한다 (끌기 손잡이는 그대로).
+  final bool dimmed;
 
   @override
   Widget build(BuildContext context) {
@@ -169,37 +181,46 @@ class _EngineRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Container(
-              width: 24,
-              height: 24,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: colors.primaryContainer,
-              ),
-              child: Text(
-                '$number',
-                style: theme.textTheme.labelLarge?.copyWith(
-                  fontSize: AppType.caption,
-                  fontWeight: FontWeight.w800,
-                  color: colors.primary,
-                ),
-              ),
-            ),
-            const SizedBox(width: 10),
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: rowTitleStyle(theme)),
-                  const SizedBox(height: 3),
-                  Text(
-                    subtitle,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      fontSize: AppType.caption,
+              child: Opacity(
+                opacity: dimmed ? 0.45 : 1,
+                child: Row(
+                  children: [
+                    Container(
+                      width: 24,
+                      height: 24,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: colors.primaryContainer,
+                      ),
+                      child: Text(
+                        '$number',
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          fontSize: AppType.caption,
+                          fontWeight: FontWeight.w800,
+                          color: colors.primary,
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(title, style: rowTitleStyle(theme)),
+                          const SizedBox(height: 3),
+                          Text(
+                            subtitle,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              fontSize: AppType.caption,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
             trailing,

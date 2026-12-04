@@ -723,3 +723,8 @@
 - 예문을 뜻마다 선택으로(D-081), 첫 뜻 삭제 시 예문 덮어쓰기 버그 수정, 단어장 고르기를 내 단어장 목록 재사용으로, 단어장 상세의 정렬 · 보기 방식을 칩으로(D-082).
 - 확인: analyze 0 · flutter test 통과(예문 · 고르기 · 칩 테스트 추가) · 스크린샷.
 - 남은 일: 시안 캔버스의 WordEdit · WordbookDetail · WordbookMenu 보드 반영(사용자 결정).
+
+## redesign/188-overall: 번역 엔진 우선순위 (NA-11, FL-06, PR #205)
+- ML Kit도 순서 변경, AI 켜고 끄기, 준비 전 AI 흐리게(D-083). 네이티브 설정 · Pigeon(`setEngineOrder` · `setEngineEnabled`) · 엔진 연결 · 빠른 설정 표시.
+- 확인: analyze 0 · flutter test 통과 · 네이티브 테스트(EnginePlanTest 포함; 기존 문제 2건 제외) · 스크린샷.
+- 남은 일: 폰에서 실제 번역으로 ML Kit 우선 / AI 우선 확인, 시안 EnginePick 보드 반영.

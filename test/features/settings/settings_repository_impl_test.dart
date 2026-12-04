@@ -30,7 +30,8 @@ pigeon.AppSettings _pigeonSettings({String targetLanguage = 'ko'}) =>
       glossary: [pigeon.GlossaryEntry(source: 'Mana', target: '마나')],
       sourceLanguage: 'en',
       saveHistory: false,
-      aiOrder: [pigeon.EngineType.groq, pigeon.EngineType.gemini],
+      engineOrder: [pigeon.EngineType.groq, pigeon.EngineType.mlKit],
+      disabledEngines: [pigeon.EngineType.gemma],
     );
 
 void main() {
@@ -77,7 +78,8 @@ void main() {
         glossary: [GlossaryEntry(source: 'Mana', target: '마나')],
         sourceLanguage: 'en',
         saveHistory: false,
-        aiOrder: [EngineType.groq, EngineType.gemini],
+        engineOrder: [EngineType.groq, EngineType.mlKit],
+        disabledEngines: {EngineType.gemma},
       ),
     );
   });

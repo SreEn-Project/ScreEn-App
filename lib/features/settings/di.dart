@@ -135,8 +135,12 @@ ChangeSaveHistory changeSaveHistory(Ref ref) =>
     ChangeSaveHistory(ref.watch(settingsRepositoryProvider));
 
 @riverpod
-ChangeAiOrder changeAiOrder(Ref ref) =>
-    ChangeAiOrder(ref.watch(settingsRepositoryProvider));
+ChangeEngineOrder changeEngineOrder(Ref ref) =>
+    ChangeEngineOrder(ref.watch(settingsRepositoryProvider));
+
+@riverpod
+ChangeEngineEnabled changeEngineEnabled(Ref ref) =>
+    ChangeEngineEnabled(ref.watch(settingsRepositoryProvider));
 
 @riverpod
 GetCacheSize getCacheSize(Ref ref) =>

@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../settings/di.dart';
-import '../../../settings/domain/entities/translator_settings.dart';
 import '../../di.dart';
 import '../../domain/entities/gemma_status.dart';
 
@@ -58,11 +57,6 @@ class GemmaViewModel extends _$GemmaViewModel {
 
   Future<void> delete() async {
     await ref.read(deleteGemmaModelProvider)();
-    // 모델이 없으면 Gemma를 1순위로 둘 수 없다 → ML Kit으로 되돌린다.
-    final settings = await ref.read(getSettingsProvider)();
-    if (settings.engine == EngineType.gemma) {
-      await ref.read(changeEngineProvider)(EngineType.mlKit);
-    }
     await refresh();
   }
 

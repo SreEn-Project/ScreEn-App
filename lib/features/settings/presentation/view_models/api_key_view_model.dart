@@ -38,13 +38,9 @@ class ApiKeyViewModel extends _$ApiKeyViewModel {
   Future<String?> test(String apiKey) =>
       ref.read(testApiKeyProvider)((engine: engine, apiKey: apiKey));
 
-  /// 키를 지우면 이 엔진을 쓸 수 없으므로, 지금 이 엔진을 쓰고 있으면 ML Kit으로 되돌린다.
+  /// 키를 지운다. 우선순위는 그대로 두고, 키가 없는 동안 이 엔진은 건너뛴다.
   Future<void> clear() async {
     await ref.read(clearApiKeyProvider)(engine);
     state = const AsyncData(null);
-    final current = (await ref.read(getSettingsProvider)()).engine;
-    if (current == engine) {
-      await ref.read(changeEngineProvider)(EngineType.mlKit);
-    }
   }
 }

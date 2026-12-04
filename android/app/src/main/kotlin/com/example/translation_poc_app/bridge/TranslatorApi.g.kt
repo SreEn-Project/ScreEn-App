@@ -401,8 +401,10 @@ data class AppSettings (
   val sourceLanguage: String,
   /** 번역 기록을 저장할지 (NA-23). 기본 켜짐. */
   val saveHistory: Boolean,
-  /** AI 엔진 우선순위. 위에서부터 시도하고 마지막은 항상 ML Kit. */
-  val aiOrder: List<EngineType>
+  /** 번역 엔진 우선순위 (ML Kit 포함). 위에서부터 시도한다. */
+  val engineOrder: List<EngineType>,
+  /** 꺼 둔 AI 엔진. ML Kit은 끌 수 없다. */
+  val disabledEngines: List<EngineType>
 )
  {
   companion object {
@@ -425,8 +427,9 @@ data class AppSettings (
       val glossary = pigeonVar_list[15] as List<GlossaryEntry>
       val sourceLanguage = pigeonVar_list[16] as String
       val saveHistory = pigeonVar_list[17] as Boolean
-      val aiOrder = pigeonVar_list[18] as List<EngineType>
-      return AppSettings(targetLanguage, engine, captureMode, displayMode, onboardingCompleted, quickLanguages, autoTranslate, autoShowDelayMs, hideAfterInteractionMs, wifiOnlyModelDownload, buttonSizeDp, buttonOpacityPercent, hasFixedRegion, ageConfirmed, aiTone, glossary, sourceLanguage, saveHistory, aiOrder)
+      val engineOrder = pigeonVar_list[18] as List<EngineType>
+      val disabledEngines = pigeonVar_list[19] as List<EngineType>
+      return AppSettings(targetLanguage, engine, captureMode, displayMode, onboardingCompleted, quickLanguages, autoTranslate, autoShowDelayMs, hideAfterInteractionMs, wifiOnlyModelDownload, buttonSizeDp, buttonOpacityPercent, hasFixedRegion, ageConfirmed, aiTone, glossary, sourceLanguage, saveHistory, engineOrder, disabledEngines)
     }
   }
   fun toList(): List<Any?> {
@@ -449,7 +452,8 @@ data class AppSettings (
       glossary,
       sourceLanguage,
       saveHistory,
-      aiOrder,
+      engineOrder,
+      disabledEngines,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -460,7 +464,7 @@ data class AppSettings (
       return true
     }
     val other = other as AppSettings
-    return TranslatorApiPigeonUtils.deepEquals(this.targetLanguage, other.targetLanguage) && TranslatorApiPigeonUtils.deepEquals(this.engine, other.engine) && TranslatorApiPigeonUtils.deepEquals(this.captureMode, other.captureMode) && TranslatorApiPigeonUtils.deepEquals(this.displayMode, other.displayMode) && TranslatorApiPigeonUtils.deepEquals(this.onboardingCompleted, other.onboardingCompleted) && TranslatorApiPigeonUtils.deepEquals(this.quickLanguages, other.quickLanguages) && TranslatorApiPigeonUtils.deepEquals(this.autoTranslate, other.autoTranslate) && TranslatorApiPigeonUtils.deepEquals(this.autoShowDelayMs, other.autoShowDelayMs) && TranslatorApiPigeonUtils.deepEquals(this.hideAfterInteractionMs, other.hideAfterInteractionMs) && TranslatorApiPigeonUtils.deepEquals(this.wifiOnlyModelDownload, other.wifiOnlyModelDownload) && TranslatorApiPigeonUtils.deepEquals(this.buttonSizeDp, other.buttonSizeDp) && TranslatorApiPigeonUtils.deepEquals(this.buttonOpacityPercent, other.buttonOpacityPercent) && TranslatorApiPigeonUtils.deepEquals(this.hasFixedRegion, other.hasFixedRegion) && TranslatorApiPigeonUtils.deepEquals(this.ageConfirmed, other.ageConfirmed) && TranslatorApiPigeonUtils.deepEquals(this.aiTone, other.aiTone) && TranslatorApiPigeonUtils.deepEquals(this.glossary, other.glossary) && TranslatorApiPigeonUtils.deepEquals(this.sourceLanguage, other.sourceLanguage) && TranslatorApiPigeonUtils.deepEquals(this.saveHistory, other.saveHistory) && TranslatorApiPigeonUtils.deepEquals(this.aiOrder, other.aiOrder)
+    return TranslatorApiPigeonUtils.deepEquals(this.targetLanguage, other.targetLanguage) && TranslatorApiPigeonUtils.deepEquals(this.engine, other.engine) && TranslatorApiPigeonUtils.deepEquals(this.captureMode, other.captureMode) && TranslatorApiPigeonUtils.deepEquals(this.displayMode, other.displayMode) && TranslatorApiPigeonUtils.deepEquals(this.onboardingCompleted, other.onboardingCompleted) && TranslatorApiPigeonUtils.deepEquals(this.quickLanguages, other.quickLanguages) && TranslatorApiPigeonUtils.deepEquals(this.autoTranslate, other.autoTranslate) && TranslatorApiPigeonUtils.deepEquals(this.autoShowDelayMs, other.autoShowDelayMs) && TranslatorApiPigeonUtils.deepEquals(this.hideAfterInteractionMs, other.hideAfterInteractionMs) && TranslatorApiPigeonUtils.deepEquals(this.wifiOnlyModelDownload, other.wifiOnlyModelDownload) && TranslatorApiPigeonUtils.deepEquals(this.buttonSizeDp, other.buttonSizeDp) && TranslatorApiPigeonUtils.deepEquals(this.buttonOpacityPercent, other.buttonOpacityPercent) && TranslatorApiPigeonUtils.deepEquals(this.hasFixedRegion, other.hasFixedRegion) && TranslatorApiPigeonUtils.deepEquals(this.ageConfirmed, other.ageConfirmed) && TranslatorApiPigeonUtils.deepEquals(this.aiTone, other.aiTone) && TranslatorApiPigeonUtils.deepEquals(this.glossary, other.glossary) && TranslatorApiPigeonUtils.deepEquals(this.sourceLanguage, other.sourceLanguage) && TranslatorApiPigeonUtils.deepEquals(this.saveHistory, other.saveHistory) && TranslatorApiPigeonUtils.deepEquals(this.engineOrder, other.engineOrder) && TranslatorApiPigeonUtils.deepEquals(this.disabledEngines, other.disabledEngines)
   }
 
   override fun hashCode(): Int {
@@ -483,11 +487,12 @@ data class AppSettings (
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.glossary)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.sourceLanguage)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.saveHistory)
-    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.aiOrder)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.engineOrder)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.disabledEngines)
     return result
   }
   override fun toString(): String {
-    return "AppSettings(targetLanguage=$targetLanguage, engine=$engine, captureMode=$captureMode, displayMode=$displayMode, onboardingCompleted=$onboardingCompleted, quickLanguages=$quickLanguages, autoTranslate=$autoTranslate, autoShowDelayMs=$autoShowDelayMs, hideAfterInteractionMs=$hideAfterInteractionMs, wifiOnlyModelDownload=$wifiOnlyModelDownload, buttonSizeDp=$buttonSizeDp, buttonOpacityPercent=$buttonOpacityPercent, hasFixedRegion=$hasFixedRegion, ageConfirmed=$ageConfirmed, aiTone=$aiTone, glossary=$glossary, sourceLanguage=$sourceLanguage, saveHistory=$saveHistory, aiOrder=$aiOrder)"
+    return "AppSettings(targetLanguage=$targetLanguage, engine=$engine, captureMode=$captureMode, displayMode=$displayMode, onboardingCompleted=$onboardingCompleted, quickLanguages=$quickLanguages, autoTranslate=$autoTranslate, autoShowDelayMs=$autoShowDelayMs, hideAfterInteractionMs=$hideAfterInteractionMs, wifiOnlyModelDownload=$wifiOnlyModelDownload, buttonSizeDp=$buttonSizeDp, buttonOpacityPercent=$buttonOpacityPercent, hasFixedRegion=$hasFixedRegion, ageConfirmed=$ageConfirmed, aiTone=$aiTone, glossary=$glossary, sourceLanguage=$sourceLanguage, saveHistory=$saveHistory, engineOrder=$engineOrder, disabledEngines=$disabledEngines)"
   }
 }
 
@@ -1552,7 +1557,8 @@ interface SettingsHostApi {
   suspend fun setAiTone(tone: AiTone)
   suspend fun setSourceLanguage(languageCode: String)
   suspend fun setSaveHistory(enabled: Boolean)
-  suspend fun setAiOrder(order: List<EngineType>)
+  suspend fun setEngineOrder(order: List<EngineType>)
+  suspend fun setEngineEnabled(engine: EngineType, enabled: Boolean)
   /** 앱 캐시 폴더 용량 (바이트). */
   suspend fun getCacheBytes(): Long
   /** 앱 캐시를 비운다. 기록 · 단어장 · 설정 · 받은 모델은 건드리지 않는다. */
@@ -1942,14 +1948,35 @@ interface SettingsHostApi {
         }
       }
       run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setAiOrder$separatedMessageChannelSuffix", codec)
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setEngineOrder$separatedMessageChannelSuffix", codec)
         if (api != null) {
           channel.setMessageHandler { message, reply ->
             val args = message as List<Any?>
             val orderArg = args[0] as List<EngineType>
             CoroutineScope(Dispatchers.Main).launch {
               val wrapped: List<Any?> = try {
-                api.setAiOrder(orderArg)
+                api.setEngineOrder(orderArg)
+                listOf(null)
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setEngineEnabled$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val engineArg = args[0] as EngineType
+            val enabledArg = args[1] as Boolean
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                api.setEngineEnabled(engineArg, enabledArg)
                 listOf(null)
               } catch (exception: Throwable) {
                 TranslatorApiPigeonUtils.wrapError(exception)

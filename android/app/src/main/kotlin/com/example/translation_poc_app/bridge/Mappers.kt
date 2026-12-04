@@ -28,7 +28,8 @@ fun Settings.toPigeon() = AppSettings(
     glossary = glossary.map { GlossaryEntry(it.source, it.target) },
     sourceLanguage = sourceLanguage,
     saveHistory = saveHistory,
-    aiOrder = aiOrder.map { it.toPigeon() },
+    engineOrder = engineOrder.map { it.toPigeon() },
+    disabledEngines = disabledEngines.map { it.toPigeon() },
 )
 
 fun AiTone.toPigeon() = when (this) {

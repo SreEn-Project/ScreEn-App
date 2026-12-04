@@ -203,7 +203,8 @@ class AppSettings {
     required this.glossary,
     required this.sourceLanguage,
     required this.saveHistory,
-    required this.aiOrder,
+    required this.engineOrder,
+    required this.disabledEngines,
   });
 
   /// BCP-47 언어 코드. 예: "ko", "en", "ja".
@@ -257,8 +258,11 @@ class AppSettings {
   /// 번역 기록을 저장할지 (NA-23). 기본 켜짐.
   bool saveHistory;
 
-  /// AI 엔진 우선순위. 위에서부터 시도하고 마지막은 항상 ML Kit.
-  List<EngineType> aiOrder;
+  /// 번역 엔진 우선순위 (ML Kit 포함). 위에서부터 시도한다.
+  List<EngineType> engineOrder;
+
+  /// 꺼 둔 AI 엔진. ML Kit은 끌 수 없다.
+  List<EngineType> disabledEngines;
 
   List<Object?> _toList() {
     return <Object?>[
@@ -280,7 +284,8 @@ class AppSettings {
       glossary,
       sourceLanguage,
       saveHistory,
-      aiOrder,
+      engineOrder,
+      disabledEngines,
     ];
   }
 
@@ -309,7 +314,8 @@ class AppSettings {
       glossary: (result[15]! as List<Object?>).cast<GlossaryEntry>(),
       sourceLanguage: result[16]! as String,
       saveHistory: result[17]! as bool,
-      aiOrder: (result[18]! as List<Object?>).cast<EngineType>(),
+      engineOrder: (result[18]! as List<Object?>).cast<EngineType>(),
+      disabledEngines: (result[19]! as List<Object?>).cast<EngineType>(),
     );
   }
 
@@ -340,7 +346,8 @@ class AppSettings {
         _deepEquals(glossary, other.glossary) &&
         _deepEquals(sourceLanguage, other.sourceLanguage) &&
         _deepEquals(saveHistory, other.saveHistory) &&
-        _deepEquals(aiOrder, other.aiOrder);
+        _deepEquals(engineOrder, other.engineOrder) &&
+        _deepEquals(disabledEngines, other.disabledEngines);
   }
 
   @override
@@ -349,7 +356,7 @@ class AppSettings {
 
   @override
   String toString() {
-    return 'AppSettings(targetLanguage: $targetLanguage, engine: $engine, captureMode: $captureMode, displayMode: $displayMode, onboardingCompleted: $onboardingCompleted, quickLanguages: $quickLanguages, autoTranslate: $autoTranslate, autoShowDelayMs: $autoShowDelayMs, hideAfterInteractionMs: $hideAfterInteractionMs, wifiOnlyModelDownload: $wifiOnlyModelDownload, buttonSizeDp: $buttonSizeDp, buttonOpacityPercent: $buttonOpacityPercent, hasFixedRegion: $hasFixedRegion, ageConfirmed: $ageConfirmed, aiTone: $aiTone, glossary: $glossary, sourceLanguage: $sourceLanguage, saveHistory: $saveHistory, aiOrder: $aiOrder)';
+    return 'AppSettings(targetLanguage: $targetLanguage, engine: $engine, captureMode: $captureMode, displayMode: $displayMode, onboardingCompleted: $onboardingCompleted, quickLanguages: $quickLanguages, autoTranslate: $autoTranslate, autoShowDelayMs: $autoShowDelayMs, hideAfterInteractionMs: $hideAfterInteractionMs, wifiOnlyModelDownload: $wifiOnlyModelDownload, buttonSizeDp: $buttonSizeDp, buttonOpacityPercent: $buttonOpacityPercent, hasFixedRegion: $hasFixedRegion, ageConfirmed: $ageConfirmed, aiTone: $aiTone, glossary: $glossary, sourceLanguage: $sourceLanguage, saveHistory: $saveHistory, engineOrder: $engineOrder, disabledEngines: $disabledEngines)';
   }
 }
 
@@ -1869,9 +1876,9 @@ class SettingsHostApi {
     );
   }
 
-  Future<void> setAiOrder(List<EngineType> order) async {
+  Future<void> setEngineOrder(List<EngineType> order) async {
     final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setAiOrder$pigeonVar_messageChannelSuffix';
+        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setEngineOrder$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -1879,6 +1886,26 @@ class SettingsHostApi {
     );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
       <Object?>[order],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+  }
+
+  Future<void> setEngineEnabled(EngineType engine, bool enabled) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setEngineEnabled$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[engine, enabled],
     );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 

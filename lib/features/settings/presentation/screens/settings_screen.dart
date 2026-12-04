@@ -21,7 +21,7 @@ import '../view_models/auto_translate_view_model.dart';
 import '../view_models/capture_settings_view_model.dart';
 import '../view_models/data_view_model.dart';
 import '../view_models/display_settings_view_model.dart';
-import '../view_models/engine_view_model.dart';
+import '../view_models/engine_order_view_model.dart';
 import '../view_models/hide_after_interaction_view_model.dart';
 import '../widgets/setting_sheets.dart';
 
@@ -239,7 +239,7 @@ class _EngineSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final engine = ref.watch(engineViewModelProvider).value ?? EngineType.mlKit;
+    final engine = ref.watch(activeEngineProvider);
     final gemmaReady =
         ref.watch(gemmaViewModelProvider).value?.isReady ?? false;
 

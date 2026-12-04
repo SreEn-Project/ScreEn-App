@@ -2189,13 +2189,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enginePickHint =>
-      'Engines are tried from the top; on failure the next one is used. ML Kit is always last.';
+      'Engines are tried from the top; if one fails the next takes over. Drag to reorder, and turn off any AI you don’t want.';
 
   @override
   String get enginePriority => 'Priority';
-
-  @override
-  String get engineLastResort => 'Final fallback';
 
   @override
   String get engineAlways => 'Always on';
@@ -2208,6 +2205,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get engineReady => 'Ready';
+
+  @override
+  String get engineOff => 'Off';
 
   @override
   String get engineNotDownloaded => 'Not downloaded';

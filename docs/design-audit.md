@@ -51,7 +51,7 @@
 | SheetCapture · SheetDisplay · SheetShowDelay · SheetCloseDelay | 제목 · 항목 · 설명 · 고른 줄 | 일치 (뒤 배경의 언어 줄은 TranslateSettings 보드를 따름) |
 | SheetSize · SheetOpacity | 버튼 미리보기 · 값 · 슬라이더 · 확인 | 일치 |
 | LangSettings · Add · To · From · Fold · Scroll · SettingsLangFrom · SettingsLangTo | 언어 선택 · 모델 · 빠른 언어 | ML Kit은 받는 비율 · 중간 취소 없음, 크기 30MB 고정 |
-| EnginePick · ExtKeys · ExtKeyInput · DialogKeyDelete | 우선순위 · 키 · 시트 · 삭제 확인 | ExtKeys에 시안에 없는 "고급 설정"이 남음(결정 필요). 키 시트에 전송 안내 문장 |
+| EnginePick · ExtKeys · ExtKeyInput · DialogKeyDelete | 우선순위 · 키 · 시트 · 삭제 확인 | ExtKeys에 시안에 없는 "고급 설정"이 남음(결정 필요). 키 시트에 전송 안내 문장. EnginePick은 ML Kit도 순서에 넣고 AI 스위치 · 준비 전 흐림 추가(D-083, 보드는 ML Kit이 "마지막 대체"로 고정) |
 | AiModel · AiModelLoading · AiModelReady | 받기 전 · 중 · 후 | 버전 · 크기 고정 표시. 토큰 칸은 막혔을 때만 |
 | CacheClear · Backup · AppInfo | 캐시 · 백업 · 앱 정보 | 모양만인 항목은 ui-only.md |
 

@@ -1,7 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../di.dart';
-import '../../domain/entities/translator_settings.dart';
 import 'api_key_view_model.dart';
 
 part 'api_key_pin_view_model.g.dart';
@@ -58,10 +57,9 @@ class ApiKeyPinViewModel extends _$ApiKeyPinViewModel {
     return ok;
   }
 
-  /// PIN 분실: 키와 PIN을 지우고 AI 엔진은 ML Kit으로 되돌린다.
+  /// PIN 분실: 키와 PIN을 지운다. 키가 없는 클라우드 AI는 우선순위에 남아도 건너뛴다.
   Future<void> reset() async {
     await ref.read(resetApiKeyProtectionProvider)();
-    await ref.read(changeEngineProvider)(EngineType.mlKit);
     await reloadApiKeys(ref);
     state = const AsyncData(ApiKeyPinState(enabled: false, unlocked: true));
   }

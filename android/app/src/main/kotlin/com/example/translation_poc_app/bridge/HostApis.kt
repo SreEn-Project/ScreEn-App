@@ -74,7 +74,11 @@ class SettingsHostApiImpl(
 
     override suspend fun setSaveHistory(enabled: Boolean) = repository.setSaveHistory(enabled)
 
-    override suspend fun setAiOrder(order: List<EngineType>) = repository.setAiOrder(order.map { it.toNative() })
+    override suspend fun setEngineOrder(order: List<EngineType>) =
+        repository.setEngineOrder(order.map { it.toNative() })
+
+    override suspend fun setEngineEnabled(engine: EngineType, enabled: Boolean) =
+        repository.setEngineEnabled(engine.toNative(), enabled)
 
     override suspend fun getCacheBytes(): Long = withContext(Dispatchers.IO) {
         cacheDir.walkBottomUp().filter { it.isFile }.sumOf { it.length() }

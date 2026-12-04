@@ -2144,13 +2144,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get enginePickHint =>
-      '위에서부터 차례로 번역을 시도하고, 실패하면 다음 엔진으로 넘어가요. 마지막은 항상 ML Kit이에요.';
+      '위에서부터 차례로 번역을 시도하고, 실패하면 다음 엔진으로 넘어가요. 손잡이를 끌어 순서를 바꾸고, 쓰지 않을 AI는 끄세요.';
 
   @override
   String get enginePriority => '우선순위';
-
-  @override
-  String get engineLastResort => '마지막 대체';
 
   @override
   String get engineAlways => '항상 사용';
@@ -2163,6 +2160,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get engineReady => '준비됨';
+
+  @override
+  String get engineOff => '꺼짐';
 
   @override
   String get engineNotDownloaded => '받기 전';

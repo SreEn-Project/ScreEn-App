@@ -86,8 +86,15 @@ class FakeSettingsRepository implements SettingsRepository {
       settings = settings.copyWith(saveHistory: enabled);
 
   @override
-  Future<void> setAiOrder(List<EngineType> order) async =>
-      settings = settings.copyWith(aiOrder: order);
+  Future<void> setEngineOrder(List<EngineType> order) async =>
+      settings = settings.copyWith(engineOrder: order);
+
+  @override
+  Future<void> setEngineEnabled(EngineType engine, bool enabled) async {
+    final disabled = {...settings.disabledEngines};
+    enabled ? disabled.remove(engine) : disabled.add(engine);
+    settings = settings.copyWith(disabledEngines: disabled);
+  }
 
   int cacheSize = 134217728;
 
@@ -99,7 +106,14 @@ class FakeSettingsRepository implements SettingsRepository {
 
   @override
   Future<void> setEngine(EngineType engine) async =>
-      settings = settings.copyWith(engine: engine);
+      settings = settings.copyWith(
+        engine: engine,
+        engineOrder: [
+          engine,
+          ...settings.engineOrder.where((e) => e != engine),
+        ],
+        disabledEngines: {...settings.disabledEngines}..remove(engine),
+      );
 
   @override
   Future<void> setCaptureMode(CaptureMode mode) async =>

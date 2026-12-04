@@ -87,14 +87,14 @@ void main() {
     verify(() => gemma.clearToken()).called(1);
   });
 
-  test('모델을 지울 때 Gemma가 선택돼 있었으면 ML Kit으로 돌린다', () async {
+  test('모델을 지워도 엔진 우선순위는 건드리지 않는다', () async {
     when(() => settings.load()).thenAnswer(
       (_) async => const TranslatorSettings(engine: EngineType.gemma),
     );
     await container.read(gemmaViewModelProvider.future);
     await container.read(gemmaViewModelProvider.notifier).delete();
     verify(() => gemma.deleteModel()).called(1);
-    verify(() => settings.setEngine(EngineType.mlKit)).called(1);
+    verifyNever(() => settings.setEngine(any()));
   });
 
   group('엔진 선택', () {

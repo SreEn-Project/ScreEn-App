@@ -56,8 +56,11 @@ class SettingsNativeDataSource {
 
   Future<void> setSaveHistory(bool enabled) => _api.setSaveHistory(enabled);
 
-  Future<void> setAiOrder(List<pigeon.EngineType> order) =>
-      _api.setAiOrder(order);
+  Future<void> setEngineOrder(List<pigeon.EngineType> order) =>
+      _api.setEngineOrder(order);
+
+  Future<void> setEngineEnabled(pigeon.EngineType engine, bool enabled) =>
+      _api.setEngineEnabled(engine, enabled);
 
   Future<int> getCacheBytes() => _api.getCacheBytes();
 
