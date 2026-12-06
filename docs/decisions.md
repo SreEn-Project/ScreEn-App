@@ -552,7 +552,7 @@ Material Symbols Rounded 선 아이콘을 위해 `material_symbols_icons` 추가
 - 화면: 답장 받을 이메일(선택), 서버로 보낼 때만 개인정보 안내, 보내기가 1초를 넘으면 `AppLoadingRow`, 성공하면 토스트와 함께 설정으로.
 - 시안 ContactFilled 보드에는 아직 답장 이메일 칸 · 안내 문구 · "보내기"가 없다(사용자가 말하기 전에는 캔버스를 고치지 않는다).
 
-## D-094. 기본 단어장은 Wiktextract 한 곳에서, 앱에 묶어 넣는다 (AD, #209)
+## D-094. 기본 단어장은 Wiktextract 한 곳에서, 내려받는 파일로 둔다 (AD, #209)
 - 사용자 결정: 단어 중심, Wiktextract만(Tatoeba 제외), Wiktextract 자체 예문 사용, 파일럿 en/ko/ja/zh, 빈도순 표제어.
-- 한 단어에 뜻 여러 개로 담아 공유 단어 모델과 맞춘다. 앱에 묶어(약 2MB) 오프라인에서 쓴다. 상세 · 라이선스(CC BY-SA 4.0, 데이터 파일만 동일 조건) · 모양은 [starter-wordbook.md](starter-wordbook.md).
+- 한 단어에 뜻 여러 개로 담아 공유 단어 모델과 맞춘다. `dist/wordbooks/`에 두고(약 2MB) 정적 호스팅에서 내려받는다(사용자 결정, assets에 넣지 않음, 서버는 보류). 상세 · 라이선스(CC BY-SA 4.0, 데이터 파일만 동일 조건) · 모양은 [starter-wordbook.md](starter-wordbook.md).
 - 열린 결정: 한국어 뜻(영어 뜻만 있음), 앱 정보 화면의 출처 표기, 가져오기 UI.

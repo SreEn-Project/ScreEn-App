@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "version": "2026-12-07",
+ "license": "CC BY-SA 4.0",
+ "files": [
+  {
+   "language": "en",
+   "file": "starter_en.json",
+   "words": 3000,
+   "bytes": 1381148,
+   "sha256": "f27a82aca6745f97d491daaa5cb0ed090cd4acc7cf7b402aa3b24ffc1a54535c"
+  },
+  {
+   "language": "ja",
+   "file": "starter_ja.json",
+   "words": 1000,
+   "bytes": 263739,
+   "sha256": "fcb16df7cf5dbebbe5e711138b4abb126d1e7bab7303d32543d78c9d7471f80c"
+  },
+  {
+   "language": "ko",
+   "file": "starter_ko.json",
+   "words": 1000,
+   "bytes": 202601,
+   "sha256": "0cd38ac97bf516b1b013480741b9369a01b26bb7456915cda56ab441251b6619"
+  },
+  {
+   "language": "zh",
+   "file": "starter_zh.json",
+   "words": 1000,
+   "bytes": 210536,
+   "sha256": "cfb9c4a3cb56c73031736e0d34bbc5a668fa913da2039709c769d04f895f8d0e"
+  }
+ ]
+}
