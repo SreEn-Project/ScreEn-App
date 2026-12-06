@@ -1,0 +1,46 @@
+id,pair,type,tone,noise,source,reference,draft,review,origin
+ko-ja-001,ko-ja,ui,중립,0,설정,設定,設定,ai-checked,claude-draft
+ko-ja-002,ko-ja,ui,존댓말,0,변경 사항을 저장하시겠습니까?,変更を保存しますか？,変更を保存しますか？,ai-checked,claude-draft
+ko-ja-003,ko-ja,ui,중립,0,네트워크에 연결할 수 없습니다.,ネットワークに接続できません。,ネットワークに接続できません。,ai-checked,claude-draft
+ko-ja-004,ko-ja,ui,중립,0,알림 허용,通知を許可,通知を許可,ai-checked,claude-draft
+ko-ja-005,ko-ja,ui,중립,0,로그아웃,ログアウト,ログアウト,ai-checked,claude-draft
+ko-ja-006,ko-ja,ui,중립,0,다시 시도,もう一度試す,もう一度試す,ai-checked,claude-draft
+ko-ja-007,ko-ja,ui,중립,0,저장 공간이 부족합니다.,ストレージの空き容量が不足しています。,ストレージの空き容量が不足しています。,ai-checked,claude-draft
+ko-ja-008,ko-ja,ui,중립,0,계정을 삭제하면 모든 데이터가 사라집니다.,アカウントを削除すると、すべてのデータが失われます。,アカウントを削除すると、すべてのデータが失われます。,ai-checked,claude-draft
+ko-ja-009,ko-ja,ui,중립,0,업데이트가 있습니다.,アップデートがあります。,アップデートがあります。,ai-checked,claude-draft
+ko-ja-010,ko-ja,ui,존댓말,0,검색어를 입력하세요.,検索ワードを入力してください。,検索ワードを入力してください。,ai-checked,claude-draft
+ko-ja-011,ko-ja,ui,중립,0,이 작업은 되돌릴 수 없습니다.,この操作は元に戻せません。,この操作は元に戻せません。,ai-checked,claude-draft
+ko-ja-012,ko-ja,ui,중립,0,언어 선택,言語を選択,言語を選択,ai-checked,claude-draft
+ko-ja-013,ko-ja,ui,중립,0,다운로드 완료,ダウンロード完了,ダウンロード完了,ai-checked,claude-draft
+ko-ja-014,ko-ja,ui,중립,0,권한이 필요합니다.,権限が必要です。,権限が必要です。,ai-checked,claude-draft
+ko-ja-015,ko-ja,ui,중립,0,자세히 보기,詳細を見る,詳細を見る,ai-checked,claude-draft
+ko-ja-016,ko-ja,game,반말,0,레온: 이제 그만 가자.,レオン：もう行こう。,レオン：もう行こう。,ai-checked,claude-draft
+ko-ja-017,ko-ja,game,존댓말,0,마을 사람: 처음 보는 얼굴이네요.,村人：見ない顔ですね。,村人：見ない顔ですね。,ai-checked,claude-draft
+ko-ja-018,ko-ja,game,중립,0,경험치 +120 획득!,経験値+120を獲得！,経験値+120を獲得！,ai-checked,claude-draft
+ko-ja-019,ko-ja,game,중립,0,퀘스트를 수락했습니다.,クエストを受注しました。,クエストを受注しました。,ai-checked,claude-draft
+ko-ja-020,ko-ja,game,중립,0,체력이 부족합니다.,HPが足りません。,HPが足りません。,ai-checked,claude-draft
+ko-ja-021,ko-ja,game,반말,0,"미라: 걱정 마, 내가 지켜줄게.",ミラ：心配しないで、私が守るから。,ミラ：心配しないで、私が守るから。,ai-checked,claude-draft
+ko-ja-022,ko-ja,game,존댓말,0,상점 주인: 어서 오세요! 무엇을 찾으시나요?,店主：いらっしゃいませ！何をお探しですか？,店主：いらっしゃいませ！何をお探しですか？,ai-checked,claude-draft
+ko-ja-023,ko-ja,game,중립,0,치명타!,クリティカル！,クリティカル！,ai-checked,claude-draft
+ko-ja-024,ko-ja,game,반말,0,이 문은 열쇠가 필요하다.,この扉には鍵が必要だ。,この扉には鍵が必要だ。,ai-checked,claude-draft
+ko-ja-025,ko-ja,game,하게체,0,"용사여, 마왕을 쓰러뜨려 주게.",勇者よ、魔王を倒してくれ。,勇者よ、魔王を倒してくれ。,ai-checked,claude-draft
+ko-ja-026,ko-ja,game,중립,0,다음 레벨까지 경험치 340 남음,次のレベルまで経験値340,次のレベルまで経験値340,ai-checked,claude-draft
+ko-ja-027,ko-ja,game,중립,0,아이템이 가득 찼습니다.,アイテムがいっぱいです。,アイテムがいっぱいです。,ai-checked,claude-draft
+ko-ja-028,ko-ja,game,반말,0,"카이: 흥, 네가 뭘 안다고 그래?",カイ：ふん、お前に何が分かる？,カイ：ふん、お前に何が分かる？,ai-checked,claude-draft
+ko-ja-029,ko-ja,game,존댓말,0,자동 저장 중... 전원을 끄지 마세요.,オートセーブ中… 電源を切らないでください。,オートセーブ中… 電源を切らないでください。,ai-checked,claude-draft
+ko-ja-030,ko-ja,game,중립,0,전투에서 승리했다!,戦闘に勝利した！,戦闘に勝利した！,ai-checked,claude-draft
+ko-ja-031,ko-ja,chat,반말,0,지금 어디야?,今どこ？,今どこ？,ai-checked,claude-draft
+ko-ja-032,ko-ja,chat,반말,0,ㅋㅋㅋ 진짜 웃기다,www まじで面白い,www まじで面白い,ai-checked,claude-draft
+ko-ja-033,ko-ja,chat,반말,0,오늘 저녁에 시간 돼?,今夜、時間ある？,今夜、時間ある？,ai-checked,claude-draft
+ko-ja-034,ko-ja,chat,존댓말,0,알겠습니다. 확인 후 연락드리겠습니다.,かしこまりました。確認後にご連絡いたします。,かしこまりました。確認後にご連絡いたします。,ai-checked,claude-draft
+ko-ja-035,ko-ja,chat,반말,0,헐 대박,えっ、やばっ,えっ、やばっ,ai-checked,claude-draft
+ko-ja-036,ko-ja,chat,반말,0,늦어서 미안해! 10분만 기다려 줘.,遅れてごめん！10分だけ待ってて。,遅れてごめん！10分だけ待ってて。,ai-checked,claude-draft
+ko-ja-037,ko-ja,chat,존댓말,0,사진 보내주셔서 감사합니다.,写真を送ってくださってありがとうございます。,写真を送ってくださってありがとうございます。,ai-checked,claude-draft
+ko-ja-038,ko-ja,chat,존댓말,0,내일 회의 몇 시예요?,明日の会議は何時ですか？,明日の会議は何時ですか？,ai-checked,claude-draft
+ko-ja-039,ko-ja,chat,반말,0,배고파... 뭐 먹을까?,お腹すいた…何食べよう？,お腹すいた…何食べよう？,ai-checked,claude-draft
+ko-ja-040,ko-ja,chat,존댓말,0,그건 좀 어려울 것 같아요.,それはちょっと難しそうです。,それはちょっと難しそうです。,ai-checked,claude-draft
+ko-ja-041,ko-ja,chat,반말,0,생일 축하해!,誕生日おめでとう！,誕生日おめでとう！,ai-checked,claude-draft
+ko-ja-042,ko-ja,chat,반말,0,"방금 메시지 못 봤어, 다시 말해줄래?",さっきのメッセージ見てなかった、もう一度言ってくれる？,さっきのメッセージ見てなかった、もう一度言ってくれる？,ai-checked,claude-draft
+ko-ja-043,ko-ja,chat,존댓말,0,수고하셨습니다!,お疲れ様でした！,お疲れ様でした！,ai-checked,claude-draft
+ko-ja-044,ko-ja,chat,반말,0,이거 어떻게 하는 거야?,これどうやるの？,これどうやるの？,ai-checked,claude-draft
+ko-ja-045,ko-ja,chat,반말,0,"잠깐만, 전화 받고 올게.",ちょっと待って、電話に出てくる。,ちょっと待って、電話に出てくる。,ai-checked,claude-draft

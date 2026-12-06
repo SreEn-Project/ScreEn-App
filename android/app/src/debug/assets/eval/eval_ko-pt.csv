@@ -1,0 +1,16 @@
+id,pair,type,tone,noise,source,reference,draft,review,origin
+ko-pt-001,ko-pt,ui,존댓말,0,변경 사항을 저장하시겠습니까?,Deseja salvar as alterações?,Deseja salvar as alterações?,unreviewed,claude-draft
+ko-pt-002,ko-pt,ui,중립,0,네트워크에 연결할 수 없습니다.,Não foi possível conectar à rede.,Não foi possível conectar à rede.,unreviewed,claude-draft
+ko-pt-003,ko-pt,ui,중립,0,계정을 삭제하면 모든 데이터가 사라집니다.,"Ao excluir sua conta, todos os dados serão perdidos.","Ao excluir sua conta, todos os dados serão perdidos.",unreviewed,claude-draft
+ko-pt-004,ko-pt,ui,중립,0,업데이트가 있습니다.,Há uma atualização disponível.,Há uma atualização disponível.,unreviewed,claude-draft
+ko-pt-005,ko-pt,ui,중립,0,이 작업은 되돌릴 수 없습니다.,Esta ação não pode ser desfeita.,Esta ação não pode ser desfeita.,unreviewed,claude-draft
+ko-pt-006,ko-pt,game,반말,0,레온: 이제 그만 가자.,Leon: Vamos embora.,Leon: Vamos embora.,unreviewed,claude-draft
+ko-pt-007,ko-pt,game,중립,0,경험치 +120 획득!,Você ganhou 120 de EXP!,Você ganhou 120 de EXP!,unreviewed,claude-draft
+ko-pt-008,ko-pt,game,반말,0,"미라: 걱정 마, 내가 지켜줄게.","Mira: Não se preocupe, eu vou te proteger.","Mira: Não se preocupe, eu vou te proteger.",unreviewed,claude-draft
+ko-pt-009,ko-pt,game,중립,0,치명타!,Acerto crítico!,Acerto crítico!,unreviewed,claude-draft
+ko-pt-010,ko-pt,game,중립,0,아이템이 가득 찼습니다.,Seu inventário está cheio.,Seu inventário está cheio.,unreviewed,claude-draft
+ko-pt-011,ko-pt,chat,반말,0,지금 어디야?,Onde você está agora?,Onde você está agora?,unreviewed,claude-draft
+ko-pt-012,ko-pt,chat,반말,0,오늘 저녁에 시간 돼?,Você está livre hoje à noite?,Você está livre hoje à noite?,unreviewed,claude-draft
+ko-pt-013,ko-pt,chat,반말,0,늦어서 미안해! 10분만 기다려 줘.,Desculpa o atraso! Espera só 10 minutos.,Desculpa o atraso! Espera só 10 minutos.,unreviewed,claude-draft
+ko-pt-014,ko-pt,chat,존댓말,0,내일 회의 몇 시예요?,Que horas é a reunião de amanhã?,Que horas é a reunião de amanhã?,unreviewed,claude-draft
+ko-pt-015,ko-pt,chat,반말,0,생일 축하해!,Feliz aniversário!,Feliz aniversário!,unreviewed,claude-draft

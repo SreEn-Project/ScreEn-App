@@ -4,4 +4,17 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- 임시 평가 도구 (debug 빌드 전용): ML Kit 번역 베이스라인 CSV 내보내기 -->
+    <application>
+        <activity
+            android:name="com.example.translation_poc_app.debugeval.EvalActivity"
+            android:exported="true"
+            android:label="ML Kit 평가 (debug)">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
 </manifest>

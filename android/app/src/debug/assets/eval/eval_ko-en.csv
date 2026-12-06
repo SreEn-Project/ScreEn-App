@@ -1,0 +1,46 @@
+id,pair,type,tone,noise,source,reference,draft,review,origin
+ko-en-001,ko-en,ui,중립,0,설정,Settings,Settings,ai-checked,claude-draft
+ko-en-002,ko-en,ui,존댓말,0,변경 사항을 저장하시겠습니까?,Do you want to save your changes?,Do you want to save your changes?,ai-checked,claude-draft
+ko-en-003,ko-en,ui,중립,0,네트워크에 연결할 수 없습니다.,Unable to connect to the network.,Unable to connect to the network.,ai-checked,claude-draft
+ko-en-004,ko-en,ui,중립,0,알림 허용,Allow notifications,Allow notifications,ai-checked,claude-draft
+ko-en-005,ko-en,ui,중립,0,로그아웃,Log out,Log out,ai-checked,claude-draft
+ko-en-006,ko-en,ui,중립,0,다시 시도,Try again,Try again,ai-checked,claude-draft
+ko-en-007,ko-en,ui,중립,0,저장 공간이 부족합니다.,Not enough storage space.,Not enough storage space.,ai-checked,claude-draft
+ko-en-008,ko-en,ui,중립,0,계정을 삭제하면 모든 데이터가 사라집니다.,Deleting your account will erase all data.,Deleting your account will erase all data.,ai-checked,claude-draft
+ko-en-009,ko-en,ui,중립,0,업데이트가 있습니다.,An update is available.,An update is available.,ai-checked,claude-draft
+ko-en-010,ko-en,ui,존댓말,0,검색어를 입력하세요.,Enter a search term.,Enter a search term.,ai-checked,claude-draft
+ko-en-011,ko-en,ui,중립,0,이 작업은 되돌릴 수 없습니다.,This action cannot be undone.,This action cannot be undone.,ai-checked,claude-draft
+ko-en-012,ko-en,ui,중립,0,언어 선택,Select language,Select language,ai-checked,claude-draft
+ko-en-013,ko-en,ui,중립,0,다운로드 완료,Download complete,Download complete,ai-checked,claude-draft
+ko-en-014,ko-en,ui,중립,0,권한이 필요합니다.,Permission required.,Permission required.,ai-checked,claude-draft
+ko-en-015,ko-en,ui,중립,0,자세히 보기,View details,View details,ai-checked,claude-draft
+ko-en-016,ko-en,game,반말,0,레온: 이제 그만 가자.,Leon: Let's go now.,Leon: Let's go now.,ai-checked,claude-draft
+ko-en-017,ko-en,game,존댓말,0,마을 사람: 처음 보는 얼굴이네요.,Villager: I haven't seen you around before.,Villager: I haven't seen you around before.,ai-checked,claude-draft
+ko-en-018,ko-en,game,중립,0,경험치 +120 획득!,Gained 120 EXP!,Gained 120 EXP!,ai-checked,claude-draft
+ko-en-019,ko-en,game,중립,0,퀘스트를 수락했습니다.,Quest accepted.,Quest accepted.,ai-checked,claude-draft
+ko-en-020,ko-en,game,중립,0,체력이 부족합니다.,Not enough HP.,Not enough HP.,ai-checked,claude-draft
+ko-en-021,ko-en,game,반말,0,"미라: 걱정 마, 내가 지켜줄게.","Mira: Don't worry, I'll protect you.","Mira: Don't worry, I'll protect you.",ai-checked,claude-draft
+ko-en-022,ko-en,game,존댓말,0,상점 주인: 어서 오세요! 무엇을 찾으시나요?,Shopkeeper: Welcome! What are you looking for?,Shopkeeper: Welcome! What are you looking for?,ai-checked,claude-draft
+ko-en-023,ko-en,game,중립,0,치명타!,Critical hit!,Critical hit!,ai-checked,claude-draft
+ko-en-024,ko-en,game,반말,0,이 문은 열쇠가 필요하다.,This door requires a key.,This door requires a key.,ai-checked,claude-draft
+ko-en-025,ko-en,game,하게체,0,"용사여, 마왕을 쓰러뜨려 주게.","Hero, please defeat the Demon King.","Hero, please defeat the Demon King.",ai-checked,claude-draft
+ko-en-026,ko-en,game,중립,0,다음 레벨까지 경험치 340 남음,340 EXP to next level,340 EXP to next level,ai-checked,claude-draft
+ko-en-027,ko-en,game,중립,0,아이템이 가득 찼습니다.,Your inventory is full.,Your inventory is full.,ai-checked,claude-draft
+ko-en-028,ko-en,game,반말,0,"카이: 흥, 네가 뭘 안다고 그래?","Kai: Hmph, what would you know?","Kai: Hmph, what would you know?",ai-checked,claude-draft
+ko-en-029,ko-en,game,존댓말,0,자동 저장 중... 전원을 끄지 마세요.,Autosaving... Do not turn off the power.,Autosaving... Do not turn off the power.,ai-checked,claude-draft
+ko-en-030,ko-en,game,중립,0,전투에서 승리했다!,Victory in battle!,Victory in battle!,ai-checked,claude-draft
+ko-en-031,ko-en,chat,반말,0,지금 어디야?,Where are you right now?,Where are you right now?,ai-checked,claude-draft
+ko-en-032,ko-en,chat,반말,0,ㅋㅋㅋ 진짜 웃기다,LOL that's so funny,LOL that's so funny,ai-checked,claude-draft
+ko-en-033,ko-en,chat,반말,0,오늘 저녁에 시간 돼?,Are you free this evening?,Are you free this evening?,ai-checked,claude-draft
+ko-en-034,ko-en,chat,존댓말,0,알겠습니다. 확인 후 연락드리겠습니다.,Understood. I'll get back to you after checking.,Understood. I'll get back to you after checking.,ai-checked,claude-draft
+ko-en-035,ko-en,chat,반말,0,헐 대박,"OMG, wow","OMG, wow",ai-checked,claude-draft
+ko-en-036,ko-en,chat,반말,0,늦어서 미안해! 10분만 기다려 줘.,Sorry I'm late! Wait just 10 minutes.,Sorry I'm late! Wait just 10 minutes.,ai-checked,claude-draft
+ko-en-037,ko-en,chat,존댓말,0,사진 보내주셔서 감사합니다.,Thank you for sending the photo.,Thank you for sending the photo.,ai-checked,claude-draft
+ko-en-038,ko-en,chat,존댓말,0,내일 회의 몇 시예요?,What time is tomorrow's meeting?,What time is tomorrow's meeting?,ai-checked,claude-draft
+ko-en-039,ko-en,chat,반말,0,배고파... 뭐 먹을까?,I'm hungry... what should we eat?,I'm hungry... what should we eat?,ai-checked,claude-draft
+ko-en-040,ko-en,chat,존댓말,0,그건 좀 어려울 것 같아요.,I think that'll be a bit difficult.,I think that'll be a bit difficult.,ai-checked,claude-draft
+ko-en-041,ko-en,chat,반말,0,생일 축하해!,Happy birthday!,Happy birthday!,ai-checked,claude-draft
+ko-en-042,ko-en,chat,반말,0,"방금 메시지 못 봤어, 다시 말해줄래?","I didn't see your message just now, can you say it again?","I didn't see your message just now, can you say it again?",ai-checked,claude-draft
+ko-en-043,ko-en,chat,존댓말,0,수고하셨습니다!,Good work today!,Good work today!,ai-checked,claude-draft
+ko-en-044,ko-en,chat,반말,0,이거 어떻게 하는 거야?,How do you do this?,How do you do this?,ai-checked,claude-draft
+ko-en-045,ko-en,chat,반말,0,"잠깐만, 전화 받고 올게.","Hold on, I'll take this call.","Hold on, I'll take this call.",ai-checked,claude-draft
