@@ -1,0 +1,16 @@
+id,pair,type,tone,noise,source,reference,draft,review,origin
+ko-fr-001,ko-fr,ui,존댓말,0,변경 사항을 저장하시겠습니까?,Voulez-vous enregistrer les modifications ?,Voulez-vous enregistrer les modifications ?,unreviewed,claude-draft
+ko-fr-002,ko-fr,ui,중립,0,네트워크에 연결할 수 없습니다.,Impossible de se connecter au réseau.,Impossible de se connecter au réseau.,unreviewed,claude-draft
+ko-fr-003,ko-fr,ui,중립,0,계정을 삭제하면 모든 데이터가 사라집니다.,La suppression de votre compte effacera toutes vos données.,La suppression de votre compte effacera toutes vos données.,unreviewed,claude-draft
+ko-fr-004,ko-fr,ui,중립,0,업데이트가 있습니다.,Une mise à jour est disponible.,Une mise à jour est disponible.,unreviewed,claude-draft
+ko-fr-005,ko-fr,ui,중립,0,이 작업은 되돌릴 수 없습니다.,Cette action est irréversible.,Cette action est irréversible.,unreviewed,claude-draft
+ko-fr-006,ko-fr,game,반말,0,레온: 이제 그만 가자.,Léon : Allons-y maintenant.,Léon : Allons-y maintenant.,unreviewed,claude-draft
+ko-fr-007,ko-fr,game,중립,0,경험치 +120 획득!,Vous avez gagné 120 EXP !,Vous avez gagné 120 EXP !,unreviewed,claude-draft
+ko-fr-008,ko-fr,game,반말,0,"미라: 걱정 마, 내가 지켜줄게.","Mira : Ne t'inquiète pas, je te protégerai.","Mira : Ne t'inquiète pas, je te protégerai.",unreviewed,claude-draft
+ko-fr-009,ko-fr,game,중립,0,치명타!,Coup critique !,Coup critique !,unreviewed,claude-draft
+ko-fr-010,ko-fr,game,중립,0,아이템이 가득 찼습니다.,Votre inventaire est plein.,Votre inventaire est plein.,unreviewed,claude-draft
+ko-fr-011,ko-fr,chat,반말,0,지금 어디야?,"T'es où, là ?","T'es où, là ?",unreviewed,claude-draft
+ko-fr-012,ko-fr,chat,반말,0,오늘 저녁에 시간 돼?,T'es libre ce soir ?,T'es libre ce soir ?,unreviewed,claude-draft
+ko-fr-013,ko-fr,chat,반말,0,늦어서 미안해! 10분만 기다려 줘.,Désolé d'être en retard ! Attends-moi juste 10 minutes.,Désolé d'être en retard ! Attends-moi juste 10 minutes.,unreviewed,claude-draft
+ko-fr-014,ko-fr,chat,존댓말,0,내일 회의 몇 시예요?,À quelle heure est la réunion demain ?,À quelle heure est la réunion demain ?,unreviewed,claude-draft
+ko-fr-015,ko-fr,chat,반말,0,생일 축하해!,Joyeux anniversaire !,Joyeux anniversaire !,unreviewed,claude-draft

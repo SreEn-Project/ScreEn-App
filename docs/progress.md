@@ -810,3 +810,11 @@
 ## 문의하기: 현재 상태 (FL-06, PR #205)
 - 메일 앱을 열어 보내는 방식이 기기에서 동작하는 것을 사용자가 확인함.
 - 앱에서 바로 보내기(Apps Script)는 서버를 도입할지 정할 때까지 보류. 스크립트 미배포, `contact.properties`의 `endpoint`가 비어 있으면 메일 앱 방식을 쓴다.
+
+## feature/debug-206-mlkit-eval-export: ML Kit 평가 도구 (임시, debug 전용, 이슈 #206)
+- 목적: ScreEn-AI의 평가 CSV(ko→en/ja/zh/es/fr/de/pt/ru)를 앱의 ML Kit 번역(`MlKitTranslationEngine`)으로 번역해 `id,output` CSV로 내보낸다. `eval/score.py`(chrF++)로 ML Kit 베이스라인을 만든다.
+- 구현은 전부 `android/app/src/debug/` 아래라 release 빌드에는 코드 · 에셋 · 액티비티가 들어가지 않는다 (`debugeval/EvalActivity · EvalRunner · EvalCsv`, `assets/eval/eval_ko-*.csv`, debug 매니페스트에 런처 액티비티 "ML Kit 평가 (debug)").
+- 사용: debug 앱을 설치하면 런처에 "ML Kit 평가 (debug)" 아이콘이 생긴다 → 열고 버튼을 누르면 8쌍을 차례로 번역한다 (모델이 없으면 Wi-Fi 조건 없이 내려받는다).
+- 결과: 쌍마다 `mlkit_ko-en.csv` 같은 파일(열 `id,output`)이 `다운로드/screen-eval/`(Android 10+)과 앱 폴더 `Android/data/<앱>/files/eval_out/`에 저장된다. 번역 실패 행은 output이 빈칸.
+- 확인: analyze 0 · flutter test 통과 · debug APK 빌드 · release Kotlin 컴파일. `EvalCsvTest`(src/testDebug)는 작성했으나 이 PC의 JDK에서 기존 `GemmaModelManagerTest`(`com.sun.net.httpserver`)가 컴파일되지 않아 `testDebugUnitTest`를 돌리지 못했다 (이 PR 이전부터).
+- 평가가 끝나면 이 도구는 지운다 (debug 폴더의 `debugeval`, `assets/eval`, 매니페스트 액티비티, testDebug).

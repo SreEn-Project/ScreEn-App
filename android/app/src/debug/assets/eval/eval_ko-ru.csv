@@ -1,0 +1,16 @@
+id,pair,type,tone,noise,source,reference,draft,review,origin
+ko-ru-001,ko-ru,ui,존댓말,0,변경 사항을 저장하시겠습니까?,Сохранить изменения?,Сохранить изменения?,unreviewed,claude-draft
+ko-ru-002,ko-ru,ui,중립,0,네트워크에 연결할 수 없습니다.,Не удалось подключиться к сети.,Не удалось подключиться к сети.,unreviewed,claude-draft
+ko-ru-003,ko-ru,ui,중립,0,계정을 삭제하면 모든 데이터가 사라집니다.,При удалении аккаунта все данные будут потеряны.,При удалении аккаунта все данные будут потеряны.,unreviewed,claude-draft
+ko-ru-004,ko-ru,ui,중립,0,업데이트가 있습니다.,Доступно обновление.,Доступно обновление.,unreviewed,claude-draft
+ko-ru-005,ko-ru,ui,중립,0,이 작업은 되돌릴 수 없습니다.,Это действие нельзя отменить.,Это действие нельзя отменить.,unreviewed,claude-draft
+ko-ru-006,ko-ru,game,반말,0,레온: 이제 그만 가자.,Леон: Давай уже пойдём.,Леон: Давай уже пойдём.,unreviewed,claude-draft
+ko-ru-007,ko-ru,game,중립,0,경험치 +120 획득!,Получено 120 ед. опыта!,Получено 120 ед. опыта!,unreviewed,claude-draft
+ko-ru-008,ko-ru,game,반말,0,"미라: 걱정 마, 내가 지켜줄게.","Мира: Не волнуйся, я тебя защищу.","Мира: Не волнуйся, я тебя защищу.",unreviewed,claude-draft
+ko-ru-009,ko-ru,game,중립,0,치명타!,Критический удар!,Критический удар!,unreviewed,claude-draft
+ko-ru-010,ko-ru,game,중립,0,아이템이 가득 찼습니다.,Инвентарь переполнен.,Инвентарь переполнен.,unreviewed,claude-draft
+ko-ru-011,ko-ru,chat,반말,0,지금 어디야?,Ты сейчас где?,Ты сейчас где?,unreviewed,claude-draft
+ko-ru-012,ko-ru,chat,반말,0,오늘 저녁에 시간 돼?,Ты свободен сегодня вечером?,Ты свободен сегодня вечером?,unreviewed,claude-draft
+ko-ru-013,ko-ru,chat,반말,0,늦어서 미안해! 10분만 기다려 줘.,"Извини, что опоздал! Подожди всего 10 минут.","Извини, что опоздал! Подожди всего 10 минут.",unreviewed,claude-draft
+ko-ru-014,ko-ru,chat,존댓말,0,내일 회의 몇 시예요?,Во сколько завтра собрание?,Во сколько завтра собрание?,unreviewed,claude-draft
+ko-ru-015,ko-ru,chat,반말,0,생일 축하해!,С днём рождения!,С днём рождения!,unreviewed,claude-draft

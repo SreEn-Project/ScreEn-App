@@ -1,0 +1,16 @@
+id,pair,type,tone,noise,source,reference,draft,review,origin
+ko-de-001,ko-de,ui,존댓말,0,변경 사항을 저장하시겠습니까?,Möchten Sie die Änderungen speichern?,Möchten Sie die Änderungen speichern?,unreviewed,claude-draft
+ko-de-002,ko-de,ui,중립,0,네트워크에 연결할 수 없습니다.,Keine Verbindung zum Netzwerk möglich.,Keine Verbindung zum Netzwerk möglich.,unreviewed,claude-draft
+ko-de-003,ko-de,ui,중립,0,계정을 삭제하면 모든 데이터가 사라집니다.,"Wenn Sie Ihr Konto löschen, gehen alle Daten verloren.","Wenn Sie Ihr Konto löschen, gehen alle Daten verloren.",unreviewed,claude-draft
+ko-de-004,ko-de,ui,중립,0,업데이트가 있습니다.,Ein Update ist verfügbar.,Ein Update ist verfügbar.,unreviewed,claude-draft
+ko-de-005,ko-de,ui,중립,0,이 작업은 되돌릴 수 없습니다.,Diese Aktion kann nicht rückgängig gemacht werden.,Diese Aktion kann nicht rückgängig gemacht werden.,unreviewed,claude-draft
+ko-de-006,ko-de,game,반말,0,레온: 이제 그만 가자.,Leon: Lass uns jetzt gehen.,Leon: Lass uns jetzt gehen.,unreviewed,claude-draft
+ko-de-007,ko-de,game,중립,0,경험치 +120 획득!,120 EP erhalten!,120 EP erhalten!,unreviewed,claude-draft
+ko-de-008,ko-de,game,반말,0,"미라: 걱정 마, 내가 지켜줄게.","Mira: Keine Sorge, ich beschütze dich.","Mira: Keine Sorge, ich beschütze dich.",unreviewed,claude-draft
+ko-de-009,ko-de,game,중립,0,치명타!,Kritischer Treffer!,Kritischer Treffer!,unreviewed,claude-draft
+ko-de-010,ko-de,game,중립,0,아이템이 가득 찼습니다.,Dein Inventar ist voll.,Dein Inventar ist voll.,unreviewed,claude-draft
+ko-de-011,ko-de,chat,반말,0,지금 어디야?,Wo bist du gerade?,Wo bist du gerade?,unreviewed,claude-draft
+ko-de-012,ko-de,chat,반말,0,오늘 저녁에 시간 돼?,Hast du heute Abend Zeit?,Hast du heute Abend Zeit?,unreviewed,claude-draft
+ko-de-013,ko-de,chat,반말,0,늦어서 미안해! 10분만 기다려 줘.,"Sorry, dass ich zu spät bin! Warte nur 10 Minuten.","Sorry, dass ich zu spät bin! Warte nur 10 Minuten.",unreviewed,claude-draft
+ko-de-014,ko-de,chat,존댓말,0,내일 회의 몇 시예요?,Um wie viel Uhr ist das Meeting morgen?,Um wie viel Uhr ist das Meeting morgen?,unreviewed,claude-draft
+ko-de-015,ko-de,chat,반말,0,생일 축하해!,Alles Gute zum Geburtstag!,Alles Gute zum Geburtstag!,unreviewed,claude-draft
