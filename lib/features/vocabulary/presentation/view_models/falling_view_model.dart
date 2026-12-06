@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../study_goal/di.dart';
 import '../../di.dart';
+import 'record_answers.dart';
 import '../../domain/entities/falling_game.dart';
 import '../../domain/entities/vocabulary.dart';
 import '../../domain/usecases/vocabulary_usecases.dart';
@@ -100,7 +101,7 @@ class FallingViewModel extends _$FallingViewModel {
     unawaited(ref.read(addStudySessionProvider)());
     final game = current.game;
     if (game != null) {
-      unawaited(ref.read(recordWordAnswersProvider)(game.answers));
+      unawaited(recordAnswersAndRefresh(ref, game.answers));
     }
   }
 }
