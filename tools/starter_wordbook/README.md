@@ -7,3 +7,4 @@
 3. kaikki.org에서 en/ko/ja/zh JSONL을 받는다 (`https://kaikki.org/dictionary/<English|Korean|Japanese|Chinese>/kaikki.org-dictionary-<언어>.jsonl`, 영어 3.4GB · 중국어 1.2GB).
 4. 언어마다 `STARTER_WORKDIR=work python extract.py <en|ko|ja|zh> <덤프.jsonl> work/data/raw_<코드>.json`
 5. `STARTER_WORKDIR=work python build.py work dist/wordbooks`
+6. `python split_tiers.py dist/wordbooks` (구분별 파일 + index.json)

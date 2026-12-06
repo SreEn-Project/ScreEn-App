@@ -1,35 +1,53 @@
 {
- "schema": 1,
+ "schema": 2,
  "version": "2026-12-07",
  "license": "CC BY-SA 4.0",
+ "glossLanguage": "en",
  "files": [
   {
    "language": "en",
-   "file": "starter_en.json",
-   "words": 3000,
-   "bytes": 1381148,
-   "sha256": "f27a82aca6745f97d491daaa5cb0ed090cd4acc7cf7b402aa3b24ffc1a54535c"
+   "tier": "basic",
+   "tierName": "기초",
+   "file": "en/basic.json",
+   "words": 1000,
+   "bytes": 496979,
+   "sha256": "87797dcb7b932ee8930b058556cd1d2f430d3bfd3a86b36712345766afb13a2f"
+  },
+  {
+   "language": "en",
+   "tier": "general",
+   "tierName": "일반",
+   "file": "en/general.json",
+   "words": 2000,
+   "bytes": 884532,
+   "sha256": "cf663e91108503a25de0c27cca630760cfaf776da304468329d5673ab9beeeba"
   },
   {
    "language": "ja",
-   "file": "starter_ja.json",
+   "tier": "basic",
+   "tierName": "기초",
+   "file": "ja/basic.json",
    "words": 1000,
-   "bytes": 263739,
-   "sha256": "fcb16df7cf5dbebbe5e711138b4abb126d1e7bab7303d32543d78c9d7471f80c"
+   "bytes": 263754,
+   "sha256": "a8d64978a7761799210600cc614b54eb19a515bbbea1fd43f7051aef1597e3dd"
   },
   {
    "language": "ko",
-   "file": "starter_ko.json",
+   "tier": "basic",
+   "tierName": "기초",
+   "file": "ko/basic.json",
    "words": 1000,
-   "bytes": 202601,
-   "sha256": "0cd38ac97bf516b1b013480741b9369a01b26bb7456915cda56ab441251b6619"
+   "bytes": 202616,
+   "sha256": "96c67f78c6fd508f8729195f49507194b58bf7aef541f3c67a6185d684b587c6"
   },
   {
    "language": "zh",
-   "file": "starter_zh.json",
+   "tier": "basic",
+   "tierName": "기초",
+   "file": "zh/basic.json",
    "words": 1000,
-   "bytes": 210536,
-   "sha256": "cfb9c4a3cb56c73031736e0d34bbc5a668fa913da2039709c769d04f895f8d0e"
+   "bytes": 210551,
+   "sha256": "07d4789ef65d164fc0d3b4471d0961b5470cc790a9f710ef1b98fd060a07a327"
   }
  ]
 }
