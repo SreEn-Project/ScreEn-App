@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../study_goal/di.dart';
 import '../../di.dart';
+import 'record_answers.dart';
 import '../../domain/entities/line_match.dart';
 import '../../domain/entities/vocabulary.dart';
 import '../../domain/usecases/vocabulary_usecases.dart';
@@ -44,7 +45,7 @@ class LineMatchViewModel extends _$LineMatchViewModel {
       unawaited(ref.read(addStudySessionProvider)());
     }
     unawaited(
-      ref.read(recordWordAnswersProvider)([
+      recordAnswersAndRefresh(ref, [
         WordAnswer(
           wordId,
           wordbookId: game.words.firstWhere((w) => w.id == wordId).wordbookId,
