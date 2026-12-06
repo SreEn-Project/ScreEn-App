@@ -816,4 +816,4 @@
 - 수정: 푼 결과를 쌓은 뒤 단어장 목록 · 단어장 상세 · 전체 단어 · 단어 상세 · 단어별 진도를 무효화해 다시 읽게 한다(`record_answers.dart`, 4개 학습 ViewModel이 공통 사용). × 위치는 앞선 수정(c537fe6)에서 이미 이름 줄 오른쪽 끝. analyze 0, test 통과. 기기 확인 항목: 테스트 · 게임을 한 뒤 돌아오면 단어장 정답률 · 정렬이 바로 바뀜.
 
 ## 기본 단어장 데이터 파일 (#209)
-- `dist/wordbooks/starter_{en,ko,ja,zh}.json` + `index.json` 생성(en 3000 · 나머지 1000 표제어, 뜻 한 단어 여러 개). 생성 스크립트 `tools/starter_wordbook/`. pubspec 변경 없음. 앱 연결 · 내려받기은 아직 없음. 상세 [starter-wordbook.md](starter-wordbook.md), 결정 D-094.
+- `dist/wordbooks/`에 영어 종류별 5권(일상 · 회화 · 토익 · 비즈니스 · 학술) + ko/ja/zh 자주 쓰는 단어 + `index.json` 생성(en 3000 · 나머지 1000 표제어, 뜻 한 단어 여러 개). 생성 스크립트 `tools/starter_wordbook/`. pubspec 변경 없음. 앱 연결 · 내려받기은 아직 없음. 상세 [starter-wordbook.md](starter-wordbook.md), 결정 D-094.

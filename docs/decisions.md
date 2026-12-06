@@ -555,4 +555,5 @@ Material Symbols Rounded 선 아이콘을 위해 `material_symbols_icons` 추가
 ## D-094. 기본 단어장은 Wiktextract 한 곳에서, 내려받는 파일로 둔다 (AD, #209)
 - 사용자 결정: 단어 중심, Wiktextract만(Tatoeba 제외), Wiktextract 자체 예문 사용, 파일럿 en/ko/ja/zh, 빈도순 표제어.
 - 한 단어에 뜻 여러 개로 담아 공유 단어 모델과 맞춘다. `dist/wordbooks/`에 두고(약 2MB) 정적 호스팅에서 내려받는다(사용자 결정, assets에 넣지 않음, 서버는 보류). 상세 · 라이선스(CC BY-SA 4.0, 데이터 파일만 동일 조건) · 모양은 [starter-wordbook.md](starter-wordbook.md).
+- 단계(기초/일반) 대신 종류별(일상 · 회화 · 토익 · 비즈니스 · 학술)로 나눈다(사용자 결정). 영어 목록은 NGSL 계열(CC BY-SA 4.0).
 - 열린 결정: 한국어 뜻(영어 뜻만 있음), 앱 정보 화면의 출처 표기, 가져오기 UI.

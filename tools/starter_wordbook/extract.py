@@ -17,7 +17,9 @@ def sense_ok(s):
     tags = set(s.get('tags', [])) | set(s.get('raw_tags', []))
     if tags & BAD_TAGS: return False
     if s.get('form_of') or s.get('alt_of'): return False
-    return bool(s.get('glosses'))
+    if not s.get('glosses'): return False
+    g = s['glosses'][-1].lower()
+    return not g.startswith(('alternative ', 'misspelling of', 'obsolete ', 'archaic ', 'eye dialect', 'nonstandard ', 'plural of', 'past tense of', 'present participle of', 'third-person singular', 'superseded spelling', 'dated form', 'synonym of', 'abbreviation of', 'initialism of', 'acronym of', 'clipping of', 'ellipsis of', 'diminutive of', 'comparative form', 'superlative form', 'simple past'))
 
 def clean(t): return ' '.join(t.split())
 
