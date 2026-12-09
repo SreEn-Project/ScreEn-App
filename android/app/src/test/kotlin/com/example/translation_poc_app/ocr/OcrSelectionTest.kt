@@ -71,4 +71,15 @@ class OcrSelectionTest {
         )
         assertEquals(listOf("Settings page"), filtered.single().lines.map { it.text })
     }
+
+    @Test
+    fun `기호 숫자투성이 줄은 더 높은 신뢰도를 요구한다`() {
+        val filtered = OcrSelection.filterLowConfidence(
+            listOf(block(line("9 | 5 ~ 1 / 0", 0.6f), line("9 | 5 ~ 1 / 0", 0.9f), line("Hello world", 0.6f))),
+        )
+        assertEquals(listOf("9 | 5 ~ 1 / 0", "Hello world"), filtered.single().lines.map { it.text })
+        assertTrue(OcrSelection.isSymbolic("9|5~1"))
+        assertTrue(!OcrSelection.isSymbolic("Hello 9"))
+        assertTrue(!OcrSelection.isSymbolic("안녕"))
+    }
 }

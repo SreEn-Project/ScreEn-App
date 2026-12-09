@@ -103,6 +103,25 @@ class ScreenTextRecognizer : Closeable {
                     inverted.recycle()
                 }
             }
+            // 글자가 작거나 · 못 읽었거나 · 신뢰도가 낮으면 흑백 · 대비 보정 + 확대해 한 번 더 읽는다 (#211).
+            val up = OcrRetryPlan.upscaleFor(
+                result.blocks,
+                OcrRetryPlan.medianLineHeight(result.blocks)?.times(scale),
+                input.width,
+                input.height,
+            )
+            if (up > 1f) {
+                val boosted = enhanced(input, up, wasInverted)
+                try {
+                    val retry = read(InputImage.fromBitmap(boosted, 0), sourceLanguage, 1f / (scale * up), input.height / scale)
+                    if (OcrRetryPlan.preferRetry(result, retry)) {
+                        Log.i(TAG, "확대 x%.1f + 대비 보정으로 읽은 결과가 더 낫다".format(up))
+                        result = retry
+                    }
+                } finally {
+                    boosted.recycle()
+                }
+            }
             synchronized(this) {
                 cache = key to result
                 // 색을 뒤집어 읽은 화면은 잘라 읽을 때도 뒤집어야 해서 기준으로 삼지 않는다.
@@ -207,6 +226,32 @@ class ScreenTextRecognizer : Closeable {
         }.awaitAll()
     }
 
+    /**
+     * 흑백 + 대비 보정 + [up]배 확대 (#211). 작고 흐린 글자는 인식기가 놓치기 쉽다.
+     * [invert]면 색도 뒤집는다 (어두운 배경의 밝은 글자).
+     */
+    private fun enhanced(src: Bitmap, up: Float, invert: Boolean): Bitmap {
+        val w = (src.width * up).toInt().coerceAtLeast(1)
+        val h = (src.height * up).toInt().coerceAtLeast(1)
+        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val k = if (invert) -CONTRAST else CONTRAST
+        val offset = (128f * (1f - CONTRAST)).let { if (invert) 255f - it else it }
+        val paint = Paint(Paint.FILTER_BITMAP_FLAG).apply {
+            colorFilter = ColorMatrixColorFilter(
+                ColorMatrix(
+                    floatArrayOf(
+                        k * 0.299f, k * 0.587f, k * 0.114f, 0f, offset,
+                        k * 0.299f, k * 0.587f, k * 0.114f, 0f, offset,
+                        k * 0.299f, k * 0.587f, k * 0.114f, 0f, offset,
+                        0f, 0f, 0f, 1f, 0f,
+                    ),
+                ),
+            )
+        }
+        Canvas(out).drawBitmap(src, null, Rect(0, 0, w, h), paint)
+        return out
+    }
+
     private fun inverted(src: Bitmap): Bitmap {
         val out = Bitmap.createBitmap(src.width, src.height, Bitmap.Config.ARGB_8888)
         val paint = Paint().apply {
@@ -248,6 +293,9 @@ class ScreenTextRecognizer : Closeable {
         /** 인식에 넣는 이미지의 긴 변 상한(px). 휴대폰 글자 크기는 이 정도로 줄여도 읽힌다. */
         const val MAX_SIDE = 2000
         const val TAG = "ScreenTextRecognizer"
+
+        /** 흑백 대비 보정 배율 (128 기준으로 벌린다). */
+        const val CONTRAST = 1.4f
     }
 
     /** 첫 번역이 모델 불러오는 시간을 떠안지 않도록, 빈 이미지 한 장을 읽혀 인식기를 미리 깨운다 (#11). */
