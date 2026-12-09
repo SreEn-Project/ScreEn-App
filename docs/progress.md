@@ -814,3 +814,8 @@
 ## 푼 결과가 화면에 바로 반영되도록 (AD-22, #161)
 - 원인: 테스트 · 게임 화면은 단어장 상세 위에 쌓여 있어서, 끝내고 돌아와도 상세 · 단어장 목록 · 단어 상세가 다시 만들어지지 않아 정답률이 이전 값 그대로였다(열릴 때만 다시 읽던 앞선 수정으로는 부족).
 - 수정: 푼 결과를 쌓은 뒤 단어장 목록 · 단어장 상세 · 전체 단어 · 단어 상세 · 단어별 진도를 무효화해 다시 읽게 한다(`record_answers.dart`, 4개 학습 ViewModel이 공통 사용). × 위치는 앞선 수정(c537fe6)에서 이미 이름 줄 오른쪽 끝. analyze 0, test 통과. 기기 확인 항목: 테스트 · 게임을 한 뒤 돌아오면 단어장 정답률 · 정렬이 바로 바뀜.
+
+## OCR 인식 누락 · 오인식 개선 (#211)
+- 기존: 후처리(#45) · 신뢰도 필터 · 작은 글자 필터(#178) · 색 반전 재시도(#21)는 있었다. 없던 것: 확대 · 대비 보정 재시도, 9→q/g 보정, 기호 줄 거르기.
+- 추가: `OcrRetryPlan`(다시 읽기 판단) + `ScreenTextRecognizer.enhanced`(흑백 · 대비 · 확대), `OcrPostProcessor.fixLookalikes`(9→q/g, 6→b), `OcrSelection.isSymbolic`(기호투성이 저신뢰 줄 거르기).
+- 확인: `:app:testDebugUnitTest --tests "*ocr*"` 통과. 기기 실측 전. 참고: `GemmaModelManagerTest`는 이 PC JDK에서 `com.sun.net.httpserver`를 못 찾아 컴파일 실패(이번 변경과 무관) — 해당 파일을 잠시 빼고 실행했다.

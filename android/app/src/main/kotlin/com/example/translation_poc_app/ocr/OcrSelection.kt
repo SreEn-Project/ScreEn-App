@@ -12,6 +12,10 @@ object OcrSelection {
     const val MIN_LONG_LINE_CONFIDENCE = 0.3f
     const val LONG_LINE_CHARS = 5
 
+    /** 글자(문자)보다 숫자 · 기호가 많은 줄(글자 비율이 이 값 미만)은 [SYMBOLIC_MIN_CONFIDENCE] 이상일 때만 남긴다 (#211). */
+    const val SYMBOLIC_LETTER_RATIO = 0.4f
+    const val SYMBOLIC_MIN_CONFIDENCE = 0.75f
+
     /** 읽은 글자 수(공백 제외). 첫 인식이 빈약한지 볼 때 쓴다. */
     fun charCount(blocks: List<OcrBlock>): Int =
         blocks.sumOf { b -> b.lines.sumOf { l -> l.text.count { !it.isWhitespace() } } }
@@ -28,8 +32,18 @@ object OcrSelection {
         return if (chars == 0) "0자" else "${chars}자 신뢰도 %.2f".format(weighted / chars)
     }
 
-    private fun minConfidenceFor(line: OcrLine, minConfidence: Float): Float =
-        if (line.text.count { !it.isWhitespace() } >= LONG_LINE_CHARS) minOf(minConfidence, MIN_LONG_LINE_CONFIDENCE) else minConfidence
+    private fun minConfidenceFor(line: OcrLine, minConfidence: Float): Float {
+        val base = if (line.text.count { !it.isWhitespace() } >= LONG_LINE_CHARS) minOf(minConfidence, MIN_LONG_LINE_CONFIDENCE) else minConfidence
+        // 기호 · 숫자투성이 줄은 장식 · 그림을 잘못 읽은 경우가 많아 더 높은 신뢰도를 요구한다.
+        return if (isSymbolic(line.text)) maxOf(base, SYMBOLIC_MIN_CONFIDENCE) else base
+    }
+
+    /** 공백을 뺀 글자 중 문자(글자)가 [SYMBOLIC_LETTER_RATIO] 미만이면 true. */
+    internal fun isSymbolic(text: String): Boolean {
+        val chars = text.filter { !it.isWhitespace() }
+        if (chars.length < 2) return false
+        return chars.count { Character.isLetter(it) } < chars.length * SYMBOLIC_LETTER_RATIO
+    }
 
     /**
      * 원문 언어(BCP-47)에 맞는 인식기. null이면 자동: 한국어 · 일본어 · 중국어를 함께 돌리고
