@@ -7,6 +7,7 @@ import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.graphics.Rect
 import android.util.Log
+import com.example.translation_poc_app.BuildConfig
 import com.example.translation_poc_app.autotranslate.FrameSignature
 import com.google.android.gms.tasks.Task
 import com.google.mlkit.vision.common.InputImage
@@ -122,6 +123,7 @@ class ScreenTextRecognizer : Closeable {
                     boosted.recycle()
                 }
             }
+            if (BuildConfig.DEBUG) compareVariants(input, sourceLanguage, scale, result)
             synchronized(this) {
                 cache = key to result
                 // 색을 뒤집어 읽은 화면은 잘라 읽을 때도 뒤집어야 해서 기준으로 삼지 않는다.
@@ -227,17 +229,60 @@ class ScreenTextRecognizer : Closeable {
     }
 
     /**
+     * 디버그 전용 (#217): 같은 화면을 전처리 방식별로 읽어 비교 로그를 남긴다. 결과는 쓰지 않는다.
+     * `adb logcat -s ScreenTextRecognizer`로 본다.
+     */
+    private suspend fun compareVariants(input: Bitmap, sourceLanguage: String?, scale: Float, first: OcrResult) {
+        try {
+            val variants = listOf(
+                Triple("흑백+대비 x1.0", 1f, true),
+                Triple("확대 x1.5", 1.5f, false),
+                Triple("확대 x2.0", 2f, false),
+                Triple("확대 x2.0 + 흑백+대비", 2f, true),
+            )
+            fun lines(r: OcrResult) = r.blocks.flatMap { it.lines }.map { it.text.trim() }.filter { it.isNotEmpty() }
+            val base = lines(first)
+            val baseSet = base.toSet()
+            val t0 = System.nanoTime()
+            val baseline = read(InputImage.fromBitmap(input, 0), sourceLanguage, 1f / scale, input.height / scale)
+            val baseMs = (System.nanoTime() - t0) / 1_000_000
+            val sb = StringBuilder("전처리 비교 ${input.width}x${input.height}\n")
+            sb.append("  원본: ${base.size}줄 ${OcrSelection.charCount(first.blocks)}자 신뢰도 ${"%.2f".format(OcrRetryPlan.meanConfidence(first.blocks))} ${baseMs}ms\n")
+            for ((name, up, filter) in variants) {
+                if (maxOf(input.width, input.height) * up > OcrRetryPlan.MAX_UPSCALED_SIDE) continue
+                val bmp = enhanced(input, up, false, filter)
+                try {
+                    val start = System.nanoTime()
+                    val r = read(InputImage.fromBitmap(bmp, 0), sourceLanguage, 1f / (scale * up), input.height / scale)
+                    val ms = (System.nanoTime() - start) / 1_000_000
+                    val ls = lines(r)
+                    val added = ls.filter { it !in baseSet }
+                    val missing = base.filter { it !in ls.toSet() }
+                    sb.append("  $name: ${ls.size}줄 ${OcrSelection.charCount(r.blocks)}자 신뢰도 ${"%.2f".format(OcrRetryPlan.meanConfidence(r.blocks))} ${ms}ms (원본 대비 +${added.size} -${missing.size}, %.1f배)\n".format(ms.toFloat() / maxOf(baseMs, 1)))
+                    added.take(8).forEach { sb.append("      + ${it.take(30)}\n") }
+                    missing.take(8).forEach { sb.append("      - ${it.take(30)}\n") }
+                } finally {
+                    bmp.recycle()
+                }
+            }
+            Log.i(TAG, sb.toString())
+        } catch (e: Exception) {
+            Log.w(TAG, "전처리 비교 실패: ${e.message}")
+        }
+    }
+
+    /**
      * 흑백 + 대비 보정 + [up]배 확대 (#211). 작고 흐린 글자는 인식기가 놓치기 쉽다.
      * [invert]면 색도 뒤집는다 (어두운 배경의 밝은 글자).
      */
-    private fun enhanced(src: Bitmap, up: Float, invert: Boolean): Bitmap {
+    private fun enhanced(src: Bitmap, up: Float, invert: Boolean, filter: Boolean = true): Bitmap {
         val w = (src.width * up).toInt().coerceAtLeast(1)
         val h = (src.height * up).toInt().coerceAtLeast(1)
         val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val k = if (invert) -CONTRAST else CONTRAST
         val offset = (128f * (1f - CONTRAST)).let { if (invert) 255f - it else it }
         val paint = Paint(Paint.FILTER_BITMAP_FLAG).apply {
-            colorFilter = ColorMatrixColorFilter(
+            if (filter) colorFilter = ColorMatrixColorFilter(
                 ColorMatrix(
                     floatArrayOf(
                         k * 0.299f, k * 0.587f, k * 0.114f, 0f, offset,
