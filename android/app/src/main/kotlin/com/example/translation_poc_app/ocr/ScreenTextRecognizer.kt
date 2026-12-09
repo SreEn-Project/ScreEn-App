@@ -299,20 +299,32 @@ private fun OcrBlock.scaledBy(factor: Float) = if (factor == 1f) this else copy(
     lines = lines.map { it.copy(bounds = it.bounds.scaled(factor)) },
 )
 
-private fun Text.toBlocks(factor: Float): List<OcrBlock> = textBlocks.map { block ->
-    OcrBlock(
-        text = block.text,
-        bounds = block.boundingBox.scaled(factor),
-        lines = block.lines.map { line ->
-            OcrLine(
-                text = line.text,
-                bounds = line.boundingBox.scaled(factor),
-                // ML Kit이 신뢰도를 못 주면(0 또는 NaN) 버리지 않도록 1로 본다.
-                confidence = line.confidence.takeIf { it > 0f && !it.isNaN() } ?: 1f,
-            )
-        },
-        language = block.recognizedLanguage.ifBlank { "und" },
+private fun Text.toBlocks(factor: Float): List<OcrBlock> = textBlocks.flatMap { block ->
+    val language = block.recognizedLanguage.ifBlank { "und" }
+    fun lineOf(text: String, rect: Rect?, confidence: Float) = OcrLine(
+        text = text,
+        bounds = rect.scaled(factor),
+        // ML Kit이 신뢰도를 못 주면(0 또는 NaN) 버리지 않도록 1로 본다.
+        confidence = confidence.takeIf { it > 0f && !it.isNaN() } ?: 1f,
     )
+    // 가로로 멀리 떨어진 낱말이 한 줄로 묶였으면 가른다 (#213). 가른 줄은 각각 별도 블록이다.
+    val pieces = block.lines.map { line ->
+        val words = line.elements.mapNotNull { e -> e.boundingBox?.let { OcrWord(e.text, Box(it.left, it.top, it.right, it.bottom)) } }
+        val groups = if (words.size == line.elements.size) OcrLineSplitter.split(words) else listOf(words)
+        if (groups.size < 2) {
+            listOf(lineOf(line.text, line.boundingBox, line.confidence))
+        } else {
+            groups.map { g ->
+                val rect = Rect(g.minOf { it.box.left }, g.minOf { it.box.top }, g.maxOf { it.box.right }, g.maxOf { it.box.bottom })
+                lineOf(g.joinToString(" ") { it.text }, rect, line.confidence)
+            }
+        }
+    }
+    if (pieces.none { it.size > 1 }) {
+        listOf(OcrBlock(block.text, block.boundingBox.scaled(factor), pieces.flatten(), language))
+    } else {
+        pieces.flatten().map { OcrBlock(it.text, it.bounds, listOf(it), language) }
+    }
 }
 
 private suspend fun <T> Task<T>.await(): T = suspendCancellableCoroutine { cont ->
