@@ -32,3 +32,29 @@ class OverlayFontPlanTest {
         assertEquals(listOf(12f), OverlayFontPlan.targetSizes(listOf(null), 12f, 40f))
     }
 }
+
+class OverlayGrowLimitsTest {
+    private fun box(l: Float, t: Float, r: Float, b: Float) = floatArrayOf(l, t, r, b)
+
+    @org.junit.Test
+    fun `아래에 가로로 겹치는 막이 있으면 그 위까지만 늘린다`() {
+        val limits = OverlayFontPlan.growLimits(listOf(box(0f, 0f, 100f, 40f), box(10f, 60f, 90f, 100f)), 1000f, 4f)
+        org.junit.Assert.assertEquals(56f, limits[0], 0.01f)
+        org.junit.Assert.assertEquals(1000f, limits[1], 0.01f)
+    }
+
+    @org.junit.Test
+    fun `옆에 있는 막은 한계에 영향이 없다`() {
+        val limits = OverlayFontPlan.growLimits(listOf(box(0f, 0f, 100f, 40f), box(200f, 60f, 300f, 100f)), 1000f, 4f)
+        org.junit.Assert.assertEquals(1000f, limits[0], 0.01f)
+    }
+}
+
+class OverlayAlignTest {
+    @org.junit.Test
+    fun `짧은 한 줄만 가운데 정렬`() {
+        org.junit.Assert.assertTrue(OverlayFontPlan.centered(1, 0.2f))
+        org.junit.Assert.assertTrue(!OverlayFontPlan.centered(1, 0.8f))
+        org.junit.Assert.assertTrue(!OverlayFontPlan.centered(3, 0.2f))
+    }
+}

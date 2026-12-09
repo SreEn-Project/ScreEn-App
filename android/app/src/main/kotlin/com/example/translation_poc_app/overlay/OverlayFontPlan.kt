@@ -29,4 +29,32 @@ object OverlayFontPlan {
             ((r ?: base).coerceIn(base * MIN_RATIO, base * MAX_RATIO)).coerceIn(minPx, maxPx)
         }
     }
+
+    /** 막이 아래 막과 겹치는 지점을 지나 늘어날 때까지 더 줄여 볼 수 있는 한계 (목표 크기 대비, #215). */
+    const val CONSTRAINED_FLOOR = 0.55f
+
+    /**
+     * 막마다 아래로 늘릴 수 있는 한계(y, px). 가로로 겹치는 막 중 바로 아래(위쪽이 이 막 중간보다 아래)에 있는
+     * 가장 가까운 막의 위쪽 − [gapPx]. 없으면 [screenHeightPx]. 영역은 (left, top, right, bottom) 픽셀.
+     */
+    fun growLimits(boxes: List<FloatArray?>, screenHeightPx: Float, gapPx: Float): List<Float> =
+        boxes.mapIndexed { i, a ->
+            if (a == null) return@mapIndexed screenHeightPx
+            var limit = screenHeightPx
+            val mid = (a[1] + a[3]) / 2f
+            for ((j, b) in boxes.withIndex()) {
+                if (j == i || b == null) continue
+                val overlapX = minOf(a[2], b[2]) - maxOf(a[0], b[0])
+                if (overlapX <= 0f || b[1] <= mid) continue
+                limit = minOf(limit, maxOf(b[1] - gapPx, a[3]))
+            }
+            limit
+        }
+
+    /** 영역 너비가 화면의 이 비율 이하인 한 줄은 라벨(버튼 · 앱 이름)로 보고 가운데 정렬한다 (#215). */
+    const val LABEL_MAX_WIDTH_RATIO = 0.5f
+
+    /** 번역문을 가운데 정렬할지. 여러 줄이거나 넓은 한 줄은 원문처럼 왼쪽 정렬이 자연스럽다. */
+    fun centered(originalLines: Int, widthRatio: Float): Boolean =
+        originalLines <= 1 && widthRatio <= LABEL_MAX_WIDTH_RATIO
 }
