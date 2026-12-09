@@ -18,6 +18,13 @@ object OcrRetryPlan {
     /** 글자 가중 평균 신뢰도가 이보다 낮으면 다시 읽어 본다. */
     const val LOW_CONFIDENCE = 0.85f
 
+    /** 처음부터 읽는 확대 배율 (#211). 기기 실측(7개 화면)에서 글자 수 +0~22%, 시간은 비슷했다. */
+    const val DEFAULT_UPSCALE = 1.5f
+
+    /** 처음 읽을 때의 확대 배율. 확대한 긴 변이 [MAX_UPSCALED_SIDE]를 넘으면 1. */
+    fun firstUpscale(width: Int, height: Int): Float =
+        if (maxOf(width, height) * DEFAULT_UPSCALE <= MAX_UPSCALED_SIDE) DEFAULT_UPSCALE else 1f
+
     /** 줄 높이의 중앙값 (인식 입력 기준 px). 높이를 모르는 줄은 세지 않는다. 줄이 없으면 null. */
     fun medianLineHeight(blocks: List<OcrBlock>, heightOf: (OcrLine) -> Int? = { it.bounds?.height() }): Float? {
         val heights = blocks.flatMap { it.lines }.mapNotNull(heightOf).filter { it > 0 }.sorted()

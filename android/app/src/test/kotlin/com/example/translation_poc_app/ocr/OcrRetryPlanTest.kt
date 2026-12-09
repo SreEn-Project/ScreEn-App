@@ -56,4 +56,10 @@ class OcrRetryPlanTest {
         assertTrue(OcrRetryPlan.preferRetry(first, result(block("hello world and more text", 0.9f))))
         assertFalse(OcrRetryPlan.preferRetry(first, result(block("hello world", 0.9f))))
     }
+
+    @Test
+    fun `처음부터 1점5배 확대하되 너무 커지면 원본`() {
+        assertEquals(1.5f, OcrRetryPlan.firstUpscale(900, 2000), 0f)
+        assertEquals(1f, OcrRetryPlan.firstUpscale(1200, 2200), 0f)
+    }
 }

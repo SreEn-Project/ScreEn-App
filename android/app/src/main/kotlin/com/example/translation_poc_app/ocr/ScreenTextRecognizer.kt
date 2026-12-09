@@ -88,7 +88,9 @@ class ScreenTextRecognizer : Closeable {
                     return it
                 }
             }
-            var result = read(InputImage.fromBitmap(input, 0), sourceLanguage, 1f / scale, input.height / scale)
+            // 작은 글자를 놓치지 않게 처음부터 1.5배 확대해 읽는다 (#211, 실측: 글자 수 +0~22%, 시간 비슷). 너무 커지면 원본 그대로.
+            val firstUp = OcrRetryPlan.firstUpscale(input.width, input.height)
+            var result = readScaled(input, firstUp, sourceLanguage, scale)
             var wasInverted = false
             // 거의 못 읽은 화면은 어두운 배경의 밝은 글자일 수 있다. 이 경우에만 색을 뒤집어 한 번 더 읽는다 (#21).
             if (OcrSelection.charCount(result.blocks) < OcrSelection.MIN_TRUSTED_CHARS) {
@@ -104,26 +106,27 @@ class ScreenTextRecognizer : Closeable {
                     inverted.recycle()
                 }
             }
-            // 글자가 작거나 · 못 읽었거나 · 신뢰도가 낮으면 흑백 · 대비 보정 + 확대해 한 번 더 읽는다 (#211).
+            // 글자가 작거나 · 못 읽었거나 · 신뢰도가 낮으면 더 확대해 한 번 더 읽는다 (#211).
             val up = OcrRetryPlan.upscaleFor(
                 result.blocks,
                 OcrRetryPlan.medianLineHeight(result.blocks)?.times(scale),
                 input.width,
                 input.height,
             )
-            if (up > 1f) {
-                val boosted = enhanced(input, up, wasInverted)
+            // 처음에 이미 확대해 읽었다면 그보다 더 키울 수 있을 때만 다시 읽는다.
+            if (up > firstUp * 1.1f) {
+                val boosted = enhanced(input, up, wasInverted, filter = wasInverted)
                 try {
                     val retry = read(InputImage.fromBitmap(boosted, 0), sourceLanguage, 1f / (scale * up), input.height / scale)
                     if (OcrRetryPlan.preferRetry(result, retry)) {
-                        Log.i(TAG, "확대 x%.1f + 대비 보정으로 읽은 결과가 더 낫다".format(up))
+                        Log.i(TAG, "확대 x%.1f로 읽은 결과가 더 낫다".format(up))
                         result = retry
                     }
                 } finally {
                     boosted.recycle()
                 }
             }
-            if (BuildConfig.DEBUG) compareVariants(input, sourceLanguage, scale, result)
+            if (BuildConfig.DEBUG) compareVariants(input, sourceLanguage, scale)
             synchronized(this) {
                 cache = key to result
                 // 색을 뒤집어 읽은 화면은 잘라 읽을 때도 뒤집어야 해서 기준으로 삼지 않는다.
@@ -228,11 +231,22 @@ class ScreenTextRecognizer : Closeable {
         }.awaitAll()
     }
 
+    /** [up]배 확대해(1이면 그대로) 읽는다. 좌표는 원래 화면 기준으로 돌려준다. */
+    private suspend fun readScaled(input: Bitmap, up: Float, sourceLanguage: String?, scale: Float): OcrResult {
+        if (up <= 1f) return read(InputImage.fromBitmap(input, 0), sourceLanguage, 1f / scale, input.height / scale)
+        val big = enhanced(input, up, invert = false, filter = false)
+        try {
+            return read(InputImage.fromBitmap(big, 0), sourceLanguage, 1f / (scale * up), input.height / scale)
+        } finally {
+            big.recycle()
+        }
+    }
+
     /**
      * 디버그 전용 (#217): 같은 화면을 전처리 방식별로 읽어 비교 로그를 남긴다. 결과는 쓰지 않는다.
      * `adb logcat -s ScreenTextRecognizer`로 본다.
      */
-    private suspend fun compareVariants(input: Bitmap, sourceLanguage: String?, scale: Float, first: OcrResult) {
+    private suspend fun compareVariants(input: Bitmap, sourceLanguage: String?, scale: Float) {
         try {
             val variants = listOf(
                 Triple("흑백+대비 x1.0", 1f, true),
@@ -241,13 +255,13 @@ class ScreenTextRecognizer : Closeable {
                 Triple("확대 x2.0 + 흑백+대비", 2f, true),
             )
             fun lines(r: OcrResult) = r.blocks.flatMap { it.lines }.map { it.text.trim() }.filter { it.isNotEmpty() }
-            val base = lines(first)
-            val baseSet = base.toSet()
             val t0 = System.nanoTime()
             val baseline = read(InputImage.fromBitmap(input, 0), sourceLanguage, 1f / scale, input.height / scale)
             val baseMs = (System.nanoTime() - t0) / 1_000_000
+            val base = lines(baseline)
+            val baseSet = base.toSet()
             val sb = StringBuilder("전처리 비교 ${input.width}x${input.height}\n")
-            sb.append("  원본: ${base.size}줄 ${OcrSelection.charCount(first.blocks)}자 신뢰도 ${"%.2f".format(OcrRetryPlan.meanConfidence(first.blocks))} ${baseMs}ms\n")
+            sb.append("  원본: ${base.size}줄 ${OcrSelection.charCount(baseline.blocks)}자 신뢰도 ${"%.2f".format(OcrRetryPlan.meanConfidence(baseline.blocks))} ${baseMs}ms\n")
             for ((name, up, filter) in variants) {
                 if (maxOf(input.width, input.height) * up > OcrRetryPlan.MAX_UPSCALED_SIDE) continue
                 val bmp = enhanced(input, up, false, filter)
