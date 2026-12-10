@@ -34,7 +34,9 @@ object OcrBlockMerger {
     const val MAX_LEFT_SHIFT_RATIO = 1.0f
 
     /** 위에서 아래로, 화면 순서대로 정렬한 [blocks] 중 이어지는 것을 합친다. 좌표 없는 블록은 그대로 둔다. */
-    fun merge(blocks: List<OcrBlock>): List<OcrBlock> {
+    fun merge(input: List<OcrBlock>): List<OcrBlock> {
+        if (input.size < 2) return input
+        val blocks = absorbContained(input)
         if (blocks.size < 2) return blocks
         // 이 화면의 문단 줄 간격을 재서, 잴 수 있으면 넓은 간격의 한도를 거기에 맞춘다 (#223).
         val pitch = paragraphPitch(gapRatios(blocks))
@@ -91,6 +93,65 @@ object OcrBlockMerger {
         }
         val endsSentence = textA.trimEnd().lastOrNull()?.let { it in SENTENCE_END } ?: false
         return !endsSentence
+    }
+
+    /** 이 비율 이상이 다른 블록 영역 안에 들어 있으면 그 블록의 일부로 본다 (#225). */
+    const val CONTAINED_RATIO = 0.6f
+
+    /** [inner]의 [CONTAINED_RATIO] 이상이 [outer] 안에 들어 있고 [outer]가 더 큰가. 순수 판단. */
+    fun mostlyInside(inner: Box, outer: Box): Boolean {
+        val area = inner.width.toLong() * inner.height
+        if (area <= 0 || outer.width.toLong() * outer.height <= area) return false
+        val w = minOf(inner.right, outer.right) - maxOf(inner.left, outer.left)
+        val h = minOf(inner.bottom, outer.bottom) - maxOf(inner.top, outer.top)
+        if (w <= 0 || h <= 0) return false
+        return w.toLong() * h >= area * CONTAINED_RATIO
+    }
+
+    /**
+     * 다른 블록의 영역 안에 거의 들어가는 블록(구제로 살아난 줄, 흩어진 조각)을 그 블록에 흡수한다 (#225).
+     * 안 그러면 문단으로 합쳐진 넓은 영역 안에 작은 번역이 따로 떠서 이미 번역된 문단 위에 겹친다.
+     * 글자 체계가 같고 글자 높이가 비슷할 때만, 줄을 위에서 아래 순서로 합친다.
+     */
+    fun absorbContained(blocks: List<OcrBlock>): List<OcrBlock> {
+        val result = blocks.toMutableList()
+        var changed = true
+        while (changed) {
+            changed = false
+            outer@ for (i in result.indices) {
+                val inner = result[i]
+                val ib = inner.bounds?.toBox() ?: continue
+                val hi = lineHeight(inner, ib)
+                for (j in result.indices) {
+                    if (i == j) continue
+                    val host = result[j]
+                    val hb = host.bounds?.toBox() ?: continue
+                    if (!mostlyInside(ib, hb)) continue
+                    val ki = OcrScriptSplitter.kindOf(inner.text)
+                    val kh = OcrScriptSplitter.kindOf(host.text)
+                    if (ki != null && kh != null && ki != kh) continue
+                    val hh = lineHeight(host, hb)
+                    if (hi <= 0 || hh <= 0 || minOf(hi, hh).toFloat() / maxOf(hi, hh) < MIN_HEIGHT_RATIO) continue
+                    result[j] = absorb(host, inner)
+                    result.removeAt(i)
+                    changed = true
+                    break@outer
+                }
+            }
+        }
+        return result
+    }
+
+    private fun absorb(host: OcrBlock, inner: OcrBlock): OcrBlock {
+        val lines = (host.lines + inner.lines).sortedBy { it.bounds?.top ?: Int.MAX_VALUE }
+        val ra = host.bounds
+        val rb = inner.bounds
+        val union = if (ra != null && rb != null) {
+            Rect(minOf(ra.left, rb.left), minOf(ra.top, rb.top), maxOf(ra.right, rb.right), maxOf(ra.bottom, rb.bottom))
+        } else {
+            ra ?: rb
+        }
+        return OcrBlock(lines.joinToString("\n") { it.text }, union, lines, host.language)
     }
 
     /** 줄 간격 기준을 믿으려면 모아야 하는 간격 값 수. */

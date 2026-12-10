@@ -51,6 +51,18 @@ class OcrCleanAndMergeTest {
     }
 
     @Test
+    fun `다른 블록 영역 안에 거의 들어가는 블록은 그 블록의 일부로 본다`() {
+        val paragraph = Box(100, 100, 580, 400)
+        assertTrue(OcrBlockMerger.mostlyInside(Box(110, 200, 570, 220), paragraph))
+        // 일부만 걸치면 아니다
+        assertFalse(OcrBlockMerger.mostlyInside(Box(500, 380, 700, 420), paragraph))
+        // 더 큰 쪽이 안에 들어가는 쪽이 될 수는 없다
+        assertFalse(OcrBlockMerger.mostlyInside(paragraph, Box(110, 200, 570, 220)))
+        // 겹치지 않으면 아니다
+        assertFalse(OcrBlockMerger.mostlyInside(Box(100, 500, 300, 520), paragraph))
+    }
+
+    @Test
     fun `줄 간격 기준은 값이 3개 이상이고 비슷할 때만 구한다`() {
         assertEquals(0.94f, OcrBlockMerger.paragraphPitch(listOf(0.93f, 0.94f, 0.95f, 0.94f, 1.9f))!!, 0.001f)
         assertEquals(null, OcrBlockMerger.paragraphPitch(listOf(0.94f, 0.95f)))
