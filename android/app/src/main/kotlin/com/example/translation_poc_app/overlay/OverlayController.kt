@@ -372,9 +372,11 @@ class OverlayController(
                     },
                     // 글자 자리를 먼저 보여 주고 번역이 끝날 때까지 로딩 표시를 건다 (덮어쓰기 표시일 때).
                     onPending = { regions ->
-                        if (shownDisplay == ResultDisplay.OVERLAY && regions.isNotEmpty()) {
+                        if (shownDisplay == ResultDisplay.OVERLAY) {
+                            val hadEarly = pendingRegions.isNotEmpty()
                             pendingRegions = regions
-                            showSheet(null, regions, final = false)
+                            // 첫 읽기 때 띄운 로딩 표시가 있는데 번역할 게 없다면 걷는다 (#221).
+                            if (regions.isNotEmpty()) showSheet(null, regions, final = false) else if (hadEarly) removeSheet()
                         }
                     },
                     // 끝난 블록부터 먼저 보여 준다 (#41). 마지막에 전체 결과로 바뀐다.

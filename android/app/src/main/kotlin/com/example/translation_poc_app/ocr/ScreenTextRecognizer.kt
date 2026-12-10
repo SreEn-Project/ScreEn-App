@@ -64,7 +64,13 @@ class ScreenTextRecognizer : Closeable {
      * [incremental]이면(자동 번역) 직전에 읽은 화면과 견줘 바뀐 영역만 다시 읽고 나머지 블록은 이전 결과를 쓴다 (#43).
      * 비교할 수 없거나 너무 많이 바뀌었으면 통째로 읽는다.
      */
-    suspend fun recognize(bitmap: Bitmap, sourceLanguage: String? = null, incremental: Boolean = false): OcrResult {
+    suspend fun recognize(
+        bitmap: Bitmap,
+        sourceLanguage: String? = null,
+        incremental: Boolean = false,
+        /** 첫 읽기가 끝나고 구제(버려진 줄 다시 읽기) 전에 그때까지의 결과를 알린다 (#221). 로딩 표시를 일찍 띄우는 용도. */
+        onProvisional: (OcrResult) -> Unit = {},
+    ): OcrResult {
         // 글자 인식 시간은 픽셀 수에 거의 비례한다. 긴 변을 줄여 읽고, 좌표는 원래 크기로 되돌린다 (#11). 너무 줄이면 작은 글자가 뭉개져 누락되므로 상한을 2000px로 둔다 (#178).
         val scale = minOf(1f, MAX_SIDE.toFloat() / maxOf(bitmap.width, bitmap.height))
         val input = if (scale < 1f) {
@@ -90,7 +96,7 @@ class ScreenTextRecognizer : Closeable {
             }
             // 작은 글자를 놓치지 않게 처음부터 1.5배 확대해 읽는다 (#211, 실측: 글자 수 +0~22%, 시간 비슷). 너무 커지면 원본 그대로.
             val firstUp = OcrRetryPlan.firstUpscale(input.width, input.height)
-            var result = readScaled(input, firstUp, sourceLanguage, scale)
+            var result = readScaled(input, firstUp, sourceLanguage, scale, onProvisional)
             var wasInverted = false
             // 거의 못 읽은 화면은 어두운 배경의 밝은 글자일 수 있다. 이 경우에만 색을 뒤집어 한 번 더 읽는다 (#21).
             if (OcrSelection.charCount(result.blocks) < OcrSelection.MIN_TRUSTED_CHARS) {
@@ -203,7 +209,13 @@ class ScreenTextRecognizer : Closeable {
     }
 
     /** [referenceHeight]는 결과 좌표계에서의 화면 전체 높이 — 작은 글자 거르기의 기준 (#178). */
-    private suspend fun read(image: InputImage, sourceLanguage: String?, factor: Float, referenceHeight: Float): OcrResult {
+    private suspend fun read(
+        image: InputImage,
+        sourceLanguage: String?,
+        factor: Float,
+        referenceHeight: Float,
+        onProvisional: ((OcrResult) -> Unit)? = null,
+    ): OcrResult {
         val auto = OcrSelection.scriptsFor(sourceLanguage).size > 1
         val first = if (auto) setOf(lastWinner) else OcrSelection.scriptsFor(sourceLanguage)
         var results = readWith(image, first, factor, referenceHeight)
@@ -211,7 +223,16 @@ class ScreenTextRecognizer : Closeable {
             Log.i(TAG, "첫 인식기(${lastWinner}) 결과가 미덥지 않아 나머지도 읽는다")
             results = results + readWith(image, OcrSelection.remainingAuto(lastWinner), factor, referenceHeight)
         }
-        val best = OcrSelection.pickBest(results.map { it.filtered }) ?: OcrResult(Script.LATIN, emptyList())
+        var best = OcrSelection.pickBest(results.map { it.filtered }) ?: OcrResult(Script.LATIN, emptyList())
+        // 구제는 시간이 걸리니 먼저 지금 결과를 알려 로딩 표시를 띄우게 한다 (#221).
+        if (best.blocks.isNotEmpty()) onProvisional?.invoke(best)
+        val chosen = results.firstOrNull { it.filtered === best }
+        if (chosen != null) {
+            val rescued = rescue(best.script, image, chosen.raw, best.blocks, factor)
+            if (rescued.isNotEmpty()) {
+                best = best.copy(blocks = (best.blocks + rescued).sortedWith(compareBy({ it.bounds?.top ?: 0 }, { it.bounds?.left ?: 0 })))
+            }
+        }
         // 진단 (#25): 인식기별 글자 수 · 평균 신뢰도, 거르고 남은 글자 수.
         Log.i(TAG, "인식 ${image.width}x${image.height}: " + results.joinToString(" / ") {
             "${it.filtered.script} ${OcrSelection.describe(it.raw)} → 남음 ${OcrSelection.charCount(it.filtered.blocks)}자"
@@ -229,25 +250,17 @@ class ScreenTextRecognizer : Closeable {
                 val afterConfidence = OcrSelection.filterLowConfidence(raw)
                 val filteredBlocks = OcrTinyTextFilter.filter(afterConfidence, referenceHeight)
                 if (BuildConfig.DEBUG) logDropped(script, raw, afterConfidence, filteredBlocks)
-                // 버려진 줄은 잘라 확대해 다시 읽고, 믿을 만하게 읽히면 살린다 (#219).
-                val filtered = OcrResult(script, filteredBlocks)
-                val rescued = rescue(script, image, raw, filteredBlocks, factor)
-                val merged = if (rescued.isEmpty()) {
-                    filtered
-                } else {
-                    filtered.copy(blocks = (filtered.blocks + rescued).sortedWith(compareBy({ it.bounds?.top ?: 0 }, { it.bounds?.left ?: 0 })))
-                }
-                Read(raw, merged)
+                Read(raw, OcrResult(script, filteredBlocks))
             }
         }.awaitAll()
     }
 
     /** [up]배 확대해(1이면 그대로) 읽는다. 좌표는 원래 화면 기준으로 돌려준다. */
-    private suspend fun readScaled(input: Bitmap, up: Float, sourceLanguage: String?, scale: Float): OcrResult {
-        if (up <= 1f) return read(InputImage.fromBitmap(input, 0), sourceLanguage, 1f / scale, input.height / scale)
+    private suspend fun readScaled(input: Bitmap, up: Float, sourceLanguage: String?, scale: Float, onProvisional: ((OcrResult) -> Unit)? = null): OcrResult {
+        if (up <= 1f) return read(InputImage.fromBitmap(input, 0), sourceLanguage, 1f / scale, input.height / scale, onProvisional)
         val big = enhanced(input, up, invert = false, filter = false)
         try {
-            return read(InputImage.fromBitmap(big, 0), sourceLanguage, 1f / (scale * up), input.height / scale)
+            return read(InputImage.fromBitmap(big, 0), sourceLanguage, 1f / (scale * up), input.height / scale, onProvisional)
         } finally {
             big.recycle()
         }

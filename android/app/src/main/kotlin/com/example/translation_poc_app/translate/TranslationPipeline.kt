@@ -87,6 +87,17 @@ data class PipelineTimings(
 }
 
 /** 캡처 프레임에서 [region]만 잘라낸 새 프레임. 원래 비트맵은 그대로 둔다 (부른 쪽이 해제). */
+/** 인식 좌표(잘린 영역 기준) → 화면 전체 대비 비율 영역. */
+private fun regionOf(rect: android.graphics.Rect, origin: PixelRect?, screenWidth: Int, screenHeight: Int): NormalizedRegion {
+    val dx = origin?.left ?: 0
+    val dy = origin?.top ?: 0
+    return NormalizedRegion.fromPixels(
+        PixelRect(rect.left + dx, rect.top + dy, rect.right + dx, rect.bottom + dy),
+        screenWidth,
+        screenHeight,
+    )
+}
+
 private fun CaptureResult.Frame.cropped(region: NormalizedRegion): CaptureResult.Frame {
     val rect = region.toPixels(bitmap.width, bitmap.height)
     return CaptureResult.Frame(Bitmap.createBitmap(bitmap, rect.left, rect.top, rect.width, rect.height))
@@ -94,7 +105,7 @@ private fun CaptureResult.Frame.cropped(region: NormalizedRegion): CaptureResult
 
 class TranslationPipeline(
     private val capture: suspend () -> CaptureResult,
-    private val recognize: suspend (CaptureResult.Frame, incremental: Boolean) -> OcrResult,
+    private val recognize: suspend (CaptureResult.Frame, incremental: Boolean, onProvisional: (OcrResult) -> Unit) -> OcrResult,
     private val detect: suspend (OcrResult, targetLanguage: String) -> List<DetectedBlock>,
     private val engineFor: (Settings) -> TranslationEngine,
     /** AI 엔진을 쓸 때 먼저 보여 줄 빠른 엔진(ML Kit). null이면 먼저 보여 주지 않는다. */
@@ -152,7 +163,12 @@ class TranslationPipeline(
                         (origin?.let { " (영역 ${it.left},${it.top}-${it.right},${it.bottom})" } ?: " (전체)") +
                         " ${stats ?: ""}",
                 )
-                recognize(target, incremental)
+                recognize(target, incremental) { first ->
+                    // 첫 읽기 직후, 구제 · 언어 판별 전에 글자 자리를 먼저 알려 로딩 표시를 띄운다 (#221).
+                    val early = OcrBlockMerger.merge(OcrScriptSplitter.split(OcrPostProcessor.process(OcrCleaner.clean(first.blocks))))
+                    val regions = early.mapNotNull { block -> block.bounds?.let { regionOf(it, origin, screenWidth, screenHeight) } }
+                    if (regions.isNotEmpty()) onPending(regions)
+                }
             } finally {
                 target.bitmap.recycle()
                 frame.bitmap.recycle()
@@ -179,17 +195,7 @@ class TranslationPipeline(
             val style = if (current.allowedEngines.any { it.isAi }) AiStyle(current.aiTone, current.glossary) else AiStyle.NONE
             val requests = TranslationAssembler.requests(detected, current.targetLanguage, style)
             val lineHeight = { block: OcrBlock -> medianLineHeight(block)?.let { it.toFloat() / screenHeight } }
-            val bounds = { block: OcrBlock ->
-                block.bounds?.let {
-                    val dx = origin?.left ?: 0
-                    val dy = origin?.top ?: 0
-                    NormalizedRegion.fromPixels(
-                        PixelRect(it.left + dx, it.top + dy, it.right + dx, it.bottom + dy),
-                        screenWidth,
-                        screenHeight,
-                    )
-                }
-            }
+            val bounds = { block: OcrBlock -> block.bounds?.let { regionOf(it, origin, screenWidth, screenHeight) } }
             onPending(detected.filter { it.decision.action == BlockAction.TRANSLATE }.mapNotNull { bounds(it.block) })
             val preview = previewEngineFor(current)?.takeIf { it.id != engine.id }
             val results = if (preview == null) {
