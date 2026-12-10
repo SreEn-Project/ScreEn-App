@@ -239,10 +239,18 @@ private fun fitText(
     //    같은 크기로 더 적은 줄에 들어가는 게 글자를 줄이는 것보다 낫다 (#226).
     for (i in 0..steps) {
         val px = sizeAt(OverlayFontPlan.SHRINK_FLOOR, i, steps)
-        for (k in 0..steps) {
-            val w = box.width + (maxWidth - box.width) * k / steps
-            if (neededAt(px, w) <= (box.height - vPad).coerceAtLeast(1f)) return Fit(box.copy(width = w), with(density) { px.toSp() }.value)
+        val avail = (box.height - vPad).coerceAtLeast(1f)
+        // 원래 폭에서 들어가면 그대로, 최대 폭에서도 안 들어가면 다음(더 작은) 크기로.
+        if (neededAt(px, box.width) <= avail) return Fit(box, with(density) { px.toSp() }.value)
+        if (maxWidth <= box.width || neededAt(px, maxWidth) > avail) continue
+        // 들어가는 가장 좁은 폭을 찾는다 (필요한 만큼만 넓힌다).
+        var lo = box.width
+        var hi = maxWidth
+        repeat(8) {
+            val mid = (lo + hi) / 2f
+            if (neededAt(px, mid) <= avail) hi = mid else lo = mid
         }
+        return Fit(box.copy(width = hi.coerceAtMost(maxWidth)), with(density) { px.toSp() }.value)
     }
     // 이후는 가로로 한계까지 넓힌 상자에서 아래로 늘려 본다.
     val wide = box.copy(width = maxWidth)
