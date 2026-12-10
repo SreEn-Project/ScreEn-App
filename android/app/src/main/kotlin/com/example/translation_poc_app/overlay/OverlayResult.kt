@@ -118,7 +118,13 @@ internal fun OverlayResult(
             val region = item.bounds ?: continue
             val text = item.translated.orEmpty()
             val style = OverlayTheme.translated.copy(color = if (refining) Color.White.copy(alpha = 0.75f) else Color.White)
-            val fit = fitText(measurer, text, style, paddedBox(region, widthPx, heightPx, pad), targets[index], density, growLimits[index], growRights[index])
+            // 여백(pad)을 붙인 막이 아래 막과 겹치지 않게, 처음 높이부터 아래 막 위까지로 제한한다.
+            // 원문 자체 높이보다는 줄이지 않는다 (#230).
+            val padded = paddedBox(region, widthPx, heightPx, pad)
+            val rawHeight = paddedBox(region, widthPx, heightPx, 0f).height
+            val limit = growLimits[index]
+            val startBox = if (limit < padded.top + padded.height) padded.copy(height = maxOf(limit - padded.top, rawHeight)) else padded
+            val fit = fitText(measurer, text, style, startBox, targets[index], density, limit, growRights[index])
             val box = fit.box
             val fontSp = fit.sp
             // 원문 흐름을 따른다: 짧은 한 줄 라벨만 가운데, 나머지는 왼쪽 (#215).
