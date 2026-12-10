@@ -72,8 +72,11 @@ class ScreenTextRecognizer : Closeable {
         onProvisional: (OcrResult) -> Unit = {},
         /** 이 글자는 구제(다시 읽기)하지 않는다 — 이미 목표 언어인 줄 등 (#222). */
         skipRescue: (String) -> Boolean = { false },
+        /** 첫 읽기에서 버려진 줄이 다시 읽혀 살아날 때마다 그 줄을 알린다 (#224). 바로 번역 · 표시하는 용도. */
+        onRescued: (OcrBlock) -> Unit = {},
     ): OcrResult {
         this.skipRescue = skipRescue
+        this.rescuedSink = onRescued
         // 글자 인식 시간은 픽셀 수에 거의 비례한다. 긴 변을 줄여 읽고, 좌표는 원래 크기로 되돌린다 (#11). 너무 줄이면 작은 글자가 뭉개져 누락되므로 상한을 2000px로 둔다 (#178).
         val scale = minOf(1f, MAX_SIDE.toFloat() / maxOf(bitmap.width, bitmap.height))
         val input = if (scale < 1f) {
@@ -231,7 +234,8 @@ class ScreenTextRecognizer : Closeable {
         if (best.blocks.isNotEmpty()) onProvisional?.invoke(best)
         val chosen = results.firstOrNull { it.filtered === best }
         if (chosen != null) {
-            val rescued = rescue(best.script, image, chosen.raw, best.blocks, factor)
+            // 살아난 줄을 바로 알리는 건 첫 읽기(onProvisional이 있는 읽기)만 — 다시 읽는 변형들이 같은 줄을 겹쳐 알리지 않게.
+            val rescued = rescue(best.script, image, chosen.raw, best.blocks, factor, if (onProvisional != null) rescuedSink else null)
             if (rescued.isNotEmpty()) {
                 best = best.copy(blocks = (best.blocks + rescued).sortedWith(compareBy({ it.bounds?.top ?: 0 }, { it.bounds?.left ?: 0 })))
             }
@@ -245,6 +249,7 @@ class ScreenTextRecognizer : Closeable {
     }
 
     @Volatile private var skipRescue: (String) -> Boolean = { false }
+    @Volatile private var rescuedSink: (OcrBlock) -> Unit = {}
 
     private class Read(val raw: List<OcrBlock>, val filtered: OcrResult)
 
@@ -344,7 +349,7 @@ class ScreenTextRecognizer : Closeable {
      * 필터에서 버려진 줄을 그 영역만 잘라 확대해 다시 읽는다 (#219). 믿을 만하게 읽히면 줄 하나짜리 블록으로 돌려준다.
      * 비트맵으로 만든 입력일 때만 쓸 수 있다.
      */
-    private suspend fun rescue(script: Script, image: InputImage, raw: List<OcrBlock>, kept: List<OcrBlock>, factor: Float): List<OcrBlock> {
+    private suspend fun rescue(script: Script, image: InputImage, raw: List<OcrBlock>, kept: List<OcrBlock>, factor: Float, onRescued: ((OcrBlock) -> Unit)? = null): List<OcrBlock> {
         val src = image.bitmapInternal ?: return emptyList()
         val keptLines = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<OcrLine, Boolean>())
         kept.forEach { b -> keptLines.addAll(b.lines) }
@@ -373,8 +378,12 @@ class ScreenTextRecognizer : Closeable {
                     val conf = (lines.sumOf { l -> (l.text.count { !it.isWhitespace() } * l.confidence).toDouble() } / chars).toFloat()
                     val reread = OcrLine(text, c.line.bounds, conf)
                     if (OcrRescuePlan.accept(c.line, reread)) {
-                        out += OcrBlock(text, c.line.bounds, listOf(reread), c.language)
+                        val block = OcrBlock(text, c.line.bounds, listOf(reread), c.language)
+                        out += block
+                        onRescued?.invoke(block)
                         if (BuildConfig.DEBUG) Log.i(TAG, "구제: [신뢰도 ${"%.2f".format(c.line.confidence)}→${"%.2f".format(conf)} x${"%.1f".format(up)}] ${c.line.text.take(30)} → ${text.take(30)}")
+                    } else if (BuildConfig.DEBUG) {
+                        Log.i(TAG, "구제 실패: [신뢰도 ${"%.2f".format(c.line.confidence)}→${"%.2f".format(conf)} x${"%.1f".format(up)}] ${c.line.text.take(30)} → ${text.take(30)}")
                     }
                 } finally {
                     big.recycle()
@@ -383,6 +392,7 @@ class ScreenTextRecognizer : Closeable {
                 Log.w(TAG, "다시 읽기 실패: ${e.message}")
             }
         }
+        if (BuildConfig.DEBUG) Log.i(TAG, "구제 시도 ${candidates.size}줄 → 살림 ${out.size}줄")
         return out
     }
 

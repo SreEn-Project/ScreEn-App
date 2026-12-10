@@ -110,7 +110,7 @@ private fun CaptureResult.Frame.cropped(region: NormalizedRegion): CaptureResult
 
 class TranslationPipeline(
     private val capture: suspend () -> CaptureResult,
-    private val recognize: suspend (CaptureResult.Frame, incremental: Boolean, onProvisional: (OcrResult) -> Unit, skipRescue: (String) -> Boolean) -> OcrResult,
+    private val recognize: suspend (CaptureResult.Frame, incremental: Boolean, onProvisional: (OcrResult) -> Unit, skipRescue: (String) -> Boolean, onRescued: (OcrBlock) -> Unit) -> OcrResult,
     private val detect: suspend (OcrResult, targetLanguage: String) -> List<DetectedBlock>,
     private val engineFor: (Settings) -> TranslationEngine,
     /** AI 엔진을 쓸 때 먼저 보여 줄 빠른 엔진(ML Kit). null이면 먼저 보여 주지 않는다. */
@@ -168,7 +168,19 @@ class TranslationPipeline(
             val bounds = { block: OcrBlock -> block.bounds?.let { regionOf(it, origin, screenWidth, screenHeight) } }
             // 첫 읽기가 끝나면 구제(느림)와 별개로 그 결과부터 바로 판별 · 번역한다 (#222). 번역은 캐시에 쌓여, 구제까지 끝난 최종 결과는 바뀐 블록만 새로 번역한다.
             val earlyScope = CoroutineScope(currentCoroutineContext() + SupervisorJob(currentCoroutineContext()[Job]))
-            var early: Job? = null
+            val earlyJobs = java.util.Collections.synchronizedList(mutableListOf<Job>())
+            // 블록들을 바로 판별 · 번역해 로딩 표시와 부분 결과를 올린다. 번역은 캐시에 쌓인다.
+            suspend fun translateEarly(source: OcrResult, eb: List<OcrBlock>) {
+                if (eb.isEmpty()) return
+                val det = detectCached(source, eb, current.targetLanguage)
+                // 언어가 맞지 않는(이미 목표 언어 등) 블록은 여기서 빠지고, 번역할 블록만 로딩 표시를 띄운다.
+                onPending(det.filter { it.decision.action == BlockAction.TRANSLATE }.mapNotNull { bounds(it.block) })
+                val reqs = TranslationAssembler.requests(det, current.targetLanguage, style)
+                translateAll(engine, reqs, onProgress = { partial ->
+                    TranslationAssembler.assemblePartial(det, partial, engine.id, current.targetLanguage, lineHeight, bounds)?.let(onPartial)
+                }) { }
+            }
+            var firstResult: OcrResult? = null
             val ocr = try {
                 stats = runCatching { FrameStats.of(target.bitmap) }.getOrNull()
                 log(
@@ -177,29 +189,34 @@ class TranslationPipeline(
                         " ${stats ?: ""}",
                 )
                 recognize(target, incremental, { first ->
-                    early = earlyScope.launch {
+                    firstResult = first
+                    earlyJobs += earlyScope.launch {
                         try {
-                            val eb = OcrBlockMerger.merge(OcrScriptSplitter.split(OcrPostProcessor.process(OcrCleaner.clean(first.blocks))))
-                            if (eb.isEmpty()) return@launch
-                            val det = detectCached(first, eb, current.targetLanguage)
-                            // 언어가 맞지 않는(이미 목표 언어 등) 블록은 여기서 빠지고, 번역할 블록만 로딩 표시를 띄운다.
-                            onPending(det.filter { it.decision.action == BlockAction.TRANSLATE }.mapNotNull { bounds(it.block) })
-                            val reqs = TranslationAssembler.requests(det, current.targetLanguage, style)
-                            translateAll(engine, reqs, onProgress = { partial ->
-                                TranslationAssembler.assemblePartial(det, partial, engine.id, current.targetLanguage, lineHeight, bounds)?.let(onPartial)
-                            }) { }
+                            translateEarly(first, OcrBlockMerger.merge(OcrScriptSplitter.split(OcrPostProcessor.process(OcrCleaner.clean(first.blocks)))))
                         } catch (e: CancellationException) {
                             throw e
                         } catch (e: Exception) {
                             log("먼저 번역 실패: ${e.message}")
                         }
                     }
-                }) { text -> LanguagePlan.scriptLanguage(text) == current.targetLanguage }
+                }, { text -> LanguagePlan.scriptLanguage(text) == current.targetLanguage }) { rescued ->
+                    // 구제로 살아난 줄도 바로 로딩 표시 → 번역을 띄운다 (#224).
+                    val source = firstResult ?: return@recognize
+                    earlyJobs += earlyScope.launch {
+                        try {
+                            translateEarly(source, OcrScriptSplitter.split(listOf(rescued)))
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            log("구제 줄 번역 실패: ${e.message}")
+                        }
+                    }
+                }
             } finally {
                 target.bitmap.recycle()
                 frame.bitmap.recycle()
             }
-            early?.join()
+            earlyJobs.toList().forEach { it.join() }
             val ocrMs = lap()
             // 잡음 줄을 빼고, 흔한 오인식을 고치고(#45), 쪼개진 문단은 이어 붙여 번역 문맥을 늘린다 (#19).
             val blocks = OcrBlockMerger.merge(OcrScriptSplitter.split(OcrPostProcessor.process(OcrCleaner.clean(ocr.blocks))))
@@ -219,7 +236,7 @@ class TranslationPipeline(
             val detectMs = lap()
             val requests = TranslationAssembler.requests(detected, current.targetLanguage, style)
             // 먼저 번역을 시작했다면 로딩 표시는 이미 떠 있다 — 다시 올리면 먼저 나온 번역이 지워진다.
-            if (early == null) onPending(detected.filter { it.decision.action == BlockAction.TRANSLATE }.mapNotNull { bounds(it.block) })
+            if (earlyJobs.isEmpty()) onPending(detected.filter { it.decision.action == BlockAction.TRANSLATE }.mapNotNull { bounds(it.block) })
             val preview = previewEngineFor(current)?.takeIf { it.id != engine.id }
             val results = if (preview == null) {
                 translateAll(engine, requests, onProgress = { partial ->

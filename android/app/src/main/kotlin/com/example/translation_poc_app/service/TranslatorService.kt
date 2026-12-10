@@ -18,6 +18,7 @@ import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import com.example.translation_poc_app.capture.CaptureResult
 import com.example.translation_poc_app.capture.ScreenCapturer
+import com.example.translation_poc_app.ocr.OcrBlock
 import com.example.translation_poc_app.ocr.OcrResult
 import com.example.translation_poc_app.ocr.ScreenTextRecognizer
 import com.example.translation_poc_app.AppGraph
@@ -77,9 +78,9 @@ class TranslatorService : LifecycleService() {
                 capturer?.awaitFreshFrame()
                 captureFrame()
             },
-            recognize = { frame, incremental, onProvisional, skipRescue ->
+            recognize = { frame, incremental, onProvisional, skipRescue, onRescued ->
                 val source = AppGraph.settingsRepository(this).current().sourceLanguage
-                recognizeText(frame, source.takeIf { it != Settings.SOURCE_LANGUAGE_AUTO }, incremental, onProvisional, skipRescue)
+                recognizeText(frame, source.takeIf { it != Settings.SOURCE_LANGUAGE_AUTO }, incremental, onProvisional, skipRescue, onRescued)
             },
             detect = { ocr, target -> languageDetector.detect(ocr.blocks, target) },
             engineFor = { translationEngine(it) },
@@ -323,8 +324,9 @@ class TranslatorService : LifecycleService() {
         incremental: Boolean = false,
         onProvisional: (OcrResult) -> Unit = {},
         skipRescue: (String) -> Boolean = { false },
+        onRescued: (OcrBlock) -> Unit = {},
     ): OcrResult =
-        textRecognizer.recognize(frame.bitmap, sourceLanguage, incremental, onProvisional, skipRescue)
+        textRecognizer.recognize(frame.bitmap, sourceLanguage, incremental, onProvisional, skipRescue, onRescued)
 
     /** 블록별 원문 언어를 감지해 번역할지 정한다 (NA-10). 대상 언어는 저장된 설정(NA-16)을 쓴다. */
     suspend fun detectLanguages(ocr: OcrResult): List<DetectedBlock> {
