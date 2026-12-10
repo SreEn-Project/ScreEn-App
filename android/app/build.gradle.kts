@@ -44,6 +44,10 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         buildConfigField("String", "CONTACT_ENDPOINT", "\"$contactEndpoint\"")
+        // debug 전용 OCR 전처리 비교 로그(같은 화면을 3번 더 읽어 약 2.4초 늘어남). 빌드할 때만 켠다:
+        //   PowerShell: $env:OCR_COMPARE="true"; flutter build apk --debug   (또는 gradle -PocrCompare=true)
+        val ocrCompare = (project.findProperty("ocrCompare") as String?) ?: System.getenv("OCR_COMPARE") ?: "false"
+        buildConfigField("boolean", "OCR_COMPARE", (ocrCompare == "true" || ocrCompare == "1").toString())
     }
 
     buildFeatures {

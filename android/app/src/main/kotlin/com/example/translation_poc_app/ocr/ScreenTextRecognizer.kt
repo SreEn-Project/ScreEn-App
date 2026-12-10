@@ -139,8 +139,8 @@ class ScreenTextRecognizer : Closeable {
                     boosted.recycle()
                 }
             }
-            // 비교 로그는 같은 화면을 3번 더 읽어 약 2.4초가 늘어난다. 평소엔 끄고, 전처리를 다시 비교할 때만 [COMPARE_VARIANTS]를 켠다 (#229).
-            if (BuildConfig.DEBUG && COMPARE_VARIANTS) compareVariants(input, sourceLanguage, scale)
+            // 비교 로그는 같은 화면을 3번 더 읽어 약 2.4초가 늘어난다. 평소엔 끄고, 빌드 옵션 OCR_COMPARE=true일 때만 돈다 (#229).
+            if (BuildConfig.DEBUG && BuildConfig.OCR_COMPARE) compareVariants(input, sourceLanguage, scale)
             synchronized(this) {
                 cache = key to result
                 // 색을 뒤집어 읽은 화면은 잘라 읽을 때도 뒤집어야 해서 기준으로 삼지 않는다.
@@ -465,9 +465,6 @@ class ScreenTextRecognizer : Closeable {
         /** 인식에 넣는 이미지의 긴 변 상한(px). 휴대폰 글자 크기는 이 정도로 줄여도 읽힌다. */
         const val MAX_SIDE = 2000
         const val TAG = "ScreenTextRecognizer"
-
-        /** debug 전용 전처리 비교 로그(재읽기 3회, 약 2.4초) 켜기. */
-        const val COMPARE_VARIANTS = false
 
         /** 흑백 대비 보정 배율 (128 기준으로 벌린다). */
         const val CONTRAST = 1.4f
