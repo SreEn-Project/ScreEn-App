@@ -51,6 +51,25 @@ object OverlayFontPlan {
             limit
         }
 
+    /**
+     * 막마다 오른쪽으로 늘릴 수 있는 한계(x, px) (#226). 세로로 이 막과 겹치는 막 중 오른쪽에 있는 가장 가까운 막의
+     * 왼쪽 − [gapPx]. 없으면 [screenWidthPx]. 영역은 (left, top, right, bottom) 픽셀. 한계는 막의 현재 오른쪽보다 작지 않다.
+     */
+    fun growLimitsRight(boxes: List<FloatArray?>, screenWidthPx: Float, gapPx: Float): List<Float> =
+        boxes.mapIndexed { i, a ->
+            if (a == null) return@mapIndexed screenWidthPx
+            var limit = screenWidthPx
+            val height = a[3] - a[1]
+            for ((j, b) in boxes.withIndex()) {
+                if (j == i || b == null) continue
+                val overlapY = minOf(a[3], b[3]) - maxOf(a[1], b[1])
+                // 세로로 충분히 겹치고(막 높이의 30% 이상) 오른쪽에 있는 막만 가로막는다.
+                if (overlapY < height * 0.3f || b[2] <= a[2] || b[0] < a[0]) continue
+                limit = minOf(limit, maxOf(b[0] - gapPx, a[2]))
+            }
+            maxOf(limit, a[2])
+        }
+
     /** 영역 너비가 화면의 이 비율 이하인 한 줄은 라벨(버튼 · 앱 이름)로 보고 가운데 정렬한다 (#215). */
     const val LABEL_MAX_WIDTH_RATIO = 0.5f
 

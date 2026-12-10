@@ -224,6 +224,7 @@ class OverlayController(
     private var layerTouchless = false
     private var layerItems by mutableStateOf<List<TranslatedItem>>(emptyList())
     private var layerPending by mutableStateOf<List<NormalizedRegion>>(emptyList())
+    private var layerObstacles by mutableStateOf<List<NormalizedRegion>>(emptyList())
 
     /** 보이는 막이 ML Kit 미리 보기이고 AI 결과를 기다리는 중인가. */
     private var layerRefining by mutableStateOf(false)
@@ -388,7 +389,7 @@ class OverlayController(
                         pendingRegions = pendingRegions.filter { it !in done }
                         // 부분 결과가 여러 번 나뉘어 오면(먼저 읽은 것, 구제로 살린 것) 자리가 같은 건 새것으로 바꾸고 나머지는 더한다.
                         val merged = partialSoFar?.let { old -> old.items.filter { o -> o.bounds == null || o.bounds !in done } + partial.items } ?: partial.items
-                        val combined = partial.copy(items = merged)
+                        val combined = partial.copy(items = merged, obstacles = ((partialSoFar?.obstacles ?: emptyList()) + partial.obstacles).distinct())
                         partialSoFar = combined
                         showSheet(combined, pendingRegions, final = false)
                     },
@@ -989,6 +990,7 @@ class OverlayController(
             emptyList()
         }
         val layerPendingNow = if (shownDisplay == ResultDisplay.OVERLAY) pending else emptyList()
+        val obstaclesNow = (outcome as? TranslationOutcome.Translated)?.obstacles ?: emptyList()
         val refiningNow = (outcome as? TranslationOutcome.Translated)?.refining == true
         val isLayer = overItems.isNotEmpty() || layerPendingNow.isNotEmpty()
         // 자동 번역 중이거나 닫힘 시간이 정해져 있으면 막이 터치를 통과시켜 아래 앱을 그대로 스크롤할 수 있게 한다
@@ -1004,6 +1006,7 @@ class OverlayController(
             if (isLayer) {
                 layerItems = overItems
                 layerPending = layerPendingNow
+                layerObstacles = obstaclesNow
                 layerRefining = refiningNow
             } else {
                 sheetOutcome = outcome
@@ -1021,6 +1024,7 @@ class OverlayController(
         layerTouchless = touchless
         layerItems = overItems
         layerPending = layerPendingNow
+        layerObstacles = obstaclesNow
         layerRefining = refiningNow
         sheetOutcome = outcome
         val params = OverlayWindow.params(
@@ -1039,6 +1043,7 @@ class OverlayController(
                 OverlayResult(
                     layerItems,
                     layerPending,
+                    obstacles = layerObstacles,
                     refining = layerRefining,
                     onDismiss = { post(::closeByUser) },
                     onPickWord = if (vocabulary != null) ({ item -> post { openBlockWindow(item) } }) else null,

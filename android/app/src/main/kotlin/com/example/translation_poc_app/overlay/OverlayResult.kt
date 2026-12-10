@@ -66,6 +66,8 @@ private const val MIN_SP = 10
 internal fun OverlayResult(
     items: List<TranslatedItem>,
     pending: List<NormalizedRegion>,
+    /** 번역하지 않고 그대로 남는 글자의 자리. 막이 늘어나도 가리지 않는다 (#226). */
+    obstacles: List<NormalizedRegion> = emptyList(),
     /** ML Kit 미리 보기: AI가 다시 번역 중이라 테두리와 흐린 글자로 구분한다. */
     refining: Boolean = false,
     onDismiss: () -> Unit,
@@ -94,26 +96,29 @@ internal fun OverlayResult(
             )
         }
         // 막이 늘어나도 아래 막과 겹치지 않게 막마다 늘릴 수 있는 한계를 미리 구한다 (#215).
-        val growLimits = remember(items, widthPx, heightPx) {
-            OverlayFontPlan.growLimits(
-                items.map { item ->
-                    val r = item.bounds
-                    if (r == null) {
-                        null
-                    } else {
-                        val b = paddedBox(r, widthPx, heightPx, pad)
-                        floatArrayOf(b.left, b.top, b.left + b.width, b.top + b.height)
-                    }
-                },
-                heightPx,
-                gapPx = pad,
-            )
+        // 번역하지 않고 남는 글자(obstacles)도 막는다: 늘어난 막이 그 글자를 덮으면 안 된다 (#226).
+        val allBoxes = remember(items, obstacles, widthPx, heightPx) {
+            (items.map { it.bounds } + obstacles).map { r ->
+                if (r == null) {
+                    null
+                } else {
+                    val b = paddedBox(r, widthPx, heightPx, pad)
+                    floatArrayOf(b.left, b.top, b.left + b.width, b.top + b.height)
+                }
+            }
+        }
+        val growLimits = remember(allBoxes, heightPx) {
+            OverlayFontPlan.growLimits(allBoxes, heightPx, gapPx = pad).take(items.size)
+        }
+        // 오른쪽에 다른 막이 없으면 그쪽으로 넓혀 줄바꿈을 줄인다 (#226).
+        val growRights = remember(allBoxes, widthPx) {
+            OverlayFontPlan.growLimitsRight(allBoxes, widthPx - pad, gapPx = pad).take(items.size)
         }
         for ((index, item) in items.withIndex()) {
             val region = item.bounds ?: continue
             val text = item.translated.orEmpty()
             val style = OverlayTheme.translated.copy(color = if (refining) Color.White.copy(alpha = 0.75f) else Color.White)
-            val fit = fitText(measurer, text, style, paddedBox(region, widthPx, heightPx, pad), targets[index], density, growLimits[index])
+            val fit = fitText(measurer, text, style, paddedBox(region, widthPx, heightPx, pad), targets[index], density, growLimits[index], growRights[index])
             val box = fit.box
             val fontSp = fit.sp
             // 원문 흐름을 따른다: 짧은 한 줄 라벨만 가운데, 나머지는 왼쪽 (#215).
@@ -216,33 +221,43 @@ private fun fitText(
     target: Float,
     density: Density,
     growLimit: Float,
+    /** 오른쪽으로 늘릴 수 있는 한계(x, px). 옆에 다른 막이 없으면 화면 끝 근처 (#226). */
+    growRight: Float = box.left + box.width,
 ): Fit {
     // 막 안쪽 여백(가로 8dp, 세로 4dp)을 뺀 공간.
     val vPad = with(density) { 4.dp.toPx() }
-    val innerW = (box.width - with(density) { 8.dp.toPx() }).coerceAtLeast(1f).toInt()
-    fun neededAt(px: Float): Float {
+    val hPad = with(density) { 8.dp.toPx() }
+    fun neededAt(px: Float, width: Float): Float {
         val sp = with(density) { px.toSp() }
+        val innerW = (width - hPad).coerceAtLeast(1f).toInt()
         return measurer.measure(text, style.copy(fontSize = sp, lineHeight = sp * 1.2f, textAlign = TextAlign.Start), constraints = Constraints(maxWidth = innerW)).size.height.toFloat()
     }
     fun sizeAt(floor: Float, i: Int, steps: Int) = target * (1f - (1f - floor) * i / steps)
     val steps = 6
-    val maxHeight = (growLimit - box.top).coerceAtLeast(box.height)
-    // 1) 원래 상자 안에서 SHRINK_FLOOR까지.
+    val maxWidth = (growRight - box.left).coerceAtLeast(box.width)
+    // 1) 같은 높이에서 글자 크기를 SHRINK_FLOOR까지 줄여 보되, 크기마다 먼저 오른쪽으로 넓혀 본다.
+    //    같은 크기로 더 적은 줄에 들어가는 게 글자를 줄이는 것보다 낫다 (#226).
     for (i in 0..steps) {
         val px = sizeAt(OverlayFontPlan.SHRINK_FLOOR, i, steps)
-        if (neededAt(px) <= (box.height - vPad).coerceAtLeast(1f)) return Fit(box, with(density) { px.toSp() }.value)
+        for (k in 0..steps) {
+            val w = box.width + (maxWidth - box.width) * k / steps
+            if (neededAt(px, w) <= (box.height - vPad).coerceAtLeast(1f)) return Fit(box.copy(width = w), with(density) { px.toSp() }.value)
+        }
     }
+    // 이후는 가로로 한계까지 넓힌 상자에서 아래로 늘려 본다.
+    val wide = box.copy(width = maxWidth)
+    val maxHeight = (growLimit - box.top).coerceAtLeast(box.height)
     // 2) 늘릴 수 있는 만큼 늘린 상자에서 SHRINK_FLOOR 크기로.
     val floorPx = target * OverlayFontPlan.SHRINK_FLOOR
-    val needed = neededAt(floorPx)
+    val needed = neededAt(floorPx, maxWidth)
     if (needed + vPad <= maxHeight) {
-        return Fit(box.copy(height = (needed + vPad).coerceAtLeast(box.height)), with(density) { floorPx.toSp() }.value)
+        return Fit(wide.copy(height = (needed + vPad).coerceAtLeast(box.height)), with(density) { floorPx.toSp() }.value)
     }
     // 3) 한계까지 늘린 상자에서 CONSTRAINED_FLOOR까지 더 줄인다. 그래도 안 들어가면 맨 작은 크기로 자른다.
-    val grown = box.copy(height = maxHeight)
+    val grown = wide.copy(height = maxHeight)
     for (i in 1..steps) {
         val px = floorPx - (floorPx - target * OverlayFontPlan.CONSTRAINED_FLOOR) * i / steps
-        if (neededAt(px) <= (maxHeight - vPad).coerceAtLeast(1f)) return Fit(grown, with(density) { px.toSp() }.value)
+        if (neededAt(px, maxWidth) <= (maxHeight - vPad).coerceAtLeast(1f)) return Fit(grown, with(density) { px.toSp() }.value)
     }
     return Fit(grown, with(density) { (target * OverlayFontPlan.CONSTRAINED_FLOOR).toSp() }.value)
 }

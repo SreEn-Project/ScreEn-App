@@ -55,6 +55,8 @@ sealed interface TranslationOutcome {
         val skipped: Int,
         /** true면 ML Kit 미리 보기라 AI 결과가 곧 이 결과를 바꾼다. 화면에서 다르게 보여 준다. */
         val refining: Boolean = false,
+        /** 번역하지 않고 화면에 그대로 남는 글자 블록의 자리(이미 대상 언어 등). 덮어쓰기 막이 늘어나도 이 글자를 가리지 않게 한다 (#226). */
+        val obstacles: List<NormalizedRegion> = emptyList(),
     ) : TranslationOutcome
 
     /** 캡처가 전부 검다 → 보안 화면. */
@@ -467,7 +469,11 @@ object TranslationAssembler {
         val skipped = detected.count { it.decision.action == BlockAction.SKIP_SAME_AS_TARGET }
 
         return when {
-            items.isNotEmpty() -> TranslationOutcome.Translated(items, engine, targetLanguage, skipped)
+            items.isNotEmpty() -> TranslationOutcome.Translated(
+                items, engine, targetLanguage, skipped,
+                obstacles = detected.filter { it.decision.action == BlockAction.SKIP_SAME_AS_TARGET || it.decision.action == BlockAction.UNKNOWN }
+                    .mapNotNull { boundsOf(it.block) },
+            )
             skipped > 0 -> TranslationOutcome.AlreadyInTarget(targetLanguage)
             else -> TranslationOutcome.NoText
         }
