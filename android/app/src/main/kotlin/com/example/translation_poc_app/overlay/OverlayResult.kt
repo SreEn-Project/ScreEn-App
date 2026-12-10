@@ -55,7 +55,7 @@ internal fun overlayItems(items: List<TranslatedItem>): List<TranslatedItem> =
 /** 막 색: 반투명 검정 (NA-22). */
 private val BoxColor = Color.Black.copy(alpha = 0.9f)
 private const val MAX_SP = 40
-private const val MIN_SP = 10
+private const val MIN_SP = 6
 
 /**
  * 원문 위에 덮기 (NA-22): 인식한 글자 영역마다 반투명 검은 막을 깔고 그 위, 원문 자리에 번역문을 흰 글자로 보여 준다.
