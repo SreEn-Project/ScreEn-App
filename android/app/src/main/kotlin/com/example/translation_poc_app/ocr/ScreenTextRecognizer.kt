@@ -204,11 +204,65 @@ class ScreenTextRecognizer : Closeable {
             async {
                 val raw = recognizerFor(script).process(image).await().toBlocks(factor)
                 val afterConfidence = OcrSelection.filterLowConfidence(raw)
-                val filtered = OcrTinyTextFilter.filter(afterConfidence, referenceHeight)
-                if (BuildConfig.DEBUG) logDropped(script, raw, afterConfidence, filtered)
-                Read(raw, OcrResult(script, filtered))
+                val filteredBlocks = OcrTinyTextFilter.filter(afterConfidence, referenceHeight)
+                if (BuildConfig.DEBUG) logDropped(script, raw, afterConfidence, filteredBlocks)
+                // 버려진 줄은 잘라 확대해 다시 읽고, 믿을 만하게 읽히면 살린다 (#219).
+                val filtered = OcrResult(script, filteredBlocks)
+                val rescued = rescue(script, image, raw, filteredBlocks, factor)
+                val merged = if (rescued.isEmpty()) {
+                    filtered
+                } else {
+                    filtered.copy(blocks = (filtered.blocks + rescued).sortedWith(compareBy({ it.bounds?.top ?: 0 }, { it.bounds?.left ?: 0 })))
+                }
+                Read(raw, merged)
             }
         }.awaitAll()
+    }
+
+    /**
+     * 필터에서 버려진 줄을 그 영역만 잘라 확대해 다시 읽는다 (#219). 믿을 만하게 읽히면 줄 하나짜리 블록으로 돌려준다.
+     * 비트맵으로 만든 입력일 때만 쓸 수 있다.
+     */
+    private suspend fun rescue(script: Script, image: InputImage, raw: List<OcrBlock>, kept: List<OcrBlock>, factor: Float): List<OcrBlock> {
+        val src = image.bitmapInternal ?: return emptyList()
+        val keptLines = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<OcrLine, Boolean>())
+        kept.forEach { b -> keptLines.addAll(b.lines) }
+        val candidates = OcrRescuePlan.candidates(raw) { it in keptLines }
+        if (candidates.isEmpty()) return emptyList()
+        val out = mutableListOf<OcrBlock>()
+        for (c in candidates) {
+            val b = c.line.bounds ?: continue
+            // 결과 좌표 → 입력 비트맵 좌표 (읽을 때 입력 × factor 로 돌려 놓았다).
+            val h = ((b.bottom - b.top) / factor).toInt().coerceAtLeast(1)
+            val pad = (h * 0.25f).toInt().coerceAtLeast(2)
+            val left = ((b.left / factor).toInt() - pad).coerceIn(0, src.width - 1)
+            val top = ((b.top / factor).toInt() - pad).coerceIn(0, src.height - 1)
+            val right = ((b.right / factor).toInt() + pad).coerceIn(left + 1, src.width)
+            val bottom = ((b.bottom / factor).toInt() + pad).coerceIn(top + 1, src.height)
+            try {
+                val crop = Bitmap.createBitmap(src, left, top, right - left, bottom - top)
+                val up = OcrRescuePlan.upscaleFor(h)
+                val big = Bitmap.createScaledBitmap(crop, (crop.width * up).toInt().coerceAtLeast(1), (crop.height * up).toInt().coerceAtLeast(1), true)
+                if (crop !== big) crop.recycle()
+                try {
+                    val lines = recognizerFor(script).process(InputImage.fromBitmap(big, 0)).await().toBlocks(1f).flatMap { it.lines }
+                    if (lines.isEmpty()) continue
+                    val text = lines.joinToString(" ") { it.text.trim() }.trim()
+                    val chars = lines.sumOf { l -> l.text.count { !it.isWhitespace() } }.coerceAtLeast(1)
+                    val conf = (lines.sumOf { l -> (l.text.count { !it.isWhitespace() } * l.confidence).toDouble() } / chars).toFloat()
+                    val reread = OcrLine(text, c.line.bounds, conf)
+                    if (OcrRescuePlan.accept(c.line, reread)) {
+                        out += OcrBlock(text, c.line.bounds, listOf(reread), c.language)
+                        if (BuildConfig.DEBUG) Log.i(TAG, "구제: [신뢰도 ${"%.2f".format(c.line.confidence)}→${"%.2f".format(conf)} x${"%.1f".format(up)}] ${c.line.text.take(30)} → ${text.take(30)}")
+                    }
+                } finally {
+                    big.recycle()
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "다시 읽기 실패: ${e.message}")
+            }
+        }
+        return out
     }
 
     /** 디버그 전용 (#219): 읽었다가 필터에서 버려진 줄과 이유를 남긴다. */
