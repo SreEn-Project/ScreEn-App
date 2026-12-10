@@ -77,6 +77,7 @@ class ScreenTextRecognizer : Closeable {
     ): OcrResult {
         this.skipRescue = skipRescue
         this.rescuedSink = onRescued
+        val startedAt = android.os.SystemClock.elapsedRealtime()
         // 글자 인식 시간은 픽셀 수에 거의 비례한다. 긴 변을 줄여 읽고, 좌표는 원래 크기로 되돌린다 (#11). 너무 줄이면 작은 글자가 뭉개져 누락되므로 상한을 2000px로 둔다 (#178).
         val scale = minOf(1f, MAX_SIDE.toFloat() / maxOf(bitmap.width, bitmap.height))
         val input = if (scale < 1f) {
@@ -138,12 +139,14 @@ class ScreenTextRecognizer : Closeable {
                     boosted.recycle()
                 }
             }
-            if (BuildConfig.DEBUG) compareVariants(input, sourceLanguage, scale)
+            // 비교 로그는 같은 화면을 3번 더 읽어 약 2.4초가 늘어난다. 평소엔 끄고, 전처리를 다시 비교할 때만 [COMPARE_VARIANTS]를 켠다 (#229).
+            if (BuildConfig.DEBUG && COMPARE_VARIANTS) compareVariants(input, sourceLanguage, scale)
             synchronized(this) {
                 cache = key to result
                 // 색을 뒤집어 읽은 화면은 잘라 읽을 때도 뒤집어야 해서 기준으로 삼지 않는다.
                 baseline = if (wasInverted) null else Baseline(grid, input.width, input.height, sourceLanguage, result)
             }
+            if (BuildConfig.DEBUG) Log.i(TAG, "인식 총 ${android.os.SystemClock.elapsedRealtime() - startedAt}ms")
             return result
         } finally {
             if (input !== bitmap) input.recycle()
@@ -462,6 +465,9 @@ class ScreenTextRecognizer : Closeable {
         /** 인식에 넣는 이미지의 긴 변 상한(px). 휴대폰 글자 크기는 이 정도로 줄여도 읽힌다. */
         const val MAX_SIDE = 2000
         const val TAG = "ScreenTextRecognizer"
+
+        /** debug 전용 전처리 비교 로그(재읽기 3회, 약 2.4초) 켜기. */
+        const val COMPARE_VARIANTS = false
 
         /** 흑백 대비 보정 배율 (128 기준으로 벌린다). */
         const val CONTRAST = 1.4f
