@@ -819,3 +819,7 @@
 - 기존: 후처리(#45) · 신뢰도 필터 · 작은 글자 필터(#178) · 색 반전 재시도(#21)는 있었다. 없던 것: 확대 · 대비 보정 재시도, 9→q/g 보정, 기호 줄 거르기.
 - 추가: `OcrRetryPlan`(다시 읽기 판단) + `ScreenTextRecognizer.enhanced`(흑백 · 대비 · 확대), `OcrPostProcessor.fixLookalikes`(9→q/g, 6→b), `OcrSelection.isSymbolic`(기호투성이 저신뢰 줄 거르기).
 - 확인: `:app:testDebugUnitTest --tests "*ocr*"` 통과. 기기 실측 전. 참고: `GemmaModelManagerTest`는 이 PC JDK에서 `com.sun.net.httpserver`를 못 찾아 컴파일 실패(이번 변경과 무관) — 해당 파일을 잠시 빼고 실행했다.
+## 가로로 떨어진 글자 가르기 (#213)
+- 증상: 홈 화면 앱 이름처럼 따로 놓인 글자가 한 줄(문장)로 묶여 번역됨.
+- 수정: `OcrLineSplitter` — ML Kit 줄 안의 낱말 간격이 줄 높이의 1.2배 이상이면 별개 항목(블록)으로 가른다. `ScreenTextRecognizer.toBlocks`에서 적용.
+- 확인: OCR 단위 테스트 통과. 기기 실측 전 (원인은 추정).
