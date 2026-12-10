@@ -70,7 +70,10 @@ class ScreenTextRecognizer : Closeable {
         incremental: Boolean = false,
         /** 첫 읽기가 끝나고 구제(버려진 줄 다시 읽기) 전에 그때까지의 결과를 알린다 (#221). 로딩 표시를 일찍 띄우는 용도. */
         onProvisional: (OcrResult) -> Unit = {},
+        /** 이 글자는 구제(다시 읽기)하지 않는다 — 이미 목표 언어인 줄 등 (#222). */
+        skipRescue: (String) -> Boolean = { false },
     ): OcrResult {
+        this.skipRescue = skipRescue
         // 글자 인식 시간은 픽셀 수에 거의 비례한다. 긴 변을 줄여 읽고, 좌표는 원래 크기로 되돌린다 (#11). 너무 줄이면 작은 글자가 뭉개져 누락되므로 상한을 2000px로 둔다 (#178).
         val scale = minOf(1f, MAX_SIDE.toFloat() / maxOf(bitmap.width, bitmap.height))
         val input = if (scale < 1f) {
@@ -241,6 +244,8 @@ class ScreenTextRecognizer : Closeable {
         return best
     }
 
+    @Volatile private var skipRescue: (String) -> Boolean = { false }
+
     private class Read(val raw: List<OcrBlock>, val filtered: OcrResult)
 
     private suspend fun readWith(image: InputImage, scripts: Set<Script>, factor: Float, referenceHeight: Float): List<Read> = coroutineScope {
@@ -343,7 +348,7 @@ class ScreenTextRecognizer : Closeable {
         val src = image.bitmapInternal ?: return emptyList()
         val keptLines = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<OcrLine, Boolean>())
         kept.forEach { b -> keptLines.addAll(b.lines) }
-        val candidates = OcrRescuePlan.candidates(raw) { it in keptLines }
+        val candidates = OcrRescuePlan.candidates(raw) { it in keptLines || skipRescue(it.text) }
         if (candidates.isEmpty()) return emptyList()
         val out = mutableListOf<OcrBlock>()
         for (c in candidates) {
