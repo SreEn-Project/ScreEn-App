@@ -24,4 +24,28 @@ class OcrLineSplitterTest {
         assertEquals(0, OcrLineSplitter.split(emptyList()).size)
         assertEquals(1, OcrLineSplitter.split(listOf(w("A", 0, 10))).size)
     }
+
+    @Test
+    fun `큰 영어와 작은 한글 풀이는 문자 체계가 바뀌는 곳에서 가른다`() {
+        val words = listOf(
+            OcrWord("Jessica", Box(0, 0, 70, 21)),
+            OcrWord("From", Box(76, 0, 120, 21)),
+            OcrWord("USA", Box(126, 0, 160, 21)),
+            OcrWord("미국에서", Box(168, 4, 220, 18)),
+            OcrWord("제시카", Box(226, 4, 262, 18)),
+        )
+        val groups = OcrLineSplitter.split(words)
+        assertEquals(2, groups.size)
+        assertEquals(listOf("Jessica", "From", "USA"), groups[0].map { it.text })
+    }
+
+    @Test
+    fun `글자 크기가 비슷하면 영어가 섞인 한국어 문장은 가르지 않는다`() {
+        val words = listOf(
+            OcrWord("오늘", Box(0, 0, 30, 20)),
+            OcrWord("iPhone을", Box(36, 0, 90, 20)),
+            OcrWord("샀다", Box(96, 0, 126, 20)),
+        )
+        assertEquals(1, OcrLineSplitter.split(words).size)
+    }
 }
