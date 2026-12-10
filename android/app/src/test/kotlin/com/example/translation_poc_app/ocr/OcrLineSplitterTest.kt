@@ -26,7 +26,7 @@ class OcrLineSplitterTest {
     }
 
     @Test
-    fun `큰 영어와 작은 한글 풀이는 문자 체계가 바뀌는 곳에서 가른다`() {
+    fun `영어와 한글 풀이는 문자 체계가 바뀌는 곳에서 가른다`() {
         val words = listOf(
             OcrWord("Jessica", Box(0, 0, 70, 21)),
             OcrWord("From", Box(76, 0, 120, 21)),
@@ -40,12 +40,15 @@ class OcrLineSplitterTest {
     }
 
     @Test
-    fun `글자 크기가 비슷하면 영어가 섞인 한국어 문장은 가르지 않는다`() {
+    fun `한국어 문장 속 영어 낱말도 따로 가른다`() {
         val words = listOf(
             OcrWord("오늘", Box(0, 0, 30, 20)),
             OcrWord("iPhone을", Box(36, 0, 90, 20)),
             OcrWord("샀다", Box(96, 0, 126, 20)),
         )
-        assertEquals(1, OcrLineSplitter.split(words).size)
+        val groups = OcrLineSplitter.split(words)
+        assertEquals(listOf("오늘"), groups[0].map { it.text })
+        assertEquals(listOf("iPhone을"), groups[1].map { it.text })
+        assertEquals(3, groups.size)
     }
 }
