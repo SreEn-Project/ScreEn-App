@@ -93,13 +93,31 @@ internal fun OverlayResult(
                 maxPx = with(density) { MAX_SP.sp.toPx() },
             )
         }
+        // 막이 늘어나도 아래 막과 겹치지 않게 막마다 늘릴 수 있는 한계를 미리 구한다 (#215).
+        val growLimits = remember(items, widthPx, heightPx) {
+            OverlayFontPlan.growLimits(
+                items.map { item ->
+                    val r = item.bounds
+                    if (r == null) {
+                        null
+                    } else {
+                        val b = paddedBox(r, widthPx, heightPx, pad)
+                        floatArrayOf(b.left, b.top, b.left + b.width, b.top + b.height)
+                    }
+                },
+                heightPx,
+                gapPx = pad,
+            )
+        }
         for ((index, item) in items.withIndex()) {
             val region = item.bounds ?: continue
             val text = item.translated.orEmpty()
             val style = OverlayTheme.translated.copy(color = if (refining) Color.White.copy(alpha = 0.75f) else Color.White)
-            val fit = fitText(measurer, text, style, paddedBox(region, widthPx, heightPx, pad), targets[index], density, heightPx)
+            val fit = fitText(measurer, text, style, paddedBox(region, widthPx, heightPx, pad), targets[index], density, growLimits[index])
             val box = fit.box
             val fontSp = fit.sp
+            // 원문 흐름을 따른다: 짧은 한 줄 라벨만 가운데, 나머지는 왼쪽 (#215).
+            val align = if (OverlayFontPlan.centered(item.original.count { it == '\n' } + 1, (region.right - region.left))) TextAlign.Center else TextAlign.Start
             Box(
                 modifier = Modifier
                     .offset { IntOffset(box.left.roundToInt(), box.top.roundToInt()) }
@@ -127,7 +145,7 @@ internal fun OverlayResult(
             ) {
                 BasicText(
                     text,
-                    style = style.copy(fontSize = fontSp.sp, lineHeight = (fontSp * 1.2f).sp, textAlign = TextAlign.Center),
+                    style = style.copy(fontSize = fontSp.sp, lineHeight = (fontSp * 1.2f).sp, textAlign = align),
                     modifier = Modifier.fillMaxWidth(),
                     overflow = TextOverflow.Clip,
                 )
@@ -187,7 +205,8 @@ private class Fit(val box: PxBox, val sp: Float)
 
 /**
  * [target]px 글자가 상자에 들어가면 그대로, 안 들어가면 [OverlayFontPlan.SHRINK_FLOOR]까지만 줄여 본다.
- * 그래도 안 들어가면 크기를 더 줄이지 않고 막을 아래로 늘린다 (화면 끝까지). 블록마다 크기가 튀는 것보다 낫다 (#21).
+ * 그래도 안 들어가면 상자를 [growLimit](아래 막과 겹치지 않는 한계)까지 늘려 같은 크기로 다시 맞춰 보고,
+ * 그래도 안 들어가면 [OverlayFontPlan.CONSTRAINED_FLOOR]까지 더 줄인다. 막끼리 겹치는 것이 크기가 조금 작은 것보다 나쁘다 (#215).
  */
 private fun fitText(
     measurer: TextMeasurer,
@@ -196,22 +215,34 @@ private fun fitText(
     box: PxBox,
     target: Float,
     density: Density,
-    screenHeightPx: Float,
+    growLimit: Float,
 ): Fit {
     // 막 안쪽 여백(가로 8dp, 세로 4dp)을 뺀 공간.
     val vPad = with(density) { 4.dp.toPx() }
     val innerW = (box.width - with(density) { 8.dp.toPx() }).coerceAtLeast(1f).toInt()
-    val innerH = (box.height - vPad).coerceAtLeast(1f)
-    val steps = 6
-    var needed = 0f
-    for (i in 0..steps) {
-        val px = target * (1f - (1f - OverlayFontPlan.SHRINK_FLOOR) * i / steps)
+    fun neededAt(px: Float): Float {
         val sp = with(density) { px.toSp() }
-        val layout = measurer.measure(text, style.copy(fontSize = sp, lineHeight = sp * 1.2f, textAlign = TextAlign.Center), constraints = Constraints(maxWidth = innerW))
-        needed = layout.size.height.toFloat()
-        if (needed <= innerH) return Fit(box, sp.value)
+        return measurer.measure(text, style.copy(fontSize = sp, lineHeight = sp * 1.2f, textAlign = TextAlign.Start), constraints = Constraints(maxWidth = innerW)).size.height.toFloat()
     }
-    val floor = with(density) { (target * OverlayFontPlan.SHRINK_FLOOR).toSp() }
-    val grownHeight = (needed + vPad).coerceAtMost(screenHeightPx - box.top).coerceAtLeast(box.height)
-    return Fit(box.copy(height = grownHeight), floor.value)
+    fun sizeAt(floor: Float, i: Int, steps: Int) = target * (1f - (1f - floor) * i / steps)
+    val steps = 6
+    val maxHeight = (growLimit - box.top).coerceAtLeast(box.height)
+    // 1) 원래 상자 안에서 SHRINK_FLOOR까지.
+    for (i in 0..steps) {
+        val px = sizeAt(OverlayFontPlan.SHRINK_FLOOR, i, steps)
+        if (neededAt(px) <= (box.height - vPad).coerceAtLeast(1f)) return Fit(box, with(density) { px.toSp() }.value)
+    }
+    // 2) 늘릴 수 있는 만큼 늘린 상자에서 SHRINK_FLOOR 크기로.
+    val floorPx = target * OverlayFontPlan.SHRINK_FLOOR
+    val needed = neededAt(floorPx)
+    if (needed + vPad <= maxHeight) {
+        return Fit(box.copy(height = (needed + vPad).coerceAtLeast(box.height)), with(density) { floorPx.toSp() }.value)
+    }
+    // 3) 한계까지 늘린 상자에서 CONSTRAINED_FLOOR까지 더 줄인다. 그래도 안 들어가면 맨 작은 크기로 자른다.
+    val grown = box.copy(height = maxHeight)
+    for (i in 1..steps) {
+        val px = floorPx - (floorPx - target * OverlayFontPlan.CONSTRAINED_FLOOR) * i / steps
+        if (neededAt(px) <= (maxHeight - vPad).coerceAtLeast(1f)) return Fit(grown, with(density) { px.toSp() }.value)
+    }
+    return Fit(grown, with(density) { (target * OverlayFontPlan.CONSTRAINED_FLOOR).toSp() }.value)
 }
