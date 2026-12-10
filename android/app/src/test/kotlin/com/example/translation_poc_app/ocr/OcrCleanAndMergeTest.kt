@@ -51,6 +51,25 @@ class OcrCleanAndMergeTest {
     }
 
     @Test
+    fun `줄 간격 기준은 값이 3개 이상이고 비슷할 때만 구한다`() {
+        assertEquals(0.94f, OcrBlockMerger.paragraphPitch(listOf(0.93f, 0.94f, 0.95f, 0.94f, 1.9f))!!, 0.001f)
+        assertEquals(null, OcrBlockMerger.paragraphPitch(listOf(0.94f, 0.95f)))
+        // 들쭉날쭉하면(목록) 믿지 않는다
+        assertEquals(null, OcrBlockMerger.paragraphPitch(listOf(0.3f, 0.7f, 1.1f, 1.8f)))
+        // 문단 사이의 큰 값(2배 초과)은 뺀다
+        assertEquals(0.5f, OcrBlockMerger.paragraphPitch(listOf(0.5f, 0.5f, 0.5f, 3.0f))!!, 0.001f)
+    }
+
+    @Test
+    fun `기준 줄 간격에 맞춘 한도를 넘는 간격은 끊긴다`() {
+        val top = Box(100, 100, 580, 117)
+        // 줄 높이 17, 간격 22(약 1.3배): 기본 한도(1.3)로는 묶이지만 기준 0.94 → 한도 1.18이면 끊긴다
+        val far = Box(100, 139, 580, 156)
+        assertTrue(OcrBlockMerger.continues(top, 17, "range of uses,", far, 17, "fabrics for"))
+        assertFalse(OcrBlockMerger.continues(top, 17, "range of uses,", far, 17, "fabrics for", wideLimit = 1.18f))
+    }
+
+    @Test
     fun `글자 크기 · 왼쪽 정렬 · 단이 다르면 묶지 않는다`() {
         assertFalse(OcrBlockMerger.continues(a, 30, "title", Box(100, 175, 580, 235), 50, "body"))
         assertFalse(OcrBlockMerger.continues(a, 30, "left", Box(300, 175, 580, 235), 30, "indented"))
