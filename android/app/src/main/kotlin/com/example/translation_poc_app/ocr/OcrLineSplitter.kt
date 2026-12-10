@@ -17,13 +17,30 @@ object OcrLineSplitter {
         if (words.isEmpty()) return emptyList()
         val height = words.map { it.box.height }.filter { it > 0 }.sorted().let { if (it.isEmpty()) 0 else it[it.size / 2] }
         if (height <= 0 || words.size < 2) return listOf(words)
+        val gaps = (1 until words.size).map { words[it].box.left - words[it - 1].box.right }
+        // 간격이 3개 이상이면 이 줄의 간격 분포를 본다: 모두 고르게 넓으면 양쪽 정렬 문장일 수 있어 더 높은 기준을 쓴다.
+        val median = if (gaps.size >= 3) gaps.sorted()[gaps.size / 2].coerceAtLeast(1) else null
         val groups = mutableListOf(mutableListOf(words.first()))
         for (i in 1 until words.size) {
-            val gap = words[i].box.left - words[i - 1].box.right
-            if (gap >= height * gapRatio || scriptBreak(words[i - 1], words[i])) groups += mutableListOf(words[i]) else groups.last() += words[i]
+            val gap = gaps[i - 1]
+            val threshold = when {
+                median == null -> height * gapRatio
+                gap >= median * OUTLIER_RATIO -> height * gapRatio
+                else -> height * UNIFORM_GAP_RATIO
+            }
+            if (gap >= threshold || scriptBreak(words[i - 1], words[i])) groups += mutableListOf(words[i]) else groups.last() += words[i]
         }
         return groups
     }
+
+    /**
+     * 한 줄에 간격이 3개 이상일 때, 간격이 고르면(양쪽 정렬 문장처럼 모두 넓은 경우) 이 배수 이상이어야 가른다 (#224).
+     * 다른 간격보다 튀는 간격([OUTLIER_RATIO] 이상)만 [MIN_GAP_RATIO]로 가른다.
+     */
+    const val UNIFORM_GAP_RATIO = 2.5f
+
+    /** 간격 중간값의 이 배수 이상이면 튀는 간격이다. */
+    const val OUTLIER_RATIO = 2.5f
 
     /** 이웃한 낱말의 문자 체계(한글 · 가나 · 한자 / 로마자)가 바뀌면 다른 덩어리다 (#222). 영어 덩어리는 영어대로 번역하고 한글 덩어리는 목표 언어라 그대로 둔다. */
     private fun scriptBreak(a: OcrWord, b: OcrWord): Boolean {

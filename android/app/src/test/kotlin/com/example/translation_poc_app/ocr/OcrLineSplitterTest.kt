@@ -20,6 +20,23 @@ class OcrLineSplitterTest {
     }
 
     @Test
+    fun `양쪽 정렬 문장처럼 낱말 간격이 고르게 넓으면 가르지 않는다`() {
+        // 줄 높이 20, 간격 모두 28(1.4배): 고정 기준(1.2배)이면 쪼개졌을 줄
+        val words = listOf(w("An", 0, 20), w("example", 48, 110), w("of", 138, 156), w("a", 184, 192), w("circular", 220, 280))
+        assertEquals(1, OcrLineSplitter.split(words).size)
+    }
+
+    @Test
+    fun `간격이 고르게 넓어도 훨씬 넓으면 가르고, 튀는 간격은 1점2배면 가른다`() {
+        // 홈 화면 라벨 4개: 간격 모두 100(5배) → 항목으로 가른다
+        val row = listOf(w("Chrome", 0, 60), w("Gallery", 160, 220), w("Camera", 320, 380), w("Maps", 480, 520))
+        assertEquals(4, OcrLineSplitter.split(row).size)
+        // 낱말 간격 6, 하나만 튀는 간격 30(1.5배) → 그 자리에서 가른다
+        val outlier = listOf(w("Hello", 0, 50), w("big", 56, 80), w("world", 86, 130), w("Next", 160, 200), w("item", 206, 240))
+        assertEquals(2, OcrLineSplitter.split(outlier).size)
+    }
+
+    @Test
     fun `낱말 하나나 빈 목록`() {
         assertEquals(0, OcrLineSplitter.split(emptyList()).size)
         assertEquals(1, OcrLineSplitter.split(listOf(w("A", 0, 10))).size)
