@@ -11,6 +11,7 @@ import com.example.translation_poc_app.ocr.OcrBlock
 import com.example.translation_poc_app.ocr.OcrBlockMerger
 import com.example.translation_poc_app.ocr.OcrCleaner
 import com.example.translation_poc_app.ocr.OcrPostProcessor
+import com.example.translation_poc_app.ocr.OcrScriptSplitter
 import com.example.translation_poc_app.ocr.OcrResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
@@ -158,7 +159,7 @@ class TranslationPipeline(
             }
             val ocrMs = lap()
             // 잡음 줄을 빼고, 흔한 오인식을 고치고(#45), 쪼개진 문단은 이어 붙여 번역 문맥을 늘린다 (#19).
-            val blocks = OcrBlockMerger.merge(OcrPostProcessor.process(OcrCleaner.clean(ocr.blocks)))
+            val blocks = OcrBlockMerger.merge(OcrScriptSplitter.split(OcrPostProcessor.process(OcrCleaner.clean(ocr.blocks))))
             log("인식 블록 ${ocr.blocks.size}개 → 정리 후 ${blocks.size}개")
             if (blocks.isEmpty()) {
                 onTimings(PipelineTimings(captureMs, ocrMs))

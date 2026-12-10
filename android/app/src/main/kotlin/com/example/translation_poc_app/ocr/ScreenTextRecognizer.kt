@@ -7,6 +7,7 @@ import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.graphics.Rect
 import android.util.Log
+import com.example.translation_poc_app.BuildConfig
 import com.example.translation_poc_app.autotranslate.FrameSignature
 import com.google.android.gms.tasks.Task
 import com.google.mlkit.vision.common.InputImage
@@ -202,9 +203,29 @@ class ScreenTextRecognizer : Closeable {
         scripts.map { script ->
             async {
                 val raw = recognizerFor(script).process(image).await().toBlocks(factor)
-                Read(raw, OcrResult(script, OcrTinyTextFilter.filter(OcrSelection.filterLowConfidence(raw), referenceHeight)))
+                val afterConfidence = OcrSelection.filterLowConfidence(raw)
+                val filtered = OcrTinyTextFilter.filter(afterConfidence, referenceHeight)
+                if (BuildConfig.DEBUG) logDropped(script, raw, afterConfidence, filtered)
+                Read(raw, OcrResult(script, filtered))
             }
         }.awaitAll()
+    }
+
+    /** 디버그 전용 (#219): 읽었다가 필터에서 버려진 줄과 이유를 남긴다. */
+    private fun logDropped(script: Script, raw: List<OcrBlock>, afterConfidence: List<OcrBlock>, kept: List<OcrBlock>) {
+        val afterConfidenceLines = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<OcrLine, Boolean>())
+        afterConfidence.forEach { b -> afterConfidenceLines.addAll(b.lines) }
+        val keptLines = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<OcrLine, Boolean>())
+        kept.forEach { b -> keptLines.addAll(b.lines) }
+        val sb = StringBuilder("버려진 줄 ($script)")
+        var dropped = 0
+        for (line in raw.flatMap { it.lines }) {
+            if (line in keptLines) continue
+            dropped++
+            val reason = if (line !in afterConfidenceLines) "신뢰도" else "작은 글자 · 짧은 조각"
+            if (dropped <= 40) sb.append("\n").append("  [$reason 신뢰도 ${"%.2f".format(line.confidence)} 높이 ${line.bounds?.height() ?: -1}px] ${line.text.take(40)}")
+        }
+        if (dropped > 0) Log.i(TAG, sb.append("\n").append("  합계 ${dropped}줄").toString())
     }
 
     private fun inverted(src: Bitmap): Bitmap {
