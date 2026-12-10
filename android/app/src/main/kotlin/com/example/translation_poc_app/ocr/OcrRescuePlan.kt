@@ -12,6 +12,9 @@ object OcrRescuePlan {
     /** 글자(문자)가 이보다 적으면 다시 읽지 않는다. */
     const val MIN_LETTERS = 3
 
+    /** 원래 신뢰도가 이 이상이면 크기 때문에만 버려진 줄이라 다시 읽지 않고 바로 살린다 (#225). 실측에서 살아난 줄 대부분이 0.78 이상이었다. */
+    const val TRUST_ORIGINAL = 0.75f
+
     /** 한 번에 다시 읽을 줄 수 상한 (시간 상한). */
     const val MAX_CANDIDATES = 12
 
@@ -54,10 +57,13 @@ object OcrRescuePlan {
     /** 줄 높이([heightPx], 입력 픽셀)에 맞는 확대 배율. */
     fun upscaleFor(heightPx: Int): Float = (TARGET_HEIGHT_PX / maxOf(heightPx, 1)).coerceIn(MIN_UP, MAX_UP)
 
-    /** 다시 읽은 줄을 살릴지: 신뢰도가 기준 이상이고 원래보다 높고 글자가 있어야 한다. */
+    /** 이미 믿을 만해서 다시 읽지 않고 살릴 줄. */
+    fun trusted(line: OcrLine): Boolean = line.confidence >= TRUST_ORIGINAL
+
+    /** 다시 읽은 줄을 살릴지: 신뢰도가 기준 이상이고 원래보다 크게 떨어지지 않고(0.05) 글자가 있어야 한다. */
     fun accept(original: OcrLine, reread: OcrLine?): Boolean =
         reread != null &&
             reread.confidence >= ACCEPT_CONFIDENCE &&
-            reread.confidence > original.confidence &&
+            reread.confidence >= original.confidence - 0.05f &&
             reread.text.count { Character.isLetter(it) } >= 2
 }

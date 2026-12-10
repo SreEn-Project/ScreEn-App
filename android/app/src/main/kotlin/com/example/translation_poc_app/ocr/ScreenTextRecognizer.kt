@@ -358,6 +358,14 @@ class ScreenTextRecognizer : Closeable {
         val out = mutableListOf<OcrBlock>()
         for (c in candidates) {
             val b = c.line.bounds ?: continue
+            // 이미 믿을 만한 줄(크기 때문에만 버려진 줄)은 다시 읽지 않고 바로 살린다 — 시간도 아낀다 (#225).
+            if (OcrRescuePlan.trusted(c.line)) {
+                val block = OcrBlock(c.line.text, c.line.bounds, listOf(c.line), c.language)
+                out += block
+                onRescued?.invoke(block)
+                if (BuildConfig.DEBUG) Log.i(TAG, "구제(바로): [신뢰도 ${"%.2f".format(c.line.confidence)}] ${c.line.text.take(30)}")
+                continue
+            }
             // 결과 좌표 → 입력 비트맵 좌표 (읽을 때 입력 × factor 로 돌려 놓았다).
             val h = ((b.bottom - b.top) / factor).toInt().coerceAtLeast(1)
             val pad = (h * 0.25f).toInt().coerceAtLeast(2)
