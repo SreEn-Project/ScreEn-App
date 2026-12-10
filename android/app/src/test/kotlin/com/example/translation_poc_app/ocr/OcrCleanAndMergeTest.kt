@@ -40,6 +40,17 @@ class OcrCleanAndMergeTest {
     }
 
     @Test
+    fun `줄 간격이 넓은 본문도 왼쪽이 맞고 앞 줄이 충분히 길면 묶는다`() {
+        // 줄 높이 17, 줄 피치 33 → 간격 16(약 0.94배)
+        val top = Box(100, 100, 580, 117)
+        assertTrue(OcrBlockMerger.continues(top, 17, "range of uses, including coffee logs,", Box(100, 133, 580, 150), 17, "fabrics for clothing and shoes"))
+        // 앞 줄이 훨씬 짧으면(목록 항목 같은) 묶지 않는다
+        assertFalse(OcrBlockMerger.continues(Box(100, 100, 200, 117), 17, "Settings", Box(100, 133, 580, 150), 17, "Notifications and more things"))
+        // 왼쪽이 어긋나면 묶지 않는다
+        assertFalse(OcrBlockMerger.continues(top, 17, "range of uses,", Box(130, 133, 580, 150), 17, "indented"))
+    }
+
+    @Test
     fun `글자 크기 · 왼쪽 정렬 · 단이 다르면 묶지 않는다`() {
         assertFalse(OcrBlockMerger.continues(a, 30, "title", Box(100, 175, 580, 235), 50, "body"))
         assertFalse(OcrBlockMerger.continues(a, 30, "left", Box(300, 175, 580, 235), 30, "indented"))

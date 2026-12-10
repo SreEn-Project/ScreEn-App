@@ -21,6 +21,12 @@ object OcrBlockMerger {
     /** 줄 간격 상한 (평균 줄 높이 대비). 문단 안의 줄 간격은 대개 0.2~0.6배. */
     const val MAX_GAP_RATIO = 0.6f
 
+    /**
+     * 줄 간격이 넓은 문단(교재 · 문서)의 간격 상한 (#223). [MAX_GAP_RATIO]를 넘는 간격은 왼쪽이 거의 정확히 맞고,
+     * 글자 크기가 같고, 앞 줄이 다음 줄보다 많이 짧지 않을 때만(= 본문이 이어질 때만) 묶는다. 목록 · 메뉴 항목을 묶지 않으려는 안전장치.
+     */
+    const val MAX_WIDE_GAP_RATIO = 1.3f
+
     /** 줄 높이가 이 비율 이상 달라지면 다른 글자 크기(제목 ↔ 본문)로 본다. */
     const val MIN_HEIGHT_RATIO = 0.75f
 
@@ -61,13 +67,20 @@ object OcrBlockMerger {
         val avg = (lineHeightA + lineHeightB) / 2f
         val gap = b.top - a.bottom
         // 아래에 있어야 하고(겹치는 정도는 허용), 간격이 좁아야 한다.
-        if (gap < -avg * 0.5f || gap > avg * MAX_GAP_RATIO) return false
+        if (gap < -avg * 0.5f || gap > avg * MAX_WIDE_GAP_RATIO) return false
+        val wideGap = gap > avg * MAX_GAP_RATIO
         val heightRatio = minOf(lineHeightA, lineHeightB).toFloat() / maxOf(lineHeightA, lineHeightB)
         if (heightRatio < MIN_HEIGHT_RATIO) return false
         if (kotlin.math.abs(a.left - b.left) > avg * MAX_LEFT_SHIFT_RATIO) return false
         // 가로로 충분히 겹쳐야 같은 단(column)이다.
         val overlap = minOf(a.right, b.right) - maxOf(a.left, b.left)
         if (overlap < minOf(a.width, b.width) * 0.5f) return false
+        if (wideGap) {
+            val tight = heightRatio >= 0.9f &&
+                kotlin.math.abs(a.left - b.left) <= avg * 0.5f &&
+                a.right >= b.right - avg * 3f
+            if (!tight) return false
+        }
         val endsSentence = textA.trimEnd().lastOrNull()?.let { it in SENTENCE_END } ?: false
         return !endsSentence
     }
