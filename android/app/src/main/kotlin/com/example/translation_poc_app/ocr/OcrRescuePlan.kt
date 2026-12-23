@@ -15,8 +15,8 @@ object OcrRescuePlan {
     /** 원래 신뢰도가 이 이상이면 크기 때문에만 버려진 줄이라 다시 읽지 않고 바로 살린다 (#225). 실측에서 살아난 줄 대부분이 0.78 이상이었다. */
     const val TRUST_ORIGINAL = 0.75f
 
-    /** 한 번에 다시 읽을 줄 수 상한 (시간 상한). */
-    const val MAX_CANDIDATES = 12
+    /** 한 번에 "다시 읽을" 줄 수 상한 (시간 상한). 이미 믿을 만해 바로 살리는 줄은 비용이 없어 세지 않는다 (#232). */
+    const val MAX_CANDIDATES = 6
 
     /** 이보다 낮은 줄은 너무 작아서 확대해도 의미가 없다 (px, 인식 입력 기준). */
     const val MIN_HEIGHT_PX = 8
@@ -37,9 +37,13 @@ object OcrRescuePlan {
         return if (chars.isEmpty()) 0f else chars.count { Character.isLetter(it) }.toFloat() / chars.length
     }
 
+    /** 한 글자가 한 단어일 수 있는 한중일은 2자부터 다시 읽는다 (#232). */
+    private fun minLettersFor(text: String): Int =
+        if (text.any { it.code >= 0x2E80 || it.code in 0x1100..0x11FF }) 2 else MIN_LETTERS
+
     class Candidate(val line: OcrLine, val language: String)
 
-    /** [raw] 중 [isKept]가 아닌(버려진) 줄 가운데 다시 읽어 볼 만한 줄. 믿음직한 것부터 [MAX_CANDIDATES]개. */
+    /** [raw] 중 [isKept]가 아닌(버려진) 줄 가운데 살려 볼 만한 줄. 바로 살릴 줄은 전부, 다시 읽을 줄은 믿음직한 것부터 [MAX_CANDIDATES]개. */
     fun candidates(raw: List<OcrBlock>, isKept: (OcrLine) -> Boolean): List<Candidate> =
         raw.flatMap { block -> block.lines.map { Candidate(it, block.language) } }
             .filter { c ->
@@ -47,12 +51,16 @@ object OcrRescuePlan {
                 !isKept(line) &&
                     line.bounds != null &&
                     line.confidence >= MIN_ORIGINAL_CONFIDENCE &&
-                    line.text.count { Character.isLetter(it) } >= MIN_LETTERS &&
+                    line.text.count { Character.isLetter(it) } >= minLettersFor(line.text) &&
                     lettersShare(line.text) >= MIN_LETTER_SHARE &&
                     line.bounds.height() >= MIN_HEIGHT_PX
             }
             .sortedByDescending { it.line.confidence }
-            .take(MAX_CANDIDATES)
+            .let { sorted ->
+                // 단어표처럼 믿을 만한 짧은 줄이 수십 개인 화면에서, 상한 때문에 일부만 살아나던 문제 (#232).
+                val (direct, reread) = sorted.partition { trusted(it.line) }
+                direct + reread.take(MAX_CANDIDATES)
+            }
 
     /** 줄 높이([heightPx], 입력 픽셀)에 맞는 확대 배율. */
     fun upscaleFor(heightPx: Int): Float = (TARGET_HEIGHT_PX / maxOf(heightPx, 1)).coerceIn(MIN_UP, MAX_UP)

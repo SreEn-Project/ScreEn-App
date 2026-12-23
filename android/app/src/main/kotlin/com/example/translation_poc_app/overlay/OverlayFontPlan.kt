@@ -8,30 +8,87 @@ package com.example.translation_poc_app.overlay
 object OverlayFontPlan {
 
     /** 줄 높이(상자 높이) 대비 글자 크기. 줄 상자는 글자보다 약간 크다. */
-    const val FONT_PER_LINE_HEIGHT = 0.8f
+    const val FONT_PER_LINE_HEIGHT = 1.0f
 
-    /** 공통 기준 대비 허용 범위. 제목 · 작은 글자는 원문 크기를 따르되, 인식이 튄 값만 걸러 낸다. */
-    const val MIN_RATIO = 0.6f
-    const val MAX_RATIO = 1.8f
+    /**
+     * 큰 글자(제목 등)는 한글이 상자를 꽉 채워 같은 크기로 써도 더 커 보이므로 비율을 줄여 간다 (#230).
+     * 줄 높이가 [TAPER_START_PX] 이하면 [FONT_PER_LINE_HEIGHT], [TAPER_END_PX] 이상이면 [TAPER_MIN_RATIO]배, 그 사이는 직선으로 잇는다.
+     */
+    const val TAPER_START_PX = 30f
+    const val TAPER_END_PX = 70f
+    const val TAPER_MIN_RATIO = 0.8f
+
+    fun ratioFor(lineHeightPx: Float): Float {
+        val t = ((lineHeightPx - TAPER_START_PX) / (TAPER_END_PX - TAPER_START_PX)).coerceIn(0f, 1f)
+        return FONT_PER_LINE_HEIGHT + (TAPER_MIN_RATIO - FONT_PER_LINE_HEIGHT) * t
+    }
 
     /** 줄여서 맞춰 볼 수 있는 한계 (목표 크기 대비). 이보다 작아지면 줄이지 않고 막을 키운다. */
     const val SHRINK_FLOOR = 0.8f
 
     /**
      * 항목별 목표 글자 크기(px). [lineHeightsPx]는 항목별 원문 줄 높이(모르면 null).
-     * 기준은 줄 높이 중앙값, 항목은 기준의 [MIN_RATIO]~[MAX_RATIO] 안으로 모으고 [minPx]~[maxPx]로 자른다.
+     * 항목마다 자기 원문 줄 높이를 따른다(화면 중앙값으로 모으지 않는다: 섞인 화면에서 큰 글은 작아지고 작은 글은 커졌다).
+     * 실제 크기는 상자에 들어가는 가장 큰 크기로 정해진다(fitText). 모르는 항목은 아는 값의 중앙값, [minPx]~[maxPx]로 자른다.
      */
     fun targetSizes(lineHeightsPx: List<Float?>, minPx: Float, maxPx: Float): List<Float> {
-        val raw = lineHeightsPx.map { h -> h?.takeIf { it > 0f }?.times(FONT_PER_LINE_HEIGHT) }
+        val raw = lineHeightsPx.map { h -> h?.takeIf { it > 0f }?.let { it * ratioFor(it) } }
         val known = raw.filterNotNull().sorted()
         val base = if (known.isEmpty()) minPx else known[known.size / 2]
-        return raw.map { r ->
-            ((r ?: base).coerceIn(base * MIN_RATIO, base * MAX_RATIO)).coerceIn(minPx, maxPx)
-        }
+        return raw.map { r -> (r ?: base).coerceIn(minPx, maxPx) }
     }
 
     /** 막이 아래 막과 겹치는 지점을 지나 늘어날 때까지 더 줄여 볼 수 있는 한계 (목표 크기 대비, #215). */
     const val CONSTRAINED_FLOOR = 0.55f
+
+    /**
+     * 가로로 많이 겹치는 두 영역이 세로로도 겹치면(기울어진 줄 · 인식 상자가 서로 파고듦) 겹친 구간의 가운데를 경계로 잘라
+     * 막끼리 덮지 않게 한다 (#230). 영역은 (left, top, right, bottom) 픽셀. 잘린 높이가 [MIN_SLICE_PX]보다 작아지면 그 쌍은 그대로 둔다.
+     */
+    fun resolveOverlaps(boxes: List<FloatArray?>): List<FloatArray?> {
+        val out = boxes.map { it?.copyOf() }
+        val order = out.indices.filter { out[it] != null }.sortedBy { out[it]!![1] }
+        for (x in order.indices) {
+            for (y in x + 1 until order.size) {
+                val a = out[order[x]]!!
+                val b = out[order[y]]!!
+                val overlapX = minOf(a[2], b[2]) - maxOf(a[0], b[0])
+                val narrower = minOf(a[2] - a[0], b[2] - b[0])
+                if (overlapX <= narrower * 0.3f) continue
+                val top = maxOf(a[1], b[1])
+                val bottom = minOf(a[3], b[3])
+                if (bottom <= top) continue
+                val mid = (top + bottom) / 2f
+                // a가 위쪽(top이 작음)이다. 위 막은 아래를, 아래 막은 위를 자른다.
+                if (mid - a[1] < MIN_SLICE_PX || b[3] - mid < MIN_SLICE_PX) continue
+                a[3] = minOf(a[3], mid)
+                b[1] = maxOf(b[1], mid)
+            }
+        }
+        return out
+    }
+
+    const val MIN_SLICE_PX = 6f
+
+    /**
+     * [index]번 영역의 위 · 아래 여백(px). 가로로 겹치는 이웃과의 간격이 좁으면 간격의 절반까지만 붙여 서로 겹치지 않게 한다 (#230).
+     * 이웃이 없으면 [pad]. 영역은 (left, top, right, bottom) 픽셀.
+     */
+    fun verticalPads(boxes: List<FloatArray?>, index: Int, pad: Float): Pair<Float, Float> {
+        val a = boxes[index] ?: return pad to pad
+        var top = pad
+        var bottom = pad
+        for ((j, b) in boxes.withIndex()) {
+            if (j == index || b == null) continue
+            if (minOf(a[2], b[2]) - maxOf(a[0], b[0]) <= 0f) continue
+            if (b[3] <= a[1] + (a[3] - a[1]) / 2f && b[1] < a[1]) {
+                top = minOf(top, (a[1] - b[3]).coerceAtLeast(0f) / 2f)
+            } else if (b[1] >= a[1] + (a[3] - a[1]) / 2f && b[3] > a[3]) {
+                bottom = minOf(bottom, (b[1] - a[3]).coerceAtLeast(0f) / 2f)
+            }
+        }
+        return top to bottom
+    }
 
     /**
      * 막마다 아래로 늘릴 수 있는 한계(y, px). 가로로 겹치는 막 중 바로 아래(위쪽이 이 막 중간보다 아래)에 있는
@@ -50,6 +107,27 @@ object OverlayFontPlan {
             }
             limit
         }
+
+    /** 막을 옆으로 넓혀도 원래 너비의 이 배수까지만. 인식 안 된 그림 · 단추 위로 넘어가지 않게 한다 (#230). */
+    const val MAX_WIDEN_RATIO = 1.5f
+
+    /**
+     * 옆으로 넓힐 수 있는 한계를 "글 단(column)의 오른쪽 끝"과 [MAX_WIDEN_RATIO]배로 더 죈다 (#230). 단의 오른쪽 끝은 이 영역과
+     * 왼쪽 끝이 [tolerancePx] 안에서 맞는 영역들(같은 단의 다른 줄 · 문단) 중 가장 오른쪽이다. 같은 단이 없으면 1.5배 한계만 쓴다.
+     * 영역은 (left, top, right, bottom) 픽셀. 결과는 영역의 원래 오른쪽 끝보다 작지 않다.
+     */
+    fun columnLimitRight(boxes: List<FloatArray?>, index: Int, tolerancePx: Float, neighborLimit: Float): Float {
+        val a = boxes[index] ?: return neighborLimit
+        var column = Float.NEGATIVE_INFINITY
+        for ((j, b) in boxes.withIndex()) {
+            if (j == index || b == null) continue
+            if (kotlin.math.abs(b[0] - a[0]) <= tolerancePx) column = maxOf(column, b[2])
+        }
+        // 같은 단의 다른 영역이 없으면 단 끝은 모르는 것이니 1.5배 한계만 적용한다.
+        if (column == Float.NEGATIVE_INFINITY) column = Float.MAX_VALUE
+        val widened = a[0] + (a[2] - a[0]) * MAX_WIDEN_RATIO
+        return maxOf(minOf(neighborLimit, column, widened), a[2])
+    }
 
     /**
      * 막마다 오른쪽으로 늘릴 수 있는 한계(x, px) (#226). 세로로 이 막과 겹치는 막 중 오른쪽에 있는 가장 가까운 막의

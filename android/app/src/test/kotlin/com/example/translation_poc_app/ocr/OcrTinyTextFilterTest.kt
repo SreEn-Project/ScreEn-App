@@ -5,7 +5,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class OcrTinyTextFilterTest {
-    private val heights = mapOf("tiny" to 8, "small" to 14, "normal" to 40, "x" to 40, "확인" to 40)
+    private val heights = mapOf("tiny" to 8, "small" to 14, "sm-all" to 14, "überall" to 14, "単語" to 14, "字" to 14, "normal" to 40, "x" to 40, "확인" to 40)
     private fun line(text: String, conf: Float) = OcrLine(text, null, conf)
     private fun block(vararg l: OcrLine) = OcrBlock(l.joinToString("\n") { it.text }, null, l.toList(), "und")
     private fun run(vararg b: OcrBlock) = OcrTinyTextFilter.filter(b.toList(), 2000f) { heights[it.text] }
@@ -17,8 +17,22 @@ class OcrTinyTextFilterTest {
 
     @Test
     fun `작은 줄은 신뢰도가 높을 때만 남긴다`() {
-        assertTrue(run(block(line("small", 0.7f))).isEmpty())
-        assertEquals(1, run(block(line("small", 0.9f))).size)
+        assertTrue(run(block(line("sm-all", 0.7f))).isEmpty())
+        assertEquals(1, run(block(line("sm-all", 0.9f))).size)
+    }
+
+    @Test
+    fun `작아도 알파벳 단어는 신뢰도 0점6 이상이면 남긴다`() {
+        assertEquals(1, run(block(line("small", 0.7f))).size)
+        assertTrue(run(block(line("small", 0.5f))).isEmpty())
+    }
+
+    @Test
+    fun `다른 언어 단어도 같은 규칙이다`() {
+        assertEquals(1, run(block(line("überall", 0.7f))).size)
+        assertEquals(1, run(block(line("単語", 0.7f))).size)
+        // 한 글자는 기호 조각일 수 있어 기존 기준
+        assertTrue(run(block(line("字", 0.7f))).isEmpty())
     }
 
     @Test

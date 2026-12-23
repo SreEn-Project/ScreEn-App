@@ -16,7 +16,7 @@ data class Box(val left: Int, val top: Int, val right: Int, val bottom: Int) {
 object OcrBlockMerger {
 
     /** 이 기호로 끝난 블록은 문장이 끝난 것으로 보고 다음 블록과 묶지 않는다. */
-    private const val SENTENCE_END = ".!?。！？…:;"
+    private const val SENTENCE_END = ".!?。！？…:;؟۔।॥"
 
     /** 줄 간격 상한 (평균 줄 높이 대비). 문단 안의 줄 간격은 대개 0.2~0.6배. */
     const val MAX_GAP_RATIO = 0.6f
@@ -74,6 +74,10 @@ object OcrBlockMerger {
         wideLimit: Float = MAX_WIDE_GAP_RATIO,
     ): Boolean {
         if (lineHeightA <= 0 || lineHeightB <= 0) return false
+        // 단어 하나뿐인 줄끼리는 문단이 아니라 단어표 · 목록의 행이다 (영어 단어장 등). 각각 따로 번역한다 (#232).
+        val lastA = textA.trimEnd().substringAfterLast('\n').trim()
+        val firstB = textB.trimStart().substringBefore('\n').trim()
+        if (isSingleLatinWord(lastA) && isSingleLatinWord(firstB)) return false
         val avg = (lineHeightA + lineHeightB) / 2f
         val gap = b.top - a.bottom
         // 아래에 있어야 하고(겹치는 정도는 허용), 간격이 좁아야 한다.
@@ -94,6 +98,9 @@ object OcrBlockMerger {
         val endsSentence = textA.trimEnd().lastOrNull()?.let { it in SENTENCE_END } ?: false
         return !endsSentence
     }
+
+    private fun isSingleLatinWord(line: String): Boolean =
+        line.isNotEmpty() && line.none { it.isWhitespace() } && OcrScriptSplitter.kindOf(line) == OcrScriptSplitter.Kind.LATIN
 
     /** 이 비율 이상이 다른 블록 영역 안에 들어 있으면 그 블록의 일부로 본다 (#225). */
     const val CONTAINED_RATIO = 0.6f

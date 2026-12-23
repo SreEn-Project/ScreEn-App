@@ -34,6 +34,13 @@ class OcrCleanAndMergeTest {
     }
 
     @Test
+    fun `단어 하나뿐인 줄끼리는 단어표 행이라 묶지 않는다`() {
+        assertFalse(OcrBlockMerger.continues(Box(100, 100, 220, 122), 22, "afraid", Box(100, 137, 260, 159), 22, "afternoon"))
+        // 앞 줄이 여러 단어면 문단 줄일 수 있으니 기존 규칙대로
+        assertTrue(OcrBlockMerger.continues(a, 30, "this is the start of", Box(100, 175, 580, 235), 30, "paragraph"))
+    }
+
+    @Test
     fun `문장이 끝났거나 간격이 넓으면 묶지 않는다`() {
         assertFalse(OcrBlockMerger.continues(a, 30, "It ended.", Box(100, 175, 580, 235), 30, "Next"))
         assertFalse(OcrBlockMerger.continues(a, 30, "start of", Box(100, 260, 580, 320), 30, "far below"))

@@ -23,6 +23,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.sync.withPermit
 import java.io.Closeable
 import kotlin.coroutines.resume
 import kotlin.math.ceil
@@ -358,16 +359,19 @@ class ScreenTextRecognizer : Closeable {
         kept.forEach { b -> keptLines.addAll(b.lines) }
         val candidates = OcrRescuePlan.candidates(raw) { it in keptLines || skipRescue(it.text) }
         if (candidates.isEmpty()) return emptyList()
-        val out = mutableListOf<OcrBlock>()
-        for (c in candidates) {
-            val b = c.line.bounds ?: continue
+        val out = java.util.Collections.synchronizedList(mutableListOf<OcrBlock>())
+        // 다시 읽는 줄은 서로 독립이라 동시에 읽는다 (#232). 하나씩 읽으면 줄당 0.2~0.4초가 그대로 쌓인다.
+        val gate = kotlinx.coroutines.sync.Semaphore(REREAD_PARALLEL)
+        kotlinx.coroutines.coroutineScope {
+        candidates.map { c -> async {
+            val b = c.line.bounds ?: return@async
             // 이미 믿을 만한 줄(크기 때문에만 버려진 줄)은 다시 읽지 않고 바로 살린다 — 시간도 아낀다 (#225).
             if (OcrRescuePlan.trusted(c.line)) {
                 val block = OcrBlock(c.line.text, c.line.bounds, listOf(c.line), c.language)
                 out += block
-                onRescued?.invoke(block)
+                synchronized(out) { onRescued?.invoke(block) }
                 if (BuildConfig.DEBUG) Log.i(TAG, "구제(바로): [신뢰도 ${"%.2f".format(c.line.confidence)}] ${c.line.text.take(30)}")
-                continue
+                return@async
             }
             // 결과 좌표 → 입력 비트맵 좌표 (읽을 때 입력 × factor 로 돌려 놓았다).
             val h = ((b.bottom - b.top) / factor).toInt().coerceAtLeast(1)
@@ -376,14 +380,14 @@ class ScreenTextRecognizer : Closeable {
             val top = ((b.top / factor).toInt() - pad).coerceIn(0, src.height - 1)
             val right = ((b.right / factor).toInt() + pad).coerceIn(left + 1, src.width)
             val bottom = ((b.bottom / factor).toInt() + pad).coerceIn(top + 1, src.height)
-            try {
+            gate.withPermit { try {
                 val crop = Bitmap.createBitmap(src, left, top, right - left, bottom - top)
                 val up = OcrRescuePlan.upscaleFor(h)
                 val big = Bitmap.createScaledBitmap(crop, (crop.width * up).toInt().coerceAtLeast(1), (crop.height * up).toInt().coerceAtLeast(1), true)
                 if (crop !== big) crop.recycle()
                 try {
                     val lines = recognizerFor(script).process(InputImage.fromBitmap(big, 0)).await().toBlocks(1f).flatMap { it.lines }
-                    if (lines.isEmpty()) continue
+                    if (lines.isEmpty()) return@withPermit
                     val text = lines.joinToString(" ") { it.text.trim() }.trim()
                     val chars = lines.sumOf { l -> l.text.count { !it.isWhitespace() } }.coerceAtLeast(1)
                     val conf = (lines.sumOf { l -> (l.text.count { !it.isWhitespace() } * l.confidence).toDouble() } / chars).toFloat()
@@ -391,7 +395,7 @@ class ScreenTextRecognizer : Closeable {
                     if (OcrRescuePlan.accept(c.line, reread)) {
                         val block = OcrBlock(text, c.line.bounds, listOf(reread), c.language)
                         out += block
-                        onRescued?.invoke(block)
+                        synchronized(out) { onRescued?.invoke(block) }
                         if (BuildConfig.DEBUG) Log.i(TAG, "구제: [신뢰도 ${"%.2f".format(c.line.confidence)}→${"%.2f".format(conf)} x${"%.1f".format(up)}] ${c.line.text.take(30)} → ${text.take(30)}")
                     } else if (BuildConfig.DEBUG) {
                         Log.i(TAG, "구제 실패: [신뢰도 ${"%.2f".format(c.line.confidence)}→${"%.2f".format(conf)} x${"%.1f".format(up)}] ${c.line.text.take(30)} → ${text.take(30)}")
@@ -401,7 +405,8 @@ class ScreenTextRecognizer : Closeable {
                 }
             } catch (e: Exception) {
                 Log.w(TAG, "다시 읽기 실패: ${e.message}")
-            }
+            } }
+        } }.forEach { it.await() }
         }
         if (BuildConfig.DEBUG) Log.i(TAG, "구제 시도 ${candidates.size}줄 → 살림 ${out.size}줄")
         return out
@@ -465,6 +470,9 @@ class ScreenTextRecognizer : Closeable {
         /** 인식에 넣는 이미지의 긴 변 상한(px). 휴대폰 글자 크기는 이 정도로 줄여도 읽힌다. */
         const val MAX_SIDE = 2000
         const val TAG = "ScreenTextRecognizer"
+
+        /** 구제로 다시 읽는 줄을 동시에 읽는 개수. */
+        const val REREAD_PARALLEL = 4
 
         /** 흑백 대비 보정 배율 (128 기준으로 벌린다). */
         const val CONTRAST = 1.4f
