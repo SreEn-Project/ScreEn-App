@@ -25,3 +25,8 @@ DownloadModel downloadModel(Ref ref) =>
 @riverpod
 DeleteModel deleteModel(Ref ref) =>
     DeleteModel(ref.watch(modelRepositoryProvider));
+
+/// 온보딩이 끝난 뒤에도 받기가 이어지도록 keepAlive.
+@Riverpod(keepAlive: true)
+PrefetchModels prefetchModels(Ref ref) =>
+    PrefetchModels(ref.watch(modelRepositoryProvider));

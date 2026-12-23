@@ -60,6 +60,17 @@ class MlKitTranslationEngineTest {
     }
 
     @Test
+    fun `모델을 받기 시작할 때 한 번 알리고, 이미 있으면 알리지 않는다`() {
+        var notices = 0
+        val engine = MlKitTranslationEngine(FakeBackend(), onModelDownloading = { notices++ })
+        assertTrue(run(engine, "ja") is EngineResult.Ok)
+        assertEquals(1, notices)
+        val ready = MlKitTranslationEngine(FakeBackend(mutableSetOf("ja", "ko", "en")), onModelDownloading = { notices++ })
+        assertTrue(run(ready, "ja") is EngineResult.Ok)
+        assertEquals(1, notices)
+    }
+
+    @Test
     fun `내려받는 조건은 받을 때마다 설정에서 다시 얻는다`() {
         val backend = FakeBackend()
         var wifiOnly = false

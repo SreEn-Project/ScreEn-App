@@ -54,7 +54,7 @@ final class LineMatchViewModelProvider
 }
 
 String _$lineMatchViewModelHash() =>
-    r'aeadc6f4aaae9b70d53dd7ed91f2c3b22dfb3d5f';
+    r'79db5857dafddd45addedb3653bee4b3ede4076a';
 
 /// 선 잇기 매칭 (AD-11).
 

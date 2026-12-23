@@ -180,3 +180,49 @@ final class DeleteModelProvider
 }
 
 String _$deleteModelHash() => r'fc2b97dd747d19523c6dc376914bc204466625b7';
+
+/// 온보딩이 끝난 뒤에도 받기가 이어지도록 keepAlive.
+
+@ProviderFor(prefetchModels)
+final prefetchModelsProvider = PrefetchModelsProvider._();
+
+/// 온보딩이 끝난 뒤에도 받기가 이어지도록 keepAlive.
+
+final class PrefetchModelsProvider
+    extends $FunctionalProvider<PrefetchModels, PrefetchModels, PrefetchModels>
+    with $Provider<PrefetchModels> {
+  /// 온보딩이 끝난 뒤에도 받기가 이어지도록 keepAlive.
+  PrefetchModelsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'prefetchModelsProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$prefetchModelsHash();
+
+  @$internal
+  @override
+  $ProviderElement<PrefetchModels> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  PrefetchModels create(Ref ref) {
+    return prefetchModels(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(PrefetchModels value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<PrefetchModels>(value),
+    );
+  }
+}
+
+String _$prefetchModelsHash() => r'b31dcea970461e7ffb278b2956c9259a573c60fc';

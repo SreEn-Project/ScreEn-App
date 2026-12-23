@@ -209,6 +209,11 @@ class TranslatorService : LifecycleService() {
     private fun hasKey(engine: Engine) = !AppGraph.apiKeyStore(this).get(engine).isNullOrBlank()
 
     private fun mlKit(): MlKitTranslationEngine = mlKitEngine ?: MlKitTranslationEngine(
+        onModelDownloading = {
+            Handler(Looper.getMainLooper()).post {
+                toast.show(getString(R.string.model_downloading_notice), ToastKind.INFO)
+            }
+        },
         downloadPolicyProvider = {
             ModelDownloadPolicy(AppGraph.settingsRepository(this).current().wifiOnlyModelDownload)
         },

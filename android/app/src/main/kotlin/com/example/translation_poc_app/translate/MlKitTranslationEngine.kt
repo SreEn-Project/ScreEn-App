@@ -18,6 +18,8 @@ class MlKitTranslationEngine(
     private val downloadPolicyProvider: (suspend () -> ModelDownloadPolicy)? = null,
     /** 이 시간 안에 모델을 못 받으면 번역 실패로 알린다 (조건이 안 맞아 받기가 끝없이 기다리는 경우). */
     private val downloadTimeoutMs: Long = DOWNLOAD_TIMEOUT_MS,
+    /** 번역하려다 모델을 받기 시작할 때 한 번 불린다 ("모델을 받는 중이에요" 안내용). */
+    private val onModelDownloading: (() -> Unit)? = null,
 ) : TranslationEngine {
 
     override val id = EngineId.ML_KIT
@@ -48,6 +50,7 @@ class MlKitTranslationEngine(
         if (missing.isNotEmpty()) {
             if (!autoDownload) return@guard EngineResult.Err(TranslationError.ModelNotDownloaded(missing))
             val policy = downloadPolicyProvider?.invoke() ?: downloadPolicy
+            onModelDownloading?.invoke()
             // 조건(Wi-Fi만 등)이 안 맞으면 내려받기가 끝나지 않고 기다리기만 한다 → 번역이 영원히 로딩 중이 된다.
             // 시간 안에 못 받으면 실패로 알린다 (받기는 ML Kit이 이어 가므로 다시 시도하면 이어서 받는다).
             val downloaded = withTimeoutOrNull(downloadTimeoutMs) {
@@ -95,7 +98,7 @@ class MlKitTranslationEngine(
 
     companion object {
         private const val PIVOT = "en"
-        private const val DOWNLOAD_TIMEOUT_MS = 60_000L
+        private const val DOWNLOAD_TIMEOUT_MS = 180_000L
 
         /** 번역에 필요한 모델. 영어가 끼지 않은 쌍은 영어 모델이 중간에 필요하다. 순수 함수. */
         fun requiredModels(source: String, target: String): List<String> =
