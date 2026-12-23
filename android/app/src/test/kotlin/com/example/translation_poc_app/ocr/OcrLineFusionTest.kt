@@ -37,6 +37,13 @@ class OcrLineFusionTest {
     }
 
     @Test
+    fun `간체를 알아본 결과를 닮은 일본 한자보다 앞세우되 일본어 줄은 그대로다`() {
+        val japanese = listOf(block(line("捜索結果", 0.55f, 0)), block(line("検索結果", 0.55f, 50)))
+        val chinese = listOf(block(line("搜索结果", 0.44f, 0)), block(line("検索結果", 0.52f, 50)))
+        assertEquals(listOf(listOf("検索結果"), listOf("搜索结果")), fuse(0, japanese, chinese))
+    }
+
+    @Test
     fun `한쪽만 읽은 줄은 남긴다`() {
         assertEquals(
             listOf(listOf("번역 기록"), listOf("検索結果")),

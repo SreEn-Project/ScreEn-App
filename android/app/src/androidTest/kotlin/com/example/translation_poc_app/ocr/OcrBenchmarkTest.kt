@@ -3,7 +3,9 @@ package com.example.translation_poc_app.ocr
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Typeface
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -79,15 +81,15 @@ class OcrBenchmarkTest {
             add(scene("독일어 $tag", german, size, Color.BLACK, white, soft))
             add(scene("한영일중 섞임 $tag", mixed, size, Color.BLACK, white, soft))
         }
-        for (seed in 1..4) add(noisy(seed))
+        for (seed in 1..10) add(noisy(seed))
         for ((name, lines) in listOf("한국어" to korean, "일본어" to japanese, "중국어" to chinese)) {
             add(scene("$name 26px 흐림 0.6", lines, 26f, Color.BLACK, white, 0.6f))
         }
     }
 
-    /** 글자 없는 그림(선 · 원 · 네모 · 사진 같은 얼룩) 사이에 한국어 줄 몇 개. 그림을 글자로 읽는 잡음을 센다. */
+    /** 글자 없는 그림(선 · 원 · 네모 · 사진 같은 얼룩) 사이에 한국어 줄 몇 개(5번부터는 거의 그림뿐이라 모든 인식기가 돈다). 그림을 글자로 읽는 잡음을 센다. */
     private fun noisy(seed: Int): Scene {
-        val base = scene("그림 섞인 화면 $seed", korean, 34f, Color.BLACK, Color.WHITE)
+        val base = scene("그림 섞인 화면 $seed", if (seed <= 4) korean else listOf("OK"), 34f, Color.BLACK, Color.WHITE)
         val canvas = Canvas(base.bitmap)
         val r = java.util.Random(seed.toLong())
         for (i in 0 until 90) {
@@ -112,7 +114,8 @@ class OcrBenchmarkTest {
     /** 한 화면에 네 언어: 화면 전체에서 인식기 하나만 고르면 나머지 언어를 잃는다. */
     private val mixed = (0 until 5).flatMap { listOf(words[it], korean[it], japanese[it], chinese[it]) }
 
-    private fun squash(s: String) = s.filter { !it.isWhitespace() }
+    /** 번역에 영향이 거의 없는 차이(공백 · 대소문자 · 줄 끝 마침표 · 가장자리 세로줄)는 접고 견준다. */
+    private fun squash(s: String) = s.filter { !it.isWhitespace() }.lowercase().trim('.', '|', '、')
 
     private fun distance(a: String, b: String): Int {
         var prev = IntArray(b.length + 1) { it }
@@ -143,7 +146,7 @@ class OcrBenchmarkTest {
             score.errors += minOf(distance(want, got), want.length)
             if (got.isEmpty()) score.missing++
             if (got == want) score.exact++
-            if (detail != null && (got != want || detail != "전체")) Log.i(TAG, "    [$detail] ${t.text} → ${hits.joinToString(" ") { "${it.text}(${"%.2f".format(it.confidence)})" }.ifEmpty { "없음" }}")
+            if (detail != null && got != want) Log.i(TAG, "    [$detail] ${t.text} → ${hits.joinToString(" ") { "${it.text}(${"%.2f".format(it.confidence)})" }.ifEmpty { "없음" }}")
         }
         return score
     }
@@ -196,8 +199,117 @@ class OcrBenchmarkTest {
         clients.values.forEach { it.close() }
     }
 
+    // ---- 글꼴 · 크기 · 배치 · 위치를 하나씩만 바꿔 재기 ----
+
+    private class Style(
+        val face: Typeface = Typeface.DEFAULT, val size: Float = 40f, val soft: Float = 0f, val spacing: Float = 0f, val pitch: Float = 1.8f,
+        val align: Paint.Align = Paint.Align.LEFT, val angle: Float = 0f, val top: Float = 300f, val left: Float = 60f,
+        val fg: Int = Color.BLACK, val bg: Int = Color.WHITE, val columns: Int = 1, val gap: Float = 0f, val effect: String = "",
+    )
+
+    private fun styled(name: String, lines: List<String>, st: Style): Scene {
+        val bmp = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        canvas.drawColor(st.bg)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = st.face; textSize = st.size; color = st.fg; letterSpacing = st.spacing }
+        // 글이 화면 밖으로 잘리면 인식 탓이 아닌 오류가 섞인다 → 들어가게 줄인다. 기울이는 만큼 여유를 더 둔다.
+        val room = W - 2 * maxOf(st.left, 2f) - if (st.angle in 1f..45f) 160f else 0f
+        val widest = lines.maxOf { paint.measureText(it) }
+        if (st.columns == 1 && st.effect != "세로쓰기" && widest > room) paint.textSize = st.size * room / widest * 0.99f
+        when (st.effect) {
+            "밑줄" -> paint.isUnderlineText = true
+            "그림자" -> paint.setShadowLayer(4f, 3f, 3f, Color.GRAY)
+            "외곽선" -> { paint.style = Paint.Style.STROKE; paint.strokeWidth = 2f }
+        }
+        val rot = Matrix().apply { setRotate(st.angle, W / 2f, H / 2f) }
+        canvas.save(); canvas.concat(rot)
+        val column = lines.maxOf { paint.measureText(it) } + st.gap
+        val truths = lines.mapIndexed { i, t ->
+            val w = paint.measureText(t)
+            val y = st.top + (i / st.columns) * st.size * st.pitch
+            val x = when (st.align) { Paint.Align.LEFT -> st.left + (i % st.columns) * column; Paint.Align.CENTER -> (W - w) / 2; else -> W - st.left - w }
+            if (st.effect == "세로쓰기") {
+                val cx = W - 120f - i * st.size * 2f
+                t.forEachIndexed { k, c -> canvas.drawText(c.toString(), cx, st.top + k * st.size * 1.1f, paint) }
+                return@mapIndexed Truth(t, Box((cx - st.size / 2).toInt(), (st.top - st.size).toInt(), (cx + st.size * 1.5f).toInt(), (st.top + t.length * st.size * 1.1f).toInt()))
+            }
+            canvas.drawText(t, x, y, paint)
+            val c = floatArrayOf(x + w / 2, y - st.size * 0.35f).also { rot.mapPoints(it) }
+            val halfH = st.size * minOf(st.pitch, 1.6f) / 2
+            val (dx, dy) = if (st.angle == 90f) halfH to w / 2 else w / 2 to halfH
+            Truth(t, Box((c[0] - dx).toInt(), (c[1] - dy).toInt(), (c[0] + dx).toInt(), (c[1] + dy).toInt()))
+        }
+        canvas.restore()
+        if (st.soft <= 0f) return Scene(name, bmp, truths)
+        val small = Bitmap.createScaledBitmap(bmp, (W * st.soft).toInt(), (H * st.soft).toInt(), true)
+        val bytes = java.io.ByteArrayOutputStream().also { small.compress(Bitmap.CompressFormat.JPEG, 60, it) }.toByteArray()
+        return Scene(name, Bitmap.createScaledBitmap(android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size), W, H, true), truths)
+    }
+
+    /** PC 글꼴은 저장소에 넣지 않는다. [FONT_DIR]에 넣어 둔 것만 쓰고 없으면 건너뛴다. */
+    private fun faces(vararg names: Pair<String, String>): List<Pair<String, Typeface>> = names.mapNotNull { (label, file) ->
+        val f = java.io.File(if (file.startsWith("/")) file else "$FONT_DIR/$file")
+        if (!f.canRead()) { Log.i(TAG, "글꼴 없음: $file"); null } else label to Typeface.createFromFile(f)
+    }
+
+    private fun variations(): Sequence<Triple<String, String, Scene>> = sequence {
+        val sets = linkedMapOf("영어" to sentences, "한국어" to korean, "일본어" to japanese, "중국어" to chinese)
+        val fonts = mapOf(
+            "영어" to listOf(
+                "기본" to Typeface.DEFAULT, "굵게" to Typeface.DEFAULT_BOLD, "기울임" to Typeface.create(Typeface.DEFAULT, Typeface.ITALIC),
+                "얇게" to Typeface.create("sans-serif-thin", Typeface.NORMAL), "좁은 고딕" to Typeface.create("sans-serif-condensed", Typeface.NORMAL),
+                "명조" to Typeface.SERIF, "고정폭" to Typeface.MONOSPACE, "손글씨(casual)" to Typeface.create("casual", Typeface.NORMAL),
+                "필기체(Dancing)" to Typeface.create("cursive", Typeface.NORMAL), "작은 대문자" to Typeface.create("sans-serif-smallcaps", Typeface.NORMAL),
+            ) + faces("Times" to "times.ttf", "Georgia" to "georgia.ttf", "Courier" to "cour.ttf", "Comic" to "comic.ttf", "Impact" to "impact.ttf",
+                "Segoe Script" to "segoesc.ttf", "Ink Free" to "Inkfree.ttf", "Gabriola" to "Gabriola.ttf"),
+            "한국어" to listOf("기본" to Typeface.DEFAULT, "굵게" to Typeface.DEFAULT_BOLD, "기울임" to Typeface.create(Typeface.DEFAULT, Typeface.ITALIC)) +
+                faces("맑은 고딕" to "malgun.ttf", "맑은 고딕 얇게" to "malgunsl.ttf", "바탕(명조)" to "batang.ttc", "굴림" to "gulim.ttc", "한컴 바탕" to "HANBatang.ttf",
+                    "한컴 돋움" to "HANDotum.ttf", "한양 견고딕류" to "HYHWPEQ.TTF", "한산뜻돋움" to "HanSantteutDotum-Regular.ttf"),
+            "일본어" to listOf("기본" to Typeface.DEFAULT, "굵게" to Typeface.DEFAULT_BOLD) + faces("MS 고딕" to "msgothic.ttc", "Yu Gothic 얇게" to "YuGothL.ttc", "Yu Gothic 굵게" to "YuGothB.ttc"),
+            "중국어" to listOf("기본" to Typeface.DEFAULT, "굵게" to Typeface.DEFAULT_BOLD) + faces("송체(명조)" to "simsun.ttc", "YaHei" to "msyh.ttc", "YaHei 얇게" to "msyhl.ttc"),
+        )
+        for ((lang, list) in fonts) for ((label, face) in list) {
+            yield(Triple("글꼴", label, styled("$lang", sets[lang]!!, Style(face = face))))
+            yield(Triple("글꼴(작고 흐림)", label, styled("$lang", sets[lang]!!, Style(face = face, size = 26f, soft = 0.55f))))
+        }
+        val short = mapOf("영어" to listOf("Settings", "corner", "billing", "Sign up", "Illinois", "Oslo"), "한국어" to korean, "일본어" to japanese, "중국어" to chinese)
+        for (size in listOf(16f, 20f, 24f, 32f, 56f, 80f, 100f)) for ((lang, l) in short) yield(Triple("크기", "${size.toInt()}px", styled(lang, l, Style(size = size))))
+        for (size in listOf(200f, 320f)) for ((lang, l) in mapOf("영어" to listOf("Hello", "Oslo", "Sale"), "한국어" to listOf("설정", "검색", "알림"), "일본어" to listOf("設定", "検索", "翻訳"))) {
+            yield(Triple("크기", "${size.toInt()}px", styled(lang, l, Style(size = size))))
+        }
+        val layouts = listOf(
+            "가운데 정렬" to Style(align = Paint.Align.CENTER), "오른쪽 정렬" to Style(align = Paint.Align.RIGHT), "줄 간격 좁게 1.05" to Style(pitch = 1.05f), "줄 간격 넓게 4" to Style(pitch = 4f),
+            "자간 좁게" to Style(spacing = -0.05f), "자간 넓게 0.15" to Style(spacing = 0.15f), "자간 아주 넓게 0.5" to Style(size = 28f, spacing = 0.5f),
+            "2단 바짝" to Style(size = 20f, columns = 2, gap = 20f), "3도 기움" to Style(angle = 3f), "8도 기움" to Style(angle = 8f), "15도 기움" to Style(angle = 15f), "90도 누움" to Style(angle = 90f, size = 36f, top = 900f),
+            "밑줄" to Style(effect = "밑줄"), "그림자" to Style(effect = "그림자"), "외곽선" to Style(size = 56f, effect = "외곽선", left = 10f), "연한 글자" to Style(fg = Color.rgb(200, 200, 200)),
+            "노랑 바탕 흰 글자" to Style(fg = Color.WHITE, bg = Color.rgb(250, 190, 40)), "빨강 바탕 파랑 글자" to Style(fg = Color.BLUE, bg = Color.RED),
+        )
+        for ((label, st) in layouts) for (lang in listOf("영어", "한국어")) yield(Triple("배치", label, styled(lang, if (st.effect == "외곽선") short[lang]!! else sets[lang]!!, st)))
+        for (lang in listOf("일본어", "중국어")) yield(Triple("배치", "세로쓰기", styled(lang, sets[lang]!!, Style(effect = "세로쓰기"))))
+        val places = listOf("맨 위" to Style(top = 40f), "맨 아래" to Style(top = H - 6 * 40f * 1.8f + 60f), "왼쪽 끝 2px" to Style(left = 2f), "오른쪽 끝 2px" to Style(left = 2f, align = Paint.Align.RIGHT))
+        for ((label, st) in places) for (lang in listOf("영어", "한국어")) yield(Triple("위치", label, styled(lang, sets[lang]!!, st)))
+    }
+
+    @Test
+    fun variationsReport() {
+        val totals = linkedMapOf<String, Score>()
+        ScreenTextRecognizer().use { pipeline ->
+            runBlocking { pipeline.warmUp() }
+            for ((group, label, scene) in variations()) {
+                val t = SystemClock.elapsedRealtime()
+                val result = runBlocking { pipeline.recognize(scene.bitmap) }
+                val ms = SystemClock.elapsedRealtime() - t
+                val s = evaluate(scene, OcrPostProcessor.process(result.blocks).flatMap { it.lines }, ms, "$group/$label")
+                totals.getOrPut(group) { Score() }.add(s)
+                Log.i(TAG, "@ $group | $label | ${scene.name} | $s")
+            }
+        }
+        totals.forEach { (k, v) -> Log.i(TAG, "합계 $k: $v") }
+    }
+
     private companion object {
         const val TAG = "OcrBench"
+        const val FONT_DIR = "/data/local/tmp/ocrfonts"
         const val W = 1080
         const val H = 2400
     }

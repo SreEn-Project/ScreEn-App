@@ -12,6 +12,20 @@ object OcrLineFusion {
     /** 다른 인식기가 이만큼은 더 잘 읽어야 바꾼다. 비슷하면 화면 전체를 가장 잘 읽은 쪽을 따라 문단이 쪼개지지 않게 한다. */
     const val SWITCH_MARGIN = 1.05f
 
+    /**
+     * 중국어 간체를 일본어 인식기가 닮은 일본 한자로 읽는 일이 있다(搜索结果 → 捜索結果). 일본어 문자표에 없는 한자를 읽어 낸 결과는
+     * 간체를 알아본 것이므로 이만큼 더 쳐준다. 가나가 있는 줄은 중국어 인식기가 거의 못 읽어 뒤집히지 않는다.
+     */
+    const val SIMPLIFIED_BONUS = 1.4
+
+    private val japaneseCharset = java.nio.charset.Charset.forName("Shift_JIS")
+
+    /** 일본어 문자표에 없는 한자(주로 간체)가 들어 있는가. */
+    internal fun hasSimplifiedHan(text: String): Boolean {
+        val encoder = japaneseCharset.newEncoder()
+        return text.any { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN && !encoder.canEncode(it) }
+    }
+
     private class Item(val read: Int, val line: OcrLine, val box: Box)
 
     /**
@@ -56,7 +70,8 @@ object OcrLineFusion {
         }
     }
 
-    private fun score(line: OcrLine): Double = line.text.count { !it.isWhitespace() } * line.confidence.toDouble()
+    private fun score(line: OcrLine): Double =
+        line.text.count { !it.isWhitespace() } * line.confidence * if (hasSimplifiedHan(line.text)) SIMPLIFIED_BONUS else 1.0
 
     private fun samePlace(a: Box, b: Box): Boolean {
         val w = minOf(a.right, b.right) - maxOf(a.left, b.left)
