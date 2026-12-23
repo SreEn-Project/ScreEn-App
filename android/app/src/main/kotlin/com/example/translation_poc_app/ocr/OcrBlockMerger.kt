@@ -16,10 +16,16 @@ data class Box(val left: Int, val top: Int, val right: Int, val bottom: Int) {
 object OcrBlockMerger {
 
     /** 이 기호로 끝난 블록은 문장이 끝난 것으로 보고 다음 블록과 묶지 않는다. */
-    private const val SENTENCE_END = ".!?。！？…:;"
+    private const val SENTENCE_END = ".!?。！？…:;؟۔।॥"
 
     /** 줄 간격 상한 (평균 줄 높이 대비). 문단 안의 줄 간격은 대개 0.2~0.6배. */
     const val MAX_GAP_RATIO = 0.6f
+
+    /**
+     * 줄 간격이 넓은 문단(교재 · 문서)의 간격 상한 (#223). [MAX_GAP_RATIO]를 넘는 간격은 왼쪽이 거의 정확히 맞고,
+     * 글자 크기가 같고, 앞 줄이 다음 줄보다 많이 짧지 않을 때만(= 본문이 이어질 때만) 묶는다. 목록 · 메뉴 항목을 묶지 않으려는 안전장치.
+     */
+    const val MAX_WIDE_GAP_RATIO = 1.3f
 
     /** 줄 높이가 이 비율 이상 달라지면 다른 글자 크기(제목 ↔ 본문)로 본다. */
     const val MIN_HEIGHT_RATIO = 0.75f
@@ -28,12 +34,17 @@ object OcrBlockMerger {
     const val MAX_LEFT_SHIFT_RATIO = 1.0f
 
     /** 위에서 아래로, 화면 순서대로 정렬한 [blocks] 중 이어지는 것을 합친다. 좌표 없는 블록은 그대로 둔다. */
-    fun merge(blocks: List<OcrBlock>): List<OcrBlock> {
+    fun merge(input: List<OcrBlock>): List<OcrBlock> {
+        if (input.size < 2) return input
+        val blocks = absorbContained(input)
         if (blocks.size < 2) return blocks
+        // 이 화면의 문단 줄 간격을 재서, 잴 수 있으면 넓은 간격의 한도를 거기에 맞춘다 (#223).
+        val pitch = paragraphPitch(gapRatios(blocks))
+        val wideLimit = pitch?.let { (it * PITCH_TOLERANCE).coerceIn(MAX_GAP_RATIO, MAX_WIDE_GAP_RATIO) } ?: MAX_WIDE_GAP_RATIO
         val result = mutableListOf<OcrBlock>()
         for (block in blocks) {
             val last = result.lastOrNull()
-            if (last != null && continues(last, block)) {
+            if (last != null && continues(last, block, wideLimit)) {
                 result[result.lastIndex] = join(last, block)
             } else {
                 result += block
@@ -42,30 +53,159 @@ object OcrBlockMerger {
         return result
     }
 
-    private fun continues(a: OcrBlock, b: OcrBlock): Boolean {
+    private fun continues(a: OcrBlock, b: OcrBlock, wideLimit: Float): Boolean {
         val boxA = a.bounds?.toBox() ?: return false
         val boxB = b.bounds?.toBox() ?: return false
+        // 한글과 로마자 줄을 한 블록으로 묶으면 언어 판정이 한쪽으로 쏠린다 (#219).
+        val ka = OcrScriptSplitter.kindOf(a.text)
+        val kb = OcrScriptSplitter.kindOf(b.text)
+        if (ka != null && kb != null && ka != kb) return false
         return continues(
             boxA, lineHeight(a, boxA), a.text,
             boxB, lineHeight(b, boxB), b.text,
+            wideLimit,
         )
     }
 
     /** 순수 판단. [a]가 위, [b]가 아래에 있고 [b]가 [a]의 문단을 잇는가. */
-    fun continues(a: Box, lineHeightA: Int, textA: String, b: Box, lineHeightB: Int, textB: String): Boolean {
+    fun continues(
+        a: Box, lineHeightA: Int, textA: String,
+        b: Box, lineHeightB: Int, textB: String,
+        wideLimit: Float = MAX_WIDE_GAP_RATIO,
+    ): Boolean {
         if (lineHeightA <= 0 || lineHeightB <= 0) return false
+        // 단어 하나뿐인 줄끼리는 문단이 아니라 단어표 · 목록의 행이다 (영어 단어장 등). 각각 따로 번역한다 (#232).
+        val lastA = textA.trimEnd().substringAfterLast('\n').trim()
+        val firstB = textB.trimStart().substringBefore('\n').trim()
+        if (isSingleLatinWord(lastA) && isSingleLatinWord(firstB)) return false
         val avg = (lineHeightA + lineHeightB) / 2f
         val gap = b.top - a.bottom
         // 아래에 있어야 하고(겹치는 정도는 허용), 간격이 좁아야 한다.
-        if (gap < -avg * 0.5f || gap > avg * MAX_GAP_RATIO) return false
+        if (gap < -avg * 0.5f || gap > avg * wideLimit) return false
+        val wideGap = gap > avg * MAX_GAP_RATIO
         val heightRatio = minOf(lineHeightA, lineHeightB).toFloat() / maxOf(lineHeightA, lineHeightB)
         if (heightRatio < MIN_HEIGHT_RATIO) return false
         if (kotlin.math.abs(a.left - b.left) > avg * MAX_LEFT_SHIFT_RATIO) return false
         // 가로로 충분히 겹쳐야 같은 단(column)이다.
         val overlap = minOf(a.right, b.right) - maxOf(a.left, b.left)
         if (overlap < minOf(a.width, b.width) * 0.5f) return false
+        if (wideGap) {
+            val tight = heightRatio >= 0.9f &&
+                kotlin.math.abs(a.left - b.left) <= avg * 0.5f &&
+                a.right >= b.right - avg * 3f
+            if (!tight) return false
+        }
         val endsSentence = textA.trimEnd().lastOrNull()?.let { it in SENTENCE_END } ?: false
         return !endsSentence
+    }
+
+    private fun isSingleLatinWord(line: String): Boolean =
+        line.isNotEmpty() && line.none { it.isWhitespace() } && OcrScriptSplitter.kindOf(line) == OcrScriptSplitter.Kind.LATIN
+
+    /** 이 비율 이상이 다른 블록 영역 안에 들어 있으면 그 블록의 일부로 본다 (#225). */
+    const val CONTAINED_RATIO = 0.6f
+
+    /** [inner]의 [CONTAINED_RATIO] 이상이 [outer] 안에 들어 있고 [outer]가 더 큰가. 순수 판단. */
+    fun mostlyInside(inner: Box, outer: Box): Boolean {
+        val area = inner.width.toLong() * inner.height
+        if (area <= 0 || outer.width.toLong() * outer.height <= area) return false
+        val w = minOf(inner.right, outer.right) - maxOf(inner.left, outer.left)
+        val h = minOf(inner.bottom, outer.bottom) - maxOf(inner.top, outer.top)
+        if (w <= 0 || h <= 0) return false
+        return w.toLong() * h >= area * CONTAINED_RATIO
+    }
+
+    /**
+     * 다른 블록의 영역 안에 거의 들어가는 블록(구제로 살아난 줄, 흩어진 조각)을 그 블록에 흡수한다 (#225).
+     * 안 그러면 문단으로 합쳐진 넓은 영역 안에 작은 번역이 따로 떠서 이미 번역된 문단 위에 겹친다.
+     * 글자 체계가 같고 글자 높이가 비슷할 때만, 줄을 위에서 아래 순서로 합친다.
+     */
+    fun absorbContained(blocks: List<OcrBlock>): List<OcrBlock> {
+        val result = blocks.toMutableList()
+        var changed = true
+        while (changed) {
+            changed = false
+            outer@ for (i in result.indices) {
+                val inner = result[i]
+                val ib = inner.bounds?.toBox() ?: continue
+                val hi = lineHeight(inner, ib)
+                for (j in result.indices) {
+                    if (i == j) continue
+                    val host = result[j]
+                    val hb = host.bounds?.toBox() ?: continue
+                    if (!mostlyInside(ib, hb)) continue
+                    val ki = OcrScriptSplitter.kindOf(inner.text)
+                    val kh = OcrScriptSplitter.kindOf(host.text)
+                    if (ki != null && kh != null && ki != kh) continue
+                    val hh = lineHeight(host, hb)
+                    if (hi <= 0 || hh <= 0 || minOf(hi, hh).toFloat() / maxOf(hi, hh) < MIN_HEIGHT_RATIO) continue
+                    result[j] = absorb(host, inner)
+                    result.removeAt(i)
+                    changed = true
+                    break@outer
+                }
+            }
+        }
+        return result
+    }
+
+    private fun absorb(host: OcrBlock, inner: OcrBlock): OcrBlock {
+        val lines = (host.lines + inner.lines).sortedBy { it.bounds?.top ?: Int.MAX_VALUE }
+        val ra = host.bounds
+        val rb = inner.bounds
+        val union = if (ra != null && rb != null) {
+            Rect(minOf(ra.left, rb.left), minOf(ra.top, rb.top), maxOf(ra.right, rb.right), maxOf(ra.bottom, rb.bottom))
+        } else {
+            ra ?: rb
+        }
+        return OcrBlock(lines.joinToString("\n") { it.text }, union, lines, host.language)
+    }
+
+    /** 줄 간격 기준을 믿으려면 모아야 하는 간격 값 수. */
+    const val MIN_PITCH_SAMPLES = 3
+
+    /** 기준 줄 간격에 얼마나 비슷해야(±) 같은 문단 간격으로 보는가, 그리고 한도 배수. */
+    const val PITCH_TOLERANCE = 1.25f
+
+    /**
+     * 간격 값들(줄 높이 대비)에서 이 화면의 문단 줄 간격을 구한다. 값이 [MIN_PITCH_SAMPLES]개보다 적거나
+     * 중간값 ±25% 안에 드는 값이 절반 미만이면(목록처럼 들쭉날쭉) null — 믿을 수 없다. 줄 높이의 2배를 넘는 값은 문단 사이로 보고 뺀다.
+     */
+    fun paragraphPitch(ratios: List<Float>): Float? {
+        val usable = ratios.filter { it in 0f..2f }.sorted()
+        if (usable.size < MIN_PITCH_SAMPLES) return null
+        val median = usable[usable.size / 2]
+        if (median <= 0f) return null
+        val close = usable.count { it >= median / PITCH_TOLERANCE && it <= median * PITCH_TOLERANCE }
+        return if (close * 2 >= usable.size) median else null
+    }
+
+    /** 블록 안 이웃한 줄 · 이웃한 블록 사이에서, 글자 높이가 비슷하고 왼쪽이 맞는 쌍의 간격(줄 높이 대비). */
+    private fun gapRatios(blocks: List<OcrBlock>): List<Float> {
+        val out = mutableListOf<Float>()
+        fun add(a: Box, b: Box) {
+            val ha = a.height
+            val hb = b.height
+            if (ha <= 0 || hb <= 0) return
+            val avg = (ha + hb) / 2f
+            if (minOf(ha, hb).toFloat() / maxOf(ha, hb) < 0.9f) return
+            if (kotlin.math.abs(a.left - b.left) > avg * 0.5f) return
+            val overlap = minOf(a.right, b.right) - maxOf(a.left, b.left)
+            if (overlap < minOf(a.width, b.width) * 0.5f) return
+            out += (b.top - a.bottom) / avg
+        }
+        for (block in blocks) {
+            val boxes = block.lines.mapNotNull { it.bounds?.toBox() }
+            for (i in 1 until boxes.size) add(boxes[i - 1], boxes[i])
+        }
+        for (i in 1 until blocks.size) {
+            val a = blocks[i - 1].bounds?.toBox() ?: continue
+            val b = blocks[i].bounds?.toBox() ?: continue
+            val la = blocks[i - 1].lines.lastOrNull()?.bounds?.toBox() ?: a
+            val fb = blocks[i].lines.firstOrNull()?.bounds?.toBox() ?: b
+            add(la, fb)
+        }
+        return out
     }
 
     private fun lineHeight(block: OcrBlock, box: Box): Int {

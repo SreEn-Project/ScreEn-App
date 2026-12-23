@@ -2,7 +2,6 @@ package com.example.translation_poc_app.bridge
 
 import com.example.translation_poc_app.data.settings.AiTone
 import com.example.translation_poc_app.data.settings.CaptureRange
-import com.example.translation_poc_app.data.settings.Engine
 import com.example.translation_poc_app.data.settings.ResultDisplay
 import com.example.translation_poc_app.data.settings.Settings
 import com.example.translation_poc_app.service.RunState
@@ -11,7 +10,6 @@ import com.example.translation_poc_app.service.RunState
 
 fun Settings.toPigeon() = AppSettings(
     targetLanguage = targetLanguage,
-    engine = engine.toPigeon(),
     captureMode = captureRange.toPigeon(),
     displayMode = resultDisplay.toPigeon(),
     onboardingCompleted = onboardingCompleted,
@@ -23,13 +21,10 @@ fun Settings.toPigeon() = AppSettings(
     buttonSizeDp = buttonSizeDp.toLong(),
     buttonOpacityPercent = buttonOpacityPercent.toLong(),
     hasFixedRegion = fixedRegion != null,
-    ageConfirmed = ageConfirmed,
     aiTone = aiTone.toPigeon(),
     glossary = glossary.map { GlossaryEntry(it.source, it.target) },
     sourceLanguage = sourceLanguage,
     saveHistory = saveHistory,
-    engineOrder = engineOrder.map { it.toPigeon() },
-    disabledEngines = disabledEngines.map { it.toPigeon() },
 )
 
 fun AiTone.toPigeon() = when (this) {
@@ -50,23 +45,8 @@ fun com.example.translation_poc_app.data.history.TranslationRecord.toPigeon() = 
     translated = translated,
     sourceLanguage = sourceLanguage,
     targetLanguage = targetLanguage,
-    engine = runCatching { Engine.valueOf(engine) }.getOrDefault(Engine.ML_KIT).toPigeon(),
     createdAtMs = createdAt,
 )
-
-fun Engine.toPigeon() = when (this) {
-    Engine.ML_KIT -> EngineType.ML_KIT
-    Engine.GEMINI -> EngineType.GEMINI
-    Engine.GROQ -> EngineType.GROQ
-    Engine.GEMMA -> EngineType.GEMMA
-}
-
-fun EngineType.toNative() = when (this) {
-    EngineType.ML_KIT -> Engine.ML_KIT
-    EngineType.GEMINI -> Engine.GEMINI
-    EngineType.GROQ -> Engine.GROQ
-    EngineType.GEMMA -> Engine.GEMMA
-}
 
 fun CaptureRange.toPigeon() = when (this) {
     CaptureRange.FULL_SCREEN -> CaptureMode.FULL_SCREEN

@@ -30,13 +30,6 @@
     <string name="overlay_setting_hide">Close result</string>
     <string name="overlay_overlay_only">Overlay only</string>
     <string name="overlay_setting_show_delay">New translation wait</string>
-    <string name="overlay_setting_engine">AI translation</string>
-    <string name="overlay_engine_ml_kit">ML Kit</string>
-    <string name="overlay_engine_gemini">Gemini AI</string>
-    <string name="overlay_engine_groq">Groq AI</string>
-    <string name="overlay_engine_gemma">Gemma (on device)</string>
-    <string name="overlay_engine_needs_model">%1$s: download the model in app settings</string>
-    <string name="overlay_engine_needs_key">%1$s: confirm age and add a key in app settings</string>
     <string name="overlay_time_instant">Instantly</string>
     <string name="overlay_time_manual">Manual</string>
     <string name="overlay_time_seconds">After %1$ss</string>
@@ -81,12 +74,6 @@
     <string name="model_downloading_notice">Downloading the language model. The first translation may take a bit longer.</string>
     <string name="result_no_model_title">Language model needed</string>
     <string name="result_no_model_body">Download the language in the app\'s Language tab.</string>
-    <string name="ai_fallback_no_key">No AI key set. Translated with ML Kit.</string>
-    <string name="ai_fallback_invalid_key">AI key was rejected. Translated with ML Kit.</string>
-    <string name="ai_fallback_denied">This key can’t be used (account, region or age limit). Translated with ML Kit.</string>
-    <string name="ai_fallback_busy">AI limit reached or server error. Translated with ML Kit.</string>
-    <string name="ai_fallback_offline">AI unreachable (offline). Translated with ML Kit.</string>
-    <string name="ai_fallback_failed">AI translation failed. Translated with ML Kit.</string>
     <!-- 텍스트 선택 번역 (NA-24) -->
     <string name="selection_translating">Translating…</string>
     <string name="selection_languages">%1$s → %2$s</string>
@@ -100,7 +87,6 @@
     <string name="word_label_meaning">Meaning</string>
     <string name="word_label_context">Meaning in context</string>
     <string name="word_label_sentence">Original sentence</string>
-    <string name="word_ai_hint">Turn on the AI engine to see meaning, pronunciation and context meaning</string>
     <string name="word_ai_failed">Couldn’t get the AI explanation, showing the translation only</string>
     <string name="word_save">Save to word list</string>
     <string name="word_pick_title">Save to</string>

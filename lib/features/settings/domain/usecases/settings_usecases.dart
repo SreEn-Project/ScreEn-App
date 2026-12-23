@@ -32,16 +32,6 @@ final class ChangeTargetLanguage implements UseCase<void, String> {
       _repository.setTargetLanguage(languageCode);
 }
 
-/// 번역 엔진 변경 (FL-06).
-final class ChangeEngine implements UseCase<void, EngineType> {
-  const ChangeEngine(this._repository);
-
-  final SettingsRepository _repository;
-
-  @override
-  Future<void> call(EngineType engine) => _repository.setEngine(engine);
-}
-
 /// 기본 캡처 모드 변경 (FL-08).
 final class ChangeCaptureMode implements UseCase<void, CaptureMode> {
   const ChangeCaptureMode(this._repository);
@@ -185,16 +175,6 @@ final class CompleteOnboarding implements NoParamsUseCase<void> {
   Future<void> call() => _repository.setOnboardingCompleted(true);
 }
 
-/// 만 18세 이상 확인 저장 · 해제 (FL-09).
-final class ChangeAgeConfirmed implements UseCase<void, bool> {
-  const ChangeAgeConfirmed(this._repository);
-
-  final SettingsRepository _repository;
-
-  @override
-  Future<void> call(bool confirmed) => _repository.setAgeConfirmed(confirmed);
-}
-
 /// AI 번역 말투 변경 (FL-11).
 final class ChangeAiTone implements UseCase<void, AiTone> {
   const ChangeAiTone(this._repository);
@@ -232,106 +212,6 @@ final class ChangeGlossary implements UseCase<void, List<GlossaryEntry>> {
       : text;
 }
 
-/// 저장된 AI 번역 API 키 (NA-13). 없으면 null.
-final class GetApiKey implements UseCase<String?, EngineType> {
-  const GetApiKey(this._repository);
-
-  final SettingsRepository _repository;
-
-  @override
-  Future<String?> call(EngineType engine) => _repository.getApiKey(engine);
-}
-
-/// [SaveApiKey] · [TestApiKey] 입력: 어느 엔진의 키인지와 키 값.
-typedef ApiKeyParams = ({EngineType engine, String apiKey});
-
-/// AI 번역 API 키 저장 (NA-13). 공백은 걷어 낸다.
-final class SaveApiKey implements UseCase<void, ApiKeyParams> {
-  const SaveApiKey(this._repository);
-
-  final SettingsRepository _repository;
-
-  @override
-  Future<void> call(ApiKeyParams params) =>
-      _repository.setApiKey(params.engine, params.apiKey.trim());
-}
-
-/// AI 번역 API 키 삭제 (NA-13).
-final class ClearApiKey implements UseCase<void, EngineType> {
-  const ClearApiKey(this._repository);
-
-  final SettingsRepository _repository;
-
-  @override
-  Future<void> call(EngineType engine) => _repository.clearApiKey(engine);
-}
-
-/// 입력한 AI 번역 API 키를 실제로 호출해 본다 (NA-13). 성공이면 null, 실패면 이유.
-final class TestApiKey implements UseCase<String?, ApiKeyParams> {
-  const TestApiKey(this._repository);
-
-  final SettingsRepository _repository;
-
-  @override
-  Future<String?> call(ApiKeyParams params) =>
-      _repository.testApiKey(params.engine, params.apiKey.trim());
-}
-
-/// API 키 접근 PIN이 켜져 있는지 (NA-13).
-final class IsApiKeyPinEnabled implements NoParamsUseCase<bool> {
-  const IsApiKeyPinEnabled(this._repository);
-
-  final SettingsRepository _repository;
-
-  @override
-  Future<bool> call() => _repository.isApiKeyPinEnabled();
-}
-
-/// 4자리 PIN 확인 (NA-13). 맞으면 true.
-final class VerifyApiKeyPin implements UseCase<bool, String> {
-  const VerifyApiKeyPin(this._repository);
-
-  final SettingsRepository _repository;
-
-  @override
-  Future<bool> call(String pin) => _repository.verifyApiKeyPin(pin);
-}
-
-/// [SetApiKeyPin] 입력: 새 PIN과 (이미 PIN이 있을 때) 현재 PIN.
-typedef SetApiKeyPinParams = ({String newPin, String? currentPin});
-
-/// API 키 접근 PIN 켜기 · 바꾸기 (NA-13). 현재 PIN이 틀리거나 4자리 숫자가 아니면 false.
-final class SetApiKeyPin implements UseCase<bool, SetApiKeyPinParams> {
-  const SetApiKeyPin(this._repository);
-
-  final SettingsRepository _repository;
-
-  @override
-  Future<bool> call(SetApiKeyPinParams params) =>
-      _repository.setApiKeyPin(params.newPin, params.currentPin);
-}
-
-/// API 키 접근 PIN 끄기 (NA-13). 현재 PIN이 틀리면 false.
-final class ClearApiKeyPin implements UseCase<bool, String> {
-  const ClearApiKeyPin(this._repository);
-
-  final SettingsRepository _repository;
-
-  @override
-  Future<bool> call(String currentPin) =>
-      _repository.clearApiKeyPin(currentPin);
-}
-
-/// PIN 분실 시 초기화 (NA-13): 키와 PIN을 함께 지운다.
-final class ResetApiKeyProtection implements NoParamsUseCase<void> {
-  const ResetApiKeyProtection(this._repository);
-
-  final SettingsRepository _repository;
-
-  @override
-  Future<void> call() => _repository.resetApiKeyProtection();
-}
-
 /// 번역할(원문) 언어 변경.
 final class ChangeSourceLanguage implements UseCase<void, String> {
   const ChangeSourceLanguage(this._repository);
@@ -360,30 +240,6 @@ final class ChangeSaveHistory implements UseCase<void, bool> {
 
   @override
   Future<void> call(bool enabled) => _repository.setSaveHistory(enabled);
-}
-
-/// 번역 엔진 우선순위 변경.
-final class ChangeEngineOrder implements UseCase<void, List<EngineType>> {
-  const ChangeEngineOrder(this._repository);
-
-  final SettingsRepository _repository;
-
-  @override
-  Future<void> call(List<EngineType> order) =>
-      _repository.setEngineOrder(order);
-}
-
-typedef EngineEnabledParams = ({EngineType engine, bool enabled});
-
-/// AI 엔진 켜기 · 끄기.
-final class ChangeEngineEnabled implements UseCase<void, EngineEnabledParams> {
-  const ChangeEngineEnabled(this._repository);
-
-  final SettingsRepository _repository;
-
-  @override
-  Future<void> call(EngineEnabledParams params) =>
-      _repository.setEngineEnabled(params.engine, params.enabled);
 }
 
 /// 앱 캐시 용량 (바이트).

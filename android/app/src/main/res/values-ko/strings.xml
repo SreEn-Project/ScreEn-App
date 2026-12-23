@@ -29,13 +29,6 @@
     <string name="overlay_setting_hide">결과 닫기</string>
     <string name="overlay_overlay_only">덮기에서만</string>
     <string name="overlay_setting_show_delay">새 번역 대기</string>
-    <string name="overlay_setting_engine">AI 번역</string>
-    <string name="overlay_engine_ml_kit">ML Kit</string>
-    <string name="overlay_engine_gemini">Gemini AI</string>
-    <string name="overlay_engine_groq">Groq AI</string>
-    <string name="overlay_engine_gemma">Gemma (기기 안)</string>
-    <string name="overlay_engine_needs_model">%1$s: 앱 설정에서 모델 받기</string>
-    <string name="overlay_engine_needs_key">%1$s: 앱 설정에서 연령 확인 · 키 등록</string>
     <string name="overlay_time_instant">바로</string>
     <string name="overlay_time_manual">직접 닫기</string>
     <string name="overlay_time_seconds">%1$s초 후</string>
@@ -80,12 +73,6 @@
     <string name="model_downloading_notice">언어 모델을 받는 중이에요. 첫 번역은 조금 걸릴 수 있어요.</string>
     <string name="result_no_model_title">언어 모델이 필요해요</string>
     <string name="result_no_model_body">앱의 언어 탭에서 언어를 받아 주세요.</string>
-    <string name="ai_fallback_no_key">AI 키가 없어 ML Kit으로 번역했어요</string>
-    <string name="ai_fallback_invalid_key">AI 키가 거부돼 ML Kit으로 번역했어요</string>
-    <string name="ai_fallback_denied">이 키로는 쓸 수 없어요(계정 · 지역 · 연령 제한). ML Kit으로 번역했어요</string>
-    <string name="ai_fallback_busy">AI 한도 초과 또는 서버 오류로 ML Kit으로 번역했어요</string>
-    <string name="ai_fallback_offline">오프라인이라 AI를 못 써 ML Kit으로 번역했어요</string>
-    <string name="ai_fallback_failed">AI 번역에 실패해 ML Kit으로 번역했어요</string>
     <!-- 텍스트 선택 번역 (NA-24) -->
     <string name="selection_translating">번역하는 중…</string>
     <string name="selection_languages">%1$s → %2$s</string>
@@ -99,7 +86,6 @@
     <string name="word_label_meaning">뜻</string>
     <string name="word_label_context">문맥 뜻</string>
     <string name="word_label_sentence">원래 문장</string>
-    <string name="word_ai_hint">AI 번역 엔진을 켜면 뜻 · 발음 · 문맥 뜻도 볼 수 있어요</string>
     <string name="word_ai_failed">AI 풀이를 받지 못해 번역만 보여 드려요</string>
     <string name="word_save">단어장에 저장</string>
     <string name="word_pick_title">저장할 단어장</string>

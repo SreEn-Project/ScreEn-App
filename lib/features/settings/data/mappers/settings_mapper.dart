@@ -6,7 +6,6 @@ import '../../domain/entities/translator_settings.dart';
 extension AppSettingsMapper on pigeon.AppSettings {
   TranslatorSettings toEntity() => TranslatorSettings(
     targetLanguage: targetLanguage,
-    engine: engine.toEntity(),
     captureMode: captureMode.toEntity(),
     displayMode: displayMode.toEntity(),
     onboardingCompleted: onboardingCompleted,
@@ -18,7 +17,6 @@ extension AppSettingsMapper on pigeon.AppSettings {
     buttonSizeDp: buttonSizeDp,
     buttonOpacityPercent: buttonOpacityPercent,
     hasFixedRegion: hasFixedRegion,
-    ageConfirmed: ageConfirmed,
     aiTone: aiTone.toEntity(),
     glossary: [
       for (final e in glossary)
@@ -26,8 +24,6 @@ extension AppSettingsMapper on pigeon.AppSettings {
     ],
     sourceLanguage: sourceLanguage,
     saveHistory: saveHistory,
-    engineOrder: [for (final e in engineOrder) e.toEntity()],
-    disabledEngines: {for (final e in disabledEngines) e.toEntity()},
   );
 }
 
@@ -52,15 +48,6 @@ extension GlossaryEntryToPigeon on GlossaryEntry {
       pigeon.GlossaryEntry(source: source, target: target);
 }
 
-extension on pigeon.EngineType {
-  EngineType toEntity() => switch (this) {
-    pigeon.EngineType.mlKit => EngineType.mlKit,
-    pigeon.EngineType.gemini => EngineType.gemini,
-    pigeon.EngineType.groq => EngineType.groq,
-    pigeon.EngineType.gemma => EngineType.gemma,
-  };
-}
-
 extension on pigeon.CaptureMode {
   CaptureMode toEntity() => switch (this) {
     pigeon.CaptureMode.fullScreen => CaptureMode.fullScreen,
@@ -74,15 +61,6 @@ extension on pigeon.DisplayMode {
     pigeon.DisplayMode.list => DisplayMode.list,
     pigeon.DisplayMode.paragraph => DisplayMode.paragraph,
     pigeon.DisplayMode.overlay => DisplayMode.overlay,
-  };
-}
-
-extension EngineTypeToPigeon on EngineType {
-  pigeon.EngineType toPigeon() => switch (this) {
-    EngineType.mlKit => pigeon.EngineType.mlKit,
-    EngineType.gemini => pigeon.EngineType.gemini,
-    EngineType.groq => pigeon.EngineType.groq,
-    EngineType.gemma => pigeon.EngineType.gemma,
   };
 }
 

@@ -37,6 +37,15 @@ class OverlayResultTest {
     }
 
     @Test
+    fun `같은 자리에 겹쳐 읽힌 항목은 하나만 그린다`() {
+        val a = TranslatedItem("Octopuses", "문어", "en", bounds = region)
+        val b = TranslatedItem("Octopuses g", "문어 g", "en", bounds = region)
+        val other = TranslatedItem("다른 줄", "다른 줄", "en", bounds = NormalizedRegion(0.5f, 0.5f, 0.9f, 0.6f))
+        // 더 긴 원문을 남기고 순서는 처음 등장한 자리를 지킨다.
+        assertEquals(listOf(b, other), overlayItems(listOf(a, other, b)))
+    }
+
+    @Test
     fun `조립 때 블록 자리를 항목에 붙인다`() {
         val block = OcrBlock("Hello", null, listOf(OcrLine("Hello", null, 1f)), "en")
         val outcome = TranslationAssembler.assemble(

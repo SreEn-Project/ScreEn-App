@@ -191,9 +191,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get homeEngine => '번역 엔진';
-
-  @override
   String get homeAreaHint => '번역 영역은 떠 있는 버튼을 길게 눌러 바꿀 수 있어요';
 
   @override
@@ -272,40 +269,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get captureModeFixed => '고정 영역';
 
   @override
-  String get engineMlKit => '기기 내 번역';
-
-  @override
-  String get engineMlKitDetail => 'ML Kit · 오프라인 · 무료';
-
-  @override
-  String get engineGemini => '내 Gemini 키';
-
-  @override
-  String get engineGeminiDetail => '더 자연스러운 AI 번역 · API 키 필요';
-
-  @override
-  String get engineGroq => '내 Groq 키';
-
-  @override
-  String get engineGroqDetail => '빠른 AI 번역(Llama) · API 키 필요';
-
-  @override
-  String get engineNeedsKey => 'API 키를 등록해야 쓸 수 있어요';
-
-  @override
-  String get engineNeedsAge => 'AI 번역 설정에서 만 18세 확인이 필요해요';
-
-  @override
-  String get aiOrderTitle => '1순위 엔진';
-
-  @override
-  String get aiOrderDetail =>
-      '1순위가 한도 초과나 오류로 안 되면 다른 AI 엔진으로, 그것도 안 되면 ML Kit으로 넘어가요';
-
-  @override
-  String get aiOrderNone => '선택 안 함';
-
-  @override
   String get settingsTitle => '설정';
 
   @override
@@ -319,142 +282,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsLanguageModelsDetail => '기기 내 번역에 쓰는 언어 파일';
-
-  @override
-  String get settingsSectionEngine => '번역 엔진';
-
-  @override
-  String get settingsAiSetup => 'AI 번역 설정';
-
-  @override
-  String get settingsAiSetupDetail => 'Gemini · Groq API 키 등록';
-
-  @override
-  String get apiKeyTitle => '외부 AI 키';
-
-  @override
-  String get apiKeyHint => 'Gemini API 키를 붙여 넣으세요';
-
-  @override
-  String get apiKeyIntro =>
-      'Google AI Studio에서 본인 키를 발급받아 여기에 붙여 넣으세요. 키는 암호화되어 이 기기에만 저장돼요. 번역할 글자는 구글로 보내지고, 실패하면 ML Kit으로 대신 번역해요.';
-
-  @override
-  String get apiKeySave => '키 저장';
-
-  @override
-  String get apiKeyRemove => '키 삭제';
-
-  @override
-  String get apiKeyRegistered => '키가 등록돼 있어요';
-
-  @override
-  String get apiKeySavedToast => '키를 저장했어요';
-
-  @override
-  String get apiKeyRemovedToast => '키를 삭제했어요';
-
-  @override
-  String get apiKeyShow => '보기';
-
-  @override
-  String get apiKeyHide => '숨기기';
-
-  @override
-  String get apiKeyTest => '키 테스트';
-
-  @override
-  String get apiKeyTestOk => '키가 정상이에요';
-
-  @override
-  String apiKeyTestFailed(String reason) {
-    return '실패: $reason';
-  }
-
-  @override
-  String get apiKeyHintGroq => 'Groq API 키(gsk_...)를 붙여 넣으세요';
-
-  @override
-  String get apiKeyIntroGroq =>
-      'Groq Console에서 본인 키를 발급받아 여기에 붙여 넣으세요. 키는 암호화되어 이 기기에만 저장돼요. 번역할 글자는 Groq로 보내지고, 실패하면 ML Kit으로 대신 번역해요.';
-
-  @override
-  String get apiKeyGetGroq => 'Groq Console에서 키 발급받기';
-
-  @override
-  String get apiKeyGet => 'Google AI Studio에서 키 발급받기';
-
-  @override
-  String get apiKeyPinTitle => '키 잠금 PIN';
-
-  @override
-  String get apiKeyPinDetail => '키를 보거나 고치거나 지울 때 4자리 PIN을 물어요';
-
-  @override
-  String get apiKeyPinChange => 'PIN 변경';
-
-  @override
-  String get apiKeyLockedTitle => 'API 키가 잠겨 있어요';
-
-  @override
-  String get apiKeyLockedBody => 'PIN을 입력하면 키를 보고 고칠 수 있어요.';
-
-  @override
-  String get apiKeyUnlock => 'PIN 입력';
-
-  @override
-  String get apiKeyPinForgot => 'PIN을 잊었어요';
-
-  @override
-  String get pinEnterTitle => 'PIN 입력';
-
-  @override
-  String get pinEnterBody => '4자리 숫자를 입력하세요.';
-
-  @override
-  String get pinCurrentTitle => '현재 PIN';
-
-  @override
-  String get pinNewTitle => '새 PIN 만들기';
-
-  @override
-  String get pinNewBody => '키를 잠글 4자리 숫자예요.';
-
-  @override
-  String get pinConfirmTitle => 'PIN 한 번 더';
-
-  @override
-  String get pinWrong => 'PIN이 달라요';
-
-  @override
-  String get pinMismatch => '처음 입력한 PIN과 달라요';
-
-  @override
-  String get pinResetTitle => '키를 지우고 초기화할까요?';
-
-  @override
-  String get pinResetBody =>
-      'PIN을 잊으면 등록한 API 키를 지우고 PIN도 없애요. 키는 다시 등록해야 하고, AI 엔진은 ML Kit으로 돌아가요.';
-
-  @override
-  String get pinResetConfirm => '키 삭제하고 초기화';
-
-  @override
-  String get pinCancel => '취소';
-
-  @override
-  String get aiAgeTitle => '만 18세 이상이에요';
-
-  @override
-  String get aiAgeDetail =>
-      'Gemini · Groq 약관상 만 18세 미만은 AI 번역을 쓸 수 없어요. 확인해야 AI 번역을 켤 수 있어요.';
-
-  @override
-  String get aiNoticeTitle => '데이터 전송 안내';
-
-  @override
-  String get aiNoticeBody =>
-      'AI 번역을 켜면 화면에서 읽은 글자가 내가 고른 AI 제공자(Google Gemini 또는 Groq)로 전송돼요. Gemini 무료 등급에서는 구글이 이 글을 서비스 개선과 검토에 쓸 수 있어요. 비밀번호나 개인정보가 보이는 화면은 번역하지 마세요.';
 
   @override
   String get aiOptionsTitle => '번역 옵션';
@@ -1344,115 +1171,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get vocabStudyHint => '암기 테스트로 단어를 확인해요';
 
   @override
-  String get engineGemma => 'Gemma (기기 안 AI)';
-
-  @override
-  String get engineGemmaDetail => '인터넷 · 키 없이 기기에서 AI 번역 · 모델 받기 필요';
-
-  @override
-  String get engineNeedsModel => 'Gemma 모델을 먼저 받아야 해요';
-
-  @override
-  String get settingsGemma => 'Gemma 모델 관리';
-
-  @override
-  String get settingsGemmaDetail => '기기 안 AI 번역 모델 받기 · 삭제';
-
-  @override
-  String get gemmaTitle => '전용 번역 AI';
-
-  @override
-  String get gemmaIntro =>
-      '번역할 글을 인터넷으로 보내지 않고, 기기 안에서 Gemma AI 모델이 직접 번역해요. API 키도 필요 없어요. 처음 한 번 모델을 받아야 하고, 기기가 느리거나 뜨거워질 수 있어요.';
-
-  @override
-  String get gemmaModelName => 'Gemma 3 1B (int4)';
-
-  @override
-  String get gemmaStateReady => '받음 · 쓸 수 있어요';
-
-  @override
-  String gemmaStateDownloading(int percent, int size) {
-    return '받는 중 $percent% · 약 ${size}MB';
-  }
-
-  @override
-  String gemmaStateNotDownloaded(int size) {
-    return '아직 받지 않았어요 · 약 ${size}MB';
-  }
-
-  @override
-  String get gemmaCancel => '받기 취소';
-
-  @override
-  String get gemmaResume => '이어서 받기';
-
-  @override
-  String get gemmaDeleteTitle => 'Gemma 모델을 지울까요?';
-
-  @override
-  String get gemmaDeleteBody => '기기에서 모델 파일이 지워져요. 다시 쓰려면 새로 받아야 해요.';
-
-  @override
-  String get gemmaUse => 'Gemma로 번역하기';
-
-  @override
-  String get gemmaUseDetail =>
-      '켜면 Gemma를 1순위로 써요. 실패하면 다른 AI → ML Kit 순으로 넘어가요';
-
-  @override
-  String gemmaRamLow(String device, String min) {
-    return '이 기기의 메모리(${device}GB)가 모델을 돌리기에 부족해요. 최소 ${min}GB가 필요해요.';
-  }
-
-  @override
-  String get gemmaTokenTitle => 'Hugging Face 토큰';
-
-  @override
-  String get gemmaTokenIntro =>
-      'Gemma 모델은 사용 조건에 동의한 사람만 받을 수 있어요. ① Hugging Face에 로그인해 모델 페이지에서 Gemma 사용 조건에 동의하고 ② 읽기(Read) 토큰을 만들어 아래에 붙여 넣으세요. 토큰은 암호화되어 이 기기에만 저장돼요.';
-
-  @override
-  String get gemmaTokenHint => 'Hugging Face 토큰 (hf_...)';
-
-  @override
-  String get gemmaTokenSavedHint => '저장된 토큰이 있어요 · 새로 붙여 넣으면 바뀌어요';
-
-  @override
-  String get gemmaTokenSaved => '토큰을 저장했어요';
-
-  @override
-  String get gemmaTokenRemove => '저장된 토큰 지우기';
-
-  @override
-  String get gemmaLicenseLink => '모델 페이지에서 사용 조건 동의하기';
-
-  @override
-  String get gemmaTokenLink => 'Hugging Face에서 토큰 만들기';
-
-  @override
-  String get gemmaErrorToken =>
-      '모델을 받으려면 Hugging Face 토큰이 필요해요. 토큰을 붙여 넣고 저장한 뒤 다시 받아 주세요.';
-
-  @override
-  String get gemmaErrorLicense =>
-      '토큰은 확인됐지만 Gemma 사용 조건에 아직 동의하지 않았어요. 모델 페이지에서 동의한 뒤 다시 받아 주세요.';
-
-  @override
-  String get gemmaErrorNetwork =>
-      '받지 못했어요. 인터넷 연결을 확인하거나, Wi-Fi 전용 설정이면 Wi-Fi에 연결해 주세요.';
-
-  @override
-  String get gemmaErrorSpace => '저장 공간이 부족해요. 공간을 확보한 뒤 다시 받아 주세요.';
-
-  @override
-  String get gemmaErrorUnknown => '모델을 받지 못했어요. 잠시 뒤 다시 시도해 주세요.';
-
-  @override
-  String get gemmaFootnote =>
-      '모델 파일은 기기 안에만 저장되고, 번역은 인터넷 없이 기기에서 처리돼요. 모델에는 Gemma 이용 약관이 적용돼요.';
-
-  @override
   String get navVocabulary => '단어장';
 
   @override
@@ -1815,7 +1533,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get translateSettingsTitle => '번역 설정';
 
   @override
-  String get translateSettingsHint => '번역 엔진 · 캡처 · 표시 · 자동 번역';
+  String get translateSettingsHint => '캡처 · 표시 · 자동 번역';
 
   @override
   String get learnRange => '학습 범위';
@@ -2087,9 +1805,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupImportHint => '내보낸 파일로 복원해요';
 
   @override
-  String get backupKeyNote => 'API 키는 백업에 포함되지 않아요.';
-
-  @override
   String get notReady => '아직 준비 중이에요';
 
   @override
@@ -2100,9 +1815,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get aboutTerms => '이용 약관';
-
-  @override
-  String get aboutGemmaTerms => 'Gemma 이용 약관';
 
   @override
   String quickLanguagesNote(int max) {
@@ -2156,49 +1868,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modelsDownloadFailedShort => '받지 못했어요';
 
   @override
-  String get enginePickTitle => '사용할 엔진';
-
-  @override
-  String get enginePickHint =>
-      '위에서부터 차례로 번역을 시도하고, 실패하면 다음 엔진으로 넘어가요. 손잡이를 끌어 순서를 바꾸고, 쓰지 않을 AI는 끄세요.';
-
-  @override
-  String get enginePriority => '우선순위';
-
-  @override
-  String get engineAlways => '항상 사용';
-
-  @override
-  String get engineMlKitShort => '기본 · 무료 · 오프라인';
-
-  @override
-  String get engineInUse => '사용 중';
-
-  @override
-  String get engineReady => '준비됨';
-
-  @override
-  String get engineOff => '꺼짐';
-
-  @override
-  String get engineNotDownloaded => '받기 전';
-
-  @override
-  String get engineKeyNeeded => '키 필요';
-
-  @override
-  String get enginePrivateAi => '전용 번역 AI';
-
-  @override
-  String get enginePrivateAiHint => '기기 안에서 빠르게 번역';
-
-  @override
-  String get externalKeysTitle => '외부 AI 키';
-
-  @override
-  String get externalKeysHint => 'Gemini · Groq · 연령 확인';
-
-  @override
   String get vocabViewBothShort => '단어 + 뜻';
 
   @override
@@ -2242,160 +1911,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get vocabKeepOneBook => '단어장 하나에는 들어 있어야 해요';
-
-  @override
-  String get aiAgeBand => '연령 확인';
-
-  @override
-  String get aiAgeRow => '만 18세 이상이에요';
-
-  @override
-  String get aiAgeRowSub => 'Gemini · Groq 이용 약관 때문에 필요해요';
-
-  @override
-  String get apiKeyRow => 'API 키';
-
-  @override
-  String get apiKeyNone => '등록 안 됨';
-
-  @override
-  String get apiKeySet => '등록됨';
-
-  @override
-  String get apiKeyFootnote => '키는 이 기기에만 암호화해서 저장돼요. 서버로 보내지 않아요.';
-
-  @override
-  String get aiAgeNeeded => '연령 확인을 먼저 켜 주세요';
-
-  @override
-  String get aiAdvancedBand => '추가 설정';
-
-  @override
-  String get aiAdvancedRow => '고급 설정';
-
-  @override
-  String get aiAdvancedRowSub => '말투 · 용어집 · 키 PIN';
-
-  @override
-  String apiKeySheetTitle(String brand) {
-    return '$brand API 키';
-  }
-
-  @override
-  String get apiKeySheetHintGemini =>
-      'Google AI Studio에서 발급한 키를 붙여 넣어 주세요. 번역할 글은 Google 서버로 보내져요.';
-
-  @override
-  String get apiKeySheetHintGroq =>
-      'Groq Console에서 발급한 키를 붙여 넣어 주세요. 번역할 글은 Groq 서버로 보내져요.';
-
-  @override
-  String get apiKeyDelete => '키 삭제';
-
-  @override
-  String apiKeyDeleteTitle(String brand) {
-    return '$brand API 키를 삭제할까요?';
-  }
-
-  @override
-  String apiKeyDeleteBody(String brand) {
-    return '이 기기에 저장된 키가 지워져요. $brand 번역을 쓰려면 키를 다시 넣어야 해요.';
-  }
-
-  @override
-  String get apiKeySavedTested => '키를 저장했고 연결도 확인했어요';
-
-  @override
-  String apiKeySavedUntested(String reason) {
-    return '키를 저장했지만 연결 확인에 실패했어요: $reason';
-  }
-
-  @override
-  String get gemmaHeading => 'ScreEn 번역 AI';
-
-  @override
-  String get gemmaTagline => '게임 · UI 문장에 맞춘 기기 내 번역 모델이에요.';
-
-  @override
-  String get gemmaBadgeNone => '받기 전';
-
-  @override
-  String get gemmaBadgeLoading => '받는 중';
-
-  @override
-  String get gemmaBadgeReady => '받음';
-
-  @override
-  String get gemmaBadgeInUse => '사용 중';
-
-  @override
-  String get gemmaDeviceBand => '내 기기';
-
-  @override
-  String get gemmaRecommended => '추천 모델';
-
-  @override
-  String gemmaRamBasis(String gb) {
-    return 'RAM ${gb}GB 기준';
-  }
-
-  @override
-  String get gemmaTierStandard => '표준';
-
-  @override
-  String get gemmaTierUnsupported => '메모리 부족';
-
-  @override
-  String get gemmaSizeRow => '모델 크기';
-
-  @override
-  String gemmaAbout(String size) {
-    return '약 $size';
-  }
-
-  @override
-  String get gemmaFreeRow => '남은 저장공간';
-
-  @override
-  String get gemmaDownloadBand => '받기';
-
-  @override
-  String get gemmaWifiOnly => 'Wi-Fi에서만 받기';
-
-  @override
-  String gemmaDownloadButton(String size) {
-    return '모델 받기 · 약 $size';
-  }
-
-  @override
-  String get gemmaProgressRow => '모델 받는 중';
-
-  @override
-  String get gemmaModelBand => '모델';
-
-  @override
-  String get gemmaVersionRow => '버전';
-
-  @override
-  String get gemmaVersionValue => 'Gemma 3 1B · 표준';
-
-  @override
-  String get gemmaUsedRow => '사용 용량';
-
-  @override
-  String get gemmaUpdateRow => '업데이트 확인';
-
-  @override
-  String get gemmaUpToDate => '최신 버전';
-
-  @override
-  String get gemmaManageBand => '관리';
-
-  @override
-  String get gemmaDeleteRow => '모델 삭제';
-
-  @override
-  String get gemmaDeleteRowSub => '다시 받으면 또 사용할 수 있어요';
 
   @override
   String get learnStartTitle => '학습 시작';

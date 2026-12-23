@@ -91,17 +91,6 @@ class FakeSettingsRepository implements SettingsRepository {
   Future<void> setSaveHistory(bool enabled) async =>
       settings = settings.copyWith(saveHistory: enabled);
 
-  @override
-  Future<void> setEngineOrder(List<EngineType> order) async =>
-      settings = settings.copyWith(engineOrder: order);
-
-  @override
-  Future<void> setEngineEnabled(EngineType engine, bool enabled) async {
-    final disabled = {...settings.disabledEngines};
-    enabled ? disabled.remove(engine) : disabled.add(engine);
-    settings = settings.copyWith(disabledEngines: disabled);
-  }
-
   int cacheSize = 134217728;
 
   @override
@@ -109,17 +98,6 @@ class FakeSettingsRepository implements SettingsRepository {
 
   @override
   Future<void> clearCache() async => cacheSize = 0;
-
-  @override
-  Future<void> setEngine(EngineType engine) async =>
-      settings = settings.copyWith(
-        engine: engine,
-        engineOrder: [
-          engine,
-          ...settings.engineOrder.where((e) => e != engine),
-        ],
-        disabledEngines: {...settings.disabledEngines}..remove(engine),
-      );
 
   @override
   Future<void> setCaptureMode(CaptureMode mode) async =>
@@ -170,69 +148,12 @@ class FakeSettingsRepository implements SettingsRepository {
       settings = settings.copyWith(onboardingCompleted: completed);
 
   @override
-  Future<void> setAgeConfirmed(bool confirmed) async =>
-      settings = settings.copyWith(ageConfirmed: confirmed);
-
-  @override
   Future<void> setAiTone(AiTone tone) async =>
       settings = settings.copyWith(aiTone: tone);
 
   @override
   Future<void> setGlossary(List<GlossaryEntry> entries) async =>
       settings = settings.copyWith(glossary: entries);
-
-  /// 엔진별 저장된 키.
-  final apiKeys = <EngineType, String?>{};
-
-  /// Gemini 키 (기존 테스트용 바로가기).
-  String? get apiKey => apiKeys[EngineType.gemini];
-  set apiKey(String? value) => apiKeys[EngineType.gemini] = value;
-
-  @override
-  Future<String?> getApiKey(EngineType engine) async => apiKeys[engine];
-
-  @override
-  Future<void> setApiKey(EngineType engine, String apiKey) async =>
-      apiKeys[engine] = apiKey;
-
-  @override
-  Future<void> clearApiKey(EngineType engine) async => apiKeys[engine] = null;
-
-  String? testResult;
-
-  @override
-  Future<String?> testApiKey(EngineType engine, String apiKey) async =>
-      testResult;
-
-  /// null이면 PIN이 꺼진 상태.
-  String? apiKeyPin;
-
-  @override
-  Future<bool> isApiKeyPinEnabled() async => apiKeyPin != null;
-
-  @override
-  Future<bool> verifyApiKeyPin(String pin) async =>
-      apiKeyPin == null || apiKeyPin == pin;
-
-  @override
-  Future<bool> setApiKeyPin(String newPin, String? currentPin) async {
-    if (apiKeyPin != null && apiKeyPin != currentPin) return false;
-    apiKeyPin = newPin;
-    return true;
-  }
-
-  @override
-  Future<bool> clearApiKeyPin(String currentPin) async {
-    if (apiKeyPin != currentPin) return false;
-    apiKeyPin = null;
-    return true;
-  }
-
-  @override
-  Future<void> resetApiKeyProtection() async {
-    apiKeys.clear();
-    apiKeyPin = null;
-  }
 }
 
 /// 받은 모델을 기억만 하는 가짜 모델 저장소.
