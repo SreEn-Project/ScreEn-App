@@ -354,49 +354,47 @@ class OcrBenchmarkTest {
     }
 
     /**
-     * ML Kit이 찾은 줄을 PaddleOCR 인식 모델로도 읽어 나란히 적는다. 어떤 기준으로 섞을지는 로그로 따진다.
-     * 모델은 저장소에 넣지 않는다: [PADDLE_DIR]에 <이름>.onnx · <이름>.yml(Hugging Face PaddlePaddle/..._onnx)을 넣어 둔다.
+     * 보조 인식(#239)을 켜고 끈 전체 과정을 견준다.
+     * 그림만 있는 화면에서 글자로 잘못 읽은 줄(잡음)이 느는지도 센다.
      */
     @Test
-    fun paddleReport() {
-        val before = android.os.Debug.getNativeHeapAllocatedSize()
-        val models = listOf("v6small", "v5ko").filter { java.io.File("$PADDLE_DIR/$it.onnx").canRead() }
-            .map { name -> val t = SystemClock.elapsedRealtime(); PaddleRecognizer(PADDLE_DIR, name).also { Log.i(TAG, "모델 $name 여는 데 ${SystemClock.elapsedRealtime() - t}ms") } }
-        Log.i(TAG, "모델 메모리 ${(android.os.Debug.getNativeHeapAllocatedSize() - before) / 1_000_000}MB")
+    fun secondReaderReport() {
+        // 앱이 쓰는 코드로 앱 저장소에 받는다.
+        val models = PaddleModels(androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext)
+        val had = models.isReady()
+        val t0 = SystemClock.elapsedRealtime()
+        check(models.ensure(wifiOnly = true)) { "모델을 받지 못함 (Wi-Fi 확인)" }
+        Log.i(TAG, "합계 모델 ${if (had) "이미 있음" else "받기 ${SystemClock.elapsedRealtime() - t0}ms"}")
+        val dir = models.dir
         val fresh = pageFonts().asSequence().flatMap { (label, face) ->
-            listOf(40f to 0f, 26f to 0.55f).flatMap { (size, soft) ->
-                pages.mapIndexed { i, page -> Triple("새 글", "$label ${size.toInt()}", styled("$i", page, Style(face = face, size = size, soft = soft, columns = if (i == 2) 2 else 1, gap = 60f))) }
-            }
+            pages.mapIndexed { i, page -> Triple("새 글", label, styled("$i", page, Style(face = face, size = 26f, soft = 0.55f, columns = if (i == 2) 2 else 1, gap = 60f))) }
         }
-        val all = fresh + variations().filter { it.first != "위치" } + scenes().asSequence().map { Triple("전체", it.name, it) }
-        ScreenTextRecognizer().use { pipeline ->
-            runBlocking { pipeline.warmUp() }
-            for ((group, label, scene) in all) {
-                val t = SystemClock.elapsedRealtime()
-                val result = runBlocking { pipeline.recognize(scene.bitmap) }
-                val ms = SystemClock.elapsedRealtime() - t
-                val lines = OcrSpelling.process(OcrPostProcessor.process(result.blocks)).flatMap { it.lines }.filter { it.bounds != null }
-                Log.i(TAG, "P\tscene\t$group\t$label\t${scene.name}\t${ms}\t${lines.size}")
-                for (truth in scene.truths) {
-                    val hits = lines.filter { l -> l.bounds!!.centerY() in truth.box.top..truth.box.bottom && l.bounds.centerX() in truth.box.left..truth.box.right }.sortedBy { it.bounds!!.left }
-                    if (hits.isEmpty()) Log.i(TAG, "P\tmiss\t${truth.text}")
-                    for ((k, line) in hits.withIndex()) {
-                        val hangul = line.text.any { it in '가'..'힣' }
-                        val reads = models.filter { (it.name == "v5ko") == hangul }.joinToString("\t") { m ->
-                            val s = SystemClock.elapsedRealtimeNanos()
-                            val r = m.read(scene.bitmap, line.bounds!!)
-                            "${m.name}\t${r.first}\t${"%.3f".format(r.second)}\t${(SystemClock.elapsedRealtimeNanos() - s) / 1000}"
+        val all = fresh + variations().filter { it.first == "글꼴(작고 흐림)" || it.first == "크기" } + scenes().asSequence().map { Triple(if ("그림" in it.name) "그림" else "전체", it.name, it) }
+        val off = linkedMapOf<String, Score>()
+        val on = linkedMapOf<String, Score>()
+        val noise = IntArray(2)
+        PaddleLineReader(dir).use { reader ->
+            ScreenTextRecognizer().use { plain ->
+                ScreenTextRecognizer({ reader }).use { both ->
+                    runBlocking { plain.warmUp(); both.warmUp() }
+                    for ((group, label, scene) in all) {
+                        listOf(plain to off, both to on).forEachIndexed { k, (pipeline, totals) ->
+                            val t = SystemClock.elapsedRealtime()
+                            val result = runBlocking { pipeline.recognize(scene.bitmap) }
+                            val ms = SystemClock.elapsedRealtime() - t
+                            val lines = OcrSpelling.process(OcrPostProcessor.process(result.blocks)).flatMap { it.lines }
+                            totals.getOrPut(group) { Score() }.add(evaluate(scene, lines, ms, if (k == 1) "$group/$label" else null))
+                            noise[k] += lines.count { l -> scene.truths.none { t2 -> l.bounds!!.centerY() in t2.box.top..t2.box.bottom && l.bounds.centerX() in t2.box.left..t2.box.right } }
                         }
-                        Log.i(TAG, "P\tline\t${truth.text}\t$k/${hits.size}\t${line.text}\t${"%.3f".format(line.confidence)}\t${line.bounds!!.height()}\t$reads")
                     }
                 }
             }
         }
-        models.forEach { it.close() }
+        off.keys.forEach { Log.i(TAG, "합계 $it: 끔 ${off[it]} / 켬 ${on[it]}") }
+        Log.i(TAG, "합계 자리 밖 줄: 끔 ${noise[0]} / 켬 ${noise[1]}")
     }
 
     private companion object {
-        const val PADDLE_DIR = "/data/local/tmp/paddle"
         const val TAG = "OcrBench"
         const val FONT_DIR = "/data/local/tmp/ocrfonts"
         const val W = 1080

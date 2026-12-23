@@ -7,6 +7,7 @@ import com.example.translation_poc_app.data.history.AppDatabase
 import com.example.translation_poc_app.data.history.HistoryRepository
 import com.example.translation_poc_app.data.settings.SettingsRepository
 import com.example.translation_poc_app.data.vocabulary.VocabularyRepository
+import com.example.translation_poc_app.ocr.PaddleModels
 import com.example.translation_poc_app.translate.GemmaModelManager
 import com.example.translation_poc_app.translate.GemmaRuntime
 import com.example.translation_poc_app.translate.MediaPipeLlmRunner
@@ -78,6 +79,15 @@ object AppGraph {
                 context.applicationContext,
                 tokenProvider = { apiKeyStore(context).huggingFaceToken() },
             ).also { gemmaModelManager = it }
+        }
+
+    @Volatile
+    private var paddleModels: PaddleModels? = null
+
+    /** 보조 문자 인식 모델 파일 (#239). */
+    fun paddleModels(context: Context): PaddleModels =
+        paddleModels ?: synchronized(this) {
+            paddleModels ?: PaddleModels(context.applicationContext).also { paddleModels = it }
         }
 
     @Volatile

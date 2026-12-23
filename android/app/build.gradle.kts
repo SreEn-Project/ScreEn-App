@@ -98,6 +98,8 @@ dependencies {
     implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
     implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
     implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")
+    // 자신 없는 줄을 다시 읽는 PaddleOCR 실행기 (#239). 모델은 처음 쓸 때 받는다.
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.23.2")
     implementation("com.google.mlkit:language-id:17.0.6")
     implementation("com.google.mlkit:translate:17.0.3")
     // 오버레이 UI (NA-18 플로팅 버튼, NA-19 결과 시트). Material 컴포넌트 없이 foundation으로 직접 그린다.
@@ -112,6 +114,4 @@ dependencies {
     // 기기에서 도는 문자 인식 정확도 측정 (OcrBenchmarkTest)
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
-    // PaddleOCR 비교 시험(#237)에만 쓴다. 앱에는 들어가지 않는다.
-    androidTestImplementation("com.microsoft.onnxruntime:onnxruntime-android:1.23.2")
 }

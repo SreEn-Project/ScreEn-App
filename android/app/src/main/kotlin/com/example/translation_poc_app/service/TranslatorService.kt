@@ -18,8 +18,10 @@ import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import com.example.translation_poc_app.capture.CaptureResult
 import com.example.translation_poc_app.capture.ScreenCapturer
+import com.example.translation_poc_app.ocr.LineReader
 import com.example.translation_poc_app.ocr.OcrBlock
 import com.example.translation_poc_app.ocr.OcrResult
+import com.example.translation_poc_app.ocr.PaddleLineReader
 import com.example.translation_poc_app.ocr.ScreenTextRecognizer
 import com.example.translation_poc_app.AppGraph
 import com.example.translation_poc_app.R
@@ -48,6 +50,7 @@ import com.example.translation_poc_app.translate.TranslationError
 import com.example.translation_poc_app.translate.TranslationOutcome
 import com.example.translation_poc_app.translate.TranslationPipeline
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -62,7 +65,11 @@ class TranslatorService : LifecycleService() {
 
     private var projection: MediaProjection? = null
     private var capturer: ScreenCapturer? = null
-    private val textRecognizer by lazy { ScreenTextRecognizer() }
+    private val textRecognizer by lazy { ScreenTextRecognizer(::secondReader) }
+
+    /** 자신 없는 줄을 다시 읽는 PaddleOCR (#239). 모델을 받은 뒤 처음 필요할 때 만든다. */
+    private var paddleReader: PaddleLineReader? = null
+    private var paddleDownload: Job? = null
     private val languageDetector by lazy { LanguageDetector() }
     private var overlay: OverlayController? = null
 
@@ -268,8 +275,33 @@ class TranslatorService : LifecycleService() {
         }
     }
 
+    /** 모델이 있으면 보조 인식기, 없으면 null을 주고 뒤에서 받는다. */
+    private fun secondReader(): LineReader? {
+        val models = AppGraph.paddleModels(this)
+        if (!models.isReady()) {
+            downloadPaddleModels()
+            return null
+        }
+        return synchronized(this) { paddleReader ?: PaddleLineReader(models.dir).also { paddleReader = it } }
+    }
+
+    /** "Wi-Fi에서만 받기" 설정을 따른다. 실패해도 ML Kit만으로 번역한다. */
+    @Synchronized
+    private fun downloadPaddleModels() {
+        if (paddleDownload?.isActive == true) return
+        paddleDownload = lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                AppGraph.paddleModels(this@TranslatorService)
+                    .ensure(AppGraph.settingsRepository(this@TranslatorService).current().wifiOnlyModelDownload)
+            } catch (e: Exception) {
+                Log.w(TAG, "보조 인식 모델 받기 실패", e)
+            }
+        }
+    }
+
     /** 첫 번역이 느리지 않도록 문자 인식기를 미리 불러 둔다 (#11). 실패해도 번역 때 다시 시도한다. */
     private fun warmUp() {
+        if (!AppGraph.paddleModels(this).isReady()) downloadPaddleModels()
         lifecycleScope.launch(Dispatchers.Default) {
             try {
                 textRecognizer.warmUp()
@@ -389,6 +421,7 @@ class TranslatorService : LifecycleService() {
         mlKitEngine?.close()
         mlKitEngine = null
         textRecognizer.close()
+        synchronized(this) { paddleReader.also { paddleReader = null } }?.close()
         languageDetector.close()
         capturer?.release()
         capturer = null
