@@ -925,3 +925,11 @@
 - 줄마다 중앙값 47ms. 다시 읽는 줄이 약 1/3이라 40줄 화면이면 0.6초쯤 는다(계산값). 모델 메모리 약 49MB, 여는 데 약 0.7초.
 - 용량(arm64, 파일 크기 합): ONNX Runtime 19.4MB + 모델 21.2MB + 13.4MB = 설치 약 54MB, 압축하면 약 34MB. 모델을 처음 쓸 때 내려받으면 앱 자체는 약 19MB(압축 7MB).
 - `PP-OCRv6_tiny_rec`(4.5MB)은 빠르지만(18ms) 영어를 더 틀리고 일본어를 못 읽어 제외.
+
+## PaddleOCR 보조 인식 (NA-09, #239)
+- `OcrSecondOpinion`(고르는 규칙) · `PaddleLineReader` · `PaddleRecognizer`(ONNX Runtime) · `PaddleModels`(받기 · 검사). `ScreenTextRecognizer`가 마지막에 부른다. 자동 번역에서는 새로 읽은 영역에만 돈다.
+- 폰 측정(`secondReaderReport`, 앱과 같은 과정을 켜고 끔): 정확한 줄 953 → 1087/1148, 규칙을 정할 때 안 쓴 새 글 228 → 279/304. 그림뿐인 화면의 잡음 줄 2 → 2.
+- 시간: 시험 화면당 평균 0.05~0.25초, 가장 오래 걸린 화면 0.9초. 모델은 폰에서 실제로 받아 7.5초 걸렸고 검사까지 통과.
+- 앱 라이선스 화면에 PaddleOCR(Apache-2.0) · ONNX Runtime(MIT) 추가.
+- 출시용 빌드가 R8에서 멈추던 문제(MediaPipe가 가리키는 protobuf 주석 없음)를 `proguard-rules.pro`로 고침. 출시용 앱은 빌드까지만 확인하고 폰에서 돌려 보지는 않았다.
+- 남은 일: 모델 받는 상태를 보여 주는 화면, 힌디어 모델, 실제 앱 화면에서 확인.

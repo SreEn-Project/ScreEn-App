@@ -6,6 +6,7 @@ import 'app/app.dart';
 
 void main() {
   LicenseRegistry.addLicense(_wordListLicense);
+  LicenseRegistry.addLicense(_paddleOcrLicense);
   runApp(const ProviderScope(child: App()));
 }
 
@@ -19,5 +20,21 @@ Stream<LicenseEntry> _wordListLicense() async* {
     '(newgeneralservicelist.com). Changes: words extracted and counted.\n\n'
     'Licensed under CC BY-SA 4.0: '
     'https://creativecommons.org/licenses/by-sa/4.0/',
+  );
+}
+
+/// 보조 문자 인식에 쓰는 PaddleOCR 모델과 실행기 (#239).
+Stream<LicenseEntry> _paddleOcrLicense() async* {
+  yield const LicenseEntryWithLineBreaks(
+    ['PaddleOCR (PP-OCRv6, PP-OCRv5 models)'],
+    'Copyright (c) PaddlePaddle Authors.\n\n'
+    'Licensed under the Apache License, Version 2.0: '
+    'https://www.apache.org/licenses/LICENSE-2.0',
+  );
+  yield const LicenseEntryWithLineBreaks(
+    ['ONNX Runtime'],
+    'Copyright (c) Microsoft Corporation.\n\n'
+    'Licensed under the MIT License: '
+    'https://github.com/microsoft/onnxruntime/blob/main/LICENSE',
   );
 }

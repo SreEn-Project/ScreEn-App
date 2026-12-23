@@ -19,11 +19,15 @@ import com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions
 import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
 import com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
 import java.io.Closeable
 import kotlin.coroutines.resume
 import kotlin.math.ceil
@@ -35,7 +39,10 @@ import kotlin.coroutines.resumeWithException
  * 화면 캡처에서 글자를 읽는다 (NA-09). ML Kit Text Recognition v2, 기기 안에서만 처리.
  * 인식기는 처음 쓸 때 만들고 서비스가 끝날 때 [close]로 닫는다.
  */
-class ScreenTextRecognizer : Closeable {
+class ScreenTextRecognizer(
+    /** 자신 없는 줄을 다시 읽는 보조 인식기 (#239). 모델을 아직 못 받았으면 null. */
+    private val secondReader: () -> LineReader? = { null },
+) : Closeable {
 
     private val recognizers = mutableMapOf<Script, TextRecognizer>()
 
@@ -94,7 +101,7 @@ class ScreenTextRecognizer : Closeable {
             }
             val grid = lumaGrid(input)
             if (incremental) {
-                readChanged(input, grid, sourceLanguage, scale)?.let {
+                readChanged(bitmap, input, grid, sourceLanguage, scale)?.let {
                     synchronized(this) {
                         cache = key to it
                         baseline = Baseline(grid, input.width, input.height, sourceLanguage, it)
@@ -142,6 +149,7 @@ class ScreenTextRecognizer : Closeable {
             }
             // 비교 로그는 같은 화면을 3번 더 읽어 약 2.4초가 늘어난다. 평소엔 끄고, 빌드 옵션 OCR_COMPARE=true일 때만 돈다 (#229).
             if (BuildConfig.DEBUG && BuildConfig.OCR_COMPARE) compareVariants(input, sourceLanguage, scale)
+            result = result.copy(blocks = secondOpinion(bitmap, result.blocks))
             synchronized(this) {
                 cache = key to result
                 // 색을 뒤집어 읽은 화면은 잘라 읽을 때도 뒤집어야 해서 기준으로 삼지 않는다.
@@ -158,7 +166,7 @@ class ScreenTextRecognizer : Closeable {
      * 직전 화면과 견줘 바뀐 영역만 다시 읽은 결과. 통째로 읽어야 하면 null.
      * 바뀐 칸이 없으면 이전 결과 그대로 — 기준 격자는 그대로 둔다 (서서히 바뀌는 것도 언젠가 잡힌다).
      */
-    private suspend fun readChanged(input: Bitmap, grid: IntArray, sourceLanguage: String?, scale: Float): OcrResult? {
+    private suspend fun readChanged(original: Bitmap, input: Bitmap, grid: IntArray, sourceLanguage: String?, scale: Float): OcrResult? {
         val base = synchronized(this) { baseline } ?: return null
         if (base.sourceLanguage != sourceLanguage || base.width != input.width || base.height != input.height) return null
         // 이전 결과 좌표는 원래 크기다 → 입력 크기로 줄여 견준다.
@@ -185,10 +193,37 @@ class ScreenTextRecognizer : Closeable {
                 Log.i(TAG, "바뀐 ${plan.regions.size}곳만 다시 읽음 — 블록 ${kept.size}개 재사용, ${fresh.size}개 새로")
                 OcrResult(
                     base.result.script,
-                    (kept + fresh).sortedWith(compareBy({ it.bounds?.top ?: 0 }, { it.bounds?.left ?: 0 })),
+                    (kept + secondOpinion(original, fresh)).sortedWith(compareBy({ it.bounds?.top ?: 0 }, { it.bounds?.left ?: 0 })),
                 )
             }
         }
+    }
+
+    /** 신뢰도가 낮은 줄만 보조 인식기로 다시 읽어 바꾼다 (#239). 좌표는 [bitmap] 기준이다. 실패하면 원래 결과 그대로. */
+    private suspend fun secondOpinion(bitmap: Bitmap, blocks: List<OcrBlock>): List<OcrBlock> {
+        val lines = OcrSecondOpinion.candidates(blocks, skipRescue)
+        if (lines.isEmpty()) return blocks
+        val reader = secondReader() ?: return blocks
+        val started = android.os.SystemClock.elapsedRealtime()
+        val replaced = HashMap<OcrLine, OcrLine>()
+        withContext(Dispatchers.Default) {
+            for (line in lines) {
+                ensureActive()
+                try {
+                    val (text, score) = reader.read(bitmap, line.bounds!!, line.text) ?: continue
+                    val better = OcrSecondOpinion.choose(line, text, score) ?: continue
+                    replaced[line] = better
+                    if (BuildConfig.DEBUG) Log.i(TAG, "보조 인식: [${"%.2f".format(line.confidence)}→${"%.2f".format(score)}] ${line.text.take(30)} → ${better.text.take(30)}")
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w(TAG, "보조 인식 실패: ${e.message}")
+                    break
+                }
+            }
+        }
+        Log.i(TAG, "보조 인식 ${lines.size}줄 → 바꿈 ${replaced.size}줄, ${android.os.SystemClock.elapsedRealtime() - started}ms")
+        return OcrSecondOpinion.apply(blocks, replaced)
     }
 
     /** [bitmap]을 격자 [ChangedRegions.COLS]×[ChangedRegions.ROWS]칸의 밝기로 줄인다 (칸마다 3×3 표본의 평균). */
