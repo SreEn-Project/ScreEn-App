@@ -73,5 +73,7 @@ object OcrRescuePlan {
         reread != null &&
             reread.confidence >= ACCEPT_CONFIDENCE &&
             reread.confidence >= original.confidence - 0.05f &&
-            reread.text.count { Character.isLetter(it) } >= 2
+            reread.text.count { Character.isLetter(it) } >= 2 &&
+            // 잘라 낸 자리에 이웃 줄까지 들어와 여러 줄이 한 줄로 붙은 경우는 버린다.
+            reread.text.length <= original.text.length * 2 + 4
 }
