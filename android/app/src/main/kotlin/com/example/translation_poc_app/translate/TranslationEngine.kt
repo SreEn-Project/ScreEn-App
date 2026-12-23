@@ -9,7 +9,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 
 /** 번역 엔진 종류. 엔진이 늘면 여기에 추가한다 (NA-11). */
-enum class EngineId { ML_KIT, GEMINI, GROQ, GEMMA }
+enum class EngineId { ML_KIT, GEMINI, GROQ, GEMMA, HYMT }
 
 fun Engine.toEngineId(): EngineId = when (this) {
     Engine.ML_KIT -> EngineId.ML_KIT

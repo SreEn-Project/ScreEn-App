@@ -44,6 +44,27 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         buildConfigField("String", "CONTACT_ENDPOINT", "\"$contactEndpoint\"")
+        // 온디바이스 번역 AI(llama.cpp) 네이티브 빌드 (NA-24). 휴대폰 ABI인 arm64만 만든다 — 다른 ABI에서는 AI를 못 쓰고 ML Kit으로 번역한다.
+        externalNativeBuild {
+            cmake {
+                abiFilters += listOf("arm64-v8a")
+                arguments += listOf("-DCMAKE_BUILD_TYPE=Release", "-DANDROID_STL=c++_shared")
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
+    }
+
+    // llama.cpp CPU 백엔드(.so 변형들)를 실행할 때 폴더에서 읽어 오므로 .so를 압축하지 않고 풀어 둔다 (NA-24).
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
     }
 
     buildFeatures {
