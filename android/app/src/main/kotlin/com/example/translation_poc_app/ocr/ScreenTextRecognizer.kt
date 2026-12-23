@@ -234,14 +234,23 @@ class ScreenTextRecognizer : Closeable {
             results = results + readWith(image, OcrSelection.remainingAuto(lastWinner), factor, referenceHeight)
         }
         var best = OcrSelection.pickBest(results.map { it.filtered }) ?: OcrResult(Script.LATIN, emptyList())
+        val primary = results.indexOfFirst { it.filtered === best }
+        // 여러 인식기로 읽었으면 줄 자리마다 가장 잘 읽은 결과를 고른다. 이미 읽은 결과라 시간이 더 들지 않는다.
+        val scriptOf = java.util.IdentityHashMap<OcrLine, Script>()
+        var raw = if (primary >= 0) results[primary].raw else emptyList()
+        if (primary >= 0 && results.size > 1) {
+            val fused = OcrLineFusion.fuse(results.map { it.raw }, primary)
+            fused.forEachIndexed { i, blocks -> blocks.forEach { b -> b.lines.forEach { scriptOf[it] = results[i].filtered.script } } }
+            raw = fused.flatten()
+            best = OcrResult(best.script, OcrTinyTextFilter.filter(OcrSelection.filterLowConfidence(raw), referenceHeight).inReadingOrder())
+        }
         // 구제는 시간이 걸리니 먼저 지금 결과를 알려 로딩 표시를 띄우게 한다 (#221).
         if (best.blocks.isNotEmpty()) onProvisional?.invoke(best)
-        val chosen = results.firstOrNull { it.filtered === best }
-        if (chosen != null) {
+        if (primary >= 0) {
             // 살아난 줄을 바로 알리는 건 첫 읽기(onProvisional이 있는 읽기)만 — 다시 읽는 변형들이 같은 줄을 겹쳐 알리지 않게.
-            val rescued = rescue(best.script, image, chosen.raw, best.blocks, factor, if (onProvisional != null) rescuedSink else null)
+            val rescued = rescue({ scriptOf[it] ?: best.script }, image, raw, best.blocks, factor, if (onProvisional != null) rescuedSink else null)
             if (rescued.isNotEmpty()) {
-                best = best.copy(blocks = (best.blocks + rescued).sortedWith(compareBy({ it.bounds?.top ?: 0 }, { it.bounds?.left ?: 0 })))
+                best = best.copy(blocks = (best.blocks + rescued).inReadingOrder())
             }
         }
         // 진단 (#25): 인식기별 글자 수 · 평균 신뢰도, 거르고 남은 글자 수.
@@ -251,6 +260,8 @@ class ScreenTextRecognizer : Closeable {
         if (auto && best.blocks.isNotEmpty()) lastWinner = best.script
         return best
     }
+
+    private fun List<OcrBlock>.inReadingOrder() = sortedWith(compareBy({ it.bounds?.top ?: 0 }, { it.bounds?.left ?: 0 }))
 
     @Volatile private var skipRescue: (String) -> Boolean = { false }
     @Volatile private var rescuedSink: (OcrBlock) -> Unit = {}
@@ -353,7 +364,7 @@ class ScreenTextRecognizer : Closeable {
      * 필터에서 버려진 줄을 그 영역만 잘라 확대해 다시 읽는다 (#219). 믿을 만하게 읽히면 줄 하나짜리 블록으로 돌려준다.
      * 비트맵으로 만든 입력일 때만 쓸 수 있다.
      */
-    private suspend fun rescue(script: Script, image: InputImage, raw: List<OcrBlock>, kept: List<OcrBlock>, factor: Float, onRescued: ((OcrBlock) -> Unit)? = null): List<OcrBlock> {
+    private suspend fun rescue(scriptOf: (OcrLine) -> Script, image: InputImage, raw: List<OcrBlock>, kept: List<OcrBlock>, factor: Float, onRescued: ((OcrBlock) -> Unit)? = null): List<OcrBlock> {
         val src = image.bitmapInternal ?: return emptyList()
         val keptLines = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<OcrLine, Boolean>())
         kept.forEach { b -> keptLines.addAll(b.lines) }
@@ -386,7 +397,7 @@ class ScreenTextRecognizer : Closeable {
                 val big = Bitmap.createScaledBitmap(crop, (crop.width * up).toInt().coerceAtLeast(1), (crop.height * up).toInt().coerceAtLeast(1), true)
                 if (crop !== big) crop.recycle()
                 try {
-                    val lines = recognizerFor(script).process(InputImage.fromBitmap(big, 0)).await().toBlocks(1f).flatMap { it.lines }
+                    val lines = recognizerFor(scriptOf(c.line)).process(InputImage.fromBitmap(big, 0)).await().toBlocks(1f).flatMap { it.lines }
                     if (lines.isEmpty()) return@withPermit
                     val text = lines.joinToString(" ") { it.text.trim() }.trim()
                     val chars = lines.sumOf { l -> l.text.count { !it.isWhitespace() } }.coerceAtLeast(1)

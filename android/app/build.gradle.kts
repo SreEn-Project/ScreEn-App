@@ -43,6 +43,7 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "CONTACT_ENDPOINT", "\"$contactEndpoint\"")
         // debug 전용 OCR 전처리 비교 로그(같은 화면을 3번 더 읽어 약 2.4초 늘어남). 빌드할 때만 켠다:
         //   PowerShell: $env:OCR_COMPARE="true"; flutter build apk --debug   (또는 gradle -PocrCompare=true)
@@ -108,4 +109,7 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+    // 기기에서 도는 문자 인식 정확도 측정 (OcrBenchmarkTest)
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
 }

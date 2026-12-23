@@ -32,8 +32,17 @@ object OcrSelection {
         return if (chars == 0) "0자" else "${chars}자 신뢰도 %.2f".format(weighted / chars)
     }
 
+    /** 한자 · 가나 · 한글은 서너 글자가 한 문구라 이 글자 수부터 [MIN_CJK_CONFIDENCE]를 쓴다. 실측에서 맞게 읽은 줄은 0.4 이상, 다른 언어를 잘못 읽은 줄은 0.3 이하였다. */
+    const val CJK_CHARS = 3
+    const val MIN_CJK_CONFIDENCE = 0.35f
+
     private fun minConfidenceFor(line: OcrLine, minConfidence: Float): Float {
-        val base = if (line.text.count { !it.isWhitespace() } >= LONG_LINE_CHARS) minOf(minConfidence, MIN_LONG_LINE_CONFIDENCE) else minConfidence
+        val chars = line.text.count { !it.isWhitespace() }
+        val base = when {
+            chars >= LONG_LINE_CHARS -> minOf(minConfidence, MIN_LONG_LINE_CONFIDENCE)
+            chars >= CJK_CHARS && line.text.all { it.isWhitespace() || it.code >= 0x2E80 } -> minOf(minConfidence, MIN_CJK_CONFIDENCE)
+            else -> minConfidence
+        }
         // 기호 · 숫자투성이 줄은 장식 · 그림을 잘못 읽은 경우가 많아 더 높은 신뢰도를 요구한다.
         return if (isSymbolic(line.text)) maxOf(base, SYMBOLIC_MIN_CONFIDENCE) else base
     }
