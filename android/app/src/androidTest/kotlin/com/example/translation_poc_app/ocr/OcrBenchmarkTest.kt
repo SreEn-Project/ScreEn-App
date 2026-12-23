@@ -307,27 +307,30 @@ class OcrBenchmarkTest {
         totals.forEach { (k, v) -> Log.i(TAG, "합계 $k: $v") }
     }
 
+    /** 기준값 · 규칙을 정할 때 쓰지 않은 글. 새 규칙이 시험 화면에만 맞춰졌는지 확인하는 데 쓴다. */
+    private val pages = listOf(
+        listOf("Your package was delivered to the front door this morning.", "We could not process your payment, please try again.", "The museum is closed on public holidays.",
+            "Children under twelve must be accompanied by an adult.", "He carefully folded the letter and left the room.", "Tap the button below to finish setting up your profile.",
+            "The river floods every spring when the snow melts.", "Most customers prefer the smaller version."),
+        listOf("Traffic is unusually light along the coast today.", "Remember to bring your ticket and a valid passport.", "The film received excellent reviews from critics.",
+            "Marcus Holloway joined the Lakeview office in Tilburg.", "Boil the noodles until they are soft, then add salt.", "Several flights were delayed because of heavy fog.",
+            "You have unread messages from three friends.", "This offer is available for a limited time only."),
+        listOf("delivery", "traffic", "available", "limited", "holiday", "customer", "flight", "button", "profile", "excellent", "carefully", "together", "difficult", "familiar", "village", "wildlife"),
+        listOf("La cuenta fue creada con éxito, gracias por tu visita.", "Los niños comen fruta fresca por la mañana.", "Der Zug nach Hamburg fährt heute später ab.", "Bitte geben Sie Ihre Adresse vollständig ein.",
+            "Le musée est fermé pendant les jours fériés.", "Il treno per Milano parte dal binario nove."),
+    )
+
+    private fun pageFonts() = listOf("기본" to Typeface.DEFAULT, "얇게" to Typeface.create("sans-serif-thin", Typeface.NORMAL), "명조" to Typeface.SERIF, "고정폭" to Typeface.MONOSPACE) +
+        faces("Times" to "times.ttf", "Georgia" to "georgia.ttf", "Courier" to "cour.ttf", "Impact" to "impact.ttf")
+
     /** 사전 보정(#235)을 켜고 끈 결과를 같은 인식 결과에서 견준다. 글은 보정 규칙을 만들 때 쓰지 않은 것이다. */
     @Test
     fun spellingReport() {
-        val pages = listOf(
-            listOf("Your package was delivered to the front door this morning.", "We could not process your payment, please try again.", "The museum is closed on public holidays.",
-                "Children under twelve must be accompanied by an adult.", "He carefully folded the letter and left the room.", "Tap the button below to finish setting up your profile.",
-                "The river floods every spring when the snow melts.", "Most customers prefer the smaller version."),
-            listOf("Traffic is unusually light along the coast today.", "Remember to bring your ticket and a valid passport.", "The film received excellent reviews from critics.",
-                "Marcus Holloway joined the Lakeview office in Tilburg.", "Boil the noodles until they are soft, then add salt.", "Several flights were delayed because of heavy fog.",
-                "You have unread messages from three friends.", "This offer is available for a limited time only."),
-            listOf("delivery", "traffic", "available", "limited", "holiday", "customer", "flight", "button", "profile", "excellent", "carefully", "together", "difficult", "familiar", "village", "wildlife"),
-            listOf("La cuenta fue creada con éxito, gracias por tu visita.", "Los niños comen fruta fresca por la mañana.", "Der Zug nach Hamburg fährt heute später ab.", "Bitte geben Sie Ihre Adresse vollständig ein.",
-                "Le musée est fermé pendant les jours fériés.", "Il treno per Milano parte dal binario nove."),
-        )
-        val fonts = listOf("기본" to Typeface.DEFAULT, "얇게" to Typeface.create("sans-serif-thin", Typeface.NORMAL), "명조" to Typeface.SERIF, "고정폭" to Typeface.MONOSPACE) +
-            faces("Times" to "times.ttf", "Georgia" to "georgia.ttf", "Courier" to "cour.ttf", "Impact" to "impact.ttf")
         val off = linkedMapOf<String, Score>()
         val on = linkedMapOf<String, Score>()
         ScreenTextRecognizer().use { pipeline ->
             runBlocking { pipeline.warmUp() }
-            for ((label, face) in fonts) for ((size, soft) in listOf(40f to 0f, 26f to 0.55f)) pages.forEachIndexed { i, page ->
+            for ((label, face) in pageFonts()) for ((size, soft) in listOf(40f to 0f, 26f to 0.55f)) pages.forEachIndexed { i, page ->
                 val kind = listOf("영어 문장", "영어 문장", "영어 단어", "다른 언어")[i]
                 val scene = styled(kind, page, Style(face = face, size = size, soft = soft, columns = if (i == 2) 2 else 1, gap = 60f))
                 val plain = OcrPostProcessor.process(runBlocking { pipeline.recognize(scene.bitmap) }.blocks)
@@ -350,7 +353,50 @@ class OcrBenchmarkTest {
         off.keys.forEach { Log.i(TAG, "합계 $it: 보정 전 ${off[it]} / 후 ${on[it]}") }
     }
 
+    /**
+     * ML Kit이 찾은 줄을 PaddleOCR 인식 모델로도 읽어 나란히 적는다. 어떤 기준으로 섞을지는 로그로 따진다.
+     * 모델은 저장소에 넣지 않는다: [PADDLE_DIR]에 <이름>.onnx · <이름>.yml(Hugging Face PaddlePaddle/..._onnx)을 넣어 둔다.
+     */
+    @Test
+    fun paddleReport() {
+        val before = android.os.Debug.getNativeHeapAllocatedSize()
+        val models = listOf("v6small", "v5ko").filter { java.io.File("$PADDLE_DIR/$it.onnx").canRead() }
+            .map { name -> val t = SystemClock.elapsedRealtime(); PaddleRecognizer(PADDLE_DIR, name).also { Log.i(TAG, "모델 $name 여는 데 ${SystemClock.elapsedRealtime() - t}ms") } }
+        Log.i(TAG, "모델 메모리 ${(android.os.Debug.getNativeHeapAllocatedSize() - before) / 1_000_000}MB")
+        val fresh = pageFonts().asSequence().flatMap { (label, face) ->
+            listOf(40f to 0f, 26f to 0.55f).flatMap { (size, soft) ->
+                pages.mapIndexed { i, page -> Triple("새 글", "$label ${size.toInt()}", styled("$i", page, Style(face = face, size = size, soft = soft, columns = if (i == 2) 2 else 1, gap = 60f))) }
+            }
+        }
+        val all = fresh + variations().filter { it.first != "위치" } + scenes().asSequence().map { Triple("전체", it.name, it) }
+        ScreenTextRecognizer().use { pipeline ->
+            runBlocking { pipeline.warmUp() }
+            for ((group, label, scene) in all) {
+                val t = SystemClock.elapsedRealtime()
+                val result = runBlocking { pipeline.recognize(scene.bitmap) }
+                val ms = SystemClock.elapsedRealtime() - t
+                val lines = OcrSpelling.process(OcrPostProcessor.process(result.blocks)).flatMap { it.lines }.filter { it.bounds != null }
+                Log.i(TAG, "P\tscene\t$group\t$label\t${scene.name}\t${ms}\t${lines.size}")
+                for (truth in scene.truths) {
+                    val hits = lines.filter { l -> l.bounds!!.centerY() in truth.box.top..truth.box.bottom && l.bounds.centerX() in truth.box.left..truth.box.right }.sortedBy { it.bounds!!.left }
+                    if (hits.isEmpty()) Log.i(TAG, "P\tmiss\t${truth.text}")
+                    for ((k, line) in hits.withIndex()) {
+                        val hangul = line.text.any { it in '가'..'힣' }
+                        val reads = models.filter { (it.name == "v5ko") == hangul }.joinToString("\t") { m ->
+                            val s = SystemClock.elapsedRealtimeNanos()
+                            val r = m.read(scene.bitmap, line.bounds!!)
+                            "${m.name}\t${r.first}\t${"%.3f".format(r.second)}\t${(SystemClock.elapsedRealtimeNanos() - s) / 1000}"
+                        }
+                        Log.i(TAG, "P\tline\t${truth.text}\t$k/${hits.size}\t${line.text}\t${"%.3f".format(line.confidence)}\t${line.bounds!!.height()}\t$reads")
+                    }
+                }
+            }
+        }
+        models.forEach { it.close() }
+    }
+
     private companion object {
+        const val PADDLE_DIR = "/data/local/tmp/paddle"
         const val TAG = "OcrBench"
         const val FONT_DIR = "/data/local/tmp/ocrfonts"
         const val W = 1080
