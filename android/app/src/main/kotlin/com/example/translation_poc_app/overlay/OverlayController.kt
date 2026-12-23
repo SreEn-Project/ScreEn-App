@@ -29,7 +29,6 @@ import com.example.translation_poc_app.autotranslate.AutoTranslateWatcher
 import com.example.translation_poc_app.autotranslate.FrameSignature
 import com.example.translation_poc_app.data.settings.CaptureRange
 import com.example.translation_poc_app.R
-import com.example.translation_poc_app.data.settings.Engine
 import com.example.translation_poc_app.data.settings.NormalizedRegion
 import com.example.translation_poc_app.data.settings.ResultDisplay
 import com.example.translation_poc_app.data.settings.Settings as AppSettings
@@ -37,7 +36,6 @@ import com.example.translation_poc_app.data.settings.autoTranslateAllowed
 import com.example.translation_poc_app.data.settings.SettingsRepository
 import com.example.translation_poc_app.data.vocabulary.VocabularyRepository
 import com.example.translation_poc_app.translate.EngineId
-import com.example.translation_poc_app.translate.toEngineId
 import com.example.translation_poc_app.translate.WordLookupOutcome
 import com.example.translation_poc_app.translate.TranslatedItem
 import com.example.translation_poc_app.translate.TranslationOutcome
@@ -72,7 +70,6 @@ class OverlayController(
     /** 번역이 화면에 올랐다: 번역 기록(NA-23)에 남긴다. 번역이 모두 끝난 결과만 온다 (일부만 끝난 것 제외). */
     private val onTranslated: (TranslationOutcome.Translated) -> Unit = {},
     /** 그 AI 엔진의 API 키가 저장돼 있는가 (NA-13). 빠른 설정의 AI 엔진 선택이 그 엔진을 고를 수 있게 할지 정한다. */
-    private val hasAiKey: suspend (Engine) -> Boolean = { false },
     /** 단어장 (AD-03). null이면 단어 고르기 · 저장을 쓰지 않는다. */
     private val vocabulary: VocabularyRepository? = null,
     /** 고른 단어의 사전 카드 내용을 만든다 (AD-02). 두 번째 값은 대상 언어. */
@@ -113,7 +110,6 @@ class OverlayController(
     private var storedHideMs = AppSettings.DEFAULT_HIDE_AFTER_INTERACTION_MS
     private var storedShowDelayMs = AppSettings.DEFAULT_AUTO_SHOW_DELAY_MS
     private var settingsSeen = false
-    private var engine = Engine.ML_KIT
     private var sourceLanguage by mutableStateOf(AppSettings.SOURCE_LANGUAGE_AUTO)
 
     /** 마지막으로 번역한 영역 (자동 번역이 같은 영역을 다시 번역한다). null = 화면 전체. */
@@ -253,11 +249,6 @@ class OverlayController(
                 display = it.resultDisplay
                 targetLanguage = it.targetLanguage
                 quickLanguages = it.quickLanguages
-                // 메뉴에 보이는 엔진은 실제로 1순위인 것: 준비되지 않은 AI는 건너뛴다.
-                val ready = withContext(Dispatchers.IO) {
-                    it.allowedEngines.filter { choice -> choice.isAi && runCatching { hasAiKey(choice) }.getOrDefault(false) }
-                }
-                engine = it.usableEngines { choice -> choice in ready }.first()
                 // 자동 번역은 결과가 '본문 위에 표시'일 때만 쓴다. 설정 값은 그대로 두어, 다시 덮어쓰기로 바꾸면 이어진다.
                 autoTranslate = it.autoTranslate && it.resultDisplay == ResultDisplay.OVERLAY
                 sourceLanguage = it.sourceLanguage
@@ -761,60 +752,7 @@ class OverlayController(
                 showChoices(QuickSettingChoices.showDelay(), storedShowDelayMs, settingsRepository::setAutoShowDelayMs)
             }
         }
-        // AI 번역 엔진: 누르면 ML Kit · Gemini AI · Groq AI · Gemma(기기 안) 목록이 열린다. 저장은 앱 설정과 같은 엔진 설정이라 서로 맞는다.
-        options += MenuOption(
-            Symbol.AUTO_AWESOME,
-            context.getString(R.string.overlay_setting_engine),
-            selected = false,
-            value = engineLabel(engine),
-        ) { showEngineChoices() }
         return options
-    }
-
-    /** 엔진 이름표. */
-    private fun engineLabel(engine: Engine): String =
-        context.getString(
-            when (engine) {
-                Engine.GEMINI -> R.string.overlay_engine_gemini
-                Engine.GROQ -> R.string.overlay_engine_groq
-                Engine.GEMMA -> R.string.overlay_engine_gemma
-                Engine.ML_KIT -> R.string.overlay_engine_ml_kit
-            },
-        )
-
-    /**
-     * 엔진 선택 목록을 버튼 옆에 연다. AI 엔진은 API 키가 있어야 고를 수 있어, 없으면 비활성으로 두고 앱 설정에서 등록하라고 알린다.
-     * 키는 Keystore에서 읽으므로 메인 스레드 밖에서 확인한다.
-     */
-    private fun showEngineChoices() {
-        scope.launch {
-            val ready = withContext(Dispatchers.IO) {
-                QuickSettingChoices.engines().associateWith { choice ->
-                    !choice.isAi || runCatching { hasAiKey(choice) }.getOrDefault(false)
-                }
-            }
-            val options = QuickSettingChoices.engines().map { choice ->
-                val usable = ready[choice] == true
-                MenuOption(
-                    Symbol.CHECK,
-                    when {
-                        usable -> engineLabel(choice)
-                        choice == Engine.GEMMA -> context.getString(R.string.overlay_engine_needs_model, engineLabel(choice))
-                        else -> context.getString(R.string.overlay_engine_needs_key, engineLabel(choice))
-                    },
-                    selected = usable && choice == engine,
-                    enabled = usable,
-                ) {
-                    engine = choice
-                    scope.launch { settingsRepository.setEngine(choice) }
-                    post(::dismissMenu)
-                }
-            }
-            post {
-                dismissMenu()
-                openOptionWindow(options)
-            }
-        }
     }
 
     /** 선택지 목록을 버튼 옆에 열고, 고른 값을 저장한 뒤 닫는다. */
@@ -1077,7 +1015,7 @@ class OverlayController(
         dismissBlockWindow()
         val outcome = TranslationOutcome.Translated(
             items = listOf(item),
-            engine = engine.toEngineId(),
+            engine = EngineId.ML_KIT,
             targetLanguage = targetLanguage,
             skipped = 0,
         )

@@ -2,18 +2,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'translator_settings.freezed.dart';
 
-/// 번역 엔진 (NA-11). mlKit = 기기 내 번역, gemini · groq = 내 API 키 (NA-13),
-/// gemma = 기기 안에서 도는 AI 모델 (#174, 키 없이 쓰지만 모델을 먼저 받아야 한다).
-enum EngineType {
-  mlKit,
-  gemini,
-  groq,
-  gemma;
-
-  /// 사용자가 발급한 API 키가 있어야 쓰는 클라우드 AI 엔진인가 (만 18세 확인도 필요).
-  bool get needsApiKey => this == gemini || this == groq;
-}
-
 /// AI 번역 말투 (FL-11). standard = 지정하지 않음 (AI가 원문에 맞춘다).
 enum AiTone { standard, formal, informal }
 
@@ -47,14 +35,6 @@ enum DisplayMode { list, paragraph, overlay }
 
 /// 원문 언어 자동 감지 (네이티브 `Settings.SOURCE_LANGUAGE_AUTO`와 같게).
 const sourceLanguageAuto = 'auto';
-
-/// 번역 엔진 우선순위 기본값 (네이티브 `Settings.DEFAULT_ENGINE_ORDER`와 같게).
-const defaultEngineOrder = [
-  EngineType.mlKit,
-  EngineType.gemma,
-  EngineType.gemini,
-  EngineType.groq,
-];
 
 /// 빠른 언어 기본값 (네이티브 `Settings.DEFAULT_QUICK_LANGUAGES`와 같게).
 const defaultQuickLanguages = ['ko', 'en', 'ja', 'zh'];
@@ -96,7 +76,6 @@ abstract class TranslatorSettings with _$TranslatorSettings {
   const factory TranslatorSettings({
     /// BCP-47 언어 코드. 예: "ko", "en".
     @Default('ko') String targetLanguage,
-    @Default(EngineType.mlKit) EngineType engine,
     @Default(CaptureMode.fullScreen) CaptureMode captureMode,
     @Default(DisplayMode.list) DisplayMode displayMode,
     @Default(false) bool onboardingCompleted,
@@ -125,9 +104,6 @@ abstract class TranslatorSettings with _$TranslatorSettings {
     /// 고정 영역이 저장돼 있다 (FL-08). 영역 자체는 네이티브 전용.
     @Default(false) bool hasFixedRegion,
 
-    /// 만 18세 이상 확인 (FL-09). 확인하기 전에는 AI 엔진을 고를 수 없다.
-    @Default(false) bool ageConfirmed,
-
     /// AI 번역 말투 (FL-11).
     @Default(AiTone.standard) AiTone aiTone,
 
@@ -139,11 +115,5 @@ abstract class TranslatorSettings with _$TranslatorSettings {
 
     /// 번역 기록 저장 (NA-23).
     @Default(true) bool saveHistory,
-
-    /// 번역 엔진 우선순위 (ML Kit 포함).
-    @Default(defaultEngineOrder) List<EngineType> engineOrder,
-
-    /// 꺼 둔 AI 엔진. ML Kit은 끌 수 없다.
-    @Default(<EngineType>{}) Set<EngineType> disabledEngines,
   }) = _TranslatorSettings;
 }

@@ -567,3 +567,9 @@ Material Symbols Rounded 선 아이콘을 위해 `material_symbols_icons` 추가
 - 신뢰도 0.8 미만인 줄(화면당 최대 24줄)만 읽고, 점수 0.9 이상이면 바꾼다. 모델이 모르는 글자(힌디어, 베트남어 성조 등)가 있는 줄은 맡기지 않는다. 띄어쓰기는 ML Kit 결과를 살린다(PaddleOCR이 한국어 띄어쓰기를 자주 빠뜨림).
 - ML Kit 결과로 먼저 번역해 보여 주고, 바뀐 줄만 다시 번역한다(기존 먼저 보여 주기 흐름 #222 그대로).
 - 모델(약 35MB)은 앱에 넣지 않고 서비스를 켤 때 받는다(사용자 결정). "Wi-Fi에서만 받기" 설정을 따르고, 못 받으면 ML Kit만 쓴다. Hugging Face 공식 저장소의 특정 판으로 주소를 고정하고 SHA-256이 맞는 파일만 쓴다.
+
+## D-098. 외부 AI 번역 엔진(Gemma · Gemini · Groq)을 앱에서 뺀다 (NA-13, #241)
+- 직접 만드는 번역 AI로 바꾸기로 해, 그때까지 기다리지 않고 지금 지운다(사용자 결정). 새 AI가 들어올 때까지 번역은 ML Kit만 쓴다. D-066 등 외부 AI 엔진 결정을 대체한다.
+- 함께 뺀 것: 사용할 엔진 고르기, API 키 · PIN · Hugging Face 토큰, 만 18세 확인, Gemma 모델 받기, 단어 카드의 AI 풀이, MediaPipe 라이브러리.
+- 남긴 것: `TranslationEngine` 인터페이스, `FallbackTranslationEngine`(실패하면 ML Kit), `GuardedTranslationEngine`(번역문이 아닌 응답 거르기), 말투 · 용어집 코드와 저장된 값. 새 AI를 붙일 때 쓴다. 말투 · 용어집은 ML Kit이 따르지 않아 화면에서는 숨겼다.
+- 예전 엔진 설정이 저장돼 있어도 읽지 않으므로 업데이트하면 바로 ML Kit으로 번역한다.

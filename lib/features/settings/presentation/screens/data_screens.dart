@@ -110,7 +110,6 @@ class BackupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     void notYet() => AppToast.show(context, l10n.notReady);
 
     return AppPage(
@@ -132,10 +131,6 @@ class BackupScreen extends StatelessWidget {
               onTap: notYet,
             ),
           ],
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(40, 16, 40, 0),
-          child: Text(l10n.backupKeyNote, style: theme.textTheme.bodySmall),
         ),
       ],
     );

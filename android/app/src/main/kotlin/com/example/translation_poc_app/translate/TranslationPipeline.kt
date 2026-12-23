@@ -3,7 +3,6 @@ package com.example.translation_poc_app.translate
 import com.example.translation_poc_app.capture.CaptureResult
 import com.example.translation_poc_app.capture.FrameStats
 import android.graphics.Bitmap
-import com.example.translation_poc_app.data.settings.Engine
 import com.example.translation_poc_app.data.settings.NormalizedRegion
 import com.example.translation_poc_app.data.settings.PixelRect
 import com.example.translation_poc_app.data.settings.Settings
@@ -166,7 +165,7 @@ class TranslationPipeline(
             val target = if (region != null) frame.cropped(region) else frame
             val engine = engineFor(current)
             // 말투 · 용어집은 AI 엔진에만 쓴다 (FL-11). ML Kit에는 넣지 않아 캐시도 나뉘지 않는다.
-            val style = if (current.allowedEngines.any { it.isAi }) AiStyle(current.aiTone, current.glossary) else AiStyle.NONE
+            val style = if (engine.id != EngineId.ML_KIT) AiStyle(current.aiTone, current.glossary) else AiStyle.NONE
             val lineHeight = { block: OcrBlock -> medianLineHeight(block)?.let { it.toFloat() / screenHeight } }
             val bounds = { block: OcrBlock -> block.bounds?.let { regionOf(it, origin, screenWidth, screenHeight) } }
             // 첫 읽기가 끝나면 구제(느림)와 별개로 그 결과부터 바로 판별 · 번역한다 (#222). 번역은 캐시에 쌓여, 구제까지 끝난 최종 결과는 바뀐 블록만 새로 번역한다.
