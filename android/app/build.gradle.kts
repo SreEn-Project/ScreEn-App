@@ -112,4 +112,6 @@ dependencies {
     // 기기에서 도는 문자 인식 정확도 측정 (OcrBenchmarkTest)
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    // PaddleOCR 비교 시험(#237)에만 쓴다. 앱에는 들어가지 않는다.
+    androidTestImplementation("com.microsoft.onnxruntime:onnxruntime-android:1.23.2")
 }
