@@ -945,3 +945,9 @@
 - 쓰는 곳이 없어진 `url_launcher` 패키지도 뺌.
 - 받은 모델 파일(`files/models`)을 자동 백업에서 뺌 (크고, 다시 받을 수 있음).
 - 남은 일: 직접 만든 AI를 붙이면서 말투 · 용어집 화면 다시 열기, 디자인 캔버스에서 엔진 · 키 화면 빼기.
+
+## 온디바이스 번역 AI 켜기 · 모델 받기 (NA-27, #250)
+- 설정 → 번역 설정 → "AI 번역": 켜기 스위치(기본 꺼짐), 모델 받기(용량 안내 → 진행률 → 실패 안내 · 이어받기 → 삭제). Pigeon: `AppSettings.aiTranslation`, `setAiTranslation`, `AiModelHostApi`. 문구 ko/en.
+- 네이티브: `HyMtModelManager`(받기 · 이어받기 · 체크섬 · 삭제 · RAM 기준), `AiModelHostApiImpl`, `AppGraph.hyMtModels/hyMtRuntime`, `TranslatorService.engineFor`(AI 켜짐 + 모델 있음 → AI 먼저, ML Kit 대체). 디버그 빌드는 localhost 평문 허용(adb reverse로 받기 시험).
+- 변경: `build.gradle.kts`(모델 주소 BuildConfig), `android/.gitignore`(ai-model.properties), 디버그 Manifest · network_security_config. pubspec 변경 없음.
+- 확인: analyze 0 · flutter test 통과 · 네이티브 단위 테스트(`HyMtModelManagerTest` 등) 통과 · 디버그 APK 빌드. 폰에서 설정 화면에 "AI 번역" 섹션 · "AI 모델 받기 약 1.1GB"가 보이는 것까지 확인. 받기 → 켜기 → 번역 전 과정은 폰을 다른 스레드와 함께 쓰는 중이라 아직 못 봄.
