@@ -213,6 +213,7 @@ class StudyRecordScreen extends ConsumerWidget {
                         : l10n.recordTotal(total),
                     trailing: AppMoreLink(
                       l10n.homeRecentSeeAll,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                       onTap: () => context.push(AppRoutes.translations),
                     ),
                   ),

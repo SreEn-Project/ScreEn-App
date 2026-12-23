@@ -56,7 +56,6 @@ class AppHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final canPop = GoRouter.maybeOf(context)?.canPop() ?? false;
     final start =
         leading ??
@@ -71,7 +70,7 @@ class AppHeader extends StatelessWidget {
             : null);
 
     return DecoratedBox(
-      decoration: BoxDecoration(color: colors.surface),
+      decoration: BoxDecoration(color: context.tokens.background),
       child: SizedBox(
         height: AppTokens.headerHeight,
         child: content != null
