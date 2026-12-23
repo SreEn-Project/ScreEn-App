@@ -212,6 +212,10 @@ class TranslatorService : LifecycleService() {
         downloadPolicyProvider = {
             ModelDownloadPolicy(AppGraph.settingsRepository(this).current().wifiOnlyModelDownload)
         },
+        // 모델이 없는 채 첫 번역이 일어나면 받는 중임을 알린다 (NA-12).
+        onDownloadStart = {
+            Handler(Looper.getMainLooper()).post { toast.show(getString(R.string.model_downloading_notice), ToastKind.INFO) }
+        },
     ).also { mlKitEngine = it }
 
     /**

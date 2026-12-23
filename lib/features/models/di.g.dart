@@ -140,6 +140,47 @@ final class DownloadModelProvider
 
 String _$downloadModelHash() => r'65397451ae7b58316ea2188dc0556a38fc893bf5';
 
+@ProviderFor(prefetchModels)
+final prefetchModelsProvider = PrefetchModelsProvider._();
+
+final class PrefetchModelsProvider
+    extends $FunctionalProvider<PrefetchModels, PrefetchModels, PrefetchModels>
+    with $Provider<PrefetchModels> {
+  PrefetchModelsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'prefetchModelsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$prefetchModelsHash();
+
+  @$internal
+  @override
+  $ProviderElement<PrefetchModels> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  PrefetchModels create(Ref ref) {
+    return prefetchModels(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(PrefetchModels value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<PrefetchModels>(value),
+    );
+  }
+}
+
+String _$prefetchModelsHash() => r'98e6e4b75b909a80bb68a6bf23d75ed167107a7d';
+
 @ProviderFor(deleteModel)
 final deleteModelProvider = DeleteModelProvider._();
 

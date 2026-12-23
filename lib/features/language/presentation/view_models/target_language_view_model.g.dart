@@ -40,7 +40,7 @@ final class TargetLanguageViewModelProvider
 }
 
 String _$targetLanguageViewModelHash() =>
-    r'51ffe6091778e1b77deaa75634762349fbda3e31';
+    r'da85ac33c739a7d58ea1e2d8bf3d5aa61b3ed6f7';
 
 /// 대상 언어 (FL-04). 네이티브 설정(DataStore)이 원본이라 바꾸면 이벤트로 다시 돌아와 화면이 갱신된다.
 /// 홈 · 언어 탭 · 선택 화면이 함께 쓴다.
@@ -92,7 +92,7 @@ final class SourceLanguageViewModelProvider
 }
 
 String _$sourceLanguageViewModelHash() =>
-    r'91f27e2e33aa0291aac0e065fabea2360253531f';
+    r'620819be3d1e93f662db7bbaae6a451921ab984b';
 
 /// 번역할(원문) 언어. "auto"면 화면 글자에서 알아낸다. 플로팅 버튼 메뉴와 같은 값이다.
 

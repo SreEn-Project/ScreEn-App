@@ -73,6 +73,7 @@
     <string name="result_failed_title">번역하지 못했어요</string>
     <string name="result_failed_body">잠시 후 다시 시도해 주세요.</string>
     <string name="result_item_failed">이 부분은 번역하지 못했어요</string>
+    <string name="model_downloading_notice">언어 모델을 받는 중이에요. 첫 번역은 조금 걸릴 수 있어요.</string>
     <string name="result_network_title">언어 모델을 받지 못했어요</string>
     <string name="result_network_body">언어 모델은 Wi-Fi에서 받아요. Wi-Fi에 연결한 뒤 다시 눌러 주세요.</string>
     <string name="result_no_space_title">저장 공간이 부족해요</string>
