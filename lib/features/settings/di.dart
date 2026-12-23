@@ -31,10 +31,6 @@ ChangeTargetLanguage changeTargetLanguage(Ref ref) =>
     ChangeTargetLanguage(ref.watch(settingsRepositoryProvider));
 
 @riverpod
-ChangeEngine changeEngine(Ref ref) =>
-    ChangeEngine(ref.watch(settingsRepositoryProvider));
-
-@riverpod
 ChangeCaptureMode changeCaptureMode(Ref ref) =>
     ChangeCaptureMode(ref.watch(settingsRepositoryProvider));
 
@@ -75,10 +71,6 @@ ResetFixedRegion resetFixedRegion(Ref ref) =>
     ResetFixedRegion(ref.watch(settingsRepositoryProvider));
 
 @riverpod
-ChangeAgeConfirmed changeAgeConfirmed(Ref ref) =>
-    ChangeAgeConfirmed(ref.watch(settingsRepositoryProvider));
-
-@riverpod
 ChangeAiTone changeAiTone(Ref ref) =>
     ChangeAiTone(ref.watch(settingsRepositoryProvider));
 
@@ -91,42 +83,6 @@ CompleteOnboarding completeOnboarding(Ref ref) =>
     CompleteOnboarding(ref.watch(settingsRepositoryProvider));
 
 @riverpod
-GetApiKey getApiKey(Ref ref) =>
-    GetApiKey(ref.watch(settingsRepositoryProvider));
-
-@riverpod
-SaveApiKey saveApiKey(Ref ref) =>
-    SaveApiKey(ref.watch(settingsRepositoryProvider));
-
-@riverpod
-ClearApiKey clearApiKey(Ref ref) =>
-    ClearApiKey(ref.watch(settingsRepositoryProvider));
-
-@riverpod
-TestApiKey testApiKey(Ref ref) =>
-    TestApiKey(ref.watch(settingsRepositoryProvider));
-
-@riverpod
-IsApiKeyPinEnabled isApiKeyPinEnabled(Ref ref) =>
-    IsApiKeyPinEnabled(ref.watch(settingsRepositoryProvider));
-
-@riverpod
-VerifyApiKeyPin verifyApiKeyPin(Ref ref) =>
-    VerifyApiKeyPin(ref.watch(settingsRepositoryProvider));
-
-@riverpod
-SetApiKeyPin setApiKeyPin(Ref ref) =>
-    SetApiKeyPin(ref.watch(settingsRepositoryProvider));
-
-@riverpod
-ClearApiKeyPin clearApiKeyPin(Ref ref) =>
-    ClearApiKeyPin(ref.watch(settingsRepositoryProvider));
-
-@riverpod
-ResetApiKeyProtection resetApiKeyProtection(Ref ref) =>
-    ResetApiKeyProtection(ref.watch(settingsRepositoryProvider));
-
-@riverpod
 ChangeSourceLanguage changeSourceLanguage(Ref ref) =>
     ChangeSourceLanguage(ref.watch(settingsRepositoryProvider));
 
@@ -137,14 +93,6 @@ ChangeNativeTheme changeNativeTheme(Ref ref) =>
 @riverpod
 ChangeSaveHistory changeSaveHistory(Ref ref) =>
     ChangeSaveHistory(ref.watch(settingsRepositoryProvider));
-
-@riverpod
-ChangeEngineOrder changeEngineOrder(Ref ref) =>
-    ChangeEngineOrder(ref.watch(settingsRepositoryProvider));
-
-@riverpod
-ChangeEngineEnabled changeEngineEnabled(Ref ref) =>
-    ChangeEngineEnabled(ref.watch(settingsRepositoryProvider));
 
 @riverpod
 GetCacheSize getCacheSize(Ref ref) =>

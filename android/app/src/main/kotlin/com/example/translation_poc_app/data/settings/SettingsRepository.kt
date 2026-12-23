@@ -61,16 +61,6 @@ class SettingsRepository(context: Context) {
 
     suspend fun setTargetLanguage(languageCode: String) = edit { it[Keys.TARGET_LANGUAGE] = languageCode }
 
-    // 클라우드 AI 엔진(Gemini · Groq)은 만 18세 확인(FL-09) 뒤에만 고른다: 확인 전 요청은 무시한다.
-    // 고른 엔진을 1순위로 올리고 켠다.
-    suspend fun setEngine(engine: Engine) = edit {
-        if (engine.needsApiKey && it[Keys.AGE_CONFIRMED] != true) return@edit
-        it.writeEnginePlan(it.enginePlan().promote(engine))
-    }
-
-    // 확인을 거두면 클라우드 AI는 우선순위에 남아 있어도 쓰지 않는다 (Settings.allowedEngines).
-    suspend fun setAgeConfirmed(confirmed: Boolean) = edit { it[Keys.AGE_CONFIRMED] = confirmed }
-
     suspend fun setAiTone(tone: AiTone) = edit { it[Keys.AI_TONE] = tone.name }
 
     suspend fun setGlossary(entries: List<GlossaryEntry>) =
@@ -118,32 +108,6 @@ class SettingsRepository(context: Context) {
 
     suspend fun setSaveHistory(enabled: Boolean) = edit { it[Keys.SAVE_HISTORY] = enabled }
 
-    suspend fun setEngineOrder(order: List<Engine>) =
-        edit { it.writeEnginePlan(it.enginePlan().copy(order = Settings.normalizeEngineOrder(order))) }
-
-    suspend fun setEngineEnabled(engine: Engine, enabled: Boolean) =
-        edit { it.writeEnginePlan(it.enginePlan().enable(engine, enabled)) }
-
-    private fun androidx.datastore.preferences.core.MutablePreferences.writeEnginePlan(plan: Settings.EnginePlan) {
-        this[Keys.ENGINE_ORDER] = plan.order.joinToString(",") { it.name }
-        this[Keys.DISABLED_ENGINES] = plan.disabled.joinToString(",") { it.name }
-    }
-
-    // 새 키가 없으면 예전 값(engine · ai_order)에서 옮겨 읽는다.
-    private fun Preferences.enginePlan(): Settings.EnginePlan {
-        val order = this[Keys.ENGINE_ORDER] ?: return Settings.migrateEnginePlan(
-            this[Keys.LEGACY_ENGINE]?.let { name -> Engine.entries.firstOrNull { it.name == name } },
-            engines(this[Keys.LEGACY_AI_ORDER]),
-        )
-        return Settings.EnginePlan(
-            Settings.normalizeEngineOrder(engines(order)),
-            engines(this[Keys.DISABLED_ENGINES]).filter { it.isAi }.toSet(),
-        )
-    }
-
-    private fun engines(names: String?): List<Engine> =
-        names?.split(",")?.mapNotNull { name -> Engine.entries.firstOrNull { it.name == name } }.orEmpty()
-
     suspend fun setTheme(theme: ThemeChoice) = edit { it[Keys.THEME] = theme.name }
 
     suspend fun setWifiOnlyModelDownload(enabled: Boolean) = edit { it[Keys.WIFI_ONLY_MODEL_DOWNLOAD] = enabled }
@@ -157,10 +121,8 @@ class SettingsRepository(context: Context) {
 
     private fun Preferences.toSettings(): Settings {
         val defaults = Settings()
-        val ageConfirmed = this[Keys.AGE_CONFIRMED] ?: defaults.ageConfirmed
         val range = enumOrDefault(this[Keys.CAPTURE_RANGE], defaults.captureRange)
         val display = enumOrDefault(this[Keys.RESULT_DISPLAY], defaults.resultDisplay)
-        val plan = enginePlan()
         return Settings(
             targetLanguage = this[Keys.TARGET_LANGUAGE] ?: defaults.targetLanguage,
             captureRange = range,
@@ -183,20 +145,15 @@ class SettingsRepository(context: Context) {
                 .coerceIn(Settings.BUTTON_SIZE_RANGE_DP),
             buttonOpacityPercent = (this[Keys.BUTTON_OPACITY_PERCENT] ?: defaults.buttonOpacityPercent)
                 .coerceIn(Settings.BUTTON_OPACITY_RANGE_PERCENT),
-            ageConfirmed = ageConfirmed,
             aiTone = enumOrDefault(this[Keys.AI_TONE], defaults.aiTone),
             glossary = decodeGlossary(this[Keys.GLOSSARY]),
             saveHistory = this[Keys.SAVE_HISTORY] ?: defaults.saveHistory,
-            engineOrder = plan.order,
-            disabledEngines = plan.disabled,
             theme = enumOrDefault(this[Keys.THEME], defaults.theme),
         )
     }
 
     internal object Keys {
         val TARGET_LANGUAGE = stringPreferencesKey("target_language")
-        // 예전 값: 새 우선순위가 저장되기 전까지만 읽는다.
-        val LEGACY_ENGINE = stringPreferencesKey("engine")
         val CAPTURE_RANGE = stringPreferencesKey("capture_range")
         val RESULT_DISPLAY = stringPreferencesKey("result_display")
         val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
@@ -211,13 +168,9 @@ class SettingsRepository(context: Context) {
         val WIFI_ONLY_MODEL_DOWNLOAD = booleanPreferencesKey("wifi_only_model_download")
         val BUTTON_SIZE_DP = intPreferencesKey("button_size_dp")
         val BUTTON_OPACITY_PERCENT = intPreferencesKey("button_opacity_percent")
-        val AGE_CONFIRMED = booleanPreferencesKey("age_confirmed")
         val AI_TONE = stringPreferencesKey("ai_tone")
         val GLOSSARY = stringPreferencesKey("glossary")
         val SAVE_HISTORY = booleanPreferencesKey("save_history")
-        val LEGACY_AI_ORDER = stringPreferencesKey("ai_order")
-        val ENGINE_ORDER = stringPreferencesKey("engine_order")
-        val DISABLED_ENGINES = stringPreferencesKey("disabled_engines")
         val THEME = stringPreferencesKey("theme")
     }
 }

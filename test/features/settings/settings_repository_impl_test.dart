@@ -13,7 +13,6 @@ class _MockSettingsHostApi extends Mock implements pigeon.SettingsHostApi {}
 pigeon.AppSettings _pigeonSettings({String targetLanguage = 'ko'}) =>
     pigeon.AppSettings(
       targetLanguage: targetLanguage,
-      engine: pigeon.EngineType.gemini,
       captureMode: pigeon.CaptureMode.fixedRegion,
       displayMode: pigeon.DisplayMode.overlay,
       onboardingCompleted: true,
@@ -25,13 +24,10 @@ pigeon.AppSettings _pigeonSettings({String targetLanguage = 'ko'}) =>
       buttonSizeDp: 60,
       buttonOpacityPercent: 70,
       hasFixedRegion: true,
-      ageConfirmed: true,
       aiTone: pigeon.AiTone.formal,
       glossary: [pigeon.GlossaryEntry(source: 'Mana', target: '마나')],
       sourceLanguage: 'en',
       saveHistory: false,
-      engineOrder: [pigeon.EngineType.groq, pigeon.EngineType.mlKit],
-      disabledEngines: [pigeon.EngineType.gemma],
     );
 
 void main() {
@@ -40,7 +36,6 @@ void main() {
   late SettingsRepositoryImpl repository;
 
   setUpAll(() {
-    registerFallbackValue(pigeon.EngineType.mlKit);
     registerFallbackValue(pigeon.AiTone.standard);
     registerFallbackValue(<pigeon.GlossaryEntry>[]);
   });
@@ -61,7 +56,6 @@ void main() {
     expect(
       await repository.load(),
       const TranslatorSettings(
-        engine: EngineType.gemini,
         captureMode: CaptureMode.fixedRegion,
         displayMode: DisplayMode.overlay,
         onboardingCompleted: true,
@@ -73,13 +67,10 @@ void main() {
         buttonSizeDp: 60,
         buttonOpacityPercent: 70,
         hasFixedRegion: true,
-        ageConfirmed: true,
         aiTone: AiTone.formal,
         glossary: [GlossaryEntry(source: 'Mana', target: '마나')],
         sourceLanguage: 'en',
         saveHistory: false,
-        engineOrder: [EngineType.groq, EngineType.mlKit],
-        disabledEngines: {EngineType.gemma},
       ),
     );
   });
@@ -96,26 +87,15 @@ void main() {
     expect((await received).targetLanguage, 'ja');
   });
 
-  test('도메인 값을 Pigeon 값으로 바꿔 저장한다', () async {
-    when(() => api.setEngine(any())).thenAnswer((_) async {});
-
-    await repository.setEngine(EngineType.gemini);
-
-    verify(() => api.setEngine(pigeon.EngineType.gemini)).called(1);
-  });
-
-  test('연령 확인 · 말투 · 용어집도 Pigeon 값으로 바꿔 저장한다', () async {
-    when(() => api.setAgeConfirmed(any())).thenAnswer((_) async {});
+  test('말투 · 용어집을 Pigeon 값으로 바꿔 저장한다', () async {
     when(() => api.setAiTone(any())).thenAnswer((_) async {});
     when(() => api.setGlossary(any())).thenAnswer((_) async {});
 
-    await repository.setAgeConfirmed(true);
     await repository.setAiTone(AiTone.informal);
     await repository.setGlossary([
       const GlossaryEntry(source: 'Mana', target: '마나'),
     ]);
 
-    verify(() => api.setAgeConfirmed(true)).called(1);
     verify(() => api.setAiTone(pigeon.AiTone.informal)).called(1);
     final sent =
         verify(() => api.setGlossary(captureAny())).captured.single

@@ -4,7 +4,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../features/about/presentation/screens/about_screen.dart';
 import '../features/contact/presentation/screens/contact_screen.dart';
-import '../features/gemma/presentation/screens/gemma_screen.dart';
 import '../features/history/presentation/screens/history_screen.dart';
 import '../features/home/presentation/screens/home_screen.dart';
 import '../features/language/presentation/screens/language_picker_screen.dart';
@@ -13,10 +12,7 @@ import '../features/onboarding/presentation/screens/onboarding_goal_screen.dart'
 import '../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../features/permission/presentation/screens/permission_screen.dart';
 import '../features/settings/di.dart';
-import '../features/settings/presentation/screens/ai_setup_screen.dart';
-import '../features/settings/presentation/screens/ai_advanced_screen.dart';
 import '../features/settings/presentation/screens/data_screens.dart';
-import '../features/settings/presentation/screens/engine_pick_screen.dart';
 import '../features/settings/presentation/screens/settings_screen.dart';
 import '../features/study_goal/presentation/screens/goal_settings_screen.dart';
 import '../features/study_goal/presentation/screens/study_record_screen.dart';
@@ -61,12 +57,8 @@ abstract final class AppRoutes {
   // 탭 위로 덮는 화면
   static const languages = '/languages';
   static const targetLanguage = '/target-language';
-  static const engines = '/engines';
   static const cache = '/cache';
   static const backup = '/backup';
-  static const aiSetup = '/ai-setup';
-  static const aiAdvanced = '/ai-advanced';
-  static const gemma = '/gemma';
   static const about = '/about';
   static const contact = '/contact';
 
@@ -238,28 +230,12 @@ GoRouter createRouter({String initialLocation = AppRoutes.onboarding}) {
         builder: (context, state) => const LanguagePickerScreen(),
       ),
       GoRoute(
-        path: AppRoutes.engines,
-        builder: (context, state) => const EnginePickScreen(),
-      ),
-      GoRoute(
         path: AppRoutes.cache,
         builder: (context, state) => const CacheScreen(),
       ),
       GoRoute(
         path: AppRoutes.backup,
         builder: (context, state) => const BackupScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.aiSetup,
-        builder: (context, state) => const AiSetupScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.aiAdvanced,
-        builder: (context, state) => const AiAdvancedScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.gemma,
-        builder: (context, state) => const GemmaScreen(),
       ),
       GoRoute(
         path: AppRoutes.learning,

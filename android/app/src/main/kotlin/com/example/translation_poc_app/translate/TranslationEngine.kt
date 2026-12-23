@@ -1,7 +1,6 @@
 package com.example.translation_poc_app.translate
 
 import com.example.translation_poc_app.data.settings.AiTone
-import com.example.translation_poc_app.data.settings.Engine
 import com.example.translation_poc_app.data.settings.GlossaryEntry
 import java.io.Closeable
 import kotlinx.coroutines.async
@@ -9,14 +8,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 
 /** 번역 엔진 종류. 엔진이 늘면 여기에 추가한다 (NA-11). */
-enum class EngineId { ML_KIT, GEMINI, GROQ, GEMMA, HYMT }
-
-fun Engine.toEngineId(): EngineId = when (this) {
-    Engine.ML_KIT -> EngineId.ML_KIT
-    Engine.GEMINI -> EngineId.GEMINI
-    Engine.GROQ -> EngineId.GROQ
-    Engine.GEMMA -> EngineId.GEMMA
-}
+enum class EngineId { ML_KIT, HYMT }
 
 /** 원문 언어를 엔진이 알아서 고르게 할 때 쓰는 값. */
 const val AUTO_LANGUAGE = "auto"
@@ -64,18 +56,6 @@ sealed interface TranslationError {
     data object NotEnoughSpace : TranslationError
 
     /** 엔진 자체를 쓸 수 없다 (예: 서비스 미지원 기기). */
-    /** AI 엔진인데 API 키가 없다. */
-    data object NoApiKey : TranslationError
-
-    /** API 키가 거부됐다 (잘못된 키 · 권한 없음). */
-    data object InvalidApiKey : TranslationError
-
-    /** 키는 유효하지만 이 계정 · 지역 · 연령으로는 쓸 수 없다 (403). */
-    data object AccessDenied : TranslationError
-
-    /** 사용 한도 초과 또는 서버 오류. */
-    data object ServiceBusy : TranslationError
-
     data class Unavailable(val message: String?) : TranslationError
 
     data class Unknown(val message: String?) : TranslationError

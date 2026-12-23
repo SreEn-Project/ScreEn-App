@@ -43,7 +43,12 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "CONTACT_ENDPOINT", "\"$contactEndpoint\"")
+        // debug 전용 OCR 전처리 비교 로그(같은 화면을 3번 더 읽어 약 2.4초 늘어남). 빌드할 때만 켠다:
+        //   PowerShell: $env:OCR_COMPARE="true"; flutter build apk --debug   (또는 gradle -PocrCompare=true)
+        val ocrCompare = (project.findProperty("ocrCompare") as String?) ?: System.getenv("OCR_COMPARE") ?: "false"
+        buildConfigField("boolean", "OCR_COMPARE", (ocrCompare == "true" || ocrCompare == "1").toString())
         // 온디바이스 번역 AI(llama.cpp) 네이티브 빌드 (NA-24). 휴대폰 ABI인 arm64만 만든다 — 다른 ABI에서는 AI를 못 쓰고 ML Kit으로 번역한다.
         externalNativeBuild {
             cmake {
@@ -107,13 +112,13 @@ dependencies {
     implementation("androidx.room:room-ktx:2.8.5")
     ksp("androidx.room:room-compiler:2.8.5")
     // 문자 인식 · 언어 감지 · 온디바이스 번역 (NA-09, NA-10, NA-12)
-    // Gemma 온디바이스 번역 (#174): MediaPipe LLM Inference. 모델 파일은 앱 안에 넣지 않고 처음 쓸 때 받는다.
-    implementation("com.google.mediapipe:tasks-genai:0.10.27")
     implementation("com.google.mlkit:text-recognition:16.0.1")
     implementation("com.google.mlkit:text-recognition-korean:16.0.1")
     implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
     implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
     implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")
+    // 자신 없는 줄을 다시 읽는 PaddleOCR 실행기 (#239). 모델은 처음 쓸 때 받는다.
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.23.2")
     implementation("com.google.mlkit:language-id:17.0.6")
     implementation("com.google.mlkit:translate:17.0.3")
     // 오버레이 UI (NA-18 플로팅 버튼, NA-19 결과 시트). Material 컴포넌트 없이 foundation으로 직접 그린다.
@@ -125,4 +130,7 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+    // 기기에서 도는 문자 인식 정확도 측정 (OcrBenchmarkTest)
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
 }

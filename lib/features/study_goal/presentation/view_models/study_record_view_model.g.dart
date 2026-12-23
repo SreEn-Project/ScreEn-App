@@ -34,7 +34,7 @@ final class StudyRecordViewModelProvider
 }
 
 String _$studyRecordViewModelHash() =>
-    r'8c77f7c5336a196ab329f2d4637ef96067687b9d';
+    r'09ec0d551ecd86cd5d8c6de207828e1d285284b3';
 
 abstract class _$StudyRecordViewModel extends $AsyncNotifier<StudyRecordState> {
   FutureOr<StudyRecordState> build();

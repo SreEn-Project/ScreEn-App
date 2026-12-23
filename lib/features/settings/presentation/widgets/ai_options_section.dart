@@ -9,48 +9,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/translator_settings.dart';
 import '../view_models/ai_options_view_model.dart';
 
-/// 데이터 전송 고지 (FL-11): 화면 글자가 AI 제공자로 가고, 무료 등급은 구글이 검토에 쓸 수 있다.
-class AiNoticeCard extends StatelessWidget {
-  const AiNoticeCard({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    return AppCard(
-      color: theme.colorScheme.surfaceContainer,
-      shadow: false,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(
-            Symbols.info_rounded,
-            size: 20,
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l10n.aiNoticeTitle, style: theme.textTheme.titleSmall),
-                const SizedBox(height: 4),
-                Text(
-                  l10n.aiNoticeBody,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// 말투 · 용어집 (FL-11).
+/// 말투 · 용어집 (FL-11). ML Kit은 따르지 않아 지금은 여는 곳이 없다. 직접 만든 AI가 들어오면 다시 연다 (D-098).
 class AiOptionsSection extends ConsumerStatefulWidget {
   const AiOptionsSection({super.key, required this.options});
 
