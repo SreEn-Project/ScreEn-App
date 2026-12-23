@@ -8,38 +8,27 @@ import android.content.Context
 import android.speech.tts.TextToSpeech
 import com.example.translation_poc_app.data.history.HistoryRepository
 import com.example.translation_poc_app.data.settings.ThemeChoice
-import com.example.translation_poc_app.data.settings.ApiKeyStore
-import com.example.translation_poc_app.data.settings.Engine
 import com.example.translation_poc_app.data.settings.GlossaryEntry as NativeGlossaryEntry
 import com.example.translation_poc_app.data.settings.SettingsRepository
 import com.example.translation_poc_app.data.study.StudyRepository
 import com.example.translation_poc_app.data.vocabulary.VocabularyRepository
 import com.example.translation_poc_app.data.vocabulary.WordDraft
 import com.example.translation_poc_app.data.vocabulary.WordSort
-import com.example.translation_poc_app.translate.GeminiKeyTester
-import com.example.translation_poc_app.translate.GroqKeyTester
 import com.example.translation_poc_app.service.CaptureConsentActivity
 import com.example.translation_poc_app.service.RunState
 import com.example.translation_poc_app.service.TranslatorService
 import com.example.translation_poc_app.service.TranslatorServiceState
-import com.example.translation_poc_app.translate.GemmaFailure
-import com.example.translation_poc_app.translate.GemmaModelManager
-import com.example.translation_poc_app.translate.GemmaModelState
-import com.example.translation_poc_app.translate.GemmaRuntime
 import com.example.translation_poc_app.translate.LanguageModelManager
 
 /** Flutter → 네이티브 설정 호출 (NA-01, NA-16). */
 class SettingsHostApiImpl(
     private val repository: SettingsRepository,
-    private val apiKeys: ApiKeyStore,
     private val cacheDir: File,
 ) : SettingsHostApi {
     override suspend fun getSettings(): AppSettings = repository.current().toPigeon()
 
     override suspend fun setTargetLanguage(languageCode: String) =
         repository.setTargetLanguage(languageCode)
-
-    override suspend fun setEngine(engine: EngineType) = repository.setEngine(engine.toNative())
 
     override suspend fun setCaptureMode(mode: CaptureMode) = repository.setCaptureRange(mode.toNative())
 
@@ -66,8 +55,6 @@ class SettingsHostApiImpl(
     override suspend fun setOnboardingCompleted(completed: Boolean) =
         repository.setOnboardingCompleted(completed)
 
-    override suspend fun setAgeConfirmed(confirmed: Boolean) = repository.setAgeConfirmed(confirmed)
-
     override suspend fun setAiTone(tone: com.example.translation_poc_app.bridge.AiTone) =
         repository.setAiTone(tone.toNative())
 
@@ -83,12 +70,6 @@ class SettingsHostApiImpl(
         },
     )
 
-    override suspend fun setEngineOrder(order: List<EngineType>) =
-        repository.setEngineOrder(order.map { it.toNative() })
-
-    override suspend fun setEngineEnabled(engine: EngineType, enabled: Boolean) =
-        repository.setEngineEnabled(engine.toNative(), enabled)
-
     override suspend fun getCacheBytes(): Long = withContext(Dispatchers.IO) {
         cacheDir.walkBottomUp().filter { it.isFile }.sumOf { it.length() }
     }
@@ -100,28 +81,6 @@ class SettingsHostApiImpl(
 
     override suspend fun setGlossary(entries: List<GlossaryEntry>) =
         repository.setGlossary(entries.map { NativeGlossaryEntry(it.source, it.target) })
-
-    override suspend fun getApiKey(engine: EngineType): String? = apiKeys.get(engine.toNative())
-
-    override suspend fun setApiKey(engine: EngineType, apiKey: String) = apiKeys.set(engine.toNative(), apiKey)
-
-    override suspend fun clearApiKey(engine: EngineType) = apiKeys.clear(engine.toNative())
-
-    override suspend fun testApiKey(engine: EngineType, apiKey: String): String? = when (engine.toNative()) {
-        Engine.GROQ -> GroqKeyTester.test(apiKey)
-        else -> GeminiKeyTester.test(apiKey)
-    }
-
-    override suspend fun isApiKeyPinEnabled(): Boolean = apiKeys.isPinEnabled()
-
-    override suspend fun verifyApiKeyPin(pin: String): Boolean = apiKeys.verifyPin(pin)
-
-    override suspend fun setApiKeyPin(newPin: String, currentPin: String?): Boolean =
-        apiKeys.setPin(newPin, currentPin)
-
-    override suspend fun clearApiKeyPin(currentPin: String): Boolean = apiKeys.clearPin(currentPin)
-
-    override suspend fun resetApiKeyProtection() = apiKeys.reset()
 }
 
 /** 언어 모델 조회 · 받기 · 삭제 (FL-05). 실패는 예외로 던져 Flutter에 오류로 전해진다. */
@@ -132,51 +91,6 @@ class ModelHostApiImpl(private val models: LanguageModelManager = LanguageModelM
         models.download(languageCode, wifiOnly)
 
     override suspend fun deleteLanguage(languageCode: String) = models.delete(languageCode)
-}
-
-/** Gemma 온디바이스 모델 상태 · 받기 · 삭제와 Hugging Face 토큰 (#174). */
-class GemmaHostApiImpl(
-    private val models: GemmaModelManager,
-    private val runtime: GemmaRuntime,
-    private val apiKeys: ApiKeyStore,
-) : GemmaHostApi {
-    override suspend fun getStatus(): GemmaStatus {
-        val s = models.snapshot()
-        return GemmaStatus(
-            state = when (s.state) {
-                GemmaModelState.NOT_DOWNLOADED -> GemmaState.NOT_DOWNLOADED
-                GemmaModelState.DOWNLOADING -> GemmaState.DOWNLOADING
-                GemmaModelState.READY -> GemmaState.READY
-            },
-            downloadedBytes = s.downloadedBytes,
-            totalBytes = s.totalBytes,
-            error = when (s.failure) {
-                GemmaFailure.NONE -> GemmaError.NONE
-                GemmaFailure.TOKEN_REQUIRED -> GemmaError.TOKEN_REQUIRED
-                GemmaFailure.LICENSE_NOT_ACCEPTED -> GemmaError.LICENSE_NOT_ACCEPTED
-                GemmaFailure.NETWORK -> GemmaError.NETWORK
-                GemmaFailure.NOT_ENOUGH_SPACE -> GemmaError.NOT_ENOUGH_SPACE
-                GemmaFailure.UNKNOWN -> GemmaError.UNKNOWN
-            },
-            hasToken = apiKeys.huggingFaceToken() != null,
-            deviceRamMb = models.deviceRamMb().toLong(),
-            minRamMb = models.minRamMb.toLong(),
-            freeBytes = models.freeBytes(),
-        )
-    }
-
-    override suspend fun startDownload(wifiOnly: Boolean) = models.startDownload(wifiOnly)
-
-    override suspend fun cancelDownload() = models.cancelDownload()
-
-    override suspend fun deleteModel() {
-        runtime.unload() // 파일을 지우기 전에 메모리에서 내린다.
-        models.delete()
-    }
-
-    override suspend fun setHuggingFaceToken(token: String) = apiKeys.setHuggingFaceToken(token)
-
-    override suspend fun clearHuggingFaceToken() = apiKeys.clearHuggingFaceToken()
 }
 
 /** 번역 기록 조회 · 삭제 (FL-13). */

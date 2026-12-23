@@ -3,8 +3,8 @@ package com.example.translation_poc_app.ocr
 import android.content.Context
 import android.net.ConnectivityManager
 import android.util.Log
-import com.example.translation_poc_app.translate.GemmaDownloadException
-import com.example.translation_poc_app.translate.GemmaDownloader
+import com.example.translation_poc_app.translate.ModelDownloadException
+import com.example.translation_poc_app.translate.ModelDownloader
 import java.io.File
 import java.security.MessageDigest
 
@@ -52,7 +52,7 @@ class PaddleModels internal constructor(
             cm.activeNetwork != null && !cm.isActiveNetworkMetered
         },
         fetch = { file, part, target ->
-            GemmaDownloader(file.url, { null }, { context.applicationContext.filesDir.usableSpace })
+            ModelDownloader(file.url, { context.applicationContext.filesDir.usableSpace })
                 .download(part, target, { _, _ -> }, { false })
         },
         log = { Log.i("PaddleModels", it) },
@@ -91,7 +91,7 @@ class PaddleModels internal constructor(
                 if (!unchecked.renameTo(target)) return false
             }
             log("모델 받기 끝")
-        } catch (e: GemmaDownloadException) {
+        } catch (e: ModelDownloadException) {
             log("모델 받기 실패: ${e.failure} ${e.message}")
         }
         return isReady()

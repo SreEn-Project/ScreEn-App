@@ -16,8 +16,6 @@ class SettingsNativeDataSource {
 
   Future<void> setTargetLanguage(String code) => _api.setTargetLanguage(code);
 
-  Future<void> setEngine(pigeon.EngineType engine) => _api.setEngine(engine);
-
   Future<void> setCaptureMode(pigeon.CaptureMode mode) =>
       _api.setCaptureMode(mode);
 
@@ -47,9 +45,6 @@ class SettingsNativeDataSource {
   Future<void> setOnboardingCompleted(bool completed) =>
       _api.setOnboardingCompleted(completed);
 
-  Future<void> setAgeConfirmed(bool confirmed) =>
-      _api.setAgeConfirmed(confirmed);
-
   Future<void> setAiTone(pigeon.AiTone tone) => _api.setAiTone(tone);
 
   Future<void> setSourceLanguage(String code) => _api.setSourceLanguage(code);
@@ -58,39 +53,10 @@ class SettingsNativeDataSource {
 
   Future<void> setTheme(pigeon.ThemeSetting theme) => _api.setTheme(theme);
 
-  Future<void> setEngineOrder(List<pigeon.EngineType> order) =>
-      _api.setEngineOrder(order);
-
-  Future<void> setEngineEnabled(pigeon.EngineType engine, bool enabled) =>
-      _api.setEngineEnabled(engine, enabled);
-
   Future<int> getCacheBytes() => _api.getCacheBytes();
 
   Future<void> clearCache() => _api.clearCache();
 
   Future<void> setGlossary(List<pigeon.GlossaryEntry> entries) =>
       _api.setGlossary(entries);
-
-  Future<String?> getApiKey(pigeon.EngineType engine) => _api.getApiKey(engine);
-
-  Future<void> setApiKey(pigeon.EngineType engine, String apiKey) =>
-      _api.setApiKey(engine, apiKey);
-
-  Future<void> clearApiKey(pigeon.EngineType engine) =>
-      _api.clearApiKey(engine);
-
-  Future<String?> testApiKey(pigeon.EngineType engine, String apiKey) =>
-      _api.testApiKey(engine, apiKey);
-
-  Future<bool> isApiKeyPinEnabled() => _api.isApiKeyPinEnabled();
-
-  Future<bool> verifyApiKeyPin(String pin) => _api.verifyApiKeyPin(pin);
-
-  Future<bool> setApiKeyPin(String newPin, String? currentPin) =>
-      _api.setApiKeyPin(newPin, currentPin);
-
-  Future<bool> clearApiKeyPin(String currentPin) =>
-      _api.clearApiKeyPin(currentPin);
-
-  Future<void> resetApiKeyProtection() => _api.resetApiKeyProtection();
 }

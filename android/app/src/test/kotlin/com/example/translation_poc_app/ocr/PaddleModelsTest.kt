@@ -1,7 +1,7 @@
 package com.example.translation_poc_app.ocr
 
-import com.example.translation_poc_app.translate.GemmaDownloadException
-import com.example.translation_poc_app.translate.GemmaFailure
+import com.example.translation_poc_app.translate.ModelDownloadException
+import com.example.translation_poc_app.translate.DownloadFailure
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -50,7 +50,7 @@ class PaddleModelsTest {
     @Test
     fun `실패하면 잠시 뒤에 다시 시도한다`() {
         var fail = true
-        val m = models { if (fail) throw GemmaDownloadException(GemmaFailure.NETWORK) else it.writeText("hello") }
+        val m = models { if (fail) throw ModelDownloadException(DownloadFailure.NETWORK) else it.writeText("hello") }
         assertFalse(m.ensure(false))
         fail = false
         assertFalse(m.ensure(false))

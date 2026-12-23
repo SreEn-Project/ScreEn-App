@@ -933,3 +933,10 @@
 - 앱 라이선스 화면에 PaddleOCR(Apache-2.0) · ONNX Runtime(MIT) 추가.
 - 출시용 빌드가 R8에서 멈추던 문제(MediaPipe가 가리키는 protobuf 주석 없음)를 `proguard-rules.pro`로 고침. 출시용 앱은 빌드까지만 확인하고 폰에서 돌려 보지는 않았다.
 - 남은 일: 모델 받는 상태를 보여 주는 화면, 힌디어 모델, 실제 앱 화면에서 확인.
+
+## 외부 AI 번역 엔진 제거 (NA-13, #241)
+- Gemma · Gemini · Groq 엔진과 설정 화면, 키 저장소, MediaPipe 라이브러리, 관련 문구 · 테스트를 지움 (D-098). 출시용 APK(arm64) 190.4MB → 155.4MB.
+- 모델 받기 코드는 PaddleOCR(#239)이 쓰므로 `ModelDownloader`로 이름을 바꿔 남김. 테스트의 가짜 서버를 `ServerSocket`으로 바꿔 이 PC에서도 네이티브 테스트가 모두 돈다.
+- 쓰는 곳이 없어진 `url_launcher` 패키지도 뺌.
+- 받은 모델 파일(`files/models`)을 자동 백업에서 뺌 (크고, 다시 받을 수 있음).
+- 남은 일: 직접 만든 AI를 붙이면서 말투 · 용어집 화면 다시 열기, 디자인 캔버스에서 엔진 · 키 화면 빼기.
