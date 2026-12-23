@@ -814,3 +814,11 @@
 ## 푼 결과가 화면에 바로 반영되도록 (AD-22, #161)
 - 원인: 테스트 · 게임 화면은 단어장 상세 위에 쌓여 있어서, 끝내고 돌아와도 상세 · 단어장 목록 · 단어 상세가 다시 만들어지지 않아 정답률이 이전 값 그대로였다(열릴 때만 다시 읽던 앞선 수정으로는 부족).
 - 수정: 푼 결과를 쌓은 뒤 단어장 목록 · 단어장 상세 · 전체 단어 · 단어 상세 · 단어별 진도를 무효화해 다시 읽게 한다(`record_answers.dart`, 4개 학습 ViewModel이 공통 사용). × 위치는 앞선 수정(c537fe6)에서 이미 이름 줄 오른쪽 끝. analyze 0, test 통과. 기기 확인 항목: 테스트 · 게임을 한 뒤 돌아오면 단어장 정답률 · 정렬이 바로 바뀜.
+
+## ML Kit 번역 모델 미리 받기 (NA-12, #243)
+- 배경: 실측(Note20, Wi-Fi 2.4GHz) 모델 받기 ko→en 27~34초(약 40MB), ko→ja 45~67초(영어 중간 모델 포함 약 79MB). 첫 번역 때 받으면 막히고, 60초 제한을 일본어가 넘겨 "네트워크" 실패가 됐다.
+- (가) 언어를 정하면(원문 · 번역 언어 선택, 온보딩 시작) 그 쌍의 모델을 뒤에서 미리 받는다. `PrefetchModels` 유스케이스: 받은 언어는 건너뛰고, 영어가 끼지 않은 쌍은 영어도 받고, "Wi-Fi에서만 받기" 설정을 따르며, 실패해도 던지지 않는다.
+- (나) 모델이 없는 채 번역이 시작되면 "언어 모델을 받는 중" 토스트(`MlKitTranslationEngine.onDownloadStart` → `TranslatorService`).
+- (다) 받기 제한 60초 → 180초.
+- 확인: analyze 0 · flutter test 241개 통과(`prefetch_models_test` 추가) · `MlKitTranslationEngineTest` 통과(2개 추가) · `flutter build apk --debug` 성공. 기기 확인 항목: 모델을 지운 상태에서 언어를 바꾸면 뒤에서 받아지고, 받는 도중 번역하면 안내가 뜬다. pubspec · Gradle · Manifest · Pigeon 변경 없음, 문자열 `model_downloading_notice`(ko/en) 추가.
+- 참고: develop의 `GemmaModelManagerTest`가 `com.sun.net.httpserver`를 못 찾아 `:app:testDebugUnitTest` 전체 컴파일이 실패한다(이 작업과 무관, #241에서 Gemma가 제거되면 사라짐). 이번에는 그 파일만 잠시 빼고 `MlKitTranslationEngineTest`를 돌렸다.

@@ -74,6 +74,7 @@
     <string name="result_failed_title">Couldn\'t translate</string>
     <string name="result_failed_body">Please try again in a moment.</string>
     <string name="result_item_failed">Couldn\'t translate this part</string>
+    <string name="model_downloading_notice">Downloading the language model. The first translation may take a while.</string>
     <string name="result_network_title">Couldn\'t get the language model</string>
     <string name="result_network_body">Language models download over Wi-Fi. Connect to Wi-Fi and try again.</string>
     <string name="result_no_space_title">Not enough storage</string>
