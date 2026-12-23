@@ -165,6 +165,11 @@ class TranslatorService : LifecycleService() {
 
     /** 번역 엔진 (NA-12). 지금은 ML Kit 하나다. 다른 엔진을 넣을 때는 FallbackTranslationEngine으로 감싸 ML Kit이 대신하게 한다 (D-098). */
     private fun mlKit(): MlKitTranslationEngine = mlKitEngine ?: MlKitTranslationEngine(
+        onModelDownloading = {
+            Handler(Looper.getMainLooper()).post {
+                toast.show(getString(R.string.model_downloading_notice), ToastKind.INFO)
+            }
+        },
         downloadPolicyProvider = {
             ModelDownloadPolicy(AppGraph.settingsRepository(this).current().wifiOnlyModelDownload)
         },

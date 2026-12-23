@@ -71,6 +71,7 @@
     <string name="result_network_body">Language models download over Wi-Fi. Connect to Wi-Fi and try again.</string>
     <string name="result_no_space_title">Not enough storage</string>
     <string name="result_no_space_body">Free up some space for the language model and try again.</string>
+    <string name="model_downloading_notice">Downloading the language model. The first translation may take a bit longer.</string>
     <string name="result_no_model_title">Language model needed</string>
     <string name="result_no_model_body">Download the language in the app\'s Language tab.</string>
     <!-- 텍스트 선택 번역 (NA-24) -->

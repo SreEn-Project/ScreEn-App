@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -9,6 +11,8 @@ import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../language/domain/entities/supported_language.dart';
 import '../../../language/presentation/view_models/target_language_view_model.dart';
+import '../../../models/di.dart';
+import '../../../models/domain/usecases/model_usecases.dart';
 import '../../../settings/di.dart';
 import '../../../settings/domain/entities/translator_settings.dart';
 import '../../../settings/presentation/view_models/quick_languages_view_model.dart';
@@ -51,6 +55,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   Future<void> _finish() async {
     await ref.read(completeOnboardingProvider)();
+    // 고른 언어의 번역 모델을 Wi-Fi에서 미리 받는다. 기다리지 않고 백그라운드로 (#243).
+    final settings = await ref.read(getSettingsProvider)();
+    unawaited(
+      ref.read(prefetchModelsProvider)(
+        PrefetchModelsParams(
+          sourceLanguage: settings.sourceLanguage,
+          targetLanguage: settings.targetLanguage,
+        ),
+      ),
+    );
     if (mounted) context.go(AppRoutes.permission);
   }
 
