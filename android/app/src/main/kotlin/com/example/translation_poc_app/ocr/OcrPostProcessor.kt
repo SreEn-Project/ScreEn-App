@@ -110,7 +110,7 @@ object OcrPostProcessor {
         val next = nextWord(line, m.range.last + 1)
         if ((token == "l" || token == "|") && next != null && next in AFTER_I) return "I"
         if (token == "lt" || token == "lt's") return itRule(line, m, token)
-        return fixNumbers(token) ?: fixLetters(token) ?: token
+        return fixNumbers(token) ?: fixLetters(token) ?: fixLookalikes(token) ?: token
     }
 
     private fun itRule(line: String, m: MatchResult, token: String): String {
@@ -165,6 +165,59 @@ object OcrPostProcessor {
             i++
         }
         return if (changed) sb.toString() else null
+    }
+
+    /** q · g가 자주 9로 읽힌다. 문맥으로 q/g를 가를 때 쓰는 흔한 낱말 (모두 소문자). */
+    private val Q_WORDS = setOf(
+        "quick", "quickly", "quicker", "quiet", "quit", "quite", "quiz", "quote", "quotes", "queen", "question", "questions",
+        "quality", "quantity", "quarter", "quest", "query", "queue", "quilt", "quota", "quack", "quake", "qualify", "quarantine",
+        "equal", "equals", "equip", "request", "requests", "require", "required", "sequence", "frequent", "frequently",
+        "unique", "technique", "antique", "square", "squad", "liquid", "inquiry", "acquire", "conquer", "tranquil",
+    )
+    private val G_WORDS = setOf(
+        "guess", "guest", "guests", "guide", "guides", "guidance", "guilt", "guilty", "guitar", "guard", "guards", "guarantee",
+        "gun", "guns", "gum", "guy", "guys", "gut", "gulf", "guru", "gust", "language", "languages", "argue", "argument",
+        "league", "vague", "fatigue", "dialogue", "catalogue", "regular", "figure", "bargain", "gulp",
+    )
+
+    /**
+     * 글자 사이에 낀 9는 q 또는 g, 6은 b이다 ("9uick" → "quick", "9ood" → "good", "ta6le" → "table").
+     * 숫자 하나가 소문자 낱말 속에 있을 때만 고친다 (첫 글자만 대문자 허용). 약어 · 코드(대문자 섞임 · 끝 숫자)는 제외.
+     * q/g는 낱말 목록과 앞뒤 글자로 가른다. 모르면 'u'가 뒤따를 때 q, 아니면 g.
+     */
+    private fun fixLookalikes(token: String): String? {
+        val idx = token.indexOfFirst { it == '9' || it == '6' }
+        if (idx < 0 || token.count { it.isDigit() } != 1 || token.length < 4) return null
+        if (idx == token.length - 1) return null
+        val rest = token.filterIndexed { i, _ -> i != idx }
+        if (!rest.all { it in 'A'..'Z' || it in 'a'..'z' }) return null
+        // 낱말 첫 글자만 대문자일 수 있고 나머지는 소문자여야 한다.
+        if (rest.drop(1).any { it.isUpperCase() } || (idx == 0 && rest.first().isUpperCase())) return null
+        val right = token.getOrNull(idx + 1)?.takeIf { it.isLowerCase() } ?: return null
+        val left = token.getOrNull(idx - 1)
+        if (idx == 0) {
+            if (rest.length < 3) return null
+        } else if (left?.isLowerCase() != true) {
+            return null
+        }
+        if (token[idx] == '6') {
+            // 6은 처음에 오면 b인지 g인지 알 수 없어 글자 가운데일 때만 b로 고친다.
+            if (idx == 0 || left?.isLowerCase() != true) return null
+            return token.replace('6', 'b')
+        }
+        fun with(c: Char) = token.replace('9', c)
+        val asQ = with('q')
+        val asG = with('g')
+        val q = asQ.lowercase() in Q_WORDS
+        val g = asG.lowercase() in G_WORDS
+        return when {
+            q && !g -> asQ
+            g && !q -> asG
+            right != 'u' -> asG
+            idx == 0 -> asQ
+            left?.lowercaseChar() in setOf('e', 'i', 's') -> asQ
+            else -> asG
+        }
     }
 
     /** 주소 · 메일 · 파일 이름 · 경로 · 해시태그의 한 조각이면 건드리지 않는다. */

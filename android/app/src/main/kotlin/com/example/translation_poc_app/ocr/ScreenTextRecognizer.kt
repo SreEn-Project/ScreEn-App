@@ -23,6 +23,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.sync.withPermit
 import java.io.Closeable
 import kotlin.coroutines.resume
 import kotlin.math.ceil
@@ -64,7 +65,20 @@ class ScreenTextRecognizer : Closeable {
      * [incremental]이면(자동 번역) 직전에 읽은 화면과 견줘 바뀐 영역만 다시 읽고 나머지 블록은 이전 결과를 쓴다 (#43).
      * 비교할 수 없거나 너무 많이 바뀌었으면 통째로 읽는다.
      */
-    suspend fun recognize(bitmap: Bitmap, sourceLanguage: String? = null, incremental: Boolean = false): OcrResult {
+    suspend fun recognize(
+        bitmap: Bitmap,
+        sourceLanguage: String? = null,
+        incremental: Boolean = false,
+        /** 첫 읽기가 끝나고 구제(버려진 줄 다시 읽기) 전에 그때까지의 결과를 알린다 (#221). 로딩 표시를 일찍 띄우는 용도. */
+        onProvisional: (OcrResult) -> Unit = {},
+        /** 이 글자는 구제(다시 읽기)하지 않는다 — 이미 목표 언어인 줄 등 (#222). */
+        skipRescue: (String) -> Boolean = { false },
+        /** 첫 읽기에서 버려진 줄이 다시 읽혀 살아날 때마다 그 줄을 알린다 (#224). 바로 번역 · 표시하는 용도. */
+        onRescued: (OcrBlock) -> Unit = {},
+    ): OcrResult {
+        this.skipRescue = skipRescue
+        this.rescuedSink = onRescued
+        val startedAt = android.os.SystemClock.elapsedRealtime()
         // 글자 인식 시간은 픽셀 수에 거의 비례한다. 긴 변을 줄여 읽고, 좌표는 원래 크기로 되돌린다 (#11). 너무 줄이면 작은 글자가 뭉개져 누락되므로 상한을 2000px로 둔다 (#178).
         val scale = minOf(1f, MAX_SIDE.toFloat() / maxOf(bitmap.width, bitmap.height))
         val input = if (scale < 1f) {
@@ -88,7 +102,9 @@ class ScreenTextRecognizer : Closeable {
                     return it
                 }
             }
-            var result = read(InputImage.fromBitmap(input, 0), sourceLanguage, 1f / scale, input.height / scale)
+            // 작은 글자를 놓치지 않게 처음부터 1.5배 확대해 읽는다 (#211, 실측: 글자 수 +0~22%, 시간 비슷). 너무 커지면 원본 그대로.
+            val firstUp = OcrRetryPlan.firstUpscale(input.width, input.height)
+            var result = readScaled(input, firstUp, sourceLanguage, scale, onProvisional)
             var wasInverted = false
             // 거의 못 읽은 화면은 어두운 배경의 밝은 글자일 수 있다. 이 경우에만 색을 뒤집어 한 번 더 읽는다 (#21).
             if (OcrSelection.charCount(result.blocks) < OcrSelection.MIN_TRUSTED_CHARS) {
@@ -104,11 +120,34 @@ class ScreenTextRecognizer : Closeable {
                     inverted.recycle()
                 }
             }
+            // 글자가 작거나 · 못 읽었거나 · 신뢰도가 낮으면 더 확대해 한 번 더 읽는다 (#211).
+            val up = OcrRetryPlan.upscaleFor(
+                result.blocks,
+                OcrRetryPlan.medianLineHeight(result.blocks)?.times(scale),
+                input.width,
+                input.height,
+            )
+            // 처음에 이미 확대해 읽었다면 그보다 더 키울 수 있을 때만 다시 읽는다.
+            if (up > firstUp * 1.1f) {
+                val boosted = enhanced(input, up, wasInverted, filter = wasInverted)
+                try {
+                    val retry = read(InputImage.fromBitmap(boosted, 0), sourceLanguage, 1f / (scale * up), input.height / scale)
+                    if (OcrRetryPlan.preferRetry(result, retry)) {
+                        Log.i(TAG, "확대 x%.1f로 읽은 결과가 더 낫다".format(up))
+                        result = retry
+                    }
+                } finally {
+                    boosted.recycle()
+                }
+            }
+            // 비교 로그는 같은 화면을 3번 더 읽어 약 2.4초가 늘어난다. 평소엔 끄고, 빌드 옵션 OCR_COMPARE=true일 때만 돈다 (#229).
+            if (BuildConfig.DEBUG && BuildConfig.OCR_COMPARE) compareVariants(input, sourceLanguage, scale)
             synchronized(this) {
                 cache = key to result
                 // 색을 뒤집어 읽은 화면은 잘라 읽을 때도 뒤집어야 해서 기준으로 삼지 않는다.
                 baseline = if (wasInverted) null else Baseline(grid, input.width, input.height, sourceLanguage, result)
             }
+            if (BuildConfig.DEBUG) Log.i(TAG, "인식 총 ${android.os.SystemClock.elapsedRealtime() - startedAt}ms")
             return result
         } finally {
             if (input !== bitmap) input.recycle()
@@ -180,7 +219,13 @@ class ScreenTextRecognizer : Closeable {
     }
 
     /** [referenceHeight]는 결과 좌표계에서의 화면 전체 높이 — 작은 글자 거르기의 기준 (#178). */
-    private suspend fun read(image: InputImage, sourceLanguage: String?, factor: Float, referenceHeight: Float): OcrResult {
+    private suspend fun read(
+        image: InputImage,
+        sourceLanguage: String?,
+        factor: Float,
+        referenceHeight: Float,
+        onProvisional: ((OcrResult) -> Unit)? = null,
+    ): OcrResult {
         val auto = OcrSelection.scriptsFor(sourceLanguage).size > 1
         val first = if (auto) setOf(lastWinner) else OcrSelection.scriptsFor(sourceLanguage)
         var results = readWith(image, first, factor, referenceHeight)
@@ -188,7 +233,17 @@ class ScreenTextRecognizer : Closeable {
             Log.i(TAG, "첫 인식기(${lastWinner}) 결과가 미덥지 않아 나머지도 읽는다")
             results = results + readWith(image, OcrSelection.remainingAuto(lastWinner), factor, referenceHeight)
         }
-        val best = OcrSelection.pickBest(results.map { it.filtered }) ?: OcrResult(Script.LATIN, emptyList())
+        var best = OcrSelection.pickBest(results.map { it.filtered }) ?: OcrResult(Script.LATIN, emptyList())
+        // 구제는 시간이 걸리니 먼저 지금 결과를 알려 로딩 표시를 띄우게 한다 (#221).
+        if (best.blocks.isNotEmpty()) onProvisional?.invoke(best)
+        val chosen = results.firstOrNull { it.filtered === best }
+        if (chosen != null) {
+            // 살아난 줄을 바로 알리는 건 첫 읽기(onProvisional이 있는 읽기)만 — 다시 읽는 변형들이 같은 줄을 겹쳐 알리지 않게.
+            val rescued = rescue(best.script, image, chosen.raw, best.blocks, factor, if (onProvisional != null) rescuedSink else null)
+            if (rescued.isNotEmpty()) {
+                best = best.copy(blocks = (best.blocks + rescued).sortedWith(compareBy({ it.bounds?.top ?: 0 }, { it.bounds?.left ?: 0 })))
+            }
+        }
         // 진단 (#25): 인식기별 글자 수 · 평균 신뢰도, 거르고 남은 글자 수.
         Log.i(TAG, "인식 ${image.width}x${image.height}: " + results.joinToString(" / ") {
             "${it.filtered.script} ${OcrSelection.describe(it.raw)} → 남음 ${OcrSelection.charCount(it.filtered.blocks)}자"
@@ -196,6 +251,9 @@ class ScreenTextRecognizer : Closeable {
         if (auto && best.blocks.isNotEmpty()) lastWinner = best.script
         return best
     }
+
+    @Volatile private var skipRescue: (String) -> Boolean = { false }
+    @Volatile private var rescuedSink: (OcrBlock) -> Unit = {}
 
     private class Read(val raw: List<OcrBlock>, val filtered: OcrResult)
 
@@ -206,32 +264,115 @@ class ScreenTextRecognizer : Closeable {
                 val afterConfidence = OcrSelection.filterLowConfidence(raw)
                 val filteredBlocks = OcrTinyTextFilter.filter(afterConfidence, referenceHeight)
                 if (BuildConfig.DEBUG) logDropped(script, raw, afterConfidence, filteredBlocks)
-                // 버려진 줄은 잘라 확대해 다시 읽고, 믿을 만하게 읽히면 살린다 (#219).
-                val filtered = OcrResult(script, filteredBlocks)
-                val rescued = rescue(script, image, raw, filteredBlocks, factor)
-                val merged = if (rescued.isEmpty()) {
-                    filtered
-                } else {
-                    filtered.copy(blocks = (filtered.blocks + rescued).sortedWith(compareBy({ it.bounds?.top ?: 0 }, { it.bounds?.left ?: 0 })))
-                }
-                Read(raw, merged)
+                Read(raw, OcrResult(script, filteredBlocks))
             }
         }.awaitAll()
+    }
+
+    /** [up]배 확대해(1이면 그대로) 읽는다. 좌표는 원래 화면 기준으로 돌려준다. */
+    private suspend fun readScaled(input: Bitmap, up: Float, sourceLanguage: String?, scale: Float, onProvisional: ((OcrResult) -> Unit)? = null): OcrResult {
+        if (up <= 1f) return read(InputImage.fromBitmap(input, 0), sourceLanguage, 1f / scale, input.height / scale, onProvisional)
+        val big = enhanced(input, up, invert = false, filter = false)
+        try {
+            return read(InputImage.fromBitmap(big, 0), sourceLanguage, 1f / (scale * up), input.height / scale, onProvisional)
+        } finally {
+            big.recycle()
+        }
+    }
+
+    /**
+     * 디버그 전용 (#217): 같은 화면을 전처리 방식별로 읽어 비교 로그를 남긴다. 결과는 쓰지 않는다.
+     * `adb logcat -s ScreenTextRecognizer`로 본다.
+     */
+    private suspend fun compareVariants(input: Bitmap, sourceLanguage: String?, scale: Float) {
+        try {
+            val variants = listOf(
+                Triple("흑백+대비 x1.0", 1f, true),
+                Triple("확대 x1.5", 1.5f, false),
+                Triple("확대 x2.0", 2f, false),
+                Triple("확대 x2.0 + 흑백+대비", 2f, true),
+            )
+            fun lines(r: OcrResult) = r.blocks.flatMap { it.lines }.map { it.text.trim() }.filter { it.isNotEmpty() }
+            val t0 = System.nanoTime()
+            val baseline = read(InputImage.fromBitmap(input, 0), sourceLanguage, 1f / scale, input.height / scale)
+            val baseMs = (System.nanoTime() - t0) / 1_000_000
+            val base = lines(baseline)
+            val baseSet = base.toSet()
+            val sb = StringBuilder("전처리 비교 ${input.width}x${input.height}\n")
+            sb.append("  원본: ${base.size}줄 ${OcrSelection.charCount(baseline.blocks)}자 신뢰도 ${"%.2f".format(OcrRetryPlan.meanConfidence(baseline.blocks))} ${baseMs}ms\n")
+            for ((name, up, filter) in variants) {
+                if (maxOf(input.width, input.height) * up > OcrRetryPlan.MAX_UPSCALED_SIDE) continue
+                val bmp = enhanced(input, up, false, filter)
+                try {
+                    val start = System.nanoTime()
+                    val r = read(InputImage.fromBitmap(bmp, 0), sourceLanguage, 1f / (scale * up), input.height / scale)
+                    val ms = (System.nanoTime() - start) / 1_000_000
+                    val ls = lines(r)
+                    val added = ls.filter { it !in baseSet }
+                    val missing = base.filter { it !in ls.toSet() }
+                    sb.append("  $name: ${ls.size}줄 ${OcrSelection.charCount(r.blocks)}자 신뢰도 ${"%.2f".format(OcrRetryPlan.meanConfidence(r.blocks))} ${ms}ms (원본 대비 +${added.size} -${missing.size}, %.1f배)\n".format(ms.toFloat() / maxOf(baseMs, 1)))
+                    added.take(8).forEach { sb.append("      + ${it.take(30)}\n") }
+                    missing.take(8).forEach { sb.append("      - ${it.take(30)}\n") }
+                } finally {
+                    bmp.recycle()
+                }
+            }
+            Log.i(TAG, sb.toString())
+        } catch (e: Exception) {
+            Log.w(TAG, "전처리 비교 실패: ${e.message}")
+        }
+    }
+
+    /**
+     * 흑백 + 대비 보정 + [up]배 확대 (#211). 작고 흐린 글자는 인식기가 놓치기 쉽다.
+     * [invert]면 색도 뒤집는다 (어두운 배경의 밝은 글자).
+     */
+    private fun enhanced(src: Bitmap, up: Float, invert: Boolean, filter: Boolean = true): Bitmap {
+        val w = (src.width * up).toInt().coerceAtLeast(1)
+        val h = (src.height * up).toInt().coerceAtLeast(1)
+        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val k = if (invert) -CONTRAST else CONTRAST
+        val offset = (128f * (1f - CONTRAST)).let { if (invert) 255f - it else it }
+        val paint = Paint(Paint.FILTER_BITMAP_FLAG).apply {
+            if (filter) colorFilter = ColorMatrixColorFilter(
+                ColorMatrix(
+                    floatArrayOf(
+                        k * 0.299f, k * 0.587f, k * 0.114f, 0f, offset,
+                        k * 0.299f, k * 0.587f, k * 0.114f, 0f, offset,
+                        k * 0.299f, k * 0.587f, k * 0.114f, 0f, offset,
+                        0f, 0f, 0f, 1f, 0f,
+                    ),
+                ),
+            )
+        }
+        Canvas(out).drawBitmap(src, null, Rect(0, 0, w, h), paint)
+        return out
     }
 
     /**
      * 필터에서 버려진 줄을 그 영역만 잘라 확대해 다시 읽는다 (#219). 믿을 만하게 읽히면 줄 하나짜리 블록으로 돌려준다.
      * 비트맵으로 만든 입력일 때만 쓸 수 있다.
      */
-    private suspend fun rescue(script: Script, image: InputImage, raw: List<OcrBlock>, kept: List<OcrBlock>, factor: Float): List<OcrBlock> {
+    private suspend fun rescue(script: Script, image: InputImage, raw: List<OcrBlock>, kept: List<OcrBlock>, factor: Float, onRescued: ((OcrBlock) -> Unit)? = null): List<OcrBlock> {
         val src = image.bitmapInternal ?: return emptyList()
         val keptLines = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<OcrLine, Boolean>())
         kept.forEach { b -> keptLines.addAll(b.lines) }
-        val candidates = OcrRescuePlan.candidates(raw) { it in keptLines }
+        val candidates = OcrRescuePlan.candidates(raw) { it in keptLines || skipRescue(it.text) }
         if (candidates.isEmpty()) return emptyList()
-        val out = mutableListOf<OcrBlock>()
-        for (c in candidates) {
-            val b = c.line.bounds ?: continue
+        val out = java.util.Collections.synchronizedList(mutableListOf<OcrBlock>())
+        // 다시 읽는 줄은 서로 독립이라 동시에 읽는다 (#232). 하나씩 읽으면 줄당 0.2~0.4초가 그대로 쌓인다.
+        val gate = kotlinx.coroutines.sync.Semaphore(REREAD_PARALLEL)
+        kotlinx.coroutines.coroutineScope {
+        candidates.map { c -> async {
+            val b = c.line.bounds ?: return@async
+            // 이미 믿을 만한 줄(크기 때문에만 버려진 줄)은 다시 읽지 않고 바로 살린다 — 시간도 아낀다 (#225).
+            if (OcrRescuePlan.trusted(c.line)) {
+                val block = OcrBlock(c.line.text, c.line.bounds, listOf(c.line), c.language)
+                out += block
+                synchronized(out) { onRescued?.invoke(block) }
+                if (BuildConfig.DEBUG) Log.i(TAG, "구제(바로): [신뢰도 ${"%.2f".format(c.line.confidence)}] ${c.line.text.take(30)}")
+                return@async
+            }
             // 결과 좌표 → 입력 비트맵 좌표 (읽을 때 입력 × factor 로 돌려 놓았다).
             val h = ((b.bottom - b.top) / factor).toInt().coerceAtLeast(1)
             val pad = (h * 0.25f).toInt().coerceAtLeast(2)
@@ -239,29 +380,35 @@ class ScreenTextRecognizer : Closeable {
             val top = ((b.top / factor).toInt() - pad).coerceIn(0, src.height - 1)
             val right = ((b.right / factor).toInt() + pad).coerceIn(left + 1, src.width)
             val bottom = ((b.bottom / factor).toInt() + pad).coerceIn(top + 1, src.height)
-            try {
+            gate.withPermit { try {
                 val crop = Bitmap.createBitmap(src, left, top, right - left, bottom - top)
                 val up = OcrRescuePlan.upscaleFor(h)
                 val big = Bitmap.createScaledBitmap(crop, (crop.width * up).toInt().coerceAtLeast(1), (crop.height * up).toInt().coerceAtLeast(1), true)
                 if (crop !== big) crop.recycle()
                 try {
                     val lines = recognizerFor(script).process(InputImage.fromBitmap(big, 0)).await().toBlocks(1f).flatMap { it.lines }
-                    if (lines.isEmpty()) continue
+                    if (lines.isEmpty()) return@withPermit
                     val text = lines.joinToString(" ") { it.text.trim() }.trim()
                     val chars = lines.sumOf { l -> l.text.count { !it.isWhitespace() } }.coerceAtLeast(1)
                     val conf = (lines.sumOf { l -> (l.text.count { !it.isWhitespace() } * l.confidence).toDouble() } / chars).toFloat()
                     val reread = OcrLine(text, c.line.bounds, conf)
                     if (OcrRescuePlan.accept(c.line, reread)) {
-                        out += OcrBlock(text, c.line.bounds, listOf(reread), c.language)
+                        val block = OcrBlock(text, c.line.bounds, listOf(reread), c.language)
+                        out += block
+                        synchronized(out) { onRescued?.invoke(block) }
                         if (BuildConfig.DEBUG) Log.i(TAG, "구제: [신뢰도 ${"%.2f".format(c.line.confidence)}→${"%.2f".format(conf)} x${"%.1f".format(up)}] ${c.line.text.take(30)} → ${text.take(30)}")
+                    } else if (BuildConfig.DEBUG) {
+                        Log.i(TAG, "구제 실패: [신뢰도 ${"%.2f".format(c.line.confidence)}→${"%.2f".format(conf)} x${"%.1f".format(up)}] ${c.line.text.take(30)} → ${text.take(30)}")
                     }
                 } finally {
                     big.recycle()
                 }
             } catch (e: Exception) {
                 Log.w(TAG, "다시 읽기 실패: ${e.message}")
-            }
+            } }
+        } }.forEach { it.await() }
         }
+        if (BuildConfig.DEBUG) Log.i(TAG, "구제 시도 ${candidates.size}줄 → 살림 ${out.size}줄")
         return out
     }
 
@@ -323,6 +470,12 @@ class ScreenTextRecognizer : Closeable {
         /** 인식에 넣는 이미지의 긴 변 상한(px). 휴대폰 글자 크기는 이 정도로 줄여도 읽힌다. */
         const val MAX_SIDE = 2000
         const val TAG = "ScreenTextRecognizer"
+
+        /** 구제로 다시 읽는 줄을 동시에 읽는 개수. */
+        const val REREAD_PARALLEL = 4
+
+        /** 흑백 대비 보정 배율 (128 기준으로 벌린다). */
+        const val CONTRAST = 1.4f
     }
 
     /** 첫 번역이 모델 불러오는 시간을 떠안지 않도록, 빈 이미지 한 장을 읽혀 인식기를 미리 깨운다 (#11). */
@@ -374,20 +527,32 @@ private fun OcrBlock.scaledBy(factor: Float) = if (factor == 1f) this else copy(
     lines = lines.map { it.copy(bounds = it.bounds.scaled(factor)) },
 )
 
-private fun Text.toBlocks(factor: Float): List<OcrBlock> = textBlocks.map { block ->
-    OcrBlock(
-        text = block.text,
-        bounds = block.boundingBox.scaled(factor),
-        lines = block.lines.map { line ->
-            OcrLine(
-                text = line.text,
-                bounds = line.boundingBox.scaled(factor),
-                // ML Kit이 신뢰도를 못 주면(0 또는 NaN) 버리지 않도록 1로 본다.
-                confidence = line.confidence.takeIf { it > 0f && !it.isNaN() } ?: 1f,
-            )
-        },
-        language = block.recognizedLanguage.ifBlank { "und" },
+private fun Text.toBlocks(factor: Float): List<OcrBlock> = textBlocks.flatMap { block ->
+    val language = block.recognizedLanguage.ifBlank { "und" }
+    fun lineOf(text: String, rect: Rect?, confidence: Float) = OcrLine(
+        text = text,
+        bounds = rect.scaled(factor),
+        // ML Kit이 신뢰도를 못 주면(0 또는 NaN) 버리지 않도록 1로 본다.
+        confidence = confidence.takeIf { it > 0f && !it.isNaN() } ?: 1f,
     )
+    // 가로로 멀리 떨어진 낱말이 한 줄로 묶였으면 가른다 (#213). 가른 줄은 각각 별도 블록이다.
+    val pieces = block.lines.map { line ->
+        val words = line.elements.mapNotNull { e -> e.boundingBox?.let { OcrWord(e.text, Box(it.left, it.top, it.right, it.bottom)) } }
+        val groups = if (words.size == line.elements.size) OcrLineSplitter.split(words) else listOf(words)
+        if (groups.size < 2) {
+            listOf(lineOf(line.text, line.boundingBox, line.confidence))
+        } else {
+            groups.map { g ->
+                val rect = Rect(g.minOf { it.box.left }, g.minOf { it.box.top }, g.maxOf { it.box.right }, g.maxOf { it.box.bottom })
+                lineOf(g.joinToString(" ") { it.text }, rect, line.confidence)
+            }
+        }
+    }
+    if (pieces.none { it.size > 1 }) {
+        listOf(OcrBlock(block.text, block.boundingBox.scaled(factor), pieces.flatten(), language))
+    } else {
+        pieces.flatten().map { OcrBlock(it.text, it.bounds, listOf(it), language) }
+    }
 }
 
 private suspend fun <T> Task<T>.await(): T = suspendCancellableCoroutine { cont ->

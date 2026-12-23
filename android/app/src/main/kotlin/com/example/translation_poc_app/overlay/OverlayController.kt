@@ -216,11 +216,15 @@ class OverlayController(
     /** 번역 중에 아직 번역이 안 끝난 글자 자리. 덮어쓰기 막이 로딩 표시로 그린다. */
     private var pendingRegions: List<NormalizedRegion> = emptyList()
 
+    /** 번역 중에 지금까지 올린 부분 결과 (#224). 번역이 끝나면 전체 결과로 바뀐다. */
+    private var partialSoFar: TranslationOutcome.Translated? = null
+
     /** 덮어쓰기 막 창이 떠 있다 (목록 시트가 아님). 같은 창에서 내용만 바꿔 깜빡임을 막는다. */
     private var sheetIsLayer = false
     private var layerTouchless = false
     private var layerItems by mutableStateOf<List<TranslatedItem>>(emptyList())
     private var layerPending by mutableStateOf<List<NormalizedRegion>>(emptyList())
+    private var layerObstacles by mutableStateOf<List<NormalizedRegion>>(emptyList())
 
     /** 보이는 막이 ML Kit 미리 보기이고 AI 결과를 기다리는 중인가. */
     private var layerRefining by mutableStateOf(false)
@@ -357,6 +361,7 @@ class OverlayController(
         busy = true
         lastRegion = region
         pendingRegions = emptyList()
+        partialSoFar = null
         translateJob = scope.launch {
             // 버튼이 캡처에 찍히지 않도록 숨긴다. 캡처 쪽이 숨긴 뒤의 새 프레임을 기다린다.
             button.setHidden(true)
@@ -372,16 +377,21 @@ class OverlayController(
                     },
                     // 글자 자리를 먼저 보여 주고 번역이 끝날 때까지 로딩 표시를 건다 (덮어쓰기 표시일 때).
                     onPending = { regions ->
+                        // 나중에 알려 오는 자리(구제로 살아난 줄 등)는 이미 뜬 로딩 표시 · 부분 결과에 더한다 (#224).
                         if (shownDisplay == ResultDisplay.OVERLAY && regions.isNotEmpty()) {
-                            pendingRegions = regions
-                            showSheet(null, regions, final = false)
+                            pendingRegions = (pendingRegions + regions).distinct()
+                            showSheet(partialSoFar, pendingRegions, final = false)
                         }
                     },
                     // 끝난 블록부터 먼저 보여 준다 (#41). 마지막에 전체 결과로 바뀐다.
                     onPartial = { partial ->
                         val done = partial.items.mapNotNull { it.bounds }.toSet()
                         pendingRegions = pendingRegions.filter { it !in done }
-                        showSheet(partial, pendingRegions, final = false)
+                        // 부분 결과가 여러 번 나뉘어 오면(먼저 읽은 것, 구제로 살린 것) 자리가 같은 건 새것으로 바꾸고 나머지는 더한다.
+                        val merged = partialSoFar?.let { old -> old.items.filter { o -> o.bounds == null || o.bounds !in done } + partial.items } ?: partial.items
+                        val combined = partial.copy(items = merged, obstacles = ((partialSoFar?.obstacles ?: emptyList()) + partial.obstacles).distinct())
+                        partialSoFar = combined
+                        showSheet(combined, pendingRegions, final = false)
                     },
                 )
             } finally {
@@ -980,6 +990,7 @@ class OverlayController(
             emptyList()
         }
         val layerPendingNow = if (shownDisplay == ResultDisplay.OVERLAY) pending else emptyList()
+        val obstaclesNow = (outcome as? TranslationOutcome.Translated)?.obstacles ?: emptyList()
         val refiningNow = (outcome as? TranslationOutcome.Translated)?.refining == true
         val isLayer = overItems.isNotEmpty() || layerPendingNow.isNotEmpty()
         // 자동 번역 중이거나 닫힘 시간이 정해져 있으면 막이 터치를 통과시켜 아래 앱을 그대로 스크롤할 수 있게 한다
@@ -995,6 +1006,7 @@ class OverlayController(
             if (isLayer) {
                 layerItems = overItems
                 layerPending = layerPendingNow
+                layerObstacles = obstaclesNow
                 layerRefining = refiningNow
             } else {
                 sheetOutcome = outcome
@@ -1012,6 +1024,7 @@ class OverlayController(
         layerTouchless = touchless
         layerItems = overItems
         layerPending = layerPendingNow
+        layerObstacles = obstaclesNow
         layerRefining = refiningNow
         sheetOutcome = outcome
         val params = OverlayWindow.params(
@@ -1030,6 +1043,7 @@ class OverlayController(
                 OverlayResult(
                     layerItems,
                     layerPending,
+                    obstacles = layerObstacles,
                     refining = layerRefining,
                     onDismiss = { post(::closeByUser) },
                     onPickWord = if (vocabulary != null) ({ item -> post { openBlockWindow(item) } }) else null,

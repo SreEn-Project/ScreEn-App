@@ -84,4 +84,23 @@ class OcrPostProcessorTest {
         assertEquals(listOf("Hello", "world"), out.lines.map { it.text })
         assertEquals(0.9f, out.lines[1].confidence, 0f)
     }
+
+    @Test
+    fun `9는 문맥에 따라 q나 g로 고친다`() {
+        assertEquals("quick", fix("9uick"))
+        assertEquals("The quick brown fox", fix("The 9uick brown fox"))
+        assertEquals("good", fix("9ood"))
+        assertEquals("language", fix("lan9uage"))
+        assertEquals("guess", fix("9uess"))
+        assertEquals("request", fix("re9uest"))
+        assertEquals("magic", fix("ma9ic"))
+        assertEquals("table", fix("ta6le"))
+    }
+
+    @Test
+    fun `9나 6이 든 숫자 · 코드 · 약어는 건드리지 않는다`() {
+        for (s in listOf("Win9", "iOS9", "A9ba", "abc96", "9", "1996", "Top 9", "FOO9BAR", "x9", "6ook", "v9.2", "mp3")) {
+            assertEquals(s, fix(s))
+        }
+    }
 }
