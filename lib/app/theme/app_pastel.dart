@@ -9,13 +9,17 @@ enum AppPastel { mint, peach, sky, lilac, butter, rose }
 class PastelStyle {
   const PastelStyle({
     required this.surface,
+    required this.tile,
     required this.text,
     required this.shadow,
     this.sub = const Color(0xFF5F6F66),
   });
 
-  /// 135° 그라데이션 면 (다크는 채도를 낮춘 어두운 면).
+  /// 한 색 면 (단어장 네모 · 작은 칸). 번짐 없이 같은 색 하나 (다크는 채도를 낮춘 어두운 면).
   final Gradient surface;
+
+  /// 눌러서 들어가는 큰 타일(홈 바로가기 · 학습 방식 · 짝 맞추기 카드)의 옅은 면.
+  final Color tile;
 
   /// 면 위 글자 · 아이콘 색.
   final Color text;
@@ -23,7 +27,7 @@ class PastelStyle {
   /// 면 위 보조 글자 (바로가기 타일 설명).
   final Color sub;
 
-  /// 번짐 그림자 (라이트만 두 겹, 다크는 빈 목록).
+  /// 타일 그림자: 색이 번지지 않는 옅은 회색 그림자 (라이트만, 다크는 빈 목록).
   final List<BoxShadow> shadow;
 
   /// 면의 대표 단색 (작은 점 · 테두리용).
@@ -36,88 +40,94 @@ LinearGradient _g(int a, int b) => LinearGradient(
   colors: [Color(a), Color(b)],
 );
 
-/// 짧은 진한 그림자(.18) + 넓게 번지는 같은 계열 그림자(.50) 두 겹 (시안 "colored glow shadows").
-List<BoxShadow> _glow(Color near, Color far, [double strength = 0.50]) => [
-  BoxShadow(
-    color: near.withValues(alpha: 0.18),
-    offset: const Offset(0, 2),
-    blurRadius: 3,
-  ),
-  BoxShadow(
-    color: far.withValues(alpha: strength),
-    offset: const Offset(0, 14),
-    blurRadius: 30,
-    spreadRadius: 2,
-  ),
+/// 한 색 면 (두 색이 같은 그라데이션).
+LinearGradient _flat(int a) => _g(a, a);
+
+/// 눌러서 들어가는 타일의 옅은 회색 그림자 (2026-12-24 시안: 색 번짐 없음).
+const List<BoxShadow> _tileShadow = [
+  BoxShadow(color: Color(0x12141E28), offset: Offset(0, 1), blurRadius: 3),
+  BoxShadow(color: Color(0x1A141E28), offset: Offset(0, 6), blurRadius: 16),
 ];
 
 abstract final class AppPastels {
   static final Map<AppPastel, PastelStyle> light = {
     AppPastel.mint: PastelStyle(
-      surface: _g(0xFFD3EFDB, 0xFFEEF9F1),
+      surface: _flat(0xFFD3EFDB),
+      tile: const Color(0xFFE6F5EB),
       text: const Color(0xFF2F8A52),
-      shadow: _glow(const Color(0xFF3C8C5F), const Color(0xFF6EC896)),
+      shadow: _tileShadow,
     ),
     AppPastel.peach: PastelStyle(
-      surface: _g(0xFFFBDFCD, 0xFFFDF1E8),
+      surface: _flat(0xFFFBDFCD),
+      tile: const Color(0xFFFDEEE4),
       text: const Color(0xFFC4651A),
-      shadow: _glow(const Color(0xFFBE6E46), const Color(0xFFF5A06E)),
+      shadow: _tileShadow,
     ),
     AppPastel.sky: PastelStyle(
-      surface: _g(0xFFD2E5F3, 0xFFEEF6FB),
+      surface: _flat(0xFFD2E5F3),
+      tile: const Color(0xFFE5F0F9),
       text: const Color(0xFF2F6AA3),
-      shadow: _glow(const Color(0xFF4678A0), const Color(0xFF6EAAE1)),
+      shadow: _tileShadow,
     ),
     AppPastel.lilac: PastelStyle(
-      surface: _g(0xFFE2D9F3, 0xFFF4F0FB),
+      surface: _flat(0xFFE2D9F3),
+      tile: const Color(0xFFEFEAFA),
       text: const Color(0xFF6C4FB0),
-      shadow: _glow(const Color(0xFF785FAA), const Color(0xFFAA8CE6)),
+      shadow: _tileShadow,
     ),
     AppPastel.butter: PastelStyle(
-      surface: _g(0xFFF7EDC0, 0xFFFCF8E3),
+      surface: _flat(0xFFF7EDC0),
+      tile: const Color(0xFFFBF4D9),
       text: const Color(0xFF8A6D12),
-      shadow: _glow(const Color(0xFFA08228), const Color(0xFFE6C85A), 0.45),
+      shadow: _tileShadow,
     ),
     AppPastel.rose: PastelStyle(
-      surface: _g(0xFFF6D9DF, 0xFFFCEEF1),
+      surface: _flat(0xFFF6D9DF),
+      tile: const Color(0xFFFBE9EC),
       text: const Color(0xFFB0473F),
-      shadow: _glow(const Color(0xFFBE6478), const Color(0xFFDC788C)),
+      shadow: _tileShadow,
     ),
   };
 
   static final Map<AppPastel, PastelStyle> dark = {
     AppPastel.mint: PastelStyle(
-      surface: _g(0xFF1F3A2B, 0xFF18271F),
+      surface: _flat(0xFF1F3A2B),
+      tile: const Color(0xFF1F3A2B),
       text: const Color(0xFF5CC486),
       shadow: const [],
       sub: const Color(0xFF9AA7A0),
     ),
     AppPastel.peach: PastelStyle(
-      surface: _g(0xFF3D2A1F, 0xFF2A1D15),
+      surface: _flat(0xFF3D2A1F),
+      tile: const Color(0xFF3D2A1F),
       text: const Color(0xFFF2B27A),
       shadow: const [],
       sub: const Color(0xFF9AA7A0),
     ),
     AppPastel.sky: PastelStyle(
-      surface: _g(0xFF1F3347, 0xFF16222F),
+      surface: _flat(0xFF1F3347),
+      tile: const Color(0xFF1F3347),
       text: const Color(0xFF7DB6E6),
       shadow: const [],
       sub: const Color(0xFF9AA7A0),
     ),
     AppPastel.lilac: PastelStyle(
-      surface: _g(0xFF2D2742, 0xFF201C30),
+      surface: _flat(0xFF2D2742),
+      tile: const Color(0xFF2D2742),
       text: const Color(0xFFB9A6EA),
       shadow: const [],
       sub: const Color(0xFF9AA7A0),
     ),
     AppPastel.butter: PastelStyle(
-      surface: _g(0xFF3A3418, 0xFF28240F),
+      surface: _flat(0xFF3A3418),
+      tile: const Color(0xFF3A3418),
       text: const Color(0xFFE3CF6E),
       shadow: const [],
       sub: const Color(0xFF9AA7A0),
     ),
     AppPastel.rose: PastelStyle(
-      surface: _g(0xFF3D2229, 0xFF2B171C),
+      surface: _flat(0xFF3D2229),
+      tile: const Color(0xFF3D2229),
       text: const Color(0xFFF19A91),
       shadow: const [],
       sub: const Color(0xFF9AA7A0),

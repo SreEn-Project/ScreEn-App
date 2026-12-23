@@ -659,10 +659,6 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
                 border: Border(
                   top: BorderSide(color: barLineColor(theme.colorScheme)),
                 ),
-                boxShadow: [
-                  for (final sh in context.tokens.barShadow)
-                    sh.copyWith(offset: Offset(sh.offset.dx, -sh.offset.dy)),
-                ],
               ),
               child: SafeArea(top: false, child: saveButton),
             ),

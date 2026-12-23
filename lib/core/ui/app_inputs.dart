@@ -24,7 +24,7 @@ class AppSearchField extends StatelessWidget {
 
     OutlineInputBorder border(Color color, [double width = 1]) =>
         OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppTokens.radiusCard + 4),
+          borderRadius: BorderRadius.circular(AppTokens.radiusButton),
           borderSide: BorderSide(color: color, width: width),
         );
 
@@ -44,9 +44,9 @@ class AppSearchField extends StatelessWidget {
             color: colors.onSurfaceVariant,
           ),
           filled: true,
-          fillColor: colors.surface,
-          border: border(colors.outline),
-          enabledBorder: border(colors.outline),
+          fillColor: colors.surfaceContainer,
+          border: border(Colors.transparent),
+          enabledBorder: border(Colors.transparent),
           focusedBorder: border(colors.primary, 1.5),
           contentPadding: const EdgeInsets.symmetric(vertical: 16),
         ),
@@ -276,13 +276,12 @@ class AppTextField extends StatelessWidget {
           borderSide: BorderSide(color: color, width: width),
         );
 
-    final line = highlighted ? colors.tertiary : fieldLineColor(colors);
+    final line = highlighted ? colors.tertiary : Colors.transparent;
     final style = theme.textTheme.bodyLarge?.copyWith(fontSize: AppType.title);
 
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppTokens.radiusButton),
-        boxShadow: fieldShadow(colors),
       ),
       child: TextField(
         controller: controller,
@@ -312,7 +311,7 @@ class AppTextField extends StatelessWidget {
           isDense: true,
           suffixIcon: suffix,
           filled: true,
-          fillColor: highlighted ? colors.surfaceContainer : colors.surface,
+          fillColor: colors.surfaceContainer,
           border: border(line),
           enabledBorder: border(line),
           disabledBorder: border(line),

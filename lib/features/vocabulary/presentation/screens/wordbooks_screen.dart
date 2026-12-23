@@ -115,7 +115,6 @@ class WordbooksScreen extends ConsumerWidget {
           padding: side,
           child: SectionLabel(
             l10n.vocabBuiltIn,
-            small: true,
             actionLabel: l10n.vocabSeeAll,
             onAction: () => context.push(AppRoutes.builtInWordbooks),
           ),
@@ -153,7 +152,6 @@ class WordbooksScreen extends ConsumerWidget {
           padding: side,
           child: SectionLabel(
             l10n.vocabMyBooks,
-            small: true,
             leadingAction: AppIconButton(
               icon: Symbols.add_rounded,
               tooltip: l10n.vocabNewBook,

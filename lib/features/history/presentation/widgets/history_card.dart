@@ -32,7 +32,7 @@ class HistoryCard extends StatelessWidget {
       scale: 0.99,
       child: Padding(
         padding: const EdgeInsets.symmetric(
-          horizontal: AppTokens.pagePadding,
+          horizontal: AppTokens.rowPaddingH,
           vertical: 13,
         ),
         child: Row(

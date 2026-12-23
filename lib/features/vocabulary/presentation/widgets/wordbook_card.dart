@@ -90,7 +90,7 @@ class WordbookCard extends StatelessWidget {
       child: Container(
         color: on ? theme.colorScheme.primaryContainer : null,
         padding: EdgeInsets.symmetric(
-          horizontal: AppTokens.pagePadding,
+          horizontal: AppTokens.rowPaddingH,
           vertical: verticalPadding,
         ),
         child: Row(
