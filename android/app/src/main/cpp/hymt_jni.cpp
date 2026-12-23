@@ -27,7 +27,7 @@ bool g_backend_ready = false;
 std::atomic<bool> g_cancel{false};
 
 void log_cb(ggml_log_level level, const char * text, void *) {
-    if (level >= GGML_LOG_LEVEL_ERROR) LOGE("%s", text);
+    if (level == GGML_LOG_LEVEL_ERROR) LOGE("%s", text);
 }
 
 void release() {

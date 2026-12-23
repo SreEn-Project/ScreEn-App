@@ -551,3 +551,11 @@ Material Symbols Rounded 선 아이콘을 위해 `material_symbols_icons` 추가
 - 전송 · 사진 압축(긴 변 1600px JPEG, 장당 약 0.9MB) · 하루 5번 제한은 네이티브(`InquiryUploader`). 실패하면 메일 작성 화면을 자동으로 열고, 하루 횟수를 넘으면 알린 뒤 사용자가 고르면 연다. 스크립트가 길이 · 형식 · 전체 하루 50통을 다시 확인한다.
 - 화면: 답장 받을 이메일(선택), 서버로 보낼 때만 개인정보 안내, 보내기가 1초를 넘으면 `AppLoadingRow`, 성공하면 토스트와 함께 설정으로.
 - 시안 ContactFilled 보드에는 아직 답장 이메일 칸 · 안내 문구 · "보내기"가 없다(사용자가 말하기 전에는 캔버스를 고치지 않는다).
+
+## D-099. 온디바이스 번역 AI는 llama.cpp(JNI)로 돌리고 ML Kit을 기본·대체로 둔다 (NA-24, 이슈 #246)
+- 모델: Hy-MT3 1.8B Q4_K_M GGUF(약 1.1GB). 런타임: llama.cpp 태그 b13647을 git submodule(`android/app/src/main/cpp/llama.cpp`)로 고정해 CMake로 같이 빌드. arm64만 만든다.
+- CPU 백엔드는 변형(dotprod · i8mm …)별 .so + 실행 시 선택(GGML_BACKEND_DL)이라 `useLegacyPackaging = true`로 .so를 풀어 둔다.
+- GGUF의 eos 값이 틀려 있을 수 있어(3) 로드할 때 `tokenizer.ggml.eos_token_id=120020`을 덮어쓰고, 생성 중에도 120020이면 멈춘다. 프롬프트 `<｜hy_begin▁of▁sentence｜><｜hy_User｜>…<｜hy_Assistant｜>`, 그리디(온도 0), 스레드 4.
+- 엔진 `HyMtTranslationEngine`(EngineId.HYMT): 1단계는 한국어 → 영어 · 일본어만. 그 밖의 언어쌍 · 모델 없음 · 실행 실패는 오류로 돌려주고 `FallbackTranslationEngine`이 ML Kit으로 넘긴다.
+- 모델은 앱에 넣지 않는다 (라이선스 확인 전, 호스팅은 GitHub Releases 예정). 개발용은 `adb`로 `files/hymt.gguf`에 넣고 디버그 수신기(`HyMtDebugReceiver`)로 시험.
+- 아직 안 한 것: 설정 · 모델 받기 UI, 엔진 선택 설정 연결, RAM 기준 켜기 제한 (PoC 결과 보고 후 정한다).

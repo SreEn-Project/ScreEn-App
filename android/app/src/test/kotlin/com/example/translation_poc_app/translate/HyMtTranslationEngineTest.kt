@@ -69,3 +69,35 @@ class HyMtTranslationEngineTest {
         assertTrue(r is EngineResult.Err)
     }
 }
+
+class HyMtFallbackTest {
+    private class Rt(val ready: Boolean) : HyMtRuntime {
+        override fun isModelReady() = ready
+        override suspend fun generate(prompt: String, maxTokens: Int) = "AI"
+        override fun unload() = Unit
+    }
+
+    private class Fake(override val id: EngineId) : TranslationEngine {
+        override fun supports(language: String) = true
+        override suspend fun translate(request: TranslationRequest) =
+            EngineResult.Ok(TranslationResult("MLKIT", request.source, request.target, id))
+        override suspend fun isLanguageAvailable(language: String) = EngineResult.Ok(true)
+        override suspend fun downloadLanguage(language: String, policy: ModelDownloadPolicy) = EngineResult.Ok(Unit)
+        override suspend fun deleteLanguage(language: String) = EngineResult.Ok(Unit)
+        override fun close() = Unit
+    }
+
+    @Test
+    fun `모델이 없거나 지원 밖 언어면 ML Kit으로 대체된다`() = kotlinx.coroutines.test.runTest {
+        val mlKit = Fake(EngineId.ML_KIT)
+        val noModel = FallbackTranslationEngine(HyMtTranslationEngine(Rt(false)), mlKit)
+        val r1 = noModel.translate(TranslationRequest("안녕", "ko", "en")) as EngineResult.Ok
+        assertEquals(EngineId.ML_KIT, r1.value.engine)
+
+        val ready = FallbackTranslationEngine(HyMtTranslationEngine(Rt(true)), mlKit)
+        val r2 = ready.translate(TranslationRequest("안녕", "ko", "fr")) as EngineResult.Ok
+        assertEquals(EngineId.ML_KIT, r2.value.engine)
+        val r3 = ready.translate(TranslationRequest("안녕", "ko", "en")) as EngineResult.Ok
+        assertEquals(EngineId.HYMT, r3.value.engine)
+    }
+}

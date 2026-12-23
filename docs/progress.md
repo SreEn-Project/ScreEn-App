@@ -814,3 +814,9 @@
 ## 푼 결과가 화면에 바로 반영되도록 (AD-22, #161)
 - 원인: 테스트 · 게임 화면은 단어장 상세 위에 쌓여 있어서, 끝내고 돌아와도 상세 · 단어장 목록 · 단어 상세가 다시 만들어지지 않아 정답률이 이전 값 그대로였다(열릴 때만 다시 읽던 앞선 수정으로는 부족).
 - 수정: 푼 결과를 쌓은 뒤 단어장 목록 · 단어장 상세 · 전체 단어 · 단어 상세 · 단어별 진도를 무효화해 다시 읽게 한다(`record_answers.dart`, 4개 학습 ViewModel이 공통 사용). × 위치는 앞선 수정(c537fe6)에서 이미 이름 줄 오른쪽 끝. analyze 0, test 통과. 기기 확인 항목: 테스트 · 게임을 한 뒤 돌아오면 단어장 정답률 · 정렬이 바로 바뀜.
+
+## 온디바이스 번역 AI 런타임 PoC (NA-24, #246)
+- llama.cpp(b13647) + JNI(`hymt_jni.cpp`) + `HyMtRuntime` · `HyMtTranslationEngine` 추가. 설정 · 서비스에는 아직 연결하지 않음(엔진 선택 UI는 PoC 보고 후).
+- 변경: `android/app/build.gradle.kts`(externalNativeBuild · useLegacyPackaging), `.gitmodules`, `src/main/cpp/*`, `translate/HyMt*.kt`, `EngineId.HYMT`, 디버그 수신기(debug 소스셋 · Manifest). pubspec · Pigeon 변경 없음.
+- 확인(Galaxy Note20, 디버그 빌드, 앱이 켜져 있을 때): 한→영 "Would you like to save the changes?", 한→일 "変更内容を保存しますか？" 등 정상 종료. 문장당 약 1.7~2.3초, 모델 로드 약 6.6초(처음 12~16초). 앱이 백그라운드로 내려가면 프로세스가 죽어 매번 다시 읽음.
+- 단위 테스트: 엔진 · ML Kit 대체 추가분 통과, analyze 0. 기존 `GemmaModelManagerTest` · `CancellableHttpTest`는 이 PC의 `com.sun.net.httpserver` 문제로 실패(이 작업과 무관).
