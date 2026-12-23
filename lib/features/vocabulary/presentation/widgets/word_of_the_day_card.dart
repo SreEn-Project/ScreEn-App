@@ -58,7 +58,7 @@ class _WordOfTheDayCardState extends ConsumerState<WordOfTheDayCard> {
     return Padding(
       padding: const EdgeInsets.only(top: 2, bottom: AppTokens.space4),
       child: AppCard.elevated(
-        radius: AppTokens.radiusS,
+        radius: AppTokens.radiusL,
         padding: const EdgeInsets.fromLTRB(0, 16, 0, 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,9 +71,9 @@ class _WordOfTheDayCardState extends ConsumerState<WordOfTheDayCard> {
                     child: Text(
                       l10n.wotdTitle,
                       style: theme.textTheme.labelLarge?.copyWith(
-                        fontSize: AppType.caption,
-                        fontWeight: FontWeight.w700,
-                        color: colors.primary,
+                        fontSize: AppType.body,
+                        fontWeight: FontWeight.w600,
+                        color: colors.onSurfaceVariant,
                       ),
                     ),
                   ),

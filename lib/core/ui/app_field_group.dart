@@ -3,7 +3,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../app/theme/app_tokens.dart';
 import '../../app/theme/app_type.dart';
-import 'app_card.dart';
 import 'pressable.dart';
 
 /// 늘릴 수 있는 입력 묶음 (단어의 뜻들): 한 카드 안에 [children]을 구분선으로 나누고, 마지막 줄이 "+ [addLabel]".
@@ -23,16 +22,11 @@ class AppFieldGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final radius = BorderRadius.circular(AppTokens.radiusCard);
+    final radius = BorderRadius.circular(AppTokens.radiusL);
     return Container(
       decoration: BoxDecoration(
-        color: colors.surface,
+        color: colors.surfaceContainer,
         borderRadius: radius,
-        boxShadow: tileShadow(context),
-      ),
-      foregroundDecoration: BoxDecoration(
-        borderRadius: radius,
-        border: Border.all(color: colors.outline),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -41,7 +35,7 @@ class AppFieldGroup extends StatelessWidget {
           for (final child in children) ...[
             Padding(
               padding: const EdgeInsets.all(AppTokens.space12),
-              child: child,
+              child: FieldGroupScope(child: child),
             ),
             Container(height: 1, color: colors.outlineVariant),
           ],
@@ -72,4 +66,15 @@ class AppFieldGroup extends StatelessWidget {
       ),
     );
   }
+}
+
+/// [AppFieldGroup] 안임을 알린다: 묶음 면과 입력칸 면이 같은 색이라 안쪽 칸을 흰 면으로 바꾼다.
+class FieldGroupScope extends InheritedWidget {
+  const FieldGroupScope({super.key, required super.child});
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<FieldGroupScope>() != null;
+
+  @override
+  bool updateShouldNotify(FieldGroupScope oldWidget) => false;
 }

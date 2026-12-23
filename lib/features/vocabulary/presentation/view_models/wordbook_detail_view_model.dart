@@ -115,6 +115,7 @@ class WordbookDetailViewModel extends _$WordbookDetailViewModel {
     await ref.read(setWordMemorizedProvider)(
       SetMemorizedParams(id, wordbookId: wordbookId, memorized: memorized),
     );
+    await _refreshBooks();
   }
 
   Future<void> delete(int id) async {
@@ -130,6 +131,13 @@ class WordbookDetailViewModel extends _$WordbookDetailViewModel {
     await ref.read(removeWordFromWordbookProvider)(
       WordbookLinkParams(id, wordbookId),
     );
+    await _refreshBooks();
+  }
+
+  /// 위쪽 "외운 단어 n / m"과 진행 링은 단어장 목록에서 읽으므로 같이 새로 고친다.
+  Future<void> _refreshBooks() async {
+    if (!ref.mounted) return;
+    await ref.read(wordbooksViewModelProvider.notifier).refresh();
   }
 
   Future<void> move(int id, int toWordbookId) async {
@@ -137,6 +145,7 @@ class WordbookDetailViewModel extends _$WordbookDetailViewModel {
       MoveWordParams(id, wordbookId, toWordbookId),
     );
     await refresh();
+    await _refreshBooks();
   }
 
   /// 다른 단어장에도 넣는다. 이미 있거나 그 단어장에 같은 글자의 단어가 있으면 false.

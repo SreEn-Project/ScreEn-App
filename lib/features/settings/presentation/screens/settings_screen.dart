@@ -32,7 +32,7 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return AppPage(
-      header: const AppHeader.blank(),
+      header: AppHeader.page(title: l10n.settingsTitle),
       topPadding: 0,
       withBottomNav: true,
       padding: EdgeInsets.zero,
@@ -77,8 +77,8 @@ class _TranslateSection extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.only(
-                left: AppTokens.pagePadding,
-                right: AppTokens.pagePadding,
+                left: AppTokens.rowPaddingH,
+                right: AppTokens.rowPaddingH,
                 top: AppTokens.space12,
               ),
               child: Row(
@@ -117,10 +117,11 @@ class _TranslateSection extends StatelessWidget {
               ),
             ),
             const LanguagePairBar(
+              inGroup: true,
               padding: EdgeInsets.fromLTRB(
-                AppTokens.pagePadding,
+                AppTokens.rowPaddingH,
                 AppTokens.space8,
-                AppTokens.pagePadding,
+                AppTokens.rowPaddingH,
                 AppTokens.rowPaddingV,
               ),
             ),
@@ -516,7 +517,7 @@ class _ThemeSection extends ConsumerWidget {
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: AppTokens.pagePadding,
+            horizontal: AppTokens.rowPaddingH,
             vertical: AppTokens.space12,
           ),
           child: AppSegmented<ThemeMode>(
