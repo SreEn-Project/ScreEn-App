@@ -17,6 +17,17 @@ val contactEndpoint: String = Properties().apply {
     if (file.exists()) file.inputStream().use { load(it) }
 }.getProperty("endpoint", "").trim()
 
+// 온디바이스 번역 AI 모델 주소 (NA-27). 라이선스 확인 전에는 모델을 공개하지 않으므로 커밋하지 않는 android/ai-model.properties
+// (url=, sha256=) 또는 gradle 속성 hymtModelUrl · hymtModelSha256 · 환경변수 HYMT_MODEL_URL · HYMT_MODEL_SHA256에서 읽는다. 없으면 받기를 시작할 수 없다.
+val aiModelProps: Properties = Properties().apply {
+    val file = rootProject.file("ai-model.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+fun aiModelSetting(key: String, gradleKey: String, envKey: String): String =
+    ((project.findProperty(gradleKey) as String?) ?: System.getenv(envKey) ?: aiModelProps.getProperty(key, "")).trim()
+val hymtModelUrl: String = aiModelSetting("url", "hymtModelUrl", "HYMT_MODEL_URL")
+val hymtModelSha256: String = aiModelSetting("sha256", "hymtModelSha256", "HYMT_MODEL_SHA256")
+
 android {
     namespace = "com.example.translation_poc_app"
     // permission_handler_android 14.1이 compileSdk 37을 요구. 설치된 플랫폼 이름이 android-37.0이라 minor까지 지정한다.
@@ -45,6 +56,8 @@ android {
         versionName = flutter.versionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "CONTACT_ENDPOINT", "\"$contactEndpoint\"")
+        buildConfigField("String", "HYMT_MODEL_URL", "\"$hymtModelUrl\"")
+        buildConfigField("String", "HYMT_MODEL_SHA256", "\"$hymtModelSha256\"")
         // debug 전용 OCR 전처리 비교 로그(같은 화면을 3번 더 읽어 약 2.4초 늘어남). 빌드할 때만 켠다:
         //   PowerShell: $env:OCR_COMPARE="true"; flutter build apk --debug   (또는 gradle -PocrCompare=true)
         val ocrCompare = (project.findProperty("ocrCompare") as String?) ?: System.getenv("OCR_COMPARE") ?: "false"

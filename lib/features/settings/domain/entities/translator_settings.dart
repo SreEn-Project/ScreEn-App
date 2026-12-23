@@ -115,5 +115,8 @@ abstract class TranslatorSettings with _$TranslatorSettings {
 
     /// 번역 기록 저장 (NA-23).
     @Default(true) bool saveHistory,
+
+    /// 온디바이스 번역 AI 사용 (NA-27). 기본 꺼짐.
+    @Default(false) bool aiTranslation,
   }) = _TranslatorSettings;
 }

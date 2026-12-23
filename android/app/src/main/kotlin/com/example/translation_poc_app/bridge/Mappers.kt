@@ -5,6 +5,9 @@ import com.example.translation_poc_app.data.settings.CaptureRange
 import com.example.translation_poc_app.data.settings.ResultDisplay
 import com.example.translation_poc_app.data.settings.Settings
 import com.example.translation_poc_app.service.RunState
+import com.example.translation_poc_app.translate.AiModelFailure
+import com.example.translation_poc_app.translate.AiModelPhase
+import com.example.translation_poc_app.translate.AiModelState
 
 // 네이티브 모델 ↔ Pigeon 생성 타입 변환.
 
@@ -25,6 +28,7 @@ fun Settings.toPigeon() = AppSettings(
     glossary = glossary.map { GlossaryEntry(it.source, it.target) },
     sourceLanguage = sourceLanguage,
     saveHistory = saveHistory,
+    aiTranslation = aiTranslation,
 )
 
 fun AiTone.toPigeon() = when (this) {
@@ -160,4 +164,24 @@ fun com.example.translation_poc_app.data.study.StudyDaySummary.toPigeon() = Stud
     seconds = seconds,
     sessions = sessions.toLong(),
     memorized = memorized.toLong(),
+)
+
+fun AiModelState.toPigeon(supported: Boolean, configured: Boolean) = AiModelStatus(
+    phase = when (phase) {
+        AiModelPhase.NOT_INSTALLED -> com.example.translation_poc_app.bridge.AiModelPhase.NOT_INSTALLED
+        AiModelPhase.DOWNLOADING -> com.example.translation_poc_app.bridge.AiModelPhase.DOWNLOADING
+        AiModelPhase.INSTALLED -> com.example.translation_poc_app.bridge.AiModelPhase.INSTALLED
+        AiModelPhase.FAILED -> com.example.translation_poc_app.bridge.AiModelPhase.FAILED
+    },
+    downloadedBytes = downloadedBytes,
+    totalBytes = totalBytes,
+    failure = when (failure) {
+        AiModelFailure.NONE -> com.example.translation_poc_app.bridge.AiModelFailure.NONE
+        AiModelFailure.NETWORK -> com.example.translation_poc_app.bridge.AiModelFailure.NETWORK
+        AiModelFailure.NOT_ENOUGH_SPACE -> com.example.translation_poc_app.bridge.AiModelFailure.NOT_ENOUGH_SPACE
+        AiModelFailure.WIFI_REQUIRED -> com.example.translation_poc_app.bridge.AiModelFailure.WIFI_REQUIRED
+        AiModelFailure.UNKNOWN -> com.example.translation_poc_app.bridge.AiModelFailure.UNKNOWN
+    },
+    supported = supported,
+    configured = configured,
 )

@@ -2302,4 +2302,104 @@ class AppLocalizationsEn extends AppLocalizations {
   String contactCount(int count, int max) {
     return '$count / $max';
   }
+
+  @override
+  String get settingsSectionAi => 'AI translation';
+
+  @override
+  String get settingsAiTitle => 'On-device translation AI';
+
+  @override
+  String get settingsAiDescription =>
+      'Translates Korean into English or Japanese on your device, more naturally. Other languages and failed translations fall back to ML Kit.';
+
+  @override
+  String get settingsAiNeedsModel =>
+      'Takes effect once the model is downloaded. Until then, ML Kit translates.';
+
+  @override
+  String get settingsAiUnsupported =>
+      'This device doesn\'t have enough memory for it.';
+
+  @override
+  String get settingsAiModelDownload => 'Download AI model';
+
+  @override
+  String get settingsAiModelResume => 'Resume AI model download';
+
+  @override
+  String settingsAiModelApprox(String size) {
+    return 'About $size';
+  }
+
+  @override
+  String get settingsAiModelNotReady =>
+      'The download address isn\'t set yet, so it can\'t be downloaded.';
+
+  @override
+  String get settingsAiModelDownloading => 'Downloading AI model';
+
+  @override
+  String settingsAiModelDownloadingDetail(String done, String total) {
+    return '$done / $total · ML Kit translates meanwhile. Tap to pause.';
+  }
+
+  @override
+  String settingsAiModelDownloadingUnknown(String done) {
+    return '$done · ML Kit translates meanwhile. Tap to pause.';
+  }
+
+  @override
+  String get settingsAiModelInstalled => 'Delete AI model';
+
+  @override
+  String get settingsAiModelInstalledDetail =>
+      'Removes the downloaded model to free up space.';
+
+  @override
+  String get settingsAiFailNetwork => 'The connection dropped. Tap to resume.';
+
+  @override
+  String get settingsAiFailSpace =>
+      'Not enough storage. Free up some space and tap again.';
+
+  @override
+  String get settingsAiFailWifi =>
+      'Not connected to Wi-Fi. Tap again on Wi-Fi.';
+
+  @override
+  String get settingsAiFailUnknown => 'Couldn\'t download. Tap to try again.';
+
+  @override
+  String get settingsAiDownloadConfirmTitle => 'Download the AI model?';
+
+  @override
+  String settingsAiDownloadConfirmWifi(String size) {
+    return 'Downloads about $size, on Wi-Fi only. ML Kit translates while it downloads.';
+  }
+
+  @override
+  String settingsAiDownloadConfirmData(String size) {
+    return 'Downloads about $size, and mobile data is allowed, so watch your data plan. ML Kit translates while it downloads.';
+  }
+
+  @override
+  String get settingsAiDownloadConfirmAction => 'Download';
+
+  @override
+  String get settingsAiCancelConfirmTitle => 'Pause the download?';
+
+  @override
+  String get settingsAiCancelConfirmMessage =>
+      'The downloaded part is kept; tap again to resume.';
+
+  @override
+  String get settingsAiCancelConfirmAction => 'Pause';
+
+  @override
+  String get settingsAiDeleteConfirmTitle => 'Delete the AI model?';
+
+  @override
+  String get settingsAiDeleteConfirmMessage =>
+      'After deleting, only ML Kit translates. You\'ll need to download the model again to use it.';
 }

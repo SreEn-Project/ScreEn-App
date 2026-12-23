@@ -34,7 +34,10 @@ import com.example.translation_poc_app.translate.DetectedBlock
 import com.example.translation_poc_app.translate.LanguageDetector
 import com.example.translation_poc_app.translate.WordLookup
 import com.example.translation_poc_app.translate.WordLookupOutcome
+import com.example.translation_poc_app.translate.FallbackTranslationEngine
+import com.example.translation_poc_app.translate.HyMtTranslationEngine
 import com.example.translation_poc_app.translate.MlKitTranslationEngine
+import com.example.translation_poc_app.translate.TranslationEngine
 import com.example.translation_poc_app.translate.ModelDownloadPolicy
 import com.example.translation_poc_app.translate.TranslationOutcome
 import com.example.translation_poc_app.translate.TranslationPipeline
@@ -79,7 +82,7 @@ class TranslatorService : LifecycleService() {
                 recognizeText(frame, source.takeIf { it != Settings.SOURCE_LANGUAGE_AUTO }, incremental, onProvisional, skipRescue, onRescued)
             },
             detect = { ocr, target -> languageDetector.detect(ocr.blocks, target) },
-            engineFor = { mlKit() },
+            engineFor = ::engineFor,
             settings = { AppGraph.settingsRepository(this).current() },
             onTimings = { Log.i(TAG, "번역 시간 $it total=${it.total}ms") },
             log = { Log.i(TAG, it) },
@@ -169,6 +172,20 @@ class TranslatorService : LifecycleService() {
             ModelDownloadPolicy(AppGraph.settingsRepository(this).current().wifiOnlyModelDownload)
         },
     ).also { mlKitEngine = it }
+
+    private var hyMtEngine: HyMtTranslationEngine? = null
+
+    /**
+     * 이번 번역에 쓸 엔진 (NA-27). 기본은 ML Kit. 설정에서 AI를 켰고 모델을 받았고 기기가 받쳐 주면 AI를 먼저 쓰고,
+     * 지원 밖 언어쌍이나 실패는 ML Kit이 대신한다. 모델이 없다고 번역 중에 받지는 않는다.
+     */
+    private fun engineFor(settings: Settings): TranslationEngine {
+        val mlKit = mlKit()
+        if (!settings.aiTranslation || !AppGraph.hyMtModels(this).isReady()) return mlKit
+        val ai = hyMtEngine ?: HyMtTranslationEngine(AppGraph.hyMtRuntime(this)).also { hyMtEngine = it }
+        // 대체 엔진 묶음은 매번 만들어도 가볍다. 닫을 때 ML Kit까지 닫히지 않게 묶음은 닫지 않고 [ai]만 따로 닫는다.
+        return FallbackTranslationEngine(ai, mlKit, languages = mlKit)
+    }
 
     /** 고른 단어의 사전 카드 내용 (AD-02). */
     private suspend fun lookupWord(target: WordTarget, targetLanguage: String): WordLookupOutcome =
@@ -324,6 +341,8 @@ class TranslatorService : LifecycleService() {
         overlay = null
         mlKitEngine?.close()
         mlKitEngine = null
+        hyMtEngine?.close()
+        hyMtEngine = null
         textRecognizer.close()
         synchronized(this) { paddleReader.also { paddleReader = null } }?.close()
         languageDetector.close()

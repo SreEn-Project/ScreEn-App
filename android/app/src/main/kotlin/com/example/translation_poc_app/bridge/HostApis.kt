@@ -7,6 +7,7 @@ import java.util.Locale
 import android.content.Context
 import android.speech.tts.TextToSpeech
 import com.example.translation_poc_app.data.history.HistoryRepository
+import com.example.translation_poc_app.translate.HyMtModelManager
 import com.example.translation_poc_app.data.settings.ThemeChoice
 import com.example.translation_poc_app.data.settings.GlossaryEntry as NativeGlossaryEntry
 import com.example.translation_poc_app.data.settings.SettingsRepository
@@ -62,6 +63,8 @@ class SettingsHostApiImpl(
 
     override suspend fun setSaveHistory(enabled: Boolean) = repository.setSaveHistory(enabled)
 
+    override suspend fun setAiTranslation(enabled: Boolean) = repository.setAiTranslation(enabled)
+
     override suspend fun setTheme(theme: ThemeSetting) = repository.setTheme(
         when (theme) {
             ThemeSetting.SYSTEM -> ThemeChoice.SYSTEM
@@ -91,6 +94,17 @@ class ModelHostApiImpl(private val models: LanguageModelManager = LanguageModelM
         models.download(languageCode, wifiOnly)
 
     override suspend fun deleteLanguage(languageCode: String) = models.delete(languageCode)
+}
+
+/** 온디바이스 번역 AI 모델 받기 · 삭제 (NA-27). */
+class AiModelHostApiImpl(private val models: HyMtModelManager) : AiModelHostApi {
+    override suspend fun getStatus(): AiModelStatus = models.status().toPigeon(models.supported, models.configured)
+
+    override suspend fun startDownload(wifiOnly: Boolean) = models.start(wifiOnly)
+
+    override suspend fun cancelDownload() = models.cancel()
+
+    override suspend fun deleteModel() = models.delete()
 }
 
 /** 번역 기록 조회 · 삭제 (FL-13). */

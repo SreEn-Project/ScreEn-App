@@ -7,6 +7,8 @@ import com.example.translation_poc_app.bridge.HistoryHostApi
 import com.example.translation_poc_app.bridge.HistoryHostApiImpl
 import com.example.translation_poc_app.bridge.VocabularyHostApi
 import com.example.translation_poc_app.bridge.VocabularyHostApiImpl
+import com.example.translation_poc_app.bridge.AiModelHostApi
+import com.example.translation_poc_app.bridge.AiModelHostApiImpl
 import com.example.translation_poc_app.bridge.ModelHostApi
 import com.example.translation_poc_app.bridge.ModelHostApiImpl
 import com.example.translation_poc_app.bridge.ServiceHostApi
@@ -39,6 +41,7 @@ class MainActivity : FlutterActivity() {
         speech = SpeechHostApiImpl(applicationContext).also { SpeechHostApi.setUp(messenger, it) }
         contact = ContactMailer(this).also { ContactHostApi.setUp(messenger, it) }
         ModelHostApi.setUp(messenger, ModelHostApiImpl())
+        AiModelHostApi.setUp(messenger, AiModelHostApiImpl(AppGraph.hyMtModels(this)))
         HistoryHostApi.setUp(messenger, HistoryHostApiImpl(AppGraph.historyRepository(this)))
         VocabularyHostApi.setUp(messenger, VocabularyHostApiImpl(AppGraph.vocabularyRepository(this)))
         StudyHostApi.setUp(messenger, StudyHostApiImpl(AppGraph.studyRepository(this)))
@@ -63,6 +66,7 @@ class MainActivity : FlutterActivity() {
         ContactHostApi.setUp(messenger, null)
         contact = null
         ModelHostApi.setUp(messenger, null)
+        AiModelHostApi.setUp(messenger, null)
         HistoryHostApi.setUp(messenger, null)
         VocabularyHostApi.setUp(messenger, null)
         StudyHostApi.setUp(messenger, null)

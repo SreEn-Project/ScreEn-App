@@ -133,6 +133,47 @@ final class ModelHostApiProvider
 
 String _$modelHostApiHash() => r'834639a0370a81aea455e8560e851aced4b40de2';
 
+@ProviderFor(aiModelHostApi)
+final aiModelHostApiProvider = AiModelHostApiProvider._();
+
+final class AiModelHostApiProvider
+    extends $FunctionalProvider<AiModelHostApi, AiModelHostApi, AiModelHostApi>
+    with $Provider<AiModelHostApi> {
+  AiModelHostApiProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'aiModelHostApiProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$aiModelHostApiHash();
+
+  @$internal
+  @override
+  $ProviderElement<AiModelHostApi> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AiModelHostApi create(Ref ref) {
+    return aiModelHostApi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AiModelHostApi value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AiModelHostApi>(value),
+    );
+  }
+}
+
+String _$aiModelHostApiHash() => r'7850ecc82ce11dc083403bc8e610eace1202dddb';
+
 @ProviderFor(historyHostApi)
 final historyHostApiProvider = HistoryHostApiProvider._();
 
