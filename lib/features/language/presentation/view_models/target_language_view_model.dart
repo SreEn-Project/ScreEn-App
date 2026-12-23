@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../models/di.dart';
 import '../../../models/domain/usecases/model_usecases.dart';
+import '../../../models/presentation/view_models/language_models_view_model.dart';
 import '../../../settings/di.dart';
 
 part 'target_language_view_model.g.dart';
@@ -38,7 +39,10 @@ Future<void> _prefetchPair(Ref ref) async {
         target: settings.targetLanguage,
         wifiOnly: settings.wifiOnlyModelDownload,
       ),
-    ),
+    ).whenComplete(() {
+      // 뒤에서 받은 모델이 언어 모델 화면 · 홈 타일 개수에 바로 보이게 목록을 다시 읽는다.
+      if (ref.mounted) ref.invalidate(languageModelsViewModelProvider);
+    }),
   );
 }
 
