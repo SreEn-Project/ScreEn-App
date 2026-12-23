@@ -35,7 +35,7 @@ class AppFieldGroup extends StatelessWidget {
           for (final child in children) ...[
             Padding(
               padding: const EdgeInsets.all(AppTokens.space12),
-              child: child,
+              child: FieldGroupScope(child: child),
             ),
             Container(height: 1, color: colors.outlineVariant),
           ],
@@ -66,4 +66,15 @@ class AppFieldGroup extends StatelessWidget {
       ),
     );
   }
+}
+
+/// [AppFieldGroup] 안임을 알린다: 묶음 면과 입력칸 면이 같은 색이라 안쪽 칸을 흰 면으로 바꾼다.
+class FieldGroupScope extends InheritedWidget {
+  const FieldGroupScope({super.key, required super.child});
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<FieldGroupScope>() != null;
+
+  @override
+  bool updateShouldNotify(FieldGroupScope oldWidget) => false;
 }

@@ -187,7 +187,7 @@ class _WordbookFormScreenState extends ConsumerState<WordbookFormScreen> {
                   ),
                   if (_nameTaken)
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(40, 4, 40, 0),
+                      padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
                       child: Text(
                         l10n.vocabNameTaken,
                         style: theme.textTheme.bodySmall?.copyWith(
@@ -197,7 +197,7 @@ class _WordbookFormScreenState extends ConsumerState<WordbookFormScreen> {
                     ),
                   AppFormLabel(l10n.wordbookFieldColor),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(40, 6, 40, 14),
+                    padding: const EdgeInsets.fromLTRB(20, 6, 20, 14),
                     child: Wrap(
                       spacing: 12,
                       runSpacing: 12,
@@ -215,10 +215,10 @@ class _WordbookFormScreenState extends ConsumerState<WordbookFormScreen> {
                   ),
                   AppFormLabel(
                     l10n.wordbookFieldIcon,
-                    padding: const EdgeInsets.fromLTRB(40, 2, 40, 6),
+                    padding: const EdgeInsets.fromLTRB(24, 2, 24, 6),
                   ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(40, 6, 40, 14),
+                    padding: const EdgeInsets.fromLTRB(20, 6, 20, 14),
                     child: Wrap(
                       spacing: 12,
                       runSpacing: 12,

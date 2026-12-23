@@ -4,6 +4,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../app/theme/app_tokens.dart';
 import '../../app/theme/app_type.dart';
+import 'app_field_group.dart';
 import 'app_icon_button.dart';
 
 /// 검색 입력창: 흰 둥근 창 + 1dp 테두리(포커스 시 primary).
@@ -311,7 +312,9 @@ class AppTextField extends StatelessWidget {
           isDense: true,
           suffixIcon: suffix,
           filled: true,
-          fillColor: colors.surfaceContainer,
+          fillColor: FieldGroupScope.of(context)
+              ? colors.surface
+              : colors.surfaceContainer,
           border: border(line),
           enabledBorder: border(line),
           disabledBorder: border(line),

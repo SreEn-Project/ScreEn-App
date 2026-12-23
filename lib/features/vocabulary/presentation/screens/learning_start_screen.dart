@@ -556,8 +556,8 @@ class _RangePicker extends StatelessWidget {
                 l10n.learnRange,
                 style: theme.textTheme.bodySmall?.copyWith(
                   fontSize: AppType.body,
-                  fontWeight: FontWeight.w700,
-                  color: colors.primary,
+                  fontWeight: FontWeight.w600,
+                  color: colors.onSurfaceVariant,
                 ),
               ),
             ),
