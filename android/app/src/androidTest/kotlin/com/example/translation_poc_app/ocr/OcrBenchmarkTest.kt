@@ -186,7 +186,7 @@ class OcrBenchmarkTest {
                 val t = SystemClock.elapsedRealtime()
                 val result = runBlocking { pipeline.recognize(scene.bitmap) }
                 val ms = SystemClock.elapsedRealtime() - t
-                val lines = OcrPostProcessor.process(result.blocks).flatMap { it.lines }
+                val lines = OcrSpelling.process(OcrPostProcessor.process(result.blocks)).flatMap { it.lines }
                 val s = evaluate(scene, lines, ms, "전체")
                 totals.getOrPut("전체 과정") { Score() }.add(s)
                 val extra = lines.filter { l -> scene.truths.none { t -> l.bounds?.let { it.centerY() in t.box.top..t.box.bottom && it.centerX() in t.box.left..t.box.right } == true } }
@@ -299,12 +299,55 @@ class OcrBenchmarkTest {
                 val t = SystemClock.elapsedRealtime()
                 val result = runBlocking { pipeline.recognize(scene.bitmap) }
                 val ms = SystemClock.elapsedRealtime() - t
-                val s = evaluate(scene, OcrPostProcessor.process(result.blocks).flatMap { it.lines }, ms, "$group/$label")
+                val s = evaluate(scene, OcrSpelling.process(OcrPostProcessor.process(result.blocks)).flatMap { it.lines }, ms, "$group/$label")
                 totals.getOrPut(group) { Score() }.add(s)
                 Log.i(TAG, "@ $group | $label | ${scene.name} | $s")
             }
         }
         totals.forEach { (k, v) -> Log.i(TAG, "합계 $k: $v") }
+    }
+
+    /** 사전 보정(#235)을 켜고 끈 결과를 같은 인식 결과에서 견준다. 글은 보정 규칙을 만들 때 쓰지 않은 것이다. */
+    @Test
+    fun spellingReport() {
+        val pages = listOf(
+            listOf("Your package was delivered to the front door this morning.", "We could not process your payment, please try again.", "The museum is closed on public holidays.",
+                "Children under twelve must be accompanied by an adult.", "He carefully folded the letter and left the room.", "Tap the button below to finish setting up your profile.",
+                "The river floods every spring when the snow melts.", "Most customers prefer the smaller version."),
+            listOf("Traffic is unusually light along the coast today.", "Remember to bring your ticket and a valid passport.", "The film received excellent reviews from critics.",
+                "Marcus Holloway joined the Lakeview office in Tilburg.", "Boil the noodles until they are soft, then add salt.", "Several flights were delayed because of heavy fog.",
+                "You have unread messages from three friends.", "This offer is available for a limited time only."),
+            listOf("delivery", "traffic", "available", "limited", "holiday", "customer", "flight", "button", "profile", "excellent", "carefully", "together", "difficult", "familiar", "village", "wildlife"),
+            listOf("La cuenta fue creada con éxito, gracias por tu visita.", "Los niños comen fruta fresca por la mañana.", "Der Zug nach Hamburg fährt heute später ab.", "Bitte geben Sie Ihre Adresse vollständig ein.",
+                "Le musée est fermé pendant les jours fériés.", "Il treno per Milano parte dal binario nove."),
+        )
+        val fonts = listOf("기본" to Typeface.DEFAULT, "얇게" to Typeface.create("sans-serif-thin", Typeface.NORMAL), "명조" to Typeface.SERIF, "고정폭" to Typeface.MONOSPACE) +
+            faces("Times" to "times.ttf", "Georgia" to "georgia.ttf", "Courier" to "cour.ttf", "Impact" to "impact.ttf")
+        val off = linkedMapOf<String, Score>()
+        val on = linkedMapOf<String, Score>()
+        ScreenTextRecognizer().use { pipeline ->
+            runBlocking { pipeline.warmUp() }
+            for ((label, face) in fonts) for ((size, soft) in listOf(40f to 0f, 26f to 0.55f)) pages.forEachIndexed { i, page ->
+                val kind = listOf("영어 문장", "영어 문장", "영어 단어", "다른 언어")[i]
+                val scene = styled(kind, page, Style(face = face, size = size, soft = soft, columns = if (i == 2) 2 else 1, gap = 60f))
+                val plain = OcrPostProcessor.process(runBlocking { pipeline.recognize(scene.bitmap) }.blocks)
+                val t = SystemClock.elapsedRealtimeNanos()
+                val fixed = OcrSpelling.process(plain)
+                val us = (SystemClock.elapsedRealtimeNanos() - t) / 1000
+                val group = if (soft > 0f) "$kind(작고 흐림)" else kind
+                off.getOrPut(group) { Score() }.add(evaluate(scene, plain.flatMap { it.lines }, 0, null))
+                on.getOrPut(group) { Score() }.add(evaluate(scene, fixed.flatMap { it.lines }, 0, "$group/$label"))
+                plain.flatMap { it.lines }.zip(fixed.flatMap { it.lines }).filter { (a, b) -> a !== b }.forEach { (a, b) ->
+                    val from = a.text.split(' ')
+                    from.zip(b.text.split(' ')).filter { it.first != it.second }.forEach { (x, y) ->
+                        val word = y.trim { !it.isLetter() }
+                        Log.i(TAG, "고침 ${if (page.any { p -> p.contains(word) }) "맞음" else "틀림"} [$group/$label] $x → $y")
+                    }
+                }
+                Log.i(TAG, "@ $group | $label | 보정 ${us}us")
+            }
+        }
+        off.keys.forEach { Log.i(TAG, "합계 $it: 보정 전 ${off[it]} / 후 ${on[it]}") }
     }
 
     private companion object {

@@ -12,6 +12,7 @@ import com.example.translation_poc_app.ocr.OcrBlockMerger
 import com.example.translation_poc_app.ocr.OcrCleaner
 import com.example.translation_poc_app.ocr.OcrPostProcessor
 import com.example.translation_poc_app.ocr.OcrScriptSplitter
+import com.example.translation_poc_app.ocr.OcrSpelling
 import com.example.translation_poc_app.ocr.OcrResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -194,7 +195,7 @@ class TranslationPipeline(
                     firstResult = first
                     earlyJobs += earlyScope.launch {
                         try {
-                            translateEarly(first, OcrBlockMerger.merge(OcrScriptSplitter.split(OcrPostProcessor.process(OcrCleaner.clean(first.blocks)))))
+                            translateEarly(first, OcrBlockMerger.merge(OcrScriptSplitter.split(OcrSpelling.process(OcrPostProcessor.process(OcrCleaner.clean(first.blocks))))))
                         } catch (e: CancellationException) {
                             throw e
                         } catch (e: Exception) {
@@ -220,8 +221,8 @@ class TranslationPipeline(
             }
             earlyJobs.toList().forEach { it.join() }
             val ocrMs = lap()
-            // 잡음 줄을 빼고, 흔한 오인식을 고치고(#45), 쪼개진 문단은 이어 붙여 번역 문맥을 늘린다 (#19).
-            val blocks = OcrBlockMerger.merge(OcrScriptSplitter.split(OcrPostProcessor.process(OcrCleaner.clean(ocr.blocks))))
+            // 잡음 줄을 빼고, 흔한 오인식(#45)과 사전에 없는 영어 낱말(#235)을 고치고, 쪼개진 문단은 이어 붙여 번역 문맥을 늘린다 (#19).
+            val blocks = OcrBlockMerger.merge(OcrScriptSplitter.split(OcrSpelling.process(OcrPostProcessor.process(OcrCleaner.clean(ocr.blocks)))))
             log("인식 블록 ${ocr.blocks.size}개 → 정리 후 ${blocks.size}개")
             if (blocks.isEmpty()) {
                 onTimings(PipelineTimings(captureMs, ocrMs))
