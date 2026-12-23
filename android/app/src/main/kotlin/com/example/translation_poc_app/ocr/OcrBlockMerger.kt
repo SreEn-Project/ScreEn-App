@@ -45,6 +45,10 @@ object OcrBlockMerger {
     private fun continues(a: OcrBlock, b: OcrBlock): Boolean {
         val boxA = a.bounds?.toBox() ?: return false
         val boxB = b.bounds?.toBox() ?: return false
+        // 한글과 로마자 줄을 한 블록으로 묶으면 언어 판정이 한쪽으로 쏠린다 (#219).
+        val ka = OcrScriptSplitter.kindOf(a.text)
+        val kb = OcrScriptSplitter.kindOf(b.text)
+        if (ka != null && kb != null && ka != kb) return false
         return continues(
             boxA, lineHeight(a, boxA), a.text,
             boxB, lineHeight(b, boxB), b.text,
