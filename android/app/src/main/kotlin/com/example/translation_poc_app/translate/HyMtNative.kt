@@ -1,6 +1,6 @@
 package com.example.translation_poc_app.translate
 
-/** llama.cpp JNI 입구 (NA-24). 호출 규칙은 [HyMtRuntime]이 지킨다. 직접 부르지 않는다. */
+/** llama.cpp JNI 입구 (NA-27). 호출 규칙은 [HyMtRuntime]이 지킨다. 직접 부르지 않는다. */
 internal object HyMtNative {
     init {
         System.loadLibrary("hymt_jni")

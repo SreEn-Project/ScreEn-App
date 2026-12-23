@@ -1,4 +1,4 @@
-// Hy-MT3 1.8B(GGUF)를 llama.cpp로 돌리는 얇은 JNI 층 (NA-24).
+// Hy-MT3 1.8B(GGUF)를 llama.cpp로 돌리는 얇은 JNI 층 (NA-27).
 // 번역 한 건 = 프롬프트를 넣고 그리디(온도 0)로 끝 토큰까지 생성. 상태(모델 · 컨텍스트)는 프로세스에 하나만 둔다.
 // 호출 직렬화는 Kotlin 쪽(HyMtRuntime)이 맡는다. cancel()만 다른 스레드에서 불러도 된다.
 #include <android/log.h>

@@ -574,7 +574,7 @@ Material Symbols Rounded 선 아이콘을 위해 `material_symbols_icons` 추가
 - 남긴 것: `TranslationEngine` 인터페이스, `FallbackTranslationEngine`(실패하면 ML Kit), `GuardedTranslationEngine`(번역문이 아닌 응답 거르기), 말투 · 용어집 코드와 저장된 값. 새 AI를 붙일 때 쓴다. 말투 · 용어집은 ML Kit이 따르지 않아 화면에서는 숨겼다.
 - 예전 엔진 설정이 저장돼 있어도 읽지 않으므로 업데이트하면 바로 ML Kit으로 번역한다.
 
-## D-099. 온디바이스 번역 AI는 llama.cpp(JNI)로 돌리고 ML Kit을 기본·대체로 둔다 (NA-24, 이슈 #246)
+## D-099. 온디바이스 번역 AI는 llama.cpp(JNI)로 돌리고 ML Kit을 기본·대체로 둔다 (NA-27, 이슈 #246)
 - 모델: Hy-MT3 1.8B Q4_K_M GGUF(약 1.1GB). 런타임: llama.cpp 태그 b13647을 git submodule(`android/app/src/main/cpp/llama.cpp`)로 고정해 CMake로 같이 빌드. arm64만 만든다.
 - CPU 백엔드는 변형(dotprod · i8mm …)별 .so + 실행 시 선택(GGML_BACKEND_DL)이라 `useLegacyPackaging = true`로 .so를 풀어 둔다.
 - GGUF의 eos 값이 틀려 있을 수 있어(3) 로드할 때 `tokenizer.ggml.eos_token_id=120020`을 덮어쓰고, 생성 중에도 120020이면 멈춘다. 프롬프트 `<｜hy_begin▁of▁sentence｜><｜hy_User｜>…<｜hy_Assistant｜>`, 그리디(온도 0), 스레드 4.

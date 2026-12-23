@@ -10,7 +10,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 
 /**
- * 디버그 빌드 전용 (NA-24): adb로 온디바이스 번역 AI를 시험한다. 모델은 앱 외부 files 폴더의 hymt.gguf (앱에 넣지 않는다).
+ * 디버그 빌드 전용 (NA-27): adb로 온디바이스 번역 AI를 시험한다. 모델은 앱 외부 files 폴더의 hymt.gguf (앱에 넣지 않는다).
  *   adb push model.gguf /sdcard/Android/data/<패키지>/files/hymt.gguf
  *   adb shell am broadcast -n <패키지>/.translate.HyMtDebugReceiver -a hymt.TRANSLATE --es text "저장할까요?" --es target en
  * 결과는 logcat 태그 hymt-debug.

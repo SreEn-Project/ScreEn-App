@@ -3,7 +3,7 @@ package com.example.translation_poc_app.translate
 import kotlinx.coroutines.CancellationException
 
 /**
- * 온디바이스 번역 AI 엔진 (NA-24, Hy-MT3 1.8B). 키 · 인터넷 없이 기기 안에서 돈다.
+ * 온디바이스 번역 AI 엔진 (NA-27, Hy-MT3 1.8B). 키 · 인터넷 없이 기기 안에서 돈다.
  * 1단계 언어는 한국어 → 영어 · 일본어. 그 밖의 언어쌍은 [TranslationError.UnsupportedLanguage]로 돌려줘
  * [FallbackTranslationEngine]이 ML Kit으로 넘기게 한다. 모델이 없으면 [TranslationError.ModelNotDownloaded].
  */

@@ -9,7 +9,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
-/** 온디바이스 번역 AI를 돌리는 쪽 (NA-24). 엔진이 이것만 보게 해서 JNI 없이 테스트한다. */
+/** 온디바이스 번역 AI를 돌리는 쪽 (NA-27). 엔진이 이것만 보게 해서 JNI 없이 테스트한다. */
 interface HyMtRuntime {
     /** 모델 파일이 기기에 있고 이 기기에서 돌릴 수 있는가. */
     fun isModelReady(): Boolean

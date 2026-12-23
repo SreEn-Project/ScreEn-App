@@ -1,4 +1,4 @@
-# 온디바이스 번역 AI(Hy-MT3 GGUF)용 llama.cpp 런타임 (NA-24).
+# 온디바이스 번역 AI(Hy-MT3 GGUF)용 llama.cpp 런타임 (NA-27).
 # llama.cpp는 git submodule(고정 태그)로 두고 같이 빌드한다. CPU 백엔드는 변형(dotprod · i8mm …)별 .so로 만들어
 # 실행할 때 기기에 맞는 것을 고른다 (GGML_BACKEND_DL). 그래서 앱은 .so를 풀어 두는 패키징(useLegacyPackaging)을 쓴다.
 cmake_minimum_required(VERSION 3.22)
