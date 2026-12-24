@@ -36,3 +36,18 @@ String cacheSizeLabel(int bytes) {
   final mb = bytes / (1024 * 1024);
   return mb >= 1024 ? '${(mb / 1024).toStringAsFixed(1)}GB' : '${mb.round()}MB';
 }
+
+/// 온디바이스 번역 AI 켜기 스위치 (NA-27). 원본은 네이티브 설정이다.
+@riverpod
+class AiTranslationViewModel extends _$AiTranslationViewModel {
+  @override
+  Stream<bool> build() async* {
+    yield (await ref.watch(getSettingsProvider)()).aiTranslation;
+    yield* ref.watch(watchSettingsProvider)().map((s) => s.aiTranslation);
+  }
+
+  Future<void> setEnabled(bool enabled) async {
+    state = AsyncData(enabled);
+    await ref.read(changeAiTranslationProvider)(enabled);
+  }
+}

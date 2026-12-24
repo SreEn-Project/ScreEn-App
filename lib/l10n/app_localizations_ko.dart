@@ -2263,4 +2263,130 @@ class AppLocalizationsKo extends AppLocalizations {
   String contactCount(int count, int max) {
     return '$count / $max';
   }
+
+  @override
+  String get settingsSectionAi => 'AI 번역';
+
+  @override
+  String get settingsAiTitle => '온디바이스 번역 AI';
+
+  @override
+  String get settingsAiDescription =>
+      '한국어를 영어 · 일본어로 기기 안에서 더 자연스럽게 번역해요. 지원하지 않는 언어나 실패한 번역은 ML Kit이 대신해요.';
+
+  @override
+  String get settingsAiNeedsModel => '모델을 받으면 적용돼요. 그 전에는 ML Kit으로 번역해요.';
+
+  @override
+  String get settingsAiUnsupported => '이 기기는 메모리가 부족해 쓸 수 없어요.';
+
+  @override
+  String get settingsAiModelDownload => 'AI 모델 받기';
+
+  @override
+  String get settingsAiModelResume => 'AI 모델 이어받기';
+
+  @override
+  String settingsAiModelApprox(String size) {
+    return '약 $size';
+  }
+
+  @override
+  String get settingsAiModelNotReady => '받을 주소가 아직 정해지지 않아 받을 수 없어요.';
+
+  @override
+  String get settingsAiModelDownloading => 'AI 모델 받는 중';
+
+  @override
+  String settingsAiModelDownloadingDetail(String done, String total) {
+    return '$done / $total · 받는 동안은 ML Kit으로 번역해요. 누르면 멈춰요.';
+  }
+
+  @override
+  String settingsAiModelDownloadingUnknown(String done) {
+    return '$done · 받는 동안은 ML Kit으로 번역해요. 누르면 멈춰요.';
+  }
+
+  @override
+  String get settingsAiModelInstalled => 'AI 모델 삭제';
+
+  @override
+  String get settingsAiModelInstalledDetail => '받아 둔 모델을 지워 공간을 비워요.';
+
+  @override
+  String get settingsAiFailNetwork => '네트워크가 끊겨 받지 못했어요. 눌러서 이어받아요.';
+
+  @override
+  String get settingsAiFailSpace => '저장 공간이 부족해요. 공간을 비운 뒤 다시 눌러 주세요.';
+
+  @override
+  String get settingsAiFailWifi => 'Wi-Fi에 연결돼 있지 않아요. Wi-Fi에서 다시 눌러 주세요.';
+
+  @override
+  String get settingsAiFailUnknown => '받지 못했어요. 눌러서 다시 시도해요.';
+
+  @override
+  String get settingsAiDownloadConfirmTitle => 'AI 모델을 받을까요?';
+
+  @override
+  String get settingsAiDownloadConfirmAction => '받기';
+
+  @override
+  String get settingsAiCancelConfirmTitle => '받기를 멈출까요?';
+
+  @override
+  String get settingsAiCancelConfirmMessage => '받은 부분은 남겨 두고, 다시 누르면 이어받아요.';
+
+  @override
+  String get settingsAiCancelConfirmAction => '멈추기';
+
+  @override
+  String get settingsAiDeleteConfirmTitle => 'AI 모델을 지울까요?';
+
+  @override
+  String get settingsAiDeleteConfirmMessage =>
+      '지우면 ML Kit으로만 번역해요. 다시 쓰려면 모델을 다시 받아야 해요.';
+
+  @override
+  String settingsAiDownloadConfirmMessage(
+    String free,
+    String note,
+    String size,
+    String wifi,
+  ) {
+    return '$size를 받아요.\nWi-Fi: $wifi\n남은 저장 공간: $free\n$note';
+  }
+
+  @override
+  String get settingsAiWifiConnected => '연결됨';
+
+  @override
+  String get settingsAiWifiNotConnected => '연결 안 됨';
+
+  @override
+  String get settingsAiConfirmNoteWifiOnly =>
+      'Wi-Fi에서만 받고, 받는 동안은 ML Kit으로 번역해요.';
+
+  @override
+  String get settingsAiConfirmNoteData =>
+      '모바일 데이터로도 받으니 요금에 주의하세요. 받는 동안은 ML Kit으로 번역해요.';
+
+  @override
+  String settingsAiModelVersion(String version) {
+    return '버전 $version';
+  }
+
+  @override
+  String get settingsAiPromptTitle => 'AI 번역 모델을 받을 수 있어요';
+
+  @override
+  String settingsAiPromptBody(String size) {
+    return '한국어를 영어 · 일본어로 기기 안에서 더 자연스럽게 번역하는 AI예요. 약 $size를 받아야 하고, 지금은 꺼져 있어요. 나중에 설정 → 번역 설정에서도 받을 수 있어요.';
+  }
+
+  @override
+  String get settingsAiPromptLater => '나중에 하기';
+
+  @override
+  String get settingsAiPromptDownload => '받기';
 }

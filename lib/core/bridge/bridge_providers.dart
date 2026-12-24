@@ -17,6 +17,9 @@ ServiceHostApi serviceHostApi(Ref ref) => ServiceHostApi();
 ModelHostApi modelHostApi(Ref ref) => ModelHostApi();
 
 @Riverpod(keepAlive: true)
+AiModelHostApi aiModelHostApi(Ref ref) => AiModelHostApi();
+
+@Riverpod(keepAlive: true)
 HistoryHostApi historyHostApi(Ref ref) => HistoryHostApi();
 
 @Riverpod(keepAlive: true)

@@ -58,6 +58,8 @@ data class Settings(
     val glossary: List<GlossaryEntry> = emptyList(),
     /** 번역 기록 저장 (NA-23). 끄면 새 기록을 남기지 않는다. */
     val saveHistory: Boolean = true,
+    /** 온디바이스 번역 AI를 쓴다 (NA-27). 기본 꺼짐. */
+    val aiTranslation: Boolean = false,
     /** 앱에서 고른 테마. 앱 기본은 라이트다 (D-071). */
     val theme: ThemeChoice = ThemeChoice.LIGHT,
 ) {

@@ -15,3 +15,4 @@ key.properties
 
 # 문의 전송 주소 (FL-06). 저장소가 공개라 올리지 않는다.
 /contact.properties
+/ai-model.properties

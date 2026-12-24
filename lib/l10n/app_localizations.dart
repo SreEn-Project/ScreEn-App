@@ -4195,6 +4195,221 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} / {max}'**
   String contactCount(int count, int max);
+
+  /// No description provided for @settingsSectionAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI translation'**
+  String get settingsSectionAi;
+
+  /// No description provided for @settingsAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On-device translation AI'**
+  String get settingsAiTitle;
+
+  /// No description provided for @settingsAiDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Translates Korean into English or Japanese on your device, more naturally. Other languages and failed translations fall back to ML Kit.'**
+  String get settingsAiDescription;
+
+  /// No description provided for @settingsAiNeedsModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes effect once the model is downloaded. Until then, ML Kit translates.'**
+  String get settingsAiNeedsModel;
+
+  /// No description provided for @settingsAiUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This device doesn\'t have enough memory for it.'**
+  String get settingsAiUnsupported;
+
+  /// No description provided for @settingsAiModelDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download AI model'**
+  String get settingsAiModelDownload;
+
+  /// No description provided for @settingsAiModelResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume AI model download'**
+  String get settingsAiModelResume;
+
+  /// No description provided for @settingsAiModelApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'About {size}'**
+  String settingsAiModelApprox(String size);
+
+  /// No description provided for @settingsAiModelNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The download address isn\'t set yet, so it can\'t be downloaded.'**
+  String get settingsAiModelNotReady;
+
+  /// No description provided for @settingsAiModelDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading AI model'**
+  String get settingsAiModelDownloading;
+
+  /// No description provided for @settingsAiModelDownloadingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} · ML Kit translates meanwhile. Tap to pause.'**
+  String settingsAiModelDownloadingDetail(String done, String total);
+
+  /// No description provided for @settingsAiModelDownloadingUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} · ML Kit translates meanwhile. Tap to pause.'**
+  String settingsAiModelDownloadingUnknown(String done);
+
+  /// No description provided for @settingsAiModelInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete AI model'**
+  String get settingsAiModelInstalled;
+
+  /// No description provided for @settingsAiModelInstalledDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes the downloaded model to free up space.'**
+  String get settingsAiModelInstalledDetail;
+
+  /// No description provided for @settingsAiFailNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection dropped. Tap to resume.'**
+  String get settingsAiFailNetwork;
+
+  /// No description provided for @settingsAiFailSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough storage. Free up some space and tap again.'**
+  String get settingsAiFailSpace;
+
+  /// No description provided for @settingsAiFailWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected to Wi-Fi. Tap again on Wi-Fi.'**
+  String get settingsAiFailWifi;
+
+  /// No description provided for @settingsAiFailUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t download. Tap to try again.'**
+  String get settingsAiFailUnknown;
+
+  /// No description provided for @settingsAiDownloadConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the AI model?'**
+  String get settingsAiDownloadConfirmTitle;
+
+  /// No description provided for @settingsAiDownloadConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get settingsAiDownloadConfirmAction;
+
+  /// No description provided for @settingsAiCancelConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause the download?'**
+  String get settingsAiCancelConfirmTitle;
+
+  /// No description provided for @settingsAiCancelConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The downloaded part is kept; tap again to resume.'**
+  String get settingsAiCancelConfirmMessage;
+
+  /// No description provided for @settingsAiCancelConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get settingsAiCancelConfirmAction;
+
+  /// No description provided for @settingsAiDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the AI model?'**
+  String get settingsAiDeleteConfirmTitle;
+
+  /// No description provided for @settingsAiDeleteConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'After deleting, only ML Kit translates. You\'ll need to download the model again to use it.'**
+  String get settingsAiDeleteConfirmMessage;
+
+  /// No description provided for @settingsAiDownloadConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads {size}.\nWi-Fi: {wifi}\nFree storage: {free}\n{note}'**
+  String settingsAiDownloadConfirmMessage(
+    String free,
+    String note,
+    String size,
+    String wifi,
+  );
+
+  /// No description provided for @settingsAiWifiConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get settingsAiWifiConnected;
+
+  /// No description provided for @settingsAiWifiNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get settingsAiWifiNotConnected;
+
+  /// No description provided for @settingsAiConfirmNoteWifiOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads on Wi-Fi only. ML Kit translates while it downloads.'**
+  String get settingsAiConfirmNoteWifiOnly;
+
+  /// No description provided for @settingsAiConfirmNoteData.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile data is allowed, so watch your data plan. ML Kit translates while it downloads.'**
+  String get settingsAiConfirmNoteData;
+
+  /// No description provided for @settingsAiModelVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String settingsAiModelVersion(String version);
+
+  /// No description provided for @settingsAiPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You can download the AI translation model'**
+  String get settingsAiPromptTitle;
+
+  /// No description provided for @settingsAiPromptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An AI that translates Korean into English or Japanese on your device, more naturally. It needs about {size} and is off for now. You can also get it later in Settings → Translation settings.'**
+  String settingsAiPromptBody(String size);
+
+  /// No description provided for @settingsAiPromptLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe later'**
+  String get settingsAiPromptLater;
+
+  /// No description provided for @settingsAiPromptDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get settingsAiPromptDownload;
 }
 
 class _AppLocalizationsDelegate

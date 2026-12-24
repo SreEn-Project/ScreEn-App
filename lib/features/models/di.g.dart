@@ -180,3 +180,281 @@ final class DeleteModelProvider
 }
 
 String _$deleteModelHash() => r'fc2b97dd747d19523c6dc376914bc204466625b7';
+
+@ProviderFor(aiModelRepository)
+final aiModelRepositoryProvider = AiModelRepositoryProvider._();
+
+final class AiModelRepositoryProvider
+    extends
+        $FunctionalProvider<
+          AiModelRepository,
+          AiModelRepository,
+          AiModelRepository
+        >
+    with $Provider<AiModelRepository> {
+  AiModelRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'aiModelRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$aiModelRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<AiModelRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AiModelRepository create(Ref ref) {
+    return aiModelRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AiModelRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AiModelRepository>(value),
+    );
+  }
+}
+
+String _$aiModelRepositoryHash() => r'402a1d98f5ad7a13c7fa280baad02e868b7ebcdd';
+
+@ProviderFor(getAiModelStatus)
+final getAiModelStatusProvider = GetAiModelStatusProvider._();
+
+final class GetAiModelStatusProvider
+    extends
+        $FunctionalProvider<
+          GetAiModelStatus,
+          GetAiModelStatus,
+          GetAiModelStatus
+        >
+    with $Provider<GetAiModelStatus> {
+  GetAiModelStatusProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getAiModelStatusProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getAiModelStatusHash();
+
+  @$internal
+  @override
+  $ProviderElement<GetAiModelStatus> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  GetAiModelStatus create(Ref ref) {
+    return getAiModelStatus(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GetAiModelStatus value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GetAiModelStatus>(value),
+    );
+  }
+}
+
+String _$getAiModelStatusHash() => r'295b46436a7ec5188aa5dd17ac424e060cdc5aeb';
+
+@ProviderFor(getAiModelDownloadInfo)
+final getAiModelDownloadInfoProvider = GetAiModelDownloadInfoProvider._();
+
+final class GetAiModelDownloadInfoProvider
+    extends
+        $FunctionalProvider<
+          GetAiModelDownloadInfo,
+          GetAiModelDownloadInfo,
+          GetAiModelDownloadInfo
+        >
+    with $Provider<GetAiModelDownloadInfo> {
+  GetAiModelDownloadInfoProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getAiModelDownloadInfoProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getAiModelDownloadInfoHash();
+
+  @$internal
+  @override
+  $ProviderElement<GetAiModelDownloadInfo> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  GetAiModelDownloadInfo create(Ref ref) {
+    return getAiModelDownloadInfo(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GetAiModelDownloadInfo value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GetAiModelDownloadInfo>(value),
+    );
+  }
+}
+
+String _$getAiModelDownloadInfoHash() =>
+    r'2803848ff6151e08bb51915ad58247d1260d94ef';
+
+@ProviderFor(startAiModelDownload)
+final startAiModelDownloadProvider = StartAiModelDownloadProvider._();
+
+final class StartAiModelDownloadProvider
+    extends
+        $FunctionalProvider<
+          StartAiModelDownload,
+          StartAiModelDownload,
+          StartAiModelDownload
+        >
+    with $Provider<StartAiModelDownload> {
+  StartAiModelDownloadProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'startAiModelDownloadProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$startAiModelDownloadHash();
+
+  @$internal
+  @override
+  $ProviderElement<StartAiModelDownload> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  StartAiModelDownload create(Ref ref) {
+    return startAiModelDownload(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(StartAiModelDownload value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<StartAiModelDownload>(value),
+    );
+  }
+}
+
+String _$startAiModelDownloadHash() =>
+    r'802e47afbbeed7c868449cd8937016fbea44a121';
+
+@ProviderFor(cancelAiModelDownload)
+final cancelAiModelDownloadProvider = CancelAiModelDownloadProvider._();
+
+final class CancelAiModelDownloadProvider
+    extends
+        $FunctionalProvider<
+          CancelAiModelDownload,
+          CancelAiModelDownload,
+          CancelAiModelDownload
+        >
+    with $Provider<CancelAiModelDownload> {
+  CancelAiModelDownloadProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'cancelAiModelDownloadProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$cancelAiModelDownloadHash();
+
+  @$internal
+  @override
+  $ProviderElement<CancelAiModelDownload> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  CancelAiModelDownload create(Ref ref) {
+    return cancelAiModelDownload(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CancelAiModelDownload value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CancelAiModelDownload>(value),
+    );
+  }
+}
+
+String _$cancelAiModelDownloadHash() =>
+    r'78c7db484587e33c56e02d0794fd8a43636c8b5a';
+
+@ProviderFor(deleteAiModel)
+final deleteAiModelProvider = DeleteAiModelProvider._();
+
+final class DeleteAiModelProvider
+    extends $FunctionalProvider<DeleteAiModel, DeleteAiModel, DeleteAiModel>
+    with $Provider<DeleteAiModel> {
+  DeleteAiModelProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'deleteAiModelProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$deleteAiModelHash();
+
+  @$internal
+  @override
+  $ProviderElement<DeleteAiModel> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  DeleteAiModel create(Ref ref) {
+    return deleteAiModel(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DeleteAiModel value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DeleteAiModel>(value),
+    );
+  }
+}
+
+String _$deleteAiModelHash() => r'be5dbb5a0bf18c55d2db912c44bdb96dc9f9af47';

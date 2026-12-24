@@ -28,6 +28,7 @@ pigeon.AppSettings _pigeonSettings({String targetLanguage = 'ko'}) =>
       glossary: [pigeon.GlossaryEntry(source: 'Mana', target: '마나')],
       sourceLanguage: 'en',
       saveHistory: false,
+      aiTranslation: true,
     );
 
 void main() {
@@ -71,6 +72,7 @@ void main() {
         glossary: [GlossaryEntry(source: 'Mana', target: '마나')],
         sourceLanguage: 'en',
         saveHistory: false,
+        aiTranslation: true,
       ),
     );
   });

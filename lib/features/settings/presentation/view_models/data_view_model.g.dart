@@ -108,3 +108,54 @@ abstract class _$CacheViewModel extends $AsyncNotifier<int> {
     return element.handleCreate(ref, build);
   }
 }
+
+/// 온디바이스 번역 AI 켜기 스위치 (NA-27). 원본은 네이티브 설정이다.
+
+@ProviderFor(AiTranslationViewModel)
+final aiTranslationViewModelProvider = AiTranslationViewModelProvider._();
+
+/// 온디바이스 번역 AI 켜기 스위치 (NA-27). 원본은 네이티브 설정이다.
+final class AiTranslationViewModelProvider
+    extends $StreamNotifierProvider<AiTranslationViewModel, bool> {
+  /// 온디바이스 번역 AI 켜기 스위치 (NA-27). 원본은 네이티브 설정이다.
+  AiTranslationViewModelProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'aiTranslationViewModelProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$aiTranslationViewModelHash();
+
+  @$internal
+  @override
+  AiTranslationViewModel create() => AiTranslationViewModel();
+}
+
+String _$aiTranslationViewModelHash() =>
+    r'8f488e8e743842291d23b10d2cdceeffe35a7f11';
+
+/// 온디바이스 번역 AI 켜기 스위치 (NA-27). 원본은 네이티브 설정이다.
+
+abstract class _$AiTranslationViewModel extends $StreamNotifier<bool> {
+  Stream<bool> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<bool>, bool>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<bool>, bool>,
+              AsyncValue<bool>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

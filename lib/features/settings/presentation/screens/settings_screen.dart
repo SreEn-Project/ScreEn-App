@@ -14,6 +14,7 @@ import '../../../language/presentation/widgets/language_pair_bar.dart';
 import '../../../study_goal/presentation/view_models/study_record_view_model.dart';
 import '../../../vocabulary/presentation/view_models/word_view_mode.dart';
 import '../../../vocabulary/presentation/widgets/word_list_sheets.dart';
+import '../../../models/presentation/widgets/ai_model_section.dart';
 import '../../domain/entities/translator_settings.dart';
 import '../view_models/app_prefs.dart';
 import '../view_models/auto_translate_view_model.dart';
@@ -228,6 +229,7 @@ class TranslateSettingsScreen extends StatelessWidget {
         _CaptureSection(),
         _DisplaySection(),
         _AutoTranslateSection(),
+        AiModelSection(),
       ],
     );
   }

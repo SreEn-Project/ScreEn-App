@@ -95,6 +95,10 @@ ChangeSaveHistory changeSaveHistory(Ref ref) =>
     ChangeSaveHistory(ref.watch(settingsRepositoryProvider));
 
 @riverpod
+ChangeAiTranslation changeAiTranslation(Ref ref) =>
+    ChangeAiTranslation(ref.watch(settingsRepositoryProvider));
+
+@riverpod
 GetCacheSize getCacheSize(Ref ref) =>
     GetCacheSize(ref.watch(settingsRepositoryProvider));
 

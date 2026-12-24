@@ -113,6 +113,11 @@ enum ServiceState { stopped, starting, running, error }
 /// 앱 테마. 네이티브 화면(플로팅 버튼 · 오버레이)이 같은 테마를 쓰도록 넘긴다.
 enum ThemeSetting { system, light, dark }
 
+/// 온디바이스 번역 AI 모델 상태 (NA-27).
+enum AiModelPhase { notInstalled, downloading, installed, failed }
+
+enum AiModelFailure { none, network, notEnoughSpace, wifiRequired, unknown }
+
 /// 문의를 앱에서 바로 보낸 결과. unavailable = 보낼 주소(Apps Script 웹 앱)를 빌드에 넣지 않았다.
 enum ContactOnlineResult { sent, unavailable, failed, limited }
 
@@ -184,6 +189,7 @@ class AppSettings {
     required this.glossary,
     required this.sourceLanguage,
     required this.saveHistory,
+    required this.aiTranslation,
   });
 
   /// BCP-47 언어 코드. 예: "ko", "en", "ja".
@@ -232,6 +238,9 @@ class AppSettings {
   /// 번역 기록을 저장할지 (NA-23). 기본 켜짐.
   bool saveHistory;
 
+  /// 온디바이스 번역 AI를 쓸지 (NA-27). 기본 꺼짐. 켜도 모델이 없거나 지원 밖 언어쌍이면 ML Kit으로 번역한다.
+  bool aiTranslation;
+
   List<Object?> _toList() {
     return <Object?>[
       targetLanguage,
@@ -250,6 +259,7 @@ class AppSettings {
       glossary,
       sourceLanguage,
       saveHistory,
+      aiTranslation,
     ];
   }
 
@@ -276,6 +286,7 @@ class AppSettings {
       glossary: (result[13]! as List<Object?>).cast<GlossaryEntry>(),
       sourceLanguage: result[14]! as String,
       saveHistory: result[15]! as bool,
+      aiTranslation: result[16]! as bool,
     );
   }
 
@@ -303,7 +314,8 @@ class AppSettings {
         _deepEquals(aiTone, other.aiTone) &&
         _deepEquals(glossary, other.glossary) &&
         _deepEquals(sourceLanguage, other.sourceLanguage) &&
-        _deepEquals(saveHistory, other.saveHistory);
+        _deepEquals(saveHistory, other.saveHistory) &&
+        _deepEquals(aiTranslation, other.aiTranslation);
   }
 
   @override
@@ -312,7 +324,167 @@ class AppSettings {
 
   @override
   String toString() {
-    return 'AppSettings(targetLanguage: $targetLanguage, captureMode: $captureMode, displayMode: $displayMode, onboardingCompleted: $onboardingCompleted, quickLanguages: $quickLanguages, autoTranslate: $autoTranslate, autoShowDelayMs: $autoShowDelayMs, hideAfterInteractionMs: $hideAfterInteractionMs, wifiOnlyModelDownload: $wifiOnlyModelDownload, buttonSizeDp: $buttonSizeDp, buttonOpacityPercent: $buttonOpacityPercent, hasFixedRegion: $hasFixedRegion, aiTone: $aiTone, glossary: $glossary, sourceLanguage: $sourceLanguage, saveHistory: $saveHistory)';
+    return 'AppSettings(targetLanguage: $targetLanguage, captureMode: $captureMode, displayMode: $displayMode, onboardingCompleted: $onboardingCompleted, quickLanguages: $quickLanguages, autoTranslate: $autoTranslate, autoShowDelayMs: $autoShowDelayMs, hideAfterInteractionMs: $hideAfterInteractionMs, wifiOnlyModelDownload: $wifiOnlyModelDownload, buttonSizeDp: $buttonSizeDp, buttonOpacityPercent: $buttonOpacityPercent, hasFixedRegion: $hasFixedRegion, aiTone: $aiTone, glossary: $glossary, sourceLanguage: $sourceLanguage, saveHistory: $saveHistory, aiTranslation: $aiTranslation)';
+  }
+}
+
+class AiModelStatus {
+  AiModelStatus({
+    required this.phase,
+    required this.downloadedBytes,
+    required this.totalBytes,
+    required this.failure,
+    required this.supported,
+    required this.configured,
+    this.installedVersion,
+  });
+
+  AiModelPhase phase;
+
+  /// 받은 바이트 (받는 중 · 이어받기 대기 중).
+  int downloadedBytes;
+
+  /// 전체 바이트. 모르면 0.
+  int totalBytes;
+
+  AiModelFailure failure;
+
+  /// 이 기기에서 AI를 켤 수 있는가 (arm64 · RAM 기준).
+  bool supported;
+
+  /// 모델 받을 주소가 정해져 있는가. false면 받기를 시작할 수 없다.
+  bool configured;
+
+  /// 받아 둔 모델의 버전. 없으면 null.
+  String? installedVersion;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      phase,
+      downloadedBytes,
+      totalBytes,
+      failure,
+      supported,
+      configured,
+      installedVersion,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AiModelStatus decode(Object result) {
+    result as List<Object?>;
+    return AiModelStatus(
+      phase: result[0]! as AiModelPhase,
+      downloadedBytes: result[1]! as int,
+      totalBytes: result[2]! as int,
+      failure: result[3]! as AiModelFailure,
+      supported: result[4]! as bool,
+      configured: result[5]! as bool,
+      installedVersion: result[6] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AiModelStatus || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(phase, other.phase) &&
+        _deepEquals(downloadedBytes, other.downloadedBytes) &&
+        _deepEquals(totalBytes, other.totalBytes) &&
+        _deepEquals(failure, other.failure) &&
+        _deepEquals(supported, other.supported) &&
+        _deepEquals(configured, other.configured) &&
+        _deepEquals(installedVersion, other.installedVersion);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AiModelStatus(phase: $phase, downloadedBytes: $downloadedBytes, totalBytes: $totalBytes, failure: $failure, supported: $supported, configured: $configured, installedVersion: $installedVersion)';
+  }
+}
+
+/// 받기 확인창에 보여 줄 정보 (NA-27). 서버 manifest에서 읽어 오므로 네트워크를 쓴다.
+class AiModelDownloadInfo {
+  AiModelDownloadInfo({
+    required this.version,
+    required this.sizeBytes,
+    required this.wifiConnected,
+    required this.freeBytes,
+    this.installedVersion,
+  });
+
+  String version;
+
+  int sizeBytes;
+
+  bool wifiConnected;
+
+  /// 모델을 저장할 곳의 남은 공간.
+  int freeBytes;
+
+  /// 이미 받아 둔 모델의 버전. 없으면 null.
+  String? installedVersion;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      version,
+      sizeBytes,
+      wifiConnected,
+      freeBytes,
+      installedVersion,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static AiModelDownloadInfo decode(Object result) {
+    result as List<Object?>;
+    return AiModelDownloadInfo(
+      version: result[0]! as String,
+      sizeBytes: result[1]! as int,
+      wifiConnected: result[2]! as bool,
+      freeBytes: result[3]! as int,
+      installedVersion: result[4] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! AiModelDownloadInfo || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(version, other.version) &&
+        _deepEquals(sizeBytes, other.sizeBytes) &&
+        _deepEquals(wifiConnected, other.wifiConnected) &&
+        _deepEquals(freeBytes, other.freeBytes) &&
+        _deepEquals(installedVersion, other.installedVersion);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'AiModelDownloadInfo(version: $version, sizeBytes: $sizeBytes, wifiConnected: $wifiConnected, freeBytes: $freeBytes, installedVersion: $installedVersion)';
   }
 }
 
@@ -1364,59 +1536,71 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is ThemeSetting) {
       buffer.putUint8(133);
       writeValue(buffer, value.index);
-    } else if (value is ContactOnlineResult) {
+    } else if (value is AiModelPhase) {
       buffer.putUint8(134);
       writeValue(buffer, value.index);
-    } else if (value is VocabSort) {
+    } else if (value is AiModelFailure) {
       buffer.putUint8(135);
       writeValue(buffer, value.index);
-    } else if (value is GlossaryEntry) {
+    } else if (value is ContactOnlineResult) {
       buffer.putUint8(136);
-      writeValue(buffer, value.encode());
-    } else if (value is AppSettings) {
+      writeValue(buffer, value.index);
+    } else if (value is VocabSort) {
       buffer.putUint8(137);
-      writeValue(buffer, value.encode());
-    } else if (value is ContactMail) {
+      writeValue(buffer, value.index);
+    } else if (value is GlossaryEntry) {
       buffer.putUint8(138);
       writeValue(buffer, value.encode());
-    } else if (value is OnlineInquiry) {
+    } else if (value is AppSettings) {
       buffer.putUint8(139);
       writeValue(buffer, value.encode());
-    } else if (value is TranslationRecord) {
+    } else if (value is AiModelStatus) {
       buffer.putUint8(140);
       writeValue(buffer, value.encode());
-    } else if (value is Wordbook) {
+    } else if (value is AiModelDownloadInfo) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    } else if (value is WrongWord) {
+    } else if (value is ContactMail) {
       buffer.putUint8(142);
       writeValue(buffer, value.encode());
-    } else if (value is WordMeaning) {
+    } else if (value is OnlineInquiry) {
       buffer.putUint8(143);
       writeValue(buffer, value.encode());
-    } else if (value is WordbookProgress) {
+    } else if (value is TranslationRecord) {
       buffer.putUint8(144);
       writeValue(buffer, value.encode());
-    } else if (value is VocabWord) {
+    } else if (value is Wordbook) {
       buffer.putUint8(145);
       writeValue(buffer, value.encode());
-    } else if (value is WordAnswer) {
+    } else if (value is WrongWord) {
       buffer.putUint8(146);
       writeValue(buffer, value.encode());
-    } else if (value is VocabWordInput) {
+    } else if (value is WordMeaning) {
       buffer.putUint8(147);
       writeValue(buffer, value.encode());
-    } else if (value is StudyGoal) {
+    } else if (value is WordbookProgress) {
       buffer.putUint8(148);
       writeValue(buffer, value.encode());
-    } else if (value is StudyDay) {
+    } else if (value is VocabWord) {
       buffer.putUint8(149);
       writeValue(buffer, value.encode());
-    } else if (value is ServiceStateChanged) {
+    } else if (value is WordAnswer) {
       buffer.putUint8(150);
       writeValue(buffer, value.encode());
-    } else if (value is SettingsChanged) {
+    } else if (value is VocabWordInput) {
       buffer.putUint8(151);
+      writeValue(buffer, value.encode());
+    } else if (value is StudyGoal) {
+      buffer.putUint8(152);
+      writeValue(buffer, value.encode());
+    } else if (value is StudyDay) {
+      buffer.putUint8(153);
+      writeValue(buffer, value.encode());
+    } else if (value is ServiceStateChanged) {
+      buffer.putUint8(154);
+      writeValue(buffer, value.encode());
+    } else if (value is SettingsChanged) {
+      buffer.putUint8(155);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -1443,41 +1627,51 @@ class _PigeonCodec extends StandardMessageCodec {
         return value == null ? null : ThemeSetting.values[value];
       case 134:
         final value = readValue(buffer) as int?;
-        return value == null ? null : ContactOnlineResult.values[value];
+        return value == null ? null : AiModelPhase.values[value];
       case 135:
         final value = readValue(buffer) as int?;
-        return value == null ? null : VocabSort.values[value];
+        return value == null ? null : AiModelFailure.values[value];
       case 136:
-        return GlossaryEntry.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : ContactOnlineResult.values[value];
       case 137:
-        return AppSettings.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : VocabSort.values[value];
       case 138:
-        return ContactMail.decode(readValue(buffer)!);
+        return GlossaryEntry.decode(readValue(buffer)!);
       case 139:
-        return OnlineInquiry.decode(readValue(buffer)!);
+        return AppSettings.decode(readValue(buffer)!);
       case 140:
-        return TranslationRecord.decode(readValue(buffer)!);
+        return AiModelStatus.decode(readValue(buffer)!);
       case 141:
-        return Wordbook.decode(readValue(buffer)!);
+        return AiModelDownloadInfo.decode(readValue(buffer)!);
       case 142:
-        return WrongWord.decode(readValue(buffer)!);
+        return ContactMail.decode(readValue(buffer)!);
       case 143:
-        return WordMeaning.decode(readValue(buffer)!);
+        return OnlineInquiry.decode(readValue(buffer)!);
       case 144:
-        return WordbookProgress.decode(readValue(buffer)!);
+        return TranslationRecord.decode(readValue(buffer)!);
       case 145:
-        return VocabWord.decode(readValue(buffer)!);
+        return Wordbook.decode(readValue(buffer)!);
       case 146:
-        return WordAnswer.decode(readValue(buffer)!);
+        return WrongWord.decode(readValue(buffer)!);
       case 147:
-        return VocabWordInput.decode(readValue(buffer)!);
+        return WordMeaning.decode(readValue(buffer)!);
       case 148:
-        return StudyGoal.decode(readValue(buffer)!);
+        return WordbookProgress.decode(readValue(buffer)!);
       case 149:
-        return StudyDay.decode(readValue(buffer)!);
+        return VocabWord.decode(readValue(buffer)!);
       case 150:
-        return ServiceStateChanged.decode(readValue(buffer)!);
+        return WordAnswer.decode(readValue(buffer)!);
       case 151:
+        return VocabWordInput.decode(readValue(buffer)!);
+      case 152:
+        return StudyGoal.decode(readValue(buffer)!);
+      case 153:
+        return StudyDay.decode(readValue(buffer)!);
+      case 154:
+        return ServiceStateChanged.decode(readValue(buffer)!);
+      case 155:
         return SettingsChanged.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -1844,6 +2038,27 @@ class SettingsHostApi {
     );
   }
 
+  /// 온디바이스 번역 AI 켜기 · 끄기 (NA-27).
+  Future<void> setAiTranslation(bool enabled) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setAiTranslation$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[enabled],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+  }
+
   /// 앱 캐시 폴더 용량 (바이트).
   Future<int> getCacheBytes() async {
     final pigeonVar_channelName =
@@ -1976,6 +2191,123 @@ class ModelHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
       <Object?>[languageCode],
     );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+  }
+}
+
+/// 온디바이스 번역 AI 모델 받기 · 삭제 (NA-27). 번역 중에는 받지 않고, 여기서 사용자가 시작할 때만 받는다.
+class AiModelHostApi {
+  /// Constructor for [AiModelHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  AiModelHostApi({
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) : pigeonVar_binaryMessenger = binaryMessenger,
+       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
+           ? '.$messageChannelSuffix'
+           : '';
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+  Future<AiModelStatus> getStatus() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.AiModelHostApi.getStatus$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as AiModelStatus;
+  }
+
+  /// 받기 확인창용 정보(크기 · Wi-Fi · 남은 공간). manifest를 읽지 못하면 오류를 던진다.
+  Future<AiModelDownloadInfo> getDownloadInfo() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.AiModelHostApi.getDownloadInfo$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as AiModelDownloadInfo;
+  }
+
+  /// 받기를 시작하거나 이어받는다. 진행은 getStatus를 다시 불러 읽는다. Wi-Fi 전용인데 조건이 안 맞으면 failed(wifiRequired).
+  Future<void> startDownload(bool wifiOnly) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.AiModelHostApi.startDownload$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[wifiOnly],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+  }
+
+  /// 받기를 멈춘다. 받은 부분은 남겨 둬서 다시 시작하면 이어받는다.
+  Future<void> cancelDownload() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.AiModelHostApi.cancelDownload$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+  }
+
+  /// 받은 모델과 받다 만 파일을 지운다.
+  Future<void> deleteModel() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.translation_poc_app.AiModelHostApi.deleteModel$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(

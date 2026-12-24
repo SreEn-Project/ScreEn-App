@@ -108,6 +108,8 @@ class SettingsRepository(context: Context) {
 
     suspend fun setSaveHistory(enabled: Boolean) = edit { it[Keys.SAVE_HISTORY] = enabled }
 
+    suspend fun setAiTranslation(enabled: Boolean) = edit { it[Keys.AI_TRANSLATION] = enabled }
+
     suspend fun setTheme(theme: ThemeChoice) = edit { it[Keys.THEME] = theme.name }
 
     suspend fun setWifiOnlyModelDownload(enabled: Boolean) = edit { it[Keys.WIFI_ONLY_MODEL_DOWNLOAD] = enabled }
@@ -148,6 +150,7 @@ class SettingsRepository(context: Context) {
             aiTone = enumOrDefault(this[Keys.AI_TONE], defaults.aiTone),
             glossary = decodeGlossary(this[Keys.GLOSSARY]),
             saveHistory = this[Keys.SAVE_HISTORY] ?: defaults.saveHistory,
+            aiTranslation = this[Keys.AI_TRANSLATION] ?: defaults.aiTranslation,
             theme = enumOrDefault(this[Keys.THEME], defaults.theme),
         )
     }
@@ -171,6 +174,7 @@ class SettingsRepository(context: Context) {
         val AI_TONE = stringPreferencesKey("ai_tone")
         val GLOSSARY = stringPreferencesKey("glossary")
         val SAVE_HISTORY = booleanPreferencesKey("save_history")
+        val AI_TRANSLATION = booleanPreferencesKey("ai_translation")
         val THEME = stringPreferencesKey("theme")
     }
 }

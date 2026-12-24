@@ -53,6 +53,7 @@ class AppSettings {
     required this.glossary,
     required this.sourceLanguage,
     required this.saveHistory,
+    required this.aiTranslation,
   });
 
   /// BCP-47 언어 코드. 예: "ko", "en", "ja".
@@ -97,6 +98,9 @@ class AppSettings {
 
   /// 번역 기록을 저장할지 (NA-23). 기본 켜짐.
   bool saveHistory;
+
+  /// 온디바이스 번역 AI를 쓸지 (NA-27). 기본 꺼짐. 켜도 모델이 없거나 지원 밖 언어쌍이면 ML Kit으로 번역한다.
+  bool aiTranslation;
 }
 
 /// 앱 테마. 네이티브 화면(플로팅 버튼 · 오버레이)이 같은 테마를 쓰도록 넘긴다.
@@ -156,6 +160,10 @@ abstract class SettingsHostApi {
   @async
   void setSaveHistory(bool enabled);
 
+  /// 온디바이스 번역 AI 켜기 · 끄기 (NA-27).
+  @async
+  void setAiTranslation(bool enabled);
+
   /// 앱 캐시 폴더 용량 (바이트).
   @async
   int getCacheBytes();
@@ -183,6 +191,85 @@ abstract class ModelHostApi {
 
   @async
   void deleteLanguage(String languageCode);
+}
+
+/// 온디바이스 번역 AI 모델 상태 (NA-27).
+enum AiModelPhase { notInstalled, downloading, installed, failed }
+
+enum AiModelFailure { none, network, notEnoughSpace, wifiRequired, unknown }
+
+class AiModelStatus {
+  AiModelStatus({
+    required this.phase,
+    required this.downloadedBytes,
+    required this.totalBytes,
+    required this.failure,
+    required this.supported,
+    required this.configured,
+    this.installedVersion,
+  });
+
+  AiModelPhase phase;
+
+  /// 받은 바이트 (받는 중 · 이어받기 대기 중).
+  int downloadedBytes;
+
+  /// 전체 바이트. 모르면 0.
+  int totalBytes;
+  AiModelFailure failure;
+
+  /// 이 기기에서 AI를 켤 수 있는가 (arm64 · RAM 기준).
+  bool supported;
+
+  /// 모델 받을 주소가 정해져 있는가. false면 받기를 시작할 수 없다.
+  bool configured;
+
+  /// 받아 둔 모델의 버전. 없으면 null.
+  String? installedVersion;
+}
+
+/// 받기 확인창에 보여 줄 정보 (NA-27). 서버 manifest에서 읽어 오므로 네트워크를 쓴다.
+class AiModelDownloadInfo {
+  AiModelDownloadInfo({
+    required this.version,
+    required this.sizeBytes,
+    required this.wifiConnected,
+    required this.freeBytes,
+    this.installedVersion,
+  });
+
+  String version;
+  int sizeBytes;
+  bool wifiConnected;
+
+  /// 모델을 저장할 곳의 남은 공간.
+  int freeBytes;
+
+  /// 이미 받아 둔 모델의 버전. 없으면 null.
+  String? installedVersion;
+}
+
+/// 온디바이스 번역 AI 모델 받기 · 삭제 (NA-27). 번역 중에는 받지 않고, 여기서 사용자가 시작할 때만 받는다.
+@HostApi()
+abstract class AiModelHostApi {
+  @async
+  AiModelStatus getStatus();
+
+  /// 받기 확인창용 정보(크기 · Wi-Fi · 남은 공간). manifest를 읽지 못하면 오류를 던진다.
+  @async
+  AiModelDownloadInfo getDownloadInfo();
+
+  /// 받기를 시작하거나 이어받는다. 진행은 getStatus를 다시 불러 읽는다. Wi-Fi 전용인데 조건이 안 맞으면 failed(wifiRequired).
+  @async
+  void startDownload(bool wifiOnly);
+
+  /// 받기를 멈춘다. 받은 부분은 남겨 둬서 다시 시작하면 이어받는다.
+  @async
+  void cancelDownload();
+
+  /// 받은 모델과 받다 만 파일을 지운다.
+  @async
+  void deleteModel();
 }
 
 /// 문의 메일 한 통. [recipient]가 비면 메일 앱에서 직접 넣는다.

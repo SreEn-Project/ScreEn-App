@@ -24,6 +24,7 @@ extension AppSettingsMapper on pigeon.AppSettings {
     ],
     sourceLanguage: sourceLanguage,
     saveHistory: saveHistory,
+    aiTranslation: aiTranslation,
   );
 }
 

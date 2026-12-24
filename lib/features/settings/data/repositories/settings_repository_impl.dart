@@ -31,6 +31,10 @@ class SettingsRepositoryImpl implements SettingsRepository {
       _dataSource.setSaveHistory(enabled);
 
   @override
+  Future<void> setAiTranslation(bool enabled) =>
+      _dataSource.setAiTranslation(enabled);
+
+  @override
   Future<void> setTheme(AppThemeChoice theme) =>
       _dataSource.setTheme(switch (theme) {
         AppThemeChoice.system => pigeon.ThemeSetting.system,

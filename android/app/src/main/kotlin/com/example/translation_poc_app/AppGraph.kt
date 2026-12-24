@@ -1,7 +1,15 @@
 package com.example.translation_poc_app
 
 import com.example.translation_poc_app.data.study.StudyRepository
+import android.app.ActivityManager
 import android.content.Context
+import android.net.ConnectivityManager
+import com.example.translation_poc_app.translate.HyMtJniRuntime
+import com.example.translation_poc_app.translate.HyMtModelManager
+import java.io.File
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import com.example.translation_poc_app.data.history.AppDatabase
 import com.example.translation_poc_app.data.history.HistoryRepository
 import com.example.translation_poc_app.data.settings.SettingsRepository
@@ -63,6 +71,45 @@ object AppGraph {
             studyRepository ?: StudyRepository(database(context).study(), vocabularyRepository(context)).also {
                 studyRepository = it
             }
+        }
+
+    @Volatile
+    private var hyMtModels: HyMtModelManager? = null
+
+    @Volatile
+    private var hyMtRuntime: HyMtJniRuntime? = null
+
+    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    /** 온디바이스 번역 AI 모델 파일 관리 (NA-27). 받기는 설정에서 사용자가 시작할 때만. */
+    fun hyMtModels(context: Context): HyMtModelManager =
+        hyMtModels ?: synchronized(this) {
+            hyMtModels ?: run {
+                val app = context.applicationContext
+                HyMtModelManager(
+                    dir = File(app.filesDir, "models/hymt"),
+                    manifestUrl = BuildConfig.HYMT_MANIFEST_URL,
+                    scope = appScope,
+                    isUnmetered = {
+                        val cm = app.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+                        cm.activeNetwork != null && !cm.isActiveNetworkMetered
+                    },
+                    totalRamBytes = {
+                        val info = ActivityManager.MemoryInfo()
+                        (app.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(info)
+                        info.totalMem
+                    },
+                    freeSpace = { app.filesDir.usableSpace },
+                    onBeforeDelete = { hyMtRuntime?.unload() },
+                )
+            }.also { hyMtModels = it }
+        }
+
+    /** 온디바이스 번역 AI 실행기. 프로세스에서 하나만 두고, 안 쓰면 알아서 메모리에서 내린다 (NA-27). */
+    fun hyMtRuntime(context: Context): HyMtJniRuntime =
+        hyMtRuntime ?: synchronized(this) {
+            hyMtRuntime ?: HyMtJniRuntime(context.applicationContext, { hyMtModels(context).modelFile })
+                .also { hyMtRuntime = it }
         }
 
     @Volatile

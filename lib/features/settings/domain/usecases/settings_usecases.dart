@@ -242,6 +242,16 @@ final class ChangeSaveHistory implements UseCase<void, bool> {
   Future<void> call(bool enabled) => _repository.setSaveHistory(enabled);
 }
 
+/// 온디바이스 번역 AI 켜기 · 끄기 (NA-27).
+final class ChangeAiTranslation implements UseCase<void, bool> {
+  const ChangeAiTranslation(this._repository);
+
+  final SettingsRepository _repository;
+
+  @override
+  Future<void> call(bool enabled) => _repository.setAiTranslation(enabled);
+}
+
 /// 앱 캐시 용량 (바이트).
 final class GetCacheSize implements NoParamsUseCase<int> {
   const GetCacheSize(this._repository);

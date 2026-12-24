@@ -935,6 +935,54 @@ final class ChangeSaveHistoryProvider
 
 String _$changeSaveHistoryHash() => r'78057564c71d25daf868830b443cab74a2a2fb98';
 
+@ProviderFor(changeAiTranslation)
+final changeAiTranslationProvider = ChangeAiTranslationProvider._();
+
+final class ChangeAiTranslationProvider
+    extends
+        $FunctionalProvider<
+          ChangeAiTranslation,
+          ChangeAiTranslation,
+          ChangeAiTranslation
+        >
+    with $Provider<ChangeAiTranslation> {
+  ChangeAiTranslationProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'changeAiTranslationProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$changeAiTranslationHash();
+
+  @$internal
+  @override
+  $ProviderElement<ChangeAiTranslation> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ChangeAiTranslation create(Ref ref) {
+    return changeAiTranslation(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ChangeAiTranslation value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ChangeAiTranslation>(value),
+    );
+  }
+}
+
+String _$changeAiTranslationHash() =>
+    r'bc90197ea1e646d0da7d9243c3f49b538d5098e0';
+
 @ProviderFor(getCacheSize)
 final getCacheSizeProvider = GetCacheSizeProvider._();
 

@@ -24,6 +24,9 @@ abstract interface class SettingsRepository {
   Future<void> setSourceLanguage(String languageCode);
   Future<void> setSaveHistory(bool enabled);
 
+  /// 온디바이스 번역 AI 켜기 · 끄기 (NA-27).
+  Future<void> setAiTranslation(bool enabled);
+
   /// 네이티브 화면이 쓸 테마를 넘긴다.
   Future<void> setTheme(AppThemeChoice theme);
 

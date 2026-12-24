@@ -10,6 +10,8 @@ import 'package:translation_poc_app/features/history/di.dart';
 import 'package:translation_poc_app/features/history/domain/entities/history_entry.dart';
 import 'package:translation_poc_app/features/history/domain/repositories/history_repository.dart';
 import 'package:translation_poc_app/features/models/di.dart';
+import 'package:translation_poc_app/features/models/domain/entities/ai_model_status.dart';
+import 'package:translation_poc_app/features/models/domain/repositories/ai_model_repository.dart';
 import 'package:translation_poc_app/features/models/domain/repositories/model_repository.dart';
 import 'package:translation_poc_app/features/permission/di.dart';
 import 'package:translation_poc_app/features/permission/domain/entities/app_permissions.dart';
@@ -90,6 +92,10 @@ class FakeSettingsRepository implements SettingsRepository {
   @override
   Future<void> setSaveHistory(bool enabled) async =>
       settings = settings.copyWith(saveHistory: enabled);
+
+  @override
+  Future<void> setAiTranslation(bool enabled) async =>
+      settings = settings.copyWith(aiTranslation: enabled);
 
   int cacheSize = 134217728;
 
@@ -173,6 +179,49 @@ class FakeModelRepository implements ModelRepository {
   @override
   Future<void> delete(String languageCode) async =>
       installed.remove(languageCode);
+}
+
+/// 온디바이스 번역 AI 모델을 메모리에서 흉내 내는 가짜 저장소 (NA-27). [start]하면 받는 중이 되고 [finish]로 끝낸다.
+class FakeAiModelRepository implements AiModelRepository {
+  FakeAiModelRepository([AiModelStatus status = const AiModelStatus()])
+    : current = status;
+
+  AiModelStatus current;
+  bool? lastWifiOnly;
+
+  @override
+  Future<AiModelStatus> status() async => current;
+
+  @override
+  Future<AiModelDownloadInfo> downloadInfo() async => const AiModelDownloadInfo(
+    version: '1',
+    sizeBytes: 1000,
+    wifiConnected: true,
+    freeBytes: 1 << 40,
+  );
+
+  @override
+  Future<void> start({required bool wifiOnly}) async {
+    lastWifiOnly = wifiOnly;
+    current = const AiModelStatus(
+      phase: AiModelPhase.downloading,
+      downloadedBytes: 100,
+      totalBytes: 1000,
+    );
+  }
+
+  void finish() => current = const AiModelStatus(
+    phase: AiModelPhase.installed,
+    downloadedBytes: 1000,
+    totalBytes: 1000,
+  );
+
+  @override
+  Future<void> cancel() async =>
+      current = const AiModelStatus(downloadedBytes: 100);
+
+  @override
+  Future<void> delete() async => current = const AiModelStatus();
 }
 
 /// 기록을 메모리에 들고 있는 가짜 번역 기록 저장소 (최신순).

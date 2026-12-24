@@ -51,6 +51,8 @@ class SettingsNativeDataSource {
 
   Future<void> setSaveHistory(bool enabled) => _api.setSaveHistory(enabled);
 
+  Future<void> setAiTranslation(bool enabled) => _api.setAiTranslation(enabled);
+
   Future<void> setTheme(pigeon.ThemeSetting theme) => _api.setTheme(theme);
 
   Future<int> getCacheBytes() => _api.getCacheBytes();

@@ -5,6 +5,9 @@ import android.util.Log
 import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -31,23 +34,40 @@ class HyMtJniRuntime(
     private val context: Context,
     private val modelFile: () -> File,
     private val threads: Int = DEFAULT_THREADS,
+    private val idleUnloadMs: Long = IDLE_UNLOAD_MS,
 ) : HyMtRuntime {
 
     private val lock = Mutex()
     private var loaded: File? = null
+    private val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.Default)
+    private var idleJob: kotlinx.coroutines.Job? = null
 
     override fun isModelReady(): Boolean = modelFile().let { it.isFile && it.length() > MIN_MODEL_BYTES }
 
     override suspend fun generate(prompt: String, maxTokens: Int): String = lock.withLock {
-        withContext(Dispatchers.Default) {
-            ensureLoaded()
-            try {
-                val bytes = runCancellable(prompt, maxTokens) ?: throw HyMtException("생성 실패")
-                String(bytes, Charsets.UTF_8)
-            } catch (e: CancellationException) {
-                HyMtNative.cancel()
-                throw e
+        idleJob?.cancel()
+        try {
+            withContext(Dispatchers.Default) {
+                ensureLoaded()
+                try {
+                    val bytes = runCancellable(prompt, maxTokens) ?: throw HyMtException("생성 실패")
+                    String(bytes, Charsets.UTF_8)
+                } catch (e: CancellationException) {
+                    HyMtNative.cancel()
+                    throw e
+                }
             }
+        } finally {
+            scheduleIdleUnload()
+        }
+    }
+
+    // 한동안 번역이 없으면 모델(메모리 약 2GB)을 내린다. 다음 번역 때 다시 읽는다.
+    private fun scheduleIdleUnload() {
+        idleJob?.cancel()
+        idleJob = scope.launch {
+            delay(idleUnloadMs)
+            lock.withLock { unloadLocked() }
         }
     }
 
@@ -81,8 +101,12 @@ class HyMtJniRuntime(
         loaded = file
     }
 
-    @Synchronized
     override fun unload() {
+        HyMtNative.cancel()
+        runBlocking { lock.withLock { unloadLocked() } }
+    }
+
+    private fun unloadLocked() {
         if (loaded != null) {
             HyMtNative.free()
             loaded = null
@@ -95,6 +119,9 @@ class HyMtJniRuntime(
         /** 측정에서 4스레드가 가장 빨랐다 (Note20, docs/ai-poc 참고). */
         const val DEFAULT_THREADS = 4
         const val CONTEXT_TOKENS = 2048
+
+        /** 이만큼 번역이 없으면 모델을 메모리에서 내린다. */
+        const val IDLE_UNLOAD_MS = 3 * 60 * 1000L
 
         /** 1.1GB 모델이 덜 받아진 파일을 걸러내는 하한. */
         const val MIN_MODEL_BYTES = 500L * 1024 * 1024
