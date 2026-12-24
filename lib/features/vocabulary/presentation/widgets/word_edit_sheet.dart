@@ -370,7 +370,7 @@ class _WordEditSheetState extends ConsumerState<WordEditSheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final books = ref.watch(wordbooksViewModelProvider).value ?? const [];
+    final books = ref.watch(myWordbooksProvider).value ?? const [];
     // 단어장이 하나도 없으면 바로 새로 만든다.
     final creating = _creating(books);
     final selectedId = _effectiveBookId(books);

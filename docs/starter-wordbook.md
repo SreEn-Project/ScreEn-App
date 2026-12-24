@@ -98,3 +98,7 @@ Wiktextract(kaikki.org)로 만든 **한 단어 · 여러 뜻** 데이터. 앱의
 - 뜻은 출처별로 나눠 담았다: `ko`(한국어판 Wiktionary) · `ko_kr`(한국어기초사전 역방향) · `ko_tr`(영어판의 한국어 번역칸) · `en`. `ok=1`은 두 출처 이상이 같은 뜻을 가리킨 단어.
 - **저작권 주의**: 한국어판 Wiktionary 뜻풀이 일부는 문체 · 기호(㉹ · ㉶, "(to sb)")가 시판 영한사전과 비슷하다. 옮겨 적은 글인지 확인하지 못했다. 긴 뜻풀이를 그대로 싣지 말고 짧은 뜻으로 새로 쓰고, 기초사전과 맞춰 본다.
 - 이름 · 약어 · 변화형이 일부 섞여 있어 단어장을 만들 때 걸러야 한다.
+
+## 앱에서 받는 파일 (AD-24)
+- `dist/wordbooks/app/en-ko/<id>.json`: `{schema, id, language, target, license, licenseUrl, source, count, words:[{w 단어, p 품사, m 뜻, i 발음?, x 예문?}]}`. 자주 쓰는 순서.
+- 뜻을 고칠 때: `meanings/en_ko.txt` 수정 → `python tools/starter_wordbook/build_app.py dist/wordbooks` → 커밋 · push → `BuiltInWordbooks.kt`의 커밋 · 크기 · 해시를 바꾼다. `BuiltInWordbooksTest`가 파일과 값이 같은지 검사한다. 이미 받은 사용자의 단어장은 바뀌지 않는다.

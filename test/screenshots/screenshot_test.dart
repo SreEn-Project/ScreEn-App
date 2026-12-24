@@ -6,6 +6,7 @@ library;
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -22,6 +23,7 @@ import 'package:translation_poc_app/app/theme/app_theme.dart';
 import 'package:translation_poc_app/core/ui/ui.dart';
 import 'package:translation_poc_app/l10n/app_localizations.dart';
 
+import 'package:translation_poc_app/features/vocabulary/domain/entities/built_in_wordbook.dart';
 import 'package:translation_poc_app/features/vocabulary/domain/entities/vocabulary.dart';
 
 import 'package:translation_poc_app/features/study_goal/domain/entities/study_goal.dart';
@@ -149,6 +151,7 @@ Widget _route(
   ServiceStatus service = ServiceStatus.stopped,
   FakeSettingsRepository? settings,
   FakeVocabularyRepository? vocabulary,
+  FakeBuiltInWordbookRepository? builtIn,
   StudyStreak? streak,
   FakeHistoryRepository? history,
   FakeStudyGoalRepository? study,
@@ -159,6 +162,7 @@ Widget _route(
       service: service,
       settings: settings,
       vocabulary: vocabulary,
+      builtIn: builtIn,
       history: history,
       permissionsGranted: location != AppRoutes.permission,
     ),
@@ -240,6 +244,78 @@ void main() {
   });
 
   tearDown(() {});
+
+  // 기본 제공 단어장 (AD-24): 실제 파일(dist/wordbooks)의 단어로 그린다.
+  // 실행: flutter test --run-skipped -t screenshot test/screenshots --plain-name built_in
+  testWidgets('built_in', (tester) async {
+    addTearDown(tester.view.reset);
+    debugDisableShadows = false;
+    const sizes = {
+      'daily': 2796,
+      'spoken': 719,
+      'toeic': 1231,
+      'business': 1732,
+      'academic': 950,
+    };
+    final toeic =
+        (jsonDecode(
+              File('dist/wordbooks/app/en-ko/toeic.json').readAsStringSync(),
+            ) as Map<String, dynamic>)['words']
+            as List<dynamic>;
+    final vocabulary = FakeVocabularyRepository(
+      books: [
+        Wordbook(
+          id: 7,
+          name: '토익 영어',
+          wordCount: 0,
+          memorizedCount: 0,
+          createdAt: DateTime(2026, 12, 24),
+          builtInId: 'en-toeic',
+        ),
+      ],
+      words: [
+        for (final (i, w) in toeic.cast<Map<String, dynamic>>().indexed)
+          VocabularyWord(
+            id: i + 1,
+            wordbookId: 7,
+            word: w['w'] as String,
+            meaning: w['m'] as String,
+            pronunciation: w['i'] as String?,
+            partOfSpeech: w['p'] as String?,
+            sentence: w['x'] as String?,
+            sourceLanguage: 'en',
+            targetLanguage: 'ko',
+            memorized: i < 180,
+            savedAt: DateTime(2026, 12, 24).subtract(Duration(seconds: i)),
+          ),
+      ],
+    );
+    final builtIn = FakeBuiltInWordbookRepository(
+      books: [
+        for (final MapEntry(:key, :value) in sizes.entries)
+          BuiltInWordbook(
+            id: 'en-$key',
+            language: 'en',
+            wordCount: value,
+            sizeBytes: 100000,
+          ),
+      ],
+    );
+    await _setSize(tester, _phone);
+    for (final (name, path) in [
+      ('80_builtin_tab', AppRoutes.vocabulary),
+      ('81_builtin_all', AppRoutes.builtInWordbooks),
+      ('82_builtin_detail', AppRoutes.wordbookPath(7)),
+      ('83_builtin_word', AppRoutes.wordPath(9)),
+    ]) {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        _route(path, vocabulary: vocabulary, builtIn: builtIn),
+      );
+      await _shoot(tester, name);
+    }
+    debugDisableShadows = true;
+  });
 
   testWidgets('screenshots', (tester) async {
     addTearDown(tester.view.reset);

@@ -56,6 +56,17 @@ class WordbooksViewModel extends _$WordbooksViewModel {
   }
 }
 
+/// 직접 만든 단어장만 (내 단어장 · 단어를 저장할 곳). 기본 제공 단어장은 뺀다 (AD-24).
+@riverpod
+AsyncValue<List<Wordbook>> myWordbooks(Ref ref) => ref
+    .watch(wordbooksViewModelProvider)
+    .whenData(
+      (books) => [
+        for (final book in books)
+          if (!book.isBuiltIn) book,
+      ],
+    );
+
 /// 단어장 줄에서 넘겨 보여 줄 "단어 · 뜻" (단어장마다 최근 것 3개).
 @riverpod
 Future<Map<int, List<String>>> wordbookSamples(Ref ref) async {

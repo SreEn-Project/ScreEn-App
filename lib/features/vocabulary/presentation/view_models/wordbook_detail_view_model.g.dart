@@ -53,7 +53,7 @@ final class WordbookDetailViewModelProvider
 }
 
 String _$wordbookDetailViewModelHash() =>
-    r'e395bde48af1e38f0ef097250ee7f4503cc62039';
+    r'263677ec54a1728741bb107b557a3a32db45055a';
 
 final class WordbookDetailViewModelFamily extends $Family
     with

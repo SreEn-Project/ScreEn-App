@@ -317,6 +317,7 @@ class Wordbook {
     this.icon,
     this.language,
     this.lastStudiedAtMs,
+    this.builtInId,
   });
 
   int id;
@@ -336,6 +337,37 @@ class Wordbook {
 
   /// 마지막으로 외우거나 틀린 시각 (내 단어장 "최근 학습순"). 학습한 적 없으면 null.
   int? lastStudiedAtMs;
+
+  /// 기본 제공 단어장이면 [BuiltInWordbook.id], 직접 만든 것이면 null (AD-24).
+  String? builtInId;
+}
+
+/// 받을 수 있는 기본 제공 단어장 (AD-24). 받으면 [Wordbook.builtInId]가 [id]인 단어장이 생긴다.
+class BuiltInWordbook {
+  BuiltInWordbook({
+    required this.id,
+    required this.language,
+    required this.wordCount,
+    required this.sizeBytes,
+  });
+
+  String id;
+  String language;
+  int wordCount;
+  int sizeBytes;
+}
+
+/// 받기 결과: 끝남 · 인터넷 문제 · 파일이 잘못됨.
+enum BuiltInDownloadResult { done, network, failed }
+
+/// 기본 제공 단어장 (AD-24). 목록은 앱에 들어 있고 파일만 내려받는다.
+@HostApi()
+abstract class BuiltInWordbookHostApi {
+  List<BuiltInWordbook> getBuiltInWordbooks();
+
+  /// 받아서 [name] 단어장으로 넣는다. 이미 받았으면 done.
+  @async
+  BuiltInDownloadResult downloadBuiltInWordbook(String id, String name);
 }
 
 /// 최근 틀린 단어 (AD-23, 홈 "모르는 단어").

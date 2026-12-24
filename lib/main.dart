@@ -6,6 +6,7 @@ import 'app/app.dart';
 
 void main() {
   LicenseRegistry.addLicense(_wordListLicense);
+  LicenseRegistry.addLicense(_builtInWordbookLicense);
   LicenseRegistry.addLicense(_paddleOcrLicense);
   runApp(const ProviderScope(child: App()));
 }
@@ -19,6 +20,20 @@ Stream<LicenseEntry> _wordListLicense() async* {
     'NGSL, NAWL, TSL and BSL word lists by Browne, Culligan & Phillips '
     '(newgeneralservicelist.com). Changes: words extracted and counted.\n\n'
     'Licensed under CC BY-SA 4.0: '
+    'https://creativecommons.org/licenses/by-sa/4.0/',
+  );
+}
+
+/// 기본 제공 단어장의 출처 (#209, CC BY-SA 4.0 표기 의무).
+Stream<LicenseEntry> _builtInWordbookLicense() async* {
+  yield const LicenseEntryWithLineBreaks(
+    ['Built-in wordbooks (Wiktionary, NGSL)'],
+    'Pronunciations and example sentences are from Wiktionary (Wiktionary '
+    'contributors, via Wiktextract / kaikki.org). Word selection and order '
+    'are from the NGSL, NGSL-Spoken, TSL, BSL and NAWL word lists by Browne, '
+    'Culligan & Phillips (newgeneralservicelist.com). Changes: words matched '
+    'and filtered, Korean meanings written for this app.\n\n'
+    'The wordbook files are licensed under CC BY-SA 4.0: '
     'https://creativecommons.org/licenses/by-sa/4.0/',
   );
 }

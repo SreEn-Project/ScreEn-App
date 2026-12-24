@@ -5,6 +5,7 @@ import android.content.Context
 import com.example.translation_poc_app.data.history.AppDatabase
 import com.example.translation_poc_app.data.history.HistoryRepository
 import com.example.translation_poc_app.data.settings.SettingsRepository
+import com.example.translation_poc_app.data.vocabulary.BuiltInWordbooks
 import com.example.translation_poc_app.data.vocabulary.VocabularyRepository
 import com.example.translation_poc_app.ocr.PaddleModels
 
@@ -52,6 +53,15 @@ object AppGraph {
             vocabularyRepository ?: VocabularyRepository(database(context).vocabulary()).also {
                 vocabularyRepository = it
             }
+        }
+
+    @Volatile
+    private var builtInWordbooks: BuiltInWordbooks? = null
+
+    /** 기본 제공 단어장 받기 (AD-24). */
+    fun builtInWordbooks(context: Context): BuiltInWordbooks =
+        builtInWordbooks ?: synchronized(this) {
+            builtInWordbooks ?: BuiltInWordbooks(database(context).vocabulary()).also { builtInWordbooks = it }
         }
 
     @Volatile

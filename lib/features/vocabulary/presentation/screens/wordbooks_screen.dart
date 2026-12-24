@@ -8,6 +8,7 @@ import '../../../../app/theme/app_tokens.dart';
 import '../../../../app/theme/app_type.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../view_models/built_in_wordbooks_view_model.dart';
 import '../view_models/wordbooks_view_model.dart';
 import '../widgets/built_in_card.dart';
 import '../widgets/wordbook_card.dart';
@@ -24,7 +25,8 @@ class WordbooksScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final model = ref.read(wordbooksViewModelProvider.notifier);
-    final books = ref.watch(wordbooksViewModelProvider).value;
+    final books = ref.watch(myWordbooksProvider).value;
+    final builtIn = ref.watch(builtInWordbooksProvider).value ?? const [];
     final samples = ref.watch(wordbookSamplesProvider).value ?? const {};
     final totalWords = books?.fold<int>(0, (sum, b) => sum + b.wordCount) ?? 0;
 
@@ -120,7 +122,7 @@ class WordbooksScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: AppTokens.space8),
-        if (builtInWordbooks.isEmpty)
+        if (builtIn.isEmpty)
           AppEmptyState(
             icon: Symbols.library_books_rounded,
             title: l10n.vocabBuiltInEmpty,
@@ -136,10 +138,10 @@ class WordbooksScreen extends ConsumerWidget {
                 AppTokens.pagePadding,
                 AppTokens.space24,
               ),
-              itemCount: builtInWordbooks.length,
+              itemCount: builtIn.length,
               separatorBuilder: (_, _) =>
                   const SizedBox(width: AppTokens.space12),
-              itemBuilder: (_, i) => BuiltInCard(book: builtInWordbooks[i]),
+              itemBuilder: (_, i) => BuiltInCard(book: builtIn[i]),
             ),
           ),
         const SizedBox(height: AppTokens.space8),

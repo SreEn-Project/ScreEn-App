@@ -221,6 +221,54 @@ final class VocabularyHostApiProvider
 
 String _$vocabularyHostApiHash() => r'79a988f0c63c6e78c934eec0906b52266856e404';
 
+@ProviderFor(builtInWordbookHostApi)
+final builtInWordbookHostApiProvider = BuiltInWordbookHostApiProvider._();
+
+final class BuiltInWordbookHostApiProvider
+    extends
+        $FunctionalProvider<
+          BuiltInWordbookHostApi,
+          BuiltInWordbookHostApi,
+          BuiltInWordbookHostApi
+        >
+    with $Provider<BuiltInWordbookHostApi> {
+  BuiltInWordbookHostApiProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'builtInWordbookHostApiProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$builtInWordbookHostApiHash();
+
+  @$internal
+  @override
+  $ProviderElement<BuiltInWordbookHostApi> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  BuiltInWordbookHostApi create(Ref ref) {
+    return builtInWordbookHostApi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(BuiltInWordbookHostApi value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<BuiltInWordbookHostApi>(value),
+    );
+  }
+}
+
+String _$builtInWordbookHostApiHash() =>
+    r'21076f07b4cb8b43e8ead6d6553ce16657b90c1c';
+
 @ProviderFor(studyHostApi)
 final studyHostApiProvider = StudyHostApiProvider._();
 

@@ -965,3 +965,10 @@
 
 ## 기본 단어장 데이터 파일 (#209)
 - `dist/wordbooks/`에 영어 종류별 5권(일상 · 회화 · 토익 · 비즈니스 · 학술) + ko/ja/zh 자주 쓰는 단어 + `index.json` 생성(en 3000 · 나머지 1000 표제어, 뜻 한 단어 여러 개). 생성 스크립트 `tools/starter_wordbook/`. pubspec 변경 없음. 앱 연결 · 내려받기은 아직 없음. 상세 [starter-wordbook.md](starter-wordbook.md), 결정 D-102.
+
+## 기본 단어장 앱에 등록 (AD-24, #209)
+- 영어 5권(일상 2,796 · 회화 719 · 토익 1,231 · 비즈니스 1,732 · 학술 950)에 한국어 뜻을 새로 써서 `dist/wordbooks/app/en-ko/`에 앱용 파일로 만들었다(`tools/starter_wordbook/build_app.py`).
+- 앱: 단어장 화면 "기본 제공"에서 받기 → 단어장으로 저장 → 학습. Room 버전 7(`builtInId`), Pigeon `BuiltInWordbookHostApi`, 긴 목록용 `AppTileSliver`. 라이선스 화면에 출처 추가. 결정 D-103.
+- 새 디자인(#248)을 합친 위에서 작업했다. pubspec · Gradle · Manifest 변경 없음.
+- 확인: analyze 0, Flutter 테스트 · 네이티브 단위 테스트 통과, debug APK 빌드. 기기 확인 전: 실제 받기, v6 → v7 업데이트, 2,796개 저장 시간.
+- 남은 일: 일본어 · 중국어 단어장, 기본 제공 단어도 검색되게 하기.

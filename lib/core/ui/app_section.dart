@@ -118,6 +118,58 @@ class AppTileGroup extends StatelessWidget {
   }
 }
 
+/// [AppTileGroup]과 같은 모양의 긴 목록: 보이는 줄만 그린다. `CustomScrollView` 안에서 쓴다.
+class AppTileSliver extends StatelessWidget {
+  const AppTileSliver({
+    super.key,
+    required this.itemCount,
+    required this.itemBuilder,
+  });
+
+  final int itemCount;
+  final IndexedWidgetBuilder itemBuilder;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    const corner = Radius.circular(AppTileGroup.radius);
+    return SliverPadding(
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.pagePadding),
+      sliver: SliverList.builder(
+        itemCount: itemCount,
+        itemBuilder: (context, i) {
+          final first = i == 0;
+          final last = i == itemCount - 1;
+          final row = ColoredBox(
+            color: colors.surfaceContainer,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (!first)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppTileGroup.dividerInset,
+                    ),
+                    child: Container(height: 1, color: colors.outline),
+                  ),
+                itemBuilder(context, i),
+              ],
+            ),
+          );
+          if (!first && !last) return row;
+          return ClipRRect(
+            borderRadius: BorderRadius.vertical(
+              top: first ? corner : Radius.zero,
+              bottom: last ? corner : Radius.zero,
+            ),
+            child: row,
+          );
+        },
+      ),
+    );
+  }
+}
+
 /// 파스텔 카드: 옅은 한 색 면 + 옅은 회색 그림자(색 번짐 없음), 모서리 16.
 /// 홈 바로가기 · 학습 방식 카드처럼 눌러서 들어가는 덩어리에 쓴다.
 class AppPastelCard extends StatelessWidget {

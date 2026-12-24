@@ -281,6 +281,19 @@ enum class ContactOnlineResult(val raw: Int) {
   }
 }
 
+/** 받기 결과: 끝남 · 인터넷 문제 · 파일이 잘못됨. */
+enum class BuiltInDownloadResult(val raw: Int) {
+  DONE(0),
+  NETWORK(1),
+  FAILED(2);
+
+  companion object {
+    fun ofRaw(raw: Int): BuiltInDownloadResult? {
+      return values().firstOrNull { it.raw == raw }
+    }
+  }
+}
+
 enum class VocabSort(val raw: Int) {
   NEWEST(0),
   OLDEST(1),
@@ -654,7 +667,9 @@ data class Wordbook (
   val icon: String? = null,
   val language: String? = null,
   /** 마지막으로 외우거나 틀린 시각 (내 단어장 "최근 학습순"). 학습한 적 없으면 null. */
-  val lastStudiedAtMs: Long? = null
+  val lastStudiedAtMs: Long? = null,
+  /** 기본 제공 단어장이면 [BuiltInWordbook.id], 직접 만든 것이면 null (AD-24). */
+  val builtInId: String? = null
 )
  {
   companion object {
@@ -670,7 +685,8 @@ data class Wordbook (
       val icon = pigeonVar_list[8] as String?
       val language = pigeonVar_list[9] as String?
       val lastStudiedAtMs = pigeonVar_list[10] as Long?
-      return Wordbook(id, name, wordCount, memorizedCount, correctCount, attemptCount, createdAtMs, color, icon, language, lastStudiedAtMs)
+      val builtInId = pigeonVar_list[11] as String?
+      return Wordbook(id, name, wordCount, memorizedCount, correctCount, attemptCount, createdAtMs, color, icon, language, lastStudiedAtMs, builtInId)
     }
   }
   fun toList(): List<Any?> {
@@ -686,6 +702,7 @@ data class Wordbook (
       icon,
       language,
       lastStudiedAtMs,
+      builtInId,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -696,7 +713,7 @@ data class Wordbook (
       return true
     }
     val other = other as Wordbook
-    return TranslatorApiPigeonUtils.deepEquals(this.id, other.id) && TranslatorApiPigeonUtils.deepEquals(this.name, other.name) && TranslatorApiPigeonUtils.deepEquals(this.wordCount, other.wordCount) && TranslatorApiPigeonUtils.deepEquals(this.memorizedCount, other.memorizedCount) && TranslatorApiPigeonUtils.deepEquals(this.correctCount, other.correctCount) && TranslatorApiPigeonUtils.deepEquals(this.attemptCount, other.attemptCount) && TranslatorApiPigeonUtils.deepEquals(this.createdAtMs, other.createdAtMs) && TranslatorApiPigeonUtils.deepEquals(this.color, other.color) && TranslatorApiPigeonUtils.deepEquals(this.icon, other.icon) && TranslatorApiPigeonUtils.deepEquals(this.language, other.language) && TranslatorApiPigeonUtils.deepEquals(this.lastStudiedAtMs, other.lastStudiedAtMs)
+    return TranslatorApiPigeonUtils.deepEquals(this.id, other.id) && TranslatorApiPigeonUtils.deepEquals(this.name, other.name) && TranslatorApiPigeonUtils.deepEquals(this.wordCount, other.wordCount) && TranslatorApiPigeonUtils.deepEquals(this.memorizedCount, other.memorizedCount) && TranslatorApiPigeonUtils.deepEquals(this.correctCount, other.correctCount) && TranslatorApiPigeonUtils.deepEquals(this.attemptCount, other.attemptCount) && TranslatorApiPigeonUtils.deepEquals(this.createdAtMs, other.createdAtMs) && TranslatorApiPigeonUtils.deepEquals(this.color, other.color) && TranslatorApiPigeonUtils.deepEquals(this.icon, other.icon) && TranslatorApiPigeonUtils.deepEquals(this.language, other.language) && TranslatorApiPigeonUtils.deepEquals(this.lastStudiedAtMs, other.lastStudiedAtMs) && TranslatorApiPigeonUtils.deepEquals(this.builtInId, other.builtInId)
   }
 
   override fun hashCode(): Int {
@@ -712,10 +729,64 @@ data class Wordbook (
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.icon)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.language)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.lastStudiedAtMs)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.builtInId)
     return result
   }
   override fun toString(): String {
-    return "Wordbook(id=$id, name=$name, wordCount=$wordCount, memorizedCount=$memorizedCount, correctCount=$correctCount, attemptCount=$attemptCount, createdAtMs=$createdAtMs, color=$color, icon=$icon, language=$language, lastStudiedAtMs=$lastStudiedAtMs)"
+    return "Wordbook(id=$id, name=$name, wordCount=$wordCount, memorizedCount=$memorizedCount, correctCount=$correctCount, attemptCount=$attemptCount, createdAtMs=$createdAtMs, color=$color, icon=$icon, language=$language, lastStudiedAtMs=$lastStudiedAtMs, builtInId=$builtInId)"
+  }
+}
+
+/**
+ * 받을 수 있는 기본 제공 단어장 (AD-24). 받으면 [Wordbook.builtInId]가 [id]인 단어장이 생긴다.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class BuiltInWordbook (
+  val id: String,
+  val language: String,
+  val wordCount: Long,
+  val sizeBytes: Long
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): BuiltInWordbook {
+      val id = pigeonVar_list[0] as String
+      val language = pigeonVar_list[1] as String
+      val wordCount = pigeonVar_list[2] as Long
+      val sizeBytes = pigeonVar_list[3] as Long
+      return BuiltInWordbook(id, language, wordCount, sizeBytes)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      id,
+      language,
+      wordCount,
+      sizeBytes,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as BuiltInWordbook
+    return TranslatorApiPigeonUtils.deepEquals(this.id, other.id) && TranslatorApiPigeonUtils.deepEquals(this.language, other.language) && TranslatorApiPigeonUtils.deepEquals(this.wordCount, other.wordCount) && TranslatorApiPigeonUtils.deepEquals(this.sizeBytes, other.sizeBytes)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.id)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.language)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.wordCount)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.sizeBytes)
+    return result
+  }
+  override fun toString(): String {
+    return "BuiltInWordbook(id=$id, language=$language, wordCount=$wordCount, sizeBytes=$sizeBytes)"
   }
 }
 
@@ -1346,85 +1417,95 @@ private open class TranslatorApiPigeonCodec : StandardMessageCodec() {
       }
       135.toByte() -> {
         return (readValue(buffer) as Long?)?.let {
-          VocabSort.ofRaw(it.toInt())
+          BuiltInDownloadResult.ofRaw(it.toInt())
         }
       }
       136.toByte() -> {
-        return (readValue(buffer) as? List<Any?>)?.let {
-          GlossaryEntry.fromList(it)
+        return (readValue(buffer) as Long?)?.let {
+          VocabSort.ofRaw(it.toInt())
         }
       }
       137.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          AppSettings.fromList(it)
+          GlossaryEntry.fromList(it)
         }
       }
       138.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          ContactMail.fromList(it)
+          AppSettings.fromList(it)
         }
       }
       139.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          OnlineInquiry.fromList(it)
+          ContactMail.fromList(it)
         }
       }
       140.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          TranslationRecord.fromList(it)
+          OnlineInquiry.fromList(it)
         }
       }
       141.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          Wordbook.fromList(it)
+          TranslationRecord.fromList(it)
         }
       }
       142.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WrongWord.fromList(it)
+          Wordbook.fromList(it)
         }
       }
       143.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordMeaning.fromList(it)
+          BuiltInWordbook.fromList(it)
         }
       }
       144.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordbookProgress.fromList(it)
+          WrongWord.fromList(it)
         }
       }
       145.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          VocabWord.fromList(it)
+          WordMeaning.fromList(it)
         }
       }
       146.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordAnswer.fromList(it)
+          WordbookProgress.fromList(it)
         }
       }
       147.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          VocabWordInput.fromList(it)
+          VocabWord.fromList(it)
         }
       }
       148.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          StudyGoal.fromList(it)
+          WordAnswer.fromList(it)
         }
       }
       149.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          StudyDay.fromList(it)
+          VocabWordInput.fromList(it)
         }
       }
       150.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          ServiceStateChanged.fromList(it)
+          StudyGoal.fromList(it)
         }
       }
       151.toByte() -> {
+        return (readValue(buffer) as? List<Any?>)?.let {
+          StudyDay.fromList(it)
+        }
+      }
+      152.toByte() -> {
+        return (readValue(buffer) as? List<Any?>)?.let {
+          ServiceStateChanged.fromList(it)
+        }
+      }
+      153.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
           SettingsChanged.fromList(it)
         }
@@ -1458,72 +1539,80 @@ private open class TranslatorApiPigeonCodec : StandardMessageCodec() {
         stream.write(134)
         writeValue(stream, value.raw.toLong())
       }
-      is VocabSort -> {
+      is BuiltInDownloadResult -> {
         stream.write(135)
         writeValue(stream, value.raw.toLong())
       }
-      is GlossaryEntry -> {
+      is VocabSort -> {
         stream.write(136)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is AppSettings -> {
+      is GlossaryEntry -> {
         stream.write(137)
         writeValue(stream, value.toList())
       }
-      is ContactMail -> {
+      is AppSettings -> {
         stream.write(138)
         writeValue(stream, value.toList())
       }
-      is OnlineInquiry -> {
+      is ContactMail -> {
         stream.write(139)
         writeValue(stream, value.toList())
       }
-      is TranslationRecord -> {
+      is OnlineInquiry -> {
         stream.write(140)
         writeValue(stream, value.toList())
       }
-      is Wordbook -> {
+      is TranslationRecord -> {
         stream.write(141)
         writeValue(stream, value.toList())
       }
-      is WrongWord -> {
+      is Wordbook -> {
         stream.write(142)
         writeValue(stream, value.toList())
       }
-      is WordMeaning -> {
+      is BuiltInWordbook -> {
         stream.write(143)
         writeValue(stream, value.toList())
       }
-      is WordbookProgress -> {
+      is WrongWord -> {
         stream.write(144)
         writeValue(stream, value.toList())
       }
-      is VocabWord -> {
+      is WordMeaning -> {
         stream.write(145)
         writeValue(stream, value.toList())
       }
-      is WordAnswer -> {
+      is WordbookProgress -> {
         stream.write(146)
         writeValue(stream, value.toList())
       }
-      is VocabWordInput -> {
+      is VocabWord -> {
         stream.write(147)
         writeValue(stream, value.toList())
       }
-      is StudyGoal -> {
+      is WordAnswer -> {
         stream.write(148)
         writeValue(stream, value.toList())
       }
-      is StudyDay -> {
+      is VocabWordInput -> {
         stream.write(149)
         writeValue(stream, value.toList())
       }
-      is ServiceStateChanged -> {
+      is StudyGoal -> {
         stream.write(150)
         writeValue(stream, value.toList())
       }
-      is SettingsChanged -> {
+      is StudyDay -> {
         stream.write(151)
+        writeValue(stream, value.toList())
+      }
+      is ServiceStateChanged -> {
+        stream.write(152)
+        writeValue(stream, value.toList())
+      }
+      is SettingsChanged -> {
+        stream.write(153)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -2326,6 +2415,63 @@ interface HistoryHostApi {
               val wrapped: List<Any?> = try {
                 api.clearHistory()
                 listOf(null)
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+    }
+  }
+}
+/**
+ * 기본 제공 단어장 (AD-24). 목록은 앱에 들어 있고 파일만 내려받는다.
+ *
+ * Generated interface from Pigeon that represents a handler of messages from Flutter.
+ */
+interface BuiltInWordbookHostApi {
+  fun getBuiltInWordbooks(): List<BuiltInWordbook>
+  /** 받아서 [name] 단어장으로 넣는다. 이미 받았으면 done. */
+  suspend fun downloadBuiltInWordbook(id: String, name: String): BuiltInDownloadResult
+
+  companion object {
+    /** The codec used by BuiltInWordbookHostApi. */
+    val codec: MessageCodec<Any?> by lazy {
+      TranslatorApiPigeonCodec()
+    }
+    /** Sets up an instance of `BuiltInWordbookHostApi` to handle messages through the `binaryMessenger`. */
+    @JvmOverloads
+    fun setUp(binaryMessenger: BinaryMessenger, api: BuiltInWordbookHostApi?, messageChannelSuffix: String = "") {
+      val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.BuiltInWordbookHostApi.getBuiltInWordbooks$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              listOf(api.getBuiltInWordbooks())
+            } catch (exception: Throwable) {
+              TranslatorApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.BuiltInWordbookHostApi.downloadBuiltInWordbook$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val idArg = args[0] as String
+            val nameArg = args[1] as String
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.downloadBuiltInWordbook(idArg, nameArg))
               } catch (exception: Throwable) {
                 TranslatorApiPigeonUtils.wrapError(exception)
               }

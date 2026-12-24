@@ -31,7 +31,7 @@ class _AllWordsScreenState extends ConsumerState<AllWordsScreen> {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(allWordsViewModelProvider).value;
     final model = ref.read(allWordsViewModelProvider.notifier);
-    final books = ref.watch(wordbooksViewModelProvider).value ?? const [];
+    final books = ref.watch(myWordbooksProvider).value ?? const [];
     final words = state?.words ?? const <VocabularyWord>[];
     final labels = {
       _View.byBook: l10n.vocabGroupByBook,

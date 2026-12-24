@@ -115,14 +115,18 @@ class GetAllWordsParams {
     this.query = '',
     this.sort = WordSort.newest,
     this.filter = WordFilter.all,
+    this.includeBuiltIn = false,
   });
 
   final String query;
   final WordSort sort;
   final WordFilter filter;
+
+  /// 기본 제공 단어장의 단어도 넣을지 (AD-24). 수천 개라 목록 · 검색에서는 뺀다.
+  final bool includeBuiltIn;
 }
 
-/// 전체 단어: 모든 단어장의 단어를 한 단어씩 모아 보여 준다 (AD-05).
+/// 전체 단어: 직접 만든 모든 단어장의 단어를 한 단어씩 모아 보여 준다 (AD-05).
 /// 정답률 · 외움은 단어가 들어 있는 모든 단어장의 진도를 합친 값이다
 /// (맞힌 횟수 · 푼 횟수는 합, 외움은 든 모든 단어장에서 외웠을 때만).
 final class GetAllWords
@@ -137,6 +141,7 @@ final class GetAllWords
     final books = <int, List<int>>{};
     final allMemorized = <int, bool>{};
     for (final book in await _repository.wordbooks()) {
+      if (book.isBuiltIn && !params.includeBuiltIn) continue;
       final words = await _repository.words(
         book.id,
         query: params.query.trim(),
@@ -464,10 +469,14 @@ final class CreateWordTest
       ];
     }
 
-    // 같은 단어장 → 다른 단어장 순으로 오답 후보를 모은다.
+    // 같은 단어장 → 다른 단어장 순으로 오답 후보를 모은다. 같은 단어장만으로 넉넉하면 다른 단어장은 읽지 않는다.
     final others = <VocabularyWord>[];
     final seen = {for (final word in targets) word.id};
-    for (final book in await _repository.wordbooks()) {
+    final enough =
+        {for (final w in own) w.meaning.trim().toLowerCase()}.length >=
+        choiceCount;
+    for (final book
+        in enough ? const <Wordbook>[] : await _repository.wordbooks()) {
       if (params.selection.contains(book.id)) continue;
       for (final word in await _repository.words(book.id)) {
         if (seen.add(word.id)) others.add(word);
@@ -637,7 +646,8 @@ class GetWordsOfTheDayParams {
   final int skip;
 }
 
-/// 오늘의 단어 고르기 (AD-14, 새 시안 "홈"): 모든 단어장의 단어 중 날짜로 정한 순서에서 [count]개.
+/// 오늘의 단어 고르기 (AD-14, 새 시안 "홈"): 직접 만든 모든 단어장의 단어 중 날짜로 정한 순서에서 [count]개.
+/// 직접 담은 단어가 하나도 없으면 먼저 받은 기본 제공 단어장 하나에서 고른다 (AD-24).
 /// 같은 날에는 같은 단어가 나온다 (단어를 새로 저장하면 바뀔 수 있다). 외우지 않은 단어를 먼저 보여 준다.
 final class GetWordsOfTheDay
     implements UseCase<List<VocabularyWord>, GetWordsOfTheDayParams> {
@@ -651,6 +661,8 @@ final class GetWordsOfTheDay
   Future<List<VocabularyWord>> call(GetWordsOfTheDayParams params) async {
     final unique = <int, VocabularyWord>{};
     for (final book in await _repository.wordbooks()) {
+      // 직접 만든 단어장이 먼저 온다.
+      if (book.isBuiltIn && unique.isNotEmpty) break;
       for (final word in await _repository.words(book.id)) {
         unique.putIfAbsent(word.id, () => word);
       }

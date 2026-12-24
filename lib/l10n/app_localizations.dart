@@ -3146,6 +3146,102 @@ abstract class AppLocalizations {
   /// **'Memorized {memorized} / {words}'**
   String vocabBuiltInMemorized(int memorized, int words);
 
+  /// No description provided for @builtInDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Get'**
+  String get builtInDownload;
+
+  /// No description provided for @builtInDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting'**
+  String get builtInDownloading;
+
+  /// No description provided for @builtInDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is ready'**
+  String builtInDone(String name);
+
+  /// No description provided for @builtInNoNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t download. Check your internet connection'**
+  String get builtInNoNetwork;
+
+  /// No description provided for @builtInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add the wordbook. Try again in a moment'**
+  String get builtInFailed;
+
+  /// No description provided for @builtInDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress in it is deleted too. You can get the wordbook again.'**
+  String get builtInDeleteBody;
+
+  /// No description provided for @builtInDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday English'**
+  String get builtInDaily;
+
+  /// No description provided for @builtInDailyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The most common core words'**
+  String get builtInDailyHint;
+
+  /// No description provided for @builtInSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoken English'**
+  String get builtInSpoken;
+
+  /// No description provided for @builtInSpokenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Words used often in speech'**
+  String get builtInSpokenHint;
+
+  /// No description provided for @builtInToeic.
+  ///
+  /// In en, this message translates to:
+  /// **'TOEIC English'**
+  String get builtInToeic;
+
+  /// No description provided for @builtInToeicHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Words that often appear in TOEIC'**
+  String get builtInToeicHint;
+
+  /// No description provided for @builtInBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business English'**
+  String get builtInBusiness;
+
+  /// No description provided for @builtInBusinessHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Work and economy words'**
+  String get builtInBusinessHint;
+
+  /// No description provided for @builtInAcademic.
+  ///
+  /// In en, this message translates to:
+  /// **'Academic English'**
+  String get builtInAcademic;
+
+  /// No description provided for @builtInAcademicHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Words from textbooks and papers'**
+  String get builtInAcademicHint;
+
   /// No description provided for @vocabNoSample.
   ///
   /// In en, this message translates to:

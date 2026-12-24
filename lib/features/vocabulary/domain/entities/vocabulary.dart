@@ -12,6 +12,7 @@ class Wordbook {
     this.icon,
     this.language,
     this.lastStudiedAt,
+    this.builtInId,
   });
 
   final int id;
@@ -29,6 +30,11 @@ class Wordbook {
 
   /// 마지막으로 외우거나 틀린 시각. 학습한 적 없으면 null.
   final DateTime? lastStudiedAt;
+
+  /// 기본 제공 단어장이면 그 id, 직접 만든 것이면 null (AD-24).
+  final String? builtInId;
+
+  bool get isBuiltIn => builtInId != null;
 
   /// 단어장 안 모든 단어의 맞힌 횟수 · 푼 횟수 합 (AD-18).
   final int correctCount;

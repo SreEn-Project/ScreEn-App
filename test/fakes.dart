@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:translation_poc_app/features/settings/domain/entities/app_theme_choice.dart';
 import 'package:translation_poc_app/features/about/di.dart';
@@ -20,6 +22,8 @@ import 'package:translation_poc_app/features/study_goal/domain/repositories/stud
 import 'package:translation_poc_app/features/vocabulary/di.dart';
 import 'package:translation_poc_app/features/vocabulary/domain/repositories/speech_repository.dart';
 import 'package:translation_poc_app/features/vocabulary/domain/entities/vocabulary.dart';
+import 'package:translation_poc_app/features/vocabulary/domain/entities/built_in_wordbook.dart';
+import 'package:translation_poc_app/features/vocabulary/domain/repositories/built_in_wordbook_repository.dart';
 import 'package:translation_poc_app/features/vocabulary/domain/repositories/vocabulary_repository.dart';
 import 'package:translation_poc_app/features/service/di.dart';
 import 'package:translation_poc_app/features/service/domain/entities/service_status.dart';
@@ -219,6 +223,39 @@ class FakeAppInfoRepository implements AppInfoRepository {
 
 /// 메모리에 단어장 · 단어를 두는 가짜 저장소. 네이티브 Room 규칙을 따라 한다:
 /// 이름 중복 금지, 옮길 때 같은 단어가 있으면 합침.
+/// 기본 제공 단어장: 받으면 [vocabulary]에 단어장이 생긴다.
+class FakeBuiltInWordbookRepository implements BuiltInWordbookRepository {
+  FakeBuiltInWordbookRepository({this.books = const [], this.vocabulary});
+
+  final List<BuiltInWordbook> books;
+  final FakeVocabularyRepository? vocabulary;
+  BuiltInDownloadResult result = BuiltInDownloadResult.done;
+  Completer<void>? gate;
+  final List<String> downloads = [];
+
+  @override
+  Future<List<BuiltInWordbook>> catalog() async => books;
+
+  @override
+  Future<BuiltInDownloadResult> download(String id, String name) async {
+    downloads.add(id);
+    await gate?.future;
+    if (result == BuiltInDownloadResult.done) {
+      vocabulary?.books.add(
+        Wordbook(
+          id: 900 + downloads.length,
+          name: name,
+          wordCount: 0,
+          memorizedCount: 0,
+          createdAt: DateTime(2026, 12, 24),
+          builtInId: id,
+        ),
+      );
+    }
+    return result;
+  }
+}
+
 class FakeVocabularyRepository implements VocabularyRepository {
   FakeVocabularyRepository({
     List<Wordbook> books = const [],
@@ -250,6 +287,7 @@ class FakeVocabularyRepository implements VocabularyRepository {
       language: book.language,
       correctCount: inBook.fold(0, (a, w) => a + w.correctCount),
       attemptCount: inBook.fold(0, (a, w) => a + w.attemptCount),
+      builtInId: book.builtInId,
     );
   }
 
@@ -825,6 +863,7 @@ List<Override> fakeNativeOverrides({
   bool onboardingCompleted = false,
   FakeSettingsRepository? settings,
   FakeVocabularyRepository? vocabulary,
+  FakeBuiltInWordbookRepository? builtIn,
   FakeHistoryRepository? history,
   FakeStudyGoalRepository? study,
   FakeSpeechRepository? speech,
@@ -846,6 +885,9 @@ List<Override> fakeNativeOverrides({
   ),
   vocabularyRepositoryProvider.overrideWithValue(
     vocabulary ?? FakeVocabularyRepository(),
+  ),
+  builtInWordbookRepositoryProvider.overrideWithValue(
+    builtIn ?? FakeBuiltInWordbookRepository(),
   ),
   speechRepositoryProvider.overrideWithValue(speech ?? FakeSpeechRepository()),
   permissionRepositoryProvider.overrideWithValue(
