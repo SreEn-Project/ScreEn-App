@@ -1721,6 +1721,36 @@ class AppLocalizationsKo extends AppLocalizations {
   String get builtInAcademicHint => '대학 교재 · 논문 단어';
 
   @override
+  String get builtInJaDaily => '일상 일본어';
+
+  @override
+  String get builtInJaDailyHint => '가장 자주 쓰는 핵심 단어';
+
+  @override
+  String get builtInJaN5N4 => 'JLPT N5 · N4';
+
+  @override
+  String get builtInJaN5N4Hint => '일본어 능력 시험 기초';
+
+  @override
+  String get builtInJaN3 => 'JLPT N3';
+
+  @override
+  String get builtInJaN3Hint => '일본어 능력 시험 중급';
+
+  @override
+  String get builtInJaN2 => 'JLPT N2';
+
+  @override
+  String get builtInJaN2Hint => '일본어 능력 시험 중상급';
+
+  @override
+  String get builtInJaN1 => 'JLPT N1';
+
+  @override
+  String get builtInJaN1Hint => '일본어 능력 시험 고급';
+
+  @override
   String get vocabNoSample => '아직 단어가 없어요';
 
   @override

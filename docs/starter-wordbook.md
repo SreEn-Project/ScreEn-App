@@ -50,7 +50,7 @@ Wiktextract(kaikki.org)로 만든 **한 단어 · 여러 뜻** 데이터. 앱의
 | NGSL 계열 (이미 사용) | 영어 종류별 5권 | 단어 · 순위 | CC BY-SA 4.0 | 채택 |
 | CEFR-J 1.5 / Octanove C1 · C2 | 영어 7,799 / 2,136 | 품사, A1~C2 | 출처 표기 시 상업 이용 무료 / CC BY-SA 4.0 | 채택 |
 | JMdict | 일본어 | 읽기 · 뜻(영어) | CC BY-SA 4.0, 상업 제한 없음, 앱 안 표기 필요 | 채택(읽기 보강) |
-| JLPT 목록 (tanos.co.uk 계열) | 일본어 N5~N1 약 8,100 | 읽기, 뜻(영어), 급수 | 재배포 저장소에 CC BY라고 적힘. 원 사이트에서는 확인 못 함. 공식 목록 아님 | 원 사이트 확인 후 |
+| JLPT 목록 (tanos.co.uk 계열) | 일본어 N5~N1 약 8,100 | 읽기, 뜻(영어), 급수 | CC BY, 상업 이용 가능 · 출처 표기. 원 사이트 `tanos.co.uk/jlpt/sharing`의 보관본(web.archive.org, 2026-08-09)에서 확인. 공식 목록 아님 | 채택(단어 · 읽기 · 급수) |
 | CC-CEDICT | 중국어 125,625 | 병음, 뜻(영어) | CC BY-SA 4.0, 상업 가능 | 채택 |
 | HSK 3.0 목록 | 중국어 11,092 | 병음 · 품사 · 급수 | 저장소는 MIT라지만 원본은 중국 교육부 저작권 표시 | 보류 |
 | 한국어 학습용 어휘 목록 (국립국어원 2003) | 한국어 5,965 | 1~3단계 | 공공누리 1유형 | 필요하면 |
@@ -101,4 +101,5 @@ Wiktextract(kaikki.org)로 만든 **한 단어 · 여러 뜻** 데이터. 앱의
 
 ## 앱에서 받는 파일 (AD-24)
 - `dist/wordbooks/app/en-ko/<id>.json`: `{schema, id, language, target, license, licenseUrl, source, count, words:[{w 단어, p 품사, m 뜻, i 발음?, x 예문?}]}`. 자주 쓰는 순서.
+- 일본어: `meanings/ja_ko.txt`(급수 · 단어 · 읽기 · 뜻) → `python tools/starter_wordbook/build_app_ja.py .word-data/out/ja.jsonl.gz dist/wordbooks`. 책은 일상 1,500(N5~N3에서 자주 쓰는 순) · N5·N4 1,299 · N3 2,072 · N2 1,603 · N1 2,616. 발음 칸에는 IPA 대신 가나 읽기를 넣고, 가나로만 된 단어는 비운다. 읽기는 JMdict와 대조했다.
 - 뜻을 고칠 때: `meanings/en_ko.txt` 수정 → `python tools/starter_wordbook/build_app.py dist/wordbooks` → 커밋 · push → `BuiltInWordbooks.kt`의 커밋 · 크기 · 해시를 바꾼다. `BuiltInWordbooksTest`가 파일과 값이 같은지 검사한다. 이미 받은 사용자의 단어장은 바뀌지 않는다.

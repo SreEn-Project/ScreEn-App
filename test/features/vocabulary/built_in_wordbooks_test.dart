@@ -47,13 +47,14 @@ void main() {
     List<Wordbook> books = const [],
     List<VocabularyWord> words = const [],
     String location = AppRoutes.vocabulary,
+    List<BuiltInWordbook> catalog = const [_toeic],
   }) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
     final vocabulary = FakeVocabularyRepository(books: books, words: words);
     final builtIn = FakeBuiltInWordbookRepository(
-      books: const [_toeic],
+      books: catalog,
       vocabulary: vocabulary,
     );
     await tester.pumpWidget(
@@ -95,6 +96,27 @@ void main() {
     // 내 단어장은 여전히 비어 있다.
     expect(find.text('아직 단어장이 없어요'), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
+  });
+
+  testWidgets('전체 보기는 언어별로 묶고 이름을 보인다', (tester) async {
+    await pump(
+      tester,
+      location: AppRoutes.builtInWordbooks,
+      catalog: const [
+        _toeic,
+        BuiltInWordbook(
+          id: 'ja-n5n4',
+          language: 'ja',
+          wordCount: 1299,
+          sizeBytes: 1,
+        ),
+      ],
+    );
+
+    double y(String text) => tester.getTopLeft(find.text(text)).dy;
+    expect(y('영어'), lessThan(y('토익 영어')));
+    expect(y('토익 영어'), lessThan(y('일본어')));
+    expect(y('일본어'), lessThan(y('JLPT N5 · N4')));
   });
 
   testWidgets('인터넷이 안 되면 안내하고 다시 받을 수 있다', (tester) async {

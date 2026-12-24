@@ -15,12 +15,12 @@ import org.json.JSONException
 import org.json.JSONObject
 
 private const val BASE =
-    "https://raw.githubusercontent.com/SreEn-Project/ScreEn-App/7ed10000fa3d7e76bb56b6008b4a1eb66f1b21f8/dist/wordbooks/app"
+    "https://raw.githubusercontent.com/SreEn-Project/ScreEn-App/29aa2ddc06dc6ad4d9aae68932743ed9a8b974a8/dist/wordbooks/app"
 
 /**
  * 내려받을 수 있는 기본 제공 단어장 (AD-24, #209, 단어 · 발음 · 예문은 CC BY-SA 4.0).
  * 주소는 특정 커밋으로 고정하고 [sha256]이 맞는 파일만 쓴다. 책을 더하거나 고치면
- * `tools/starter_wordbook/build_app.py`가 출력한 값과 새 커밋으로 바꾼다.
+ * `tools/starter_wordbook/build_app.py`(일본어는 `build_app_ja.py`)가 출력한 값과 새 커밋으로 바꾼다.
  */
 enum class BuiltInWordbookSource(
     val id: String,
@@ -37,7 +37,12 @@ enum class BuiltInWordbookSource(
     SPOKEN("en-spoken", "en-ko/spoken.json", "en", "ko", 719, 68023, "0c2a9066a94ca7521060575e57909c8829bc2c36b82c99538bb7919ccfe51d8f", 1),
     TOEIC("en-toeic", "en-ko/toeic.json", "en", "ko", 1231, 119825, "1bff68e65f83b2f28887e89a2aa4ccaac6a5f8c695301fc4e177bf71256122ae", 2),
     BUSINESS("en-business", "en-ko/business.json", "en", "ko", 1732, 169656, "d9b3f728ca9aae883d0b133088238976836b6841f155087da2481233cfed0007", 3),
-    ACADEMIC("en-academic", "en-ko/academic.json", "en", "ko", 950, 92830, "3a811061938fa345a201b655d16b5c3bcb0730e5b0d247751619fea1fcb8e15e", 4);
+    ACADEMIC("en-academic", "en-ko/academic.json", "en", "ko", 950, 92830, "3a811061938fa345a201b655d16b5c3bcb0730e5b0d247751619fea1fcb8e15e", 4),
+    JA_DAILY("ja-daily", "ja-ko/daily.json", "ja", "ko", 1500, 116699, "b94cc468bf9fbea63d3d31a3ca7df99f9a261e4159bc3699de59aa3c29fa36b5", 0),
+    JA_N5N4("ja-n5n4", "ja-ko/n5n4.json", "ja", "ko", 1299, 103690, "2c76f7c967fcb8c5cc7245803dede3c38514867453ee4e35594859bc00c42811", 1),
+    JA_N3("ja-n3", "ja-ko/n3.json", "ja", "ko", 2072, 150396, "9aafdbc735ba14bc5a6bac363ed12d2dc57d02cee3542b9a2ca4bf3ca92515e1", 2),
+    JA_N2("ja-n2", "ja-ko/n2.json", "ja", "ko", 1603, 110655, "5ec5a614ebf6277ee5b7ffc5ee9beed25d6ac638b085a968938ddbf173ffb92d", 3),
+    JA_N1("ja-n1", "ja-ko/n1.json", "ja", "ko", 2616, 183402, "1d998e2e7229c38d7d1d1308f07ee7ebef6baa49683951f650d42a8d343ac3fc", 4);
 
     val url = "$BASE/$file"
 }

@@ -262,6 +262,10 @@ void main() {
               File('dist/wordbooks/app/en-ko/toeic.json').readAsStringSync(),
             ) as Map<String, dynamic>)['words']
             as List<dynamic>;
+    final n3 =
+        (jsonDecode(File('dist/wordbooks/app/ja-ko/n3.json').readAsStringSync())
+                as Map<String, dynamic>)['words']
+            as List<dynamic>;
     final vocabulary = FakeVocabularyRepository(
       books: [
         Wordbook(
@@ -272,8 +276,30 @@ void main() {
           createdAt: DateTime(2026, 12, 24),
           builtInId: 'en-toeic',
         ),
+        Wordbook(
+          id: 8,
+          name: 'JLPT N3',
+          wordCount: 0,
+          memorizedCount: 0,
+          createdAt: DateTime(2026, 12, 24),
+          builtInId: 'ja-n3',
+        ),
       ],
       words: [
+        for (final (i, w) in n3.cast<Map<String, dynamic>>().indexed)
+          VocabularyWord(
+            id: 10001 + i,
+            wordbookId: 8,
+            word: w['w'] as String,
+            meaning: w['m'] as String,
+            pronunciation: w['i'] as String?,
+            partOfSpeech: w['p'] as String?,
+            sentence: w['x'] as String?,
+            sourceLanguage: 'ja',
+            targetLanguage: 'ko',
+            memorized: false,
+            savedAt: DateTime(2026, 12, 24).subtract(Duration(seconds: i)),
+          ),
         for (final (i, w) in toeic.cast<Map<String, dynamic>>().indexed)
           VocabularyWord(
             id: i + 1,
@@ -299,6 +325,19 @@ void main() {
             wordCount: value,
             sizeBytes: 100000,
           ),
+        for (final (id, count) in const [
+          ('ja-daily', 1500),
+          ('ja-n5n4', 1299),
+          ('ja-n3', 2072),
+          ('ja-n2', 1603),
+          ('ja-n1', 2616),
+        ])
+          BuiltInWordbook(
+            id: id,
+            language: 'ja',
+            wordCount: count,
+            sizeBytes: 100000,
+          ),
       ],
     );
     await _setSize(tester, _phone);
@@ -307,6 +346,8 @@ void main() {
       ('81_builtin_all', AppRoutes.builtInWordbooks),
       ('82_builtin_detail', AppRoutes.wordbookPath(7)),
       ('83_builtin_word', AppRoutes.wordPath(9)),
+      ('84_builtin_ja_detail', AppRoutes.wordbookPath(8)),
+      ('85_builtin_ja_word', AppRoutes.wordPath(10040)),
     ]) {
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(

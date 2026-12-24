@@ -27,11 +27,14 @@ Stream<LicenseEntry> _wordListLicense() async* {
 /// 기본 제공 단어장의 출처 (#209, CC BY-SA 4.0 표기 의무).
 Stream<LicenseEntry> _builtInWordbookLicense() async* {
   yield const LicenseEntryWithLineBreaks(
-    ['Built-in wordbooks (Wiktionary, NGSL)'],
+    ['Built-in wordbooks (Wiktionary, NGSL, JLPT Resources)'],
     'Pronunciations and example sentences are from Wiktionary (Wiktionary '
-    'contributors, via Wiktextract / kaikki.org). Word selection and order '
-    'are from the NGSL, NGSL-Spoken, TSL, BSL and NAWL word lists by Browne, '
-    'Culligan & Phillips (newgeneralservicelist.com). Changes: words matched '
+    'contributors, via Wiktextract / kaikki.org). English word selection and '
+    'order are from the NGSL, NGSL-Spoken, TSL, BSL and NAWL word lists by Browne, '
+    'Culligan & Phillips (newgeneralservicelist.com). Japanese '
+    'words and readings are based on the JLPT Resources lists by Jonathan '
+    'Waller (http://www.tanos.co.uk/jlpt/, CC BY); they are not an official '
+    'JLPT list. Changes: words matched '
     'and filtered, Korean meanings written for this app.\n\n'
     'The wordbook files are licensed under CC BY-SA 4.0: '
     'https://creativecommons.org/licenses/by-sa/4.0/',

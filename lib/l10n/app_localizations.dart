@@ -3242,6 +3242,66 @@ abstract class AppLocalizations {
   /// **'Words from textbooks and papers'**
   String get builtInAcademicHint;
 
+  /// No description provided for @builtInJaDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday Japanese'**
+  String get builtInJaDaily;
+
+  /// No description provided for @builtInJaDailyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The most common core words'**
+  String get builtInJaDailyHint;
+
+  /// No description provided for @builtInJaN5N4.
+  ///
+  /// In en, this message translates to:
+  /// **'JLPT N5 · N4'**
+  String get builtInJaN5N4;
+
+  /// No description provided for @builtInJaN5N4Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner Japanese test words'**
+  String get builtInJaN5N4Hint;
+
+  /// No description provided for @builtInJaN3.
+  ///
+  /// In en, this message translates to:
+  /// **'JLPT N3'**
+  String get builtInJaN3;
+
+  /// No description provided for @builtInJaN3Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Intermediate Japanese test words'**
+  String get builtInJaN3Hint;
+
+  /// No description provided for @builtInJaN2.
+  ///
+  /// In en, this message translates to:
+  /// **'JLPT N2'**
+  String get builtInJaN2;
+
+  /// No description provided for @builtInJaN2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Upper-intermediate test words'**
+  String get builtInJaN2Hint;
+
+  /// No description provided for @builtInJaN1.
+  ///
+  /// In en, this message translates to:
+  /// **'JLPT N1'**
+  String get builtInJaN1;
+
+  /// No description provided for @builtInJaN1Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced Japanese test words'**
+  String get builtInJaN1Hint;
+
   /// No description provided for @vocabNoSample.
   ///
   /// In en, this message translates to:

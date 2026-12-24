@@ -19,6 +19,11 @@ import '../view_models/wordbooks_view_model.dart';
       'en-toeic' => (l10n.builtInToeic, l10n.builtInToeicHint),
       'en-business' => (l10n.builtInBusiness, l10n.builtInBusinessHint),
       'en-academic' => (l10n.builtInAcademic, l10n.builtInAcademicHint),
+      'ja-daily' => (l10n.builtInJaDaily, l10n.builtInJaDailyHint),
+      'ja-n5n4' => (l10n.builtInJaN5N4, l10n.builtInJaN5N4Hint),
+      'ja-n3' => (l10n.builtInJaN3, l10n.builtInJaN3Hint),
+      'ja-n2' => (l10n.builtInJaN2, l10n.builtInJaN2Hint),
+      'ja-n1' => (l10n.builtInJaN1, l10n.builtInJaN1Hint),
       _ => (id, ''),
     };
 

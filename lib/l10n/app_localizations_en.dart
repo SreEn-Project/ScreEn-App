@@ -1761,6 +1761,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get builtInAcademicHint => 'Words from textbooks and papers';
 
   @override
+  String get builtInJaDaily => 'Everyday Japanese';
+
+  @override
+  String get builtInJaDailyHint => 'The most common core words';
+
+  @override
+  String get builtInJaN5N4 => 'JLPT N5 · N4';
+
+  @override
+  String get builtInJaN5N4Hint => 'Beginner Japanese test words';
+
+  @override
+  String get builtInJaN3 => 'JLPT N3';
+
+  @override
+  String get builtInJaN3Hint => 'Intermediate Japanese test words';
+
+  @override
+  String get builtInJaN2 => 'JLPT N2';
+
+  @override
+  String get builtInJaN2Hint => 'Upper-intermediate test words';
+
+  @override
+  String get builtInJaN1 => 'JLPT N1';
+
+  @override
+  String get builtInJaN1Hint => 'Advanced Japanese test words';
+
+  @override
   String get vocabNoSample => 'No words yet';
 
   @override
