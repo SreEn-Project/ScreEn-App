@@ -42,6 +42,10 @@ GetAiModelStatus getAiModelStatus(Ref ref) =>
     GetAiModelStatus(ref.watch(aiModelRepositoryProvider));
 
 @riverpod
+GetAiModelDownloadInfo getAiModelDownloadInfo(Ref ref) =>
+    GetAiModelDownloadInfo(ref.watch(aiModelRepositoryProvider));
+
+@riverpod
 StartAiModelDownload startAiModelDownload(Ref ref) =>
     StartAiModelDownload(ref.watch(aiModelRepositoryProvider));
 

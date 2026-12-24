@@ -2374,16 +2374,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAiDownloadConfirmTitle => 'Download the AI model?';
 
   @override
-  String settingsAiDownloadConfirmWifi(String size) {
-    return 'Downloads about $size, on Wi-Fi only. ML Kit translates while it downloads.';
-  }
-
-  @override
-  String settingsAiDownloadConfirmData(String size) {
-    return 'Downloads about $size, and mobile data is allowed, so watch your data plan. ML Kit translates while it downloads.';
-  }
-
-  @override
   String get settingsAiDownloadConfirmAction => 'Download';
 
   @override
@@ -2402,4 +2392,48 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsAiDeleteConfirmMessage =>
       'After deleting, only ML Kit translates. You\'ll need to download the model again to use it.';
+
+  @override
+  String settingsAiDownloadConfirmMessage(
+    String free,
+    String note,
+    String size,
+    String wifi,
+  ) {
+    return 'Downloads $size.\nWi-Fi: $wifi\nFree storage: $free\n$note';
+  }
+
+  @override
+  String get settingsAiWifiConnected => 'Connected';
+
+  @override
+  String get settingsAiWifiNotConnected => 'Not connected';
+
+  @override
+  String get settingsAiConfirmNoteWifiOnly =>
+      'Downloads on Wi-Fi only. ML Kit translates while it downloads.';
+
+  @override
+  String get settingsAiConfirmNoteData =>
+      'Mobile data is allowed, so watch your data plan. ML Kit translates while it downloads.';
+
+  @override
+  String settingsAiModelVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get settingsAiPromptTitle =>
+      'You can download the AI translation model';
+
+  @override
+  String settingsAiPromptBody(String size) {
+    return 'An AI that translates Korean into English or Japanese on your device, more naturally. It needs about $size and is off for now. You can also get it later in Settings → Translation settings.';
+  }
+
+  @override
+  String get settingsAiPromptLater => 'Maybe later';
+
+  @override
+  String get settingsAiPromptDownload => 'Download';
 }

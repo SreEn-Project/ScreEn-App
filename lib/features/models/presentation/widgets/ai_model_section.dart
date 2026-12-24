@@ -3,10 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../settings/di.dart';
 import '../../../settings/presentation/view_models/data_view_model.dart';
 import '../../domain/entities/ai_model_status.dart';
 import '../view_models/ai_model_view_model.dart';
+import 'ai_model_download_flow.dart';
 
 /// 온디바이스 번역 AI (NA-27): 켜기 · 모델 받기 · 진행 · 실패 · 삭제.
 /// 번역 중에는 모델을 받지 않는다 — 여기서 사용자가 누를 때만 받고, 받는 동안은 ML Kit으로 번역한다.
@@ -55,7 +55,7 @@ class _ModelRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final model = ref.read(aiModelViewModelProvider.notifier);
-    final size = _sizeLabel(AiModelStatus.approximateBytes);
+    final size = aiModelSizeLabel(AiModelStatus.approximateBytes);
 
     switch (status.phase) {
       case AiModelPhase.downloading:
@@ -66,11 +66,11 @@ class _ModelRow extends ConsumerWidget {
               title: l10n.settingsAiModelDownloading,
               subtitle: total == null
                   ? l10n.settingsAiModelDownloadingUnknown(
-                      _sizeLabel(status.downloadedBytes),
+                      aiModelSizeLabel(status.downloadedBytes),
                     )
                   : l10n.settingsAiModelDownloadingDetail(
-                      _sizeLabel(status.downloadedBytes),
-                      _sizeLabel(total),
+                      aiModelSizeLabel(status.downloadedBytes),
+                      aiModelSizeLabel(total),
                     ),
               value: status.progress == null
                   ? null
@@ -95,8 +95,12 @@ class _ModelRow extends ConsumerWidget {
       case AiModelPhase.installed:
         return AppSettingRow(
           title: l10n.settingsAiModelInstalled,
-          subtitle: l10n.settingsAiModelInstalledDetail,
-          value: _sizeLabel(status.downloadedBytes),
+          subtitle: [
+            if (status.installedVersion != null)
+              l10n.settingsAiModelVersion(status.installedVersion!),
+            l10n.settingsAiModelInstalledDetail,
+          ].join(' · '),
+          value: aiModelSizeLabel(status.downloadedBytes),
           onTap: () async {
             final ok = await showAppConfirm(
               context,
@@ -124,22 +128,7 @@ class _ModelRow extends ConsumerWidget {
               : null,
           value: l10n.settingsAiModelApprox(size),
           enabled: status.configured,
-          onTap: () async {
-            final wifiOnly = (await ref.read(
-              getSettingsProvider,
-            )()).wifiOnlyModelDownload;
-            if (!context.mounted) return;
-            final ok = await showAppConfirm(
-              context,
-              title: l10n.settingsAiDownloadConfirmTitle,
-              message: wifiOnly
-                  ? l10n.settingsAiDownloadConfirmWifi(size)
-                  : l10n.settingsAiDownloadConfirmData(size),
-              confirmLabel: l10n.settingsAiDownloadConfirmAction,
-              cancelLabel: l10n.modelsCancel,
-            );
-            if (ok) await model.download();
-          },
+          onTap: () => confirmAndDownloadAiModel(context, ref),
         );
     }
   }
@@ -151,12 +140,4 @@ class _ModelRow extends ConsumerWidget {
         AiModelFailure.wifiRequired => l10n.settingsAiFailWifi,
         _ => l10n.settingsAiFailUnknown,
       };
-
-  /// 용량 표시: 1GB부터 소수 한 자리 GB, 그 아래는 정수 MB.
-  static String _sizeLabel(int bytes) {
-    final mb = bytes / (1024 * 1024);
-    return mb >= 1024
-        ? '${(mb / 1024).toStringAsFixed(1)}GB'
-        : '${mb.round()}MB';
-  }
 }

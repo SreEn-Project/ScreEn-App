@@ -166,7 +166,7 @@ fun com.example.translation_poc_app.data.study.StudyDaySummary.toPigeon() = Stud
     memorized = memorized.toLong(),
 )
 
-fun AiModelState.toPigeon(supported: Boolean, configured: Boolean) = AiModelStatus(
+fun AiModelState.toPigeon(supported: Boolean, configured: Boolean, installedVersion: String?) = AiModelStatus(
     phase = when (phase) {
         AiModelPhase.NOT_INSTALLED -> com.example.translation_poc_app.bridge.AiModelPhase.NOT_INSTALLED
         AiModelPhase.DOWNLOADING -> com.example.translation_poc_app.bridge.AiModelPhase.DOWNLOADING
@@ -184,4 +184,5 @@ fun AiModelState.toPigeon(supported: Boolean, configured: Boolean) = AiModelStat
     },
     supported = supported,
     configured = configured,
+    installedVersion = installedVersion,
 )

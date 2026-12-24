@@ -206,6 +206,7 @@ class AiModelStatus {
     required this.failure,
     required this.supported,
     required this.configured,
+    this.installedVersion,
   });
 
   AiModelPhase phase;
@@ -222,6 +223,30 @@ class AiModelStatus {
 
   /// 모델 받을 주소가 정해져 있는가. false면 받기를 시작할 수 없다.
   bool configured;
+
+  /// 받아 둔 모델의 버전. 없으면 null.
+  String? installedVersion;
+}
+
+/// 받기 확인창에 보여 줄 정보 (NA-27). 서버 manifest에서 읽어 오므로 네트워크를 쓴다.
+class AiModelDownloadInfo {
+  AiModelDownloadInfo({
+    required this.version,
+    required this.sizeBytes,
+    required this.wifiConnected,
+    required this.freeBytes,
+    this.installedVersion,
+  });
+
+  String version;
+  int sizeBytes;
+  bool wifiConnected;
+
+  /// 모델을 저장할 곳의 남은 공간.
+  int freeBytes;
+
+  /// 이미 받아 둔 모델의 버전. 없으면 null.
+  String? installedVersion;
 }
 
 /// 온디바이스 번역 AI 모델 받기 · 삭제 (NA-27). 번역 중에는 받지 않고, 여기서 사용자가 시작할 때만 받는다.
@@ -229,6 +254,10 @@ class AiModelStatus {
 abstract class AiModelHostApi {
   @async
   AiModelStatus getStatus();
+
+  /// 받기 확인창용 정보(크기 · Wi-Fi · 남은 공간). manifest를 읽지 못하면 오류를 던진다.
+  @async
+  AiModelDownloadInfo getDownloadInfo();
 
   /// 받기를 시작하거나 이어받는다. 진행은 getStatus를 다시 불러 읽는다. Wi-Fi 전용인데 조건이 안 맞으면 failed(wifiRequired).
   @async

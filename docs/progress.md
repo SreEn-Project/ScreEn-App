@@ -947,7 +947,8 @@
 - 남은 일: 직접 만든 AI를 붙이면서 말투 · 용어집 화면 다시 열기, 디자인 캔버스에서 엔진 · 키 화면 빼기.
 
 ## 온디바이스 번역 AI 켜기 · 모델 받기 (NA-27, #250)
-- 설정 → 번역 설정 → "AI 번역": 켜기 스위치(기본 꺼짐), 모델 받기(용량 안내 → 진행률 → 실패 안내 · 이어받기 → 삭제). Pigeon: `AppSettings.aiTranslation`, `setAiTranslation`, `AiModelHostApi`. 문구 ko/en.
-- 네이티브: `HyMtModelManager`(받기 · 이어받기 · 체크섬 · 삭제 · RAM 기준), `AiModelHostApiImpl`, `AppGraph.hyMtModels/hyMtRuntime`, `TranslatorService.engineFor`(AI 켜짐 + 모델 있음 → AI 먼저, ML Kit 대체). 디버그 빌드는 localhost 평문 허용(adb reverse로 받기 시험).
-- 변경: `build.gradle.kts`(모델 주소 BuildConfig), `android/.gitignore`(ai-model.properties), 디버그 Manifest · network_security_config. pubspec 변경 없음.
-- 확인: analyze 0 · flutter test 통과 · 네이티브 단위 테스트(`HyMtModelManagerTest` 등) 통과 · 디버그 APK 빌드. 폰에서 설정 화면에 "AI 번역" 섹션 · "AI 모델 받기 약 1.1GB"가 보이는 것까지 확인. 받기 → 켜기 → 번역 전 과정은 폰을 다른 스레드와 함께 쓰는 중이라 아직 못 봄.
+- 설정 → 번역 설정 → "AI 번역": 켜기 스위치(기본 꺼짐) + "AI 모델 받기" 타일(용량 · 진행률 · 실패 안내 · 이어받기 · 설치 후 버전 표시 · 삭제). 받기 전 확인 창에 용량 · Wi-Fi · 남은 공간. 온보딩 뒤 안내 시트(1회). 문구 ko/en.
+- 모델 관리는 manifest.json(버전 · 파일 주소 · 크기 · SHA-256) 기준 (D-100). Pigeon: `AppSettings.aiTranslation`, `setAiTranslation`, `AiModelHostApi`(getStatus · getDownloadInfo · startDownload · cancelDownload · deleteModel).
+- 네이티브: `HyMtModelManager`(+`HyMtManifest`), `AiModelHostApiImpl`, `AppGraph.hyMtModels/hyMtRuntime`, `TranslatorService.engineFor`. 디버그 빌드는 localhost 평문 허용(adb reverse로 받기 시험).
+- 변경: `build.gradle.kts`(manifest 주소 BuildConfig), `android/.gitignore`(ai-model.properties), 디버그 Manifest · network_security_config, `app_shell.dart`(안내 시트 호스트로 감쌈). pubspec 변경 없음.
+- 확인: analyze 0 · flutter test 통과(위젯 · 뷰모델) · 네이티브 단위 테스트 통과 · 디버그 APK 빌드. 폰: 설정에 "AI 번역" 섹션 · "AI 모델 받기 약 1.1GB" 표시까지 확인(받기 → 켜기 → 번역 전체는 폰을 다른 작업과 같이 써서 아직 못 봄).

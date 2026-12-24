@@ -2329,16 +2329,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsAiDownloadConfirmTitle => 'AI 모델을 받을까요?';
 
   @override
-  String settingsAiDownloadConfirmWifi(String size) {
-    return '약 $size를 받아요. Wi-Fi에서만 받고, 받는 동안은 ML Kit으로 번역해요.';
-  }
-
-  @override
-  String settingsAiDownloadConfirmData(String size) {
-    return '약 $size를 받아요. 모바일 데이터로도 받으니 요금에 주의하세요. 받는 동안은 ML Kit으로 번역해요.';
-  }
-
-  @override
   String get settingsAiDownloadConfirmAction => '받기';
 
   @override
@@ -2356,4 +2346,47 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settingsAiDeleteConfirmMessage =>
       '지우면 ML Kit으로만 번역해요. 다시 쓰려면 모델을 다시 받아야 해요.';
+
+  @override
+  String settingsAiDownloadConfirmMessage(
+    String free,
+    String note,
+    String size,
+    String wifi,
+  ) {
+    return '$size를 받아요.\nWi-Fi: $wifi\n남은 저장 공간: $free\n$note';
+  }
+
+  @override
+  String get settingsAiWifiConnected => '연결됨';
+
+  @override
+  String get settingsAiWifiNotConnected => '연결 안 됨';
+
+  @override
+  String get settingsAiConfirmNoteWifiOnly =>
+      'Wi-Fi에서만 받고, 받는 동안은 ML Kit으로 번역해요.';
+
+  @override
+  String get settingsAiConfirmNoteData =>
+      '모바일 데이터로도 받으니 요금에 주의하세요. 받는 동안은 ML Kit으로 번역해요.';
+
+  @override
+  String settingsAiModelVersion(String version) {
+    return '버전 $version';
+  }
+
+  @override
+  String get settingsAiPromptTitle => 'AI 번역 모델을 받을 수 있어요';
+
+  @override
+  String settingsAiPromptBody(String size) {
+    return '한국어를 영어 · 일본어로 기기 안에서 더 자연스럽게 번역하는 AI예요. 약 $size를 받아야 하고, 지금은 꺼져 있어요. 나중에 설정 → 번역 설정에서도 받을 수 있어요.';
+  }
+
+  @override
+  String get settingsAiPromptLater => '나중에 하기';
+
+  @override
+  String get settingsAiPromptDownload => '받기';
 }

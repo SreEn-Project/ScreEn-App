@@ -274,6 +274,54 @@ final class GetAiModelStatusProvider
 
 String _$getAiModelStatusHash() => r'295b46436a7ec5188aa5dd17ac424e060cdc5aeb';
 
+@ProviderFor(getAiModelDownloadInfo)
+final getAiModelDownloadInfoProvider = GetAiModelDownloadInfoProvider._();
+
+final class GetAiModelDownloadInfoProvider
+    extends
+        $FunctionalProvider<
+          GetAiModelDownloadInfo,
+          GetAiModelDownloadInfo,
+          GetAiModelDownloadInfo
+        >
+    with $Provider<GetAiModelDownloadInfo> {
+  GetAiModelDownloadInfoProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getAiModelDownloadInfoProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getAiModelDownloadInfoHash();
+
+  @$internal
+  @override
+  $ProviderElement<GetAiModelDownloadInfo> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  GetAiModelDownloadInfo create(Ref ref) {
+    return getAiModelDownloadInfo(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GetAiModelDownloadInfo value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GetAiModelDownloadInfo>(value),
+    );
+  }
+}
+
+String _$getAiModelDownloadInfoHash() =>
+    r'2803848ff6151e08bb51915ad58247d1260d94ef';
+
 @ProviderFor(startAiModelDownload)
 final startAiModelDownloadProvider = StartAiModelDownloadProvider._();
 

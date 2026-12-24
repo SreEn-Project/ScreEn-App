@@ -193,6 +193,14 @@ class FakeAiModelRepository implements AiModelRepository {
   Future<AiModelStatus> status() async => current;
 
   @override
+  Future<AiModelDownloadInfo> downloadInfo() async => const AiModelDownloadInfo(
+    version: '1',
+    sizeBytes: 1000,
+    wifiConnected: true,
+    freeBytes: 1 << 40,
+  );
+
+  @override
   Future<void> start({required bool wifiOnly}) async {
     lastWifiOnly = wifiOnly;
     current = const AiModelStatus(

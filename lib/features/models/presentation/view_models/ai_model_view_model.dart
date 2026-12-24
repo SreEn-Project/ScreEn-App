@@ -33,6 +33,10 @@ class AiModelViewModel extends _$AiModelViewModel {
     _schedule(status);
   }
 
+  /// 받기 확인창에 보여 줄 정보를 서버에서 읽는다. 실패하면 예외를 던진다.
+  Future<AiModelDownloadInfo> loadDownloadInfo() =>
+      ref.read(getAiModelDownloadInfoProvider)();
+
   /// 모델 받기 시작 · 이어받기. 번역 중에는 받지 않고, 여기서 사용자가 누를 때만 받는다.
   Future<void> download() async {
     final settings = await ref.read(getSettingsProvider)();

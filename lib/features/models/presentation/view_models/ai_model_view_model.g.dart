@@ -36,7 +36,7 @@ final class AiModelViewModelProvider
   AiModelViewModel create() => AiModelViewModel();
 }
 
-String _$aiModelViewModelHash() => r'55e33580442d8c7dfdd4ec857500cbe6bef15e6b';
+String _$aiModelViewModelHash() => r'edec86dfa4ac12319a9449a88cae578ba71f3999';
 
 /// 온디바이스 번역 AI 모델 상태 (NA-27). 받는 중에는 1초마다 네이티브에서 다시 읽는다.
 

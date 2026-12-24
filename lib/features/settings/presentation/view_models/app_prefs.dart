@@ -45,3 +45,6 @@ final cacheLimitPrefProvider = _intPref('cache_limit_mb', 256);
 
 /// 한도를 넘으면 오래된 것부터 지우기 (1 = 켜짐). 아직 동작하지 않는다.
 final cacheAutoTrimPrefProvider = _intPref('cache_auto_trim', 1);
+
+/// 온보딩 뒤 "AI 번역 모델 받기" 안내 시트를 이미 보여 줬는가 (1 = 보여 줌). 한 번만 띄운다 (NA-27).
+final aiPromptShownPrefProvider = _intPref('ai_prompt_shown', 0);

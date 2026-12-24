@@ -8,6 +8,9 @@ class AiModelNativeDataSource {
 
   Future<pigeon.AiModelStatus> getStatus() => _api.getStatus();
 
+  Future<pigeon.AiModelDownloadInfo> getDownloadInfo() =>
+      _api.getDownloadInfo();
+
   Future<void> startDownload(bool wifiOnly) => _api.startDownload(wifiOnly);
 
   Future<void> cancelDownload() => _api.cancelDownload();

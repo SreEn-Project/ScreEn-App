@@ -20,5 +20,6 @@ extension AiModelStatusMapper on pigeon.AiModelStatus {
     },
     supported: supported,
     configured: configured,
+    installedVersion: installedVersion,
   );
 }

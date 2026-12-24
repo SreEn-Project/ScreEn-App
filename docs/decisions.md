@@ -582,9 +582,11 @@ Material Symbols Rounded 선 아이콘을 위해 `material_symbols_icons` 추가
 - 모델은 앱에 넣지 않는다 (라이선스 확인 전, 호스팅은 GitHub Releases 예정). 개발용은 `adb`로 `files/hymt.gguf`에 넣고 디버그 수신기(`HyMtDebugReceiver`)로 시험.
 - 아직 안 한 것: 설정 · 모델 받기 UI, 엔진 선택 설정 연결, RAM 기준 켜기 제한 (PoC 결과 보고 후 정한다).
 
-## D-100. 온디바이스 번역 AI: 설정에서 켜고, 모델은 사용자가 누를 때만 받는다 (NA-27, 이슈 #250)
+## D-100. 온디바이스 번역 AI: 설정에서 켜고, 모델은 사용자가 확인한 뒤에만 받는다 (NA-27, 이슈 #250)
 - AI는 기본 꺼짐(`aiTranslation`). 켜도 모델이 없거나 기기 RAM이 5GB 미만(전체 메모리 기준, 측정 최대 약 2.1GB 사용)이면 ML Kit으로 번역한다. 4GB RAM 기기는 미검증이라 막아 둔다.
-- 모델(약 1.1GB)은 번역 중에 받지 않는다. 설정 → 번역 설정 → "AI 번역"에서 용량 안내 확인창을 거쳐 받고(이어받기 · 취소 · 삭제 · Wi-Fi 전용은 기존 "Wi-Fi에서만 받기" 설정을 따름), 받는 동안은 ML Kit이 번역한다.
-- 모델 주소는 코드에 넣지 않고 빌드 설정으로 받는다: `android/ai-model.properties`(`url=`, `sha256=`, 커밋 안 함) 또는 gradle 속성 `hymtModelUrl` · `hymtModelSha256` · 환경변수 `HYMT_MODEL_URL` · `HYMT_MODEL_SHA256`. 주소가 없으면 받기 버튼이 막힌다. GitHub Releases 주소는 Hy-MT3 라이선스 확인 뒤 정한다.
+- 모델(약 1.1GB)은 번역 중에 받지 않는다. 설정 → 번역 설정 → "AI 번역"의 "AI 모델 받기" 타일(또는 온보딩 뒤 안내 시트의 [받기])을 누르면 서버 manifest를 읽어 **용량 · Wi-Fi 여부 · 남은 저장 공간**을 보여 주는 확인 창을 띄우고, 확인한 뒤에만 받는다(이어받기 · 취소 · 삭제, Wi-Fi 전용은 기존 "Wi-Fi에서만 받기" 설정을 따름). 받는 동안은 ML Kit이 번역한다. 남은 공간이 모델 + 200MB 미만이면 받지 않고 안내만 한다.
+- 모델 관리는 고정 URL의 `manifest.json`(`version`, `url`, `sizeBytes`, `sha256`)을 읽어 버전 비교 → 다운로드 → SHA-256 · 크기 검증 → 앱 내부 저장소(`files/models/hymt/hymt.gguf` + 버전 파일) 순이다. 같은 버전이면 다시 받지 않고, 새 버전이면 검증을 마친 뒤 바꾼다. 앱 코드에는 manifest 주소만 두고 파일 주소는 manifest에서 읽는다.
+- manifest 주소는 빌드 설정으로 받는다: `android/ai-model.properties`(`manifest=`, 커밋 안 함) 또는 gradle 속성 `hymtManifestUrl` · 환경변수 `HYMT_MANIFEST_URL`. 없으면 받기 타일이 막힌다. Hy-MT3 라이선스 확인 전에는 모델 · manifest를 공개하지 않는다(GitHub Releases 호스팅 예정, 저장소 공개 필요).
+- 온보딩이 끝난 뒤 앱 틀이 처음 뜰 때 "AI 번역 모델을 받을 수 있어요" 안내 시트를 한 번만 띄운다([나중에 하기] · [받기 → 확인 창]). 보여 주기 전에 `ai_prompt_shown`을 저장해 다시 안 뜬다. 지원 안 되는 기기 · 주소 없음 · 이미 받음이면 띄우지 않는다. 바로 받지 않는다.
 - 번역 흐름: 켜짐 + 모델 준비 + 지원 기기면 `FallbackTranslationEngine(HyMt, ML Kit)`. 지원 밖 언어쌍(1단계는 한국어 → 영어 · 일본어) · 실패는 ML Kit이 대신한다. 텍스트 선택 번역 · 단어 카드는 아직 ML Kit만 쓴다.
-- 번역이 3분 없으면 모델을 메모리에서 내린다. 모델 파일은 앱 내부 저장소(`files/models/hymt/hymt.gguf`), 받은 뒤 sha256 확인.
+- 번역이 3분 없으면 모델을 메모리에서 내린다.

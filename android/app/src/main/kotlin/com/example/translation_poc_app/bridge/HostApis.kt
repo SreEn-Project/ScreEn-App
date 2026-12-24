@@ -98,7 +98,12 @@ class ModelHostApiImpl(private val models: LanguageModelManager = LanguageModelM
 
 /** 온디바이스 번역 AI 모델 받기 · 삭제 (NA-27). */
 class AiModelHostApiImpl(private val models: HyMtModelManager) : AiModelHostApi {
-    override suspend fun getStatus(): AiModelStatus = models.status().toPigeon(models.supported, models.configured)
+    override suspend fun getStatus(): AiModelStatus = models.status().toPigeon(models.supported, models.configured, models.installedVersion())
+
+    override suspend fun getDownloadInfo(): AiModelDownloadInfo = withContext(Dispatchers.IO) {
+        val i = models.downloadInfo()
+        AiModelDownloadInfo(i.version, i.sizeBytes, i.wifiConnected, i.freeBytes, i.installedVersion)
+    }
 
     override suspend fun startDownload(wifiOnly: Boolean) = models.start(wifiOnly)
 

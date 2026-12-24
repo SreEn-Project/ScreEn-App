@@ -88,8 +88,7 @@ object AppGraph {
                 val app = context.applicationContext
                 HyMtModelManager(
                     dir = File(app.filesDir, "models/hymt"),
-                    url = BuildConfig.HYMT_MODEL_URL,
-                    expectedSha256 = BuildConfig.HYMT_MODEL_SHA256,
+                    manifestUrl = BuildConfig.HYMT_MANIFEST_URL,
                     scope = appScope,
                     isUnmetered = {
                         val cm = app.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager

@@ -13,6 +13,18 @@ class AiModelRepositoryImpl implements AiModelRepository {
       (await _dataSource.getStatus()).toEntity();
 
   @override
+  Future<AiModelDownloadInfo> downloadInfo() async {
+    final info = await _dataSource.getDownloadInfo();
+    return AiModelDownloadInfo(
+      version: info.version,
+      sizeBytes: info.sizeBytes,
+      wifiConnected: info.wifiConnected,
+      freeBytes: info.freeBytes,
+      installedVersion: info.installedVersion,
+    );
+  }
+
+  @override
   Future<void> start({required bool wifiOnly}) =>
       _dataSource.startDownload(wifiOnly);
 

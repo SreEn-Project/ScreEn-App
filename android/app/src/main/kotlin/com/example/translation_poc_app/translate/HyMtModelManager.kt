@@ -9,6 +9,51 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
+/** 서버의 manifest.json: 모델 버전 · 파일 주소 · 크기 · SHA-256. 앱은 manifest 주소만 안다. */
+data class HyMtManifest(val version: String, val url: String, val sizeBytes: Long, val sha256: String) {
+    companion object {
+        fun parse(json: String): HyMtManifest {
+            val o = org.json.JSONObject(json)
+            val m = HyMtManifest(
+                version = o.getString("version").trim(),
+                url = o.getString("url").trim(),
+                sizeBytes = o.optLong("sizeBytes", 0),
+                sha256 = o.getString("sha256").trim(),
+            )
+            require(m.version.isNotEmpty() && m.url.startsWith("http") && m.sha256.length == 64) { "manifest 형식 오류" }
+            return m
+        }
+
+        fun fetch(manifestUrl: String): HyMtManifest {
+            val conn = java.net.URL(manifestUrl).openConnection() as java.net.HttpURLConnection
+            try {
+                conn.connectTimeout = 15_000
+                conn.readTimeout = 15_000
+                if (conn.responseCode != 200) throw ModelDownloadException(DownloadFailure.NETWORK, "manifest HTTP ${conn.responseCode}")
+                return parse(conn.inputStream.bufferedReader().use { it.readText() })
+            } catch (e: ModelDownloadException) {
+                throw e
+            } catch (e: java.io.IOException) {
+                throw ModelDownloadException(DownloadFailure.NETWORK, e.message)
+            } catch (e: org.json.JSONException) {
+                throw ModelDownloadException(DownloadFailure.UNKNOWN, "manifest 형식 오류")
+            } catch (e: IllegalArgumentException) {
+                throw ModelDownloadException(DownloadFailure.UNKNOWN, "manifest 형식 오류")
+            } finally {
+                conn.disconnect()
+            }
+        }
+    }
+}
+
+data class HyMtDownloadInfo(
+    val version: String,
+    val sizeBytes: Long,
+    val wifiConnected: Boolean,
+    val freeBytes: Long,
+    val installedVersion: String?,
+)
+
 enum class AiModelPhase { NOT_INSTALLED, DOWNLOADING, INSTALLED, FAILED }
 
 enum class AiModelFailure { NONE, NETWORK, NOT_ENOUGH_SPACE, WIFI_REQUIRED, UNKNOWN }
@@ -27,22 +72,44 @@ data class AiModelState(
  */
 class HyMtModelManager(
     private val dir: File,
-    private val url: String,
-    private val expectedSha256: String,
+    private val manifestUrl: String,
     private val scope: CoroutineScope,
     private val isUnmetered: () -> Boolean,
     private val totalRamBytes: () -> Long,
     private val freeSpace: () -> Long,
     private val onBeforeDelete: () -> Unit = {},
     private val ioDispatcher: kotlinx.coroutines.CoroutineDispatcher = kotlinx.coroutines.Dispatchers.IO,
-    private val fetch: (part: File, target: File, onProgress: (Long, Long) -> Unit, isCancelled: () -> Boolean) -> Boolean =
-        { part, target, onProgress, isCancelled -> ModelDownloader(url, freeSpace, timeoutMs = 30_000).download(part, target, onProgress, isCancelled) },
+    private val loadManifest: (String) -> HyMtManifest = HyMtManifest::fetch,
+    private val fetch: (url: String, part: File, target: File, onProgress: (Long, Long) -> Unit, isCancelled: () -> Boolean) -> Boolean =
+        { url, part, target, onProgress, isCancelled -> ModelDownloader(url, freeSpace, timeoutMs = 30_000).download(part, target, onProgress, isCancelled) },
     private val sha256Of: (File) -> String = ::sha256,
 ) {
     val modelFile: File get() = File(dir, MODEL_NAME)
     private val partFile: File get() = File(dir, "$MODEL_NAME.part")
 
-    val configured: Boolean get() = url.isNotBlank()
+    val configured: Boolean get() = manifestUrl.isNotBlank()
+
+    private val versionFile: File get() = File(dir, "$MODEL_NAME.version")
+
+    /** 받아 둔 모델의 버전. 없으면 null. */
+    fun installedVersion(): String? = versionFile.takeIf { it.isFile && modelFile.isFile }?.readText()?.trim()
+
+    /**
+     * 받기 확인창에 보여 줄 정보: 서버 manifest의 버전 · 크기와 지금 Wi-Fi 여부 · 남은 저장 공간.
+     * 사용자가 받기 버튼을 눌렀을 때만 부른다(네트워크를 쓴다). 막히므로 백그라운드에서 부른다. 실패는 [ModelDownloadException].
+     */
+    fun downloadInfo(): HyMtDownloadInfo {
+        val m = refreshManifest()
+        return HyMtDownloadInfo(m.version, m.sizeBytes, isUnmetered(), freeSpace(), installedVersion())
+    }
+
+    private fun refreshManifest(): HyMtManifest = try {
+        loadManifest(manifestUrl)
+    } catch (e: ModelDownloadException) {
+        throw e
+    } catch (e: Exception) {
+        throw ModelDownloadException(DownloadFailure.NETWORK, e.message)
+    }
 
     /** 이 기기에서 AI를 켤 수 있는가. 측정에서 최대 메모리가 약 2.1GB라 RAM이 넉넉한 기기만 허용한다. */
     val supported: Boolean get() = totalRamBytes() >= MIN_TOTAL_RAM_BYTES
@@ -63,7 +130,7 @@ class HyMtModelManager(
 
     @Synchronized
     fun start(wifiOnly: Boolean) {
-        if (job?.isActive == true || modelFile.isFile) return
+        if (job?.isActive == true) return
         if (!configured) return fail(AiModelFailure.UNKNOWN)
         if (wifiOnly && !isUnmetered()) return fail(AiModelFailure.WIFI_REQUIRED)
         stopRequested = false
@@ -89,14 +156,23 @@ class HyMtModelManager(
         modelFile.delete()
         partFile.delete()
         File(dir, "$MODEL_NAME.unchecked").delete()
+        versionFile.delete()
         state.value = readDisk()
     }
 
     private fun download() {
         try {
             dir.mkdirs()
+            // 받기 직전에 manifest를 다시 읽어 최신 버전 · 주소 · 해시로 받는다.
+            val m = refreshManifest()
+            if (modelFile.isFile && installedVersion() == m.version) {
+                state.value = readDisk()
+                return
+            }
             val unchecked = File(dir, "$MODEL_NAME.unchecked")
+            state.value = AiModelState(AiModelPhase.DOWNLOADING, partSize(), m.sizeBytes)
             val finished = fetch(
+                m.url,
                 partFile,
                 unchecked,
                 { done, total -> state.value = AiModelState(AiModelPhase.DOWNLOADING, done, maxOf(total, 0)) },
@@ -106,7 +182,9 @@ class HyMtModelManager(
                 state.value = readDisk()
                 return
             }
-            if (expectedSha256.isNotBlank() && !sha256Of(unchecked).equals(expectedSha256, ignoreCase = true)) {
+            if (!sha256Of(unchecked).equals(m.sha256, ignoreCase = true) ||
+                (m.sizeBytes > 0 && unchecked.length() != m.sizeBytes)
+            ) {
                 unchecked.delete()
                 return fail(AiModelFailure.UNKNOWN)
             }
@@ -114,8 +192,11 @@ class HyMtModelManager(
                 unchecked.delete()
                 return fail(AiModelFailure.UNKNOWN)
             }
+            // 새 버전이면 쓰던 모델을 바꾼다. 실행기가 옛 파일을 잡고 있지 않게 먼저 내린다.
+            onBeforeDelete()
             modelFile.delete()
             if (!unchecked.renameTo(modelFile)) return fail(AiModelFailure.UNKNOWN)
+            versionFile.writeText(m.version)
             state.value = AiModelState(AiModelPhase.INSTALLED, modelFile.length(), modelFile.length())
         } catch (e: ModelDownloadException) {
             fail(

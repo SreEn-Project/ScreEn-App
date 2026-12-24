@@ -499,7 +499,9 @@ data class AiModelStatus (
   /** 이 기기에서 AI를 켤 수 있는가 (arm64 · RAM 기준). */
   val supported: Boolean,
   /** 모델 받을 주소가 정해져 있는가. false면 받기를 시작할 수 없다. */
-  val configured: Boolean
+  val configured: Boolean,
+  /** 받아 둔 모델의 버전. 없으면 null. */
+  val installedVersion: String? = null
 )
  {
   companion object {
@@ -510,7 +512,8 @@ data class AiModelStatus (
       val failure = pigeonVar_list[3] as AiModelFailure
       val supported = pigeonVar_list[4] as Boolean
       val configured = pigeonVar_list[5] as Boolean
-      return AiModelStatus(phase, downloadedBytes, totalBytes, failure, supported, configured)
+      val installedVersion = pigeonVar_list[6] as String?
+      return AiModelStatus(phase, downloadedBytes, totalBytes, failure, supported, configured, installedVersion)
     }
   }
   fun toList(): List<Any?> {
@@ -521,6 +524,7 @@ data class AiModelStatus (
       failure,
       supported,
       configured,
+      installedVersion,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -531,7 +535,7 @@ data class AiModelStatus (
       return true
     }
     val other = other as AiModelStatus
-    return TranslatorApiPigeonUtils.deepEquals(this.phase, other.phase) && TranslatorApiPigeonUtils.deepEquals(this.downloadedBytes, other.downloadedBytes) && TranslatorApiPigeonUtils.deepEquals(this.totalBytes, other.totalBytes) && TranslatorApiPigeonUtils.deepEquals(this.failure, other.failure) && TranslatorApiPigeonUtils.deepEquals(this.supported, other.supported) && TranslatorApiPigeonUtils.deepEquals(this.configured, other.configured)
+    return TranslatorApiPigeonUtils.deepEquals(this.phase, other.phase) && TranslatorApiPigeonUtils.deepEquals(this.downloadedBytes, other.downloadedBytes) && TranslatorApiPigeonUtils.deepEquals(this.totalBytes, other.totalBytes) && TranslatorApiPigeonUtils.deepEquals(this.failure, other.failure) && TranslatorApiPigeonUtils.deepEquals(this.supported, other.supported) && TranslatorApiPigeonUtils.deepEquals(this.configured, other.configured) && TranslatorApiPigeonUtils.deepEquals(this.installedVersion, other.installedVersion)
   }
 
   override fun hashCode(): Int {
@@ -542,10 +546,70 @@ data class AiModelStatus (
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.failure)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.supported)
     result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.configured)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.installedVersion)
     return result
   }
   override fun toString(): String {
-    return "AiModelStatus(phase=$phase, downloadedBytes=$downloadedBytes, totalBytes=$totalBytes, failure=$failure, supported=$supported, configured=$configured)"
+    return "AiModelStatus(phase=$phase, downloadedBytes=$downloadedBytes, totalBytes=$totalBytes, failure=$failure, supported=$supported, configured=$configured, installedVersion=$installedVersion)"
+  }
+}
+
+/**
+ * 받기 확인창에 보여 줄 정보 (NA-27). 서버 manifest에서 읽어 오므로 네트워크를 쓴다.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class AiModelDownloadInfo (
+  val version: String,
+  val sizeBytes: Long,
+  val wifiConnected: Boolean,
+  /** 모델을 저장할 곳의 남은 공간. */
+  val freeBytes: Long,
+  /** 이미 받아 둔 모델의 버전. 없으면 null. */
+  val installedVersion: String? = null
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): AiModelDownloadInfo {
+      val version = pigeonVar_list[0] as String
+      val sizeBytes = pigeonVar_list[1] as Long
+      val wifiConnected = pigeonVar_list[2] as Boolean
+      val freeBytes = pigeonVar_list[3] as Long
+      val installedVersion = pigeonVar_list[4] as String?
+      return AiModelDownloadInfo(version, sizeBytes, wifiConnected, freeBytes, installedVersion)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      version,
+      sizeBytes,
+      wifiConnected,
+      freeBytes,
+      installedVersion,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as AiModelDownloadInfo
+    return TranslatorApiPigeonUtils.deepEquals(this.version, other.version) && TranslatorApiPigeonUtils.deepEquals(this.sizeBytes, other.sizeBytes) && TranslatorApiPigeonUtils.deepEquals(this.wifiConnected, other.wifiConnected) && TranslatorApiPigeonUtils.deepEquals(this.freeBytes, other.freeBytes) && TranslatorApiPigeonUtils.deepEquals(this.installedVersion, other.installedVersion)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.version)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.sizeBytes)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.wifiConnected)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.freeBytes)
+    result = 31 * result + TranslatorApiPigeonUtils.deepHash(this.installedVersion)
+    return result
+  }
+  override fun toString(): String {
+    return "AiModelDownloadInfo(version=$version, sizeBytes=$sizeBytes, wifiConnected=$wifiConnected, freeBytes=$freeBytes, installedVersion=$installedVersion)"
   }
 }
 
@@ -1470,70 +1534,75 @@ private open class TranslatorApiPigeonCodec : StandardMessageCodec() {
       }
       141.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          ContactMail.fromList(it)
+          AiModelDownloadInfo.fromList(it)
         }
       }
       142.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          OnlineInquiry.fromList(it)
+          ContactMail.fromList(it)
         }
       }
       143.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          TranslationRecord.fromList(it)
+          OnlineInquiry.fromList(it)
         }
       }
       144.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          Wordbook.fromList(it)
+          TranslationRecord.fromList(it)
         }
       }
       145.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WrongWord.fromList(it)
+          Wordbook.fromList(it)
         }
       }
       146.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordMeaning.fromList(it)
+          WrongWord.fromList(it)
         }
       }
       147.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordbookProgress.fromList(it)
+          WordMeaning.fromList(it)
         }
       }
       148.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          VocabWord.fromList(it)
+          WordbookProgress.fromList(it)
         }
       }
       149.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          WordAnswer.fromList(it)
+          VocabWord.fromList(it)
         }
       }
       150.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          VocabWordInput.fromList(it)
+          WordAnswer.fromList(it)
         }
       }
       151.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          StudyGoal.fromList(it)
+          VocabWordInput.fromList(it)
         }
       }
       152.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          StudyDay.fromList(it)
+          StudyGoal.fromList(it)
         }
       }
       153.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
-          ServiceStateChanged.fromList(it)
+          StudyDay.fromList(it)
         }
       }
       154.toByte() -> {
+        return (readValue(buffer) as? List<Any?>)?.let {
+          ServiceStateChanged.fromList(it)
+        }
+      }
+      155.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
           SettingsChanged.fromList(it)
         }
@@ -1591,60 +1660,64 @@ private open class TranslatorApiPigeonCodec : StandardMessageCodec() {
         stream.write(140)
         writeValue(stream, value.toList())
       }
-      is ContactMail -> {
+      is AiModelDownloadInfo -> {
         stream.write(141)
         writeValue(stream, value.toList())
       }
-      is OnlineInquiry -> {
+      is ContactMail -> {
         stream.write(142)
         writeValue(stream, value.toList())
       }
-      is TranslationRecord -> {
+      is OnlineInquiry -> {
         stream.write(143)
         writeValue(stream, value.toList())
       }
-      is Wordbook -> {
+      is TranslationRecord -> {
         stream.write(144)
         writeValue(stream, value.toList())
       }
-      is WrongWord -> {
+      is Wordbook -> {
         stream.write(145)
         writeValue(stream, value.toList())
       }
-      is WordMeaning -> {
+      is WrongWord -> {
         stream.write(146)
         writeValue(stream, value.toList())
       }
-      is WordbookProgress -> {
+      is WordMeaning -> {
         stream.write(147)
         writeValue(stream, value.toList())
       }
-      is VocabWord -> {
+      is WordbookProgress -> {
         stream.write(148)
         writeValue(stream, value.toList())
       }
-      is WordAnswer -> {
+      is VocabWord -> {
         stream.write(149)
         writeValue(stream, value.toList())
       }
-      is VocabWordInput -> {
+      is WordAnswer -> {
         stream.write(150)
         writeValue(stream, value.toList())
       }
-      is StudyGoal -> {
+      is VocabWordInput -> {
         stream.write(151)
         writeValue(stream, value.toList())
       }
-      is StudyDay -> {
+      is StudyGoal -> {
         stream.write(152)
         writeValue(stream, value.toList())
       }
-      is ServiceStateChanged -> {
+      is StudyDay -> {
         stream.write(153)
         writeValue(stream, value.toList())
       }
-      is SettingsChanged -> {
+      is ServiceStateChanged -> {
         stream.write(154)
+        writeValue(stream, value.toList())
+      }
+      is SettingsChanged -> {
+        stream.write(155)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -2198,6 +2271,8 @@ interface ModelHostApi {
  */
 interface AiModelHostApi {
   suspend fun getStatus(): AiModelStatus
+  /** 받기 확인창용 정보(크기 · Wi-Fi · 남은 공간). manifest를 읽지 못하면 오류를 던진다. */
+  suspend fun getDownloadInfo(): AiModelDownloadInfo
   /** 받기를 시작하거나 이어받는다. 진행은 getStatus를 다시 불러 읽는다. Wi-Fi 전용인데 조건이 안 맞으면 failed(wifiRequired). */
   suspend fun startDownload(wifiOnly: Boolean)
   /** 받기를 멈춘다. 받은 부분은 남겨 둬서 다시 시작하면 이어받는다. */
@@ -2221,6 +2296,23 @@ interface AiModelHostApi {
             CoroutineScope(Dispatchers.Main).launch {
               val wrapped: List<Any?> = try {
                 listOf(api.getStatus())
+              } catch (exception: Throwable) {
+                TranslatorApiPigeonUtils.wrapError(exception)
+              }
+              reply.reply(wrapped)
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.translation_poc_app.AiModelHostApi.getDownloadInfo$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            CoroutineScope(Dispatchers.Main).launch {
+              val wrapped: List<Any?> = try {
+                listOf(api.getDownloadInfo())
               } catch (exception: Throwable) {
                 TranslatorApiPigeonUtils.wrapError(exception)
               }

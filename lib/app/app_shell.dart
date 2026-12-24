@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/ui/ui.dart';
 import '../features/home/presentation/view_models/service_view_model.dart';
+import '../features/models/presentation/widgets/ai_download_prompt_host.dart';
 import '../features/permission/presentation/view_models/permission_view_model.dart';
 import '../features/service/domain/entities/service_status.dart';
 import '../l10n/app_localizations.dart';
@@ -55,65 +56,72 @@ class _AppShellState extends ConsumerState<AppShell> {
     final running =
         ref.watch(serviceViewModelProvider).value == ServiceStatus.running;
 
-    return PopScope(
-      canPop: !_menuOpen,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop && _menuOpen) _close();
-      },
-      child: Stack(
-        children: [
-          Positioned.fill(child: shell),
-          Positioned.fill(
-            child: _BubbleMenu(
-              open: _menuOpen,
-              onDismiss: _close,
-              bubbles: [
-                _Bubble(
-                  icon: running ? LucideIcons.square : LucideIcons.play,
-                  label: running ? l10n.navTranslateStop : l10n.navTranslateRun,
-                  onTap: _run,
-                ),
-                _Bubble(
-                  icon: LucideIcons.settings,
-                  label: l10n.navTranslateSettings,
-                  onTap: _openSettings,
-                ),
-              ],
-            ),
-          ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: AppBottomNav(
-              currentIndex: shell.currentIndex,
-              onTap: (index) {
-                if (_menuOpen) _close();
-                shell.goBranch(
-                  index,
-                  initialLocation: index == shell.currentIndex,
-                );
-              },
-              center: AppNavAction(
-                icon: _menuOpen
-                    ? LucideIcons.x
-                    : running
-                    ? LucideIcons.square
-                    : LucideIcons.scanText,
-                label: running ? l10n.navTranslateStop : l10n.navTranslate,
-                active: running,
-                onTap: () => setState(() => _menuOpen = !_menuOpen),
+    return AiDownloadPromptHost(
+      child: PopScope(
+        canPop: !_menuOpen,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop && _menuOpen) _close();
+        },
+        child: Stack(
+          children: [
+            Positioned.fill(child: shell),
+            Positioned.fill(
+              child: _BubbleMenu(
+                open: _menuOpen,
+                onDismiss: _close,
+                bubbles: [
+                  _Bubble(
+                    icon: running ? LucideIcons.square : LucideIcons.play,
+                    label: running
+                        ? l10n.navTranslateStop
+                        : l10n.navTranslateRun,
+                    onTap: _run,
+                  ),
+                  _Bubble(
+                    icon: LucideIcons.settings,
+                    label: l10n.navTranslateSettings,
+                    onTap: _openSettings,
+                  ),
+                ],
               ),
-              items: [
-                AppNavItem(icon: LucideIcons.house, label: l10n.navHome),
-                AppNavItem(
-                  icon: LucideIcons.bookOpen,
-                  label: l10n.navVocabulary,
-                ),
-                AppNavItem(icon: LucideIcons.history, label: l10n.navHistory),
-                AppNavItem(icon: LucideIcons.settings, label: l10n.navSettings),
-              ],
             ),
-          ),
-        ],
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: AppBottomNav(
+                currentIndex: shell.currentIndex,
+                onTap: (index) {
+                  if (_menuOpen) _close();
+                  shell.goBranch(
+                    index,
+                    initialLocation: index == shell.currentIndex,
+                  );
+                },
+                center: AppNavAction(
+                  icon: _menuOpen
+                      ? LucideIcons.x
+                      : running
+                      ? LucideIcons.square
+                      : LucideIcons.scanText,
+                  label: running ? l10n.navTranslateStop : l10n.navTranslate,
+                  active: running,
+                  onTap: () => setState(() => _menuOpen = !_menuOpen),
+                ),
+                items: [
+                  AppNavItem(icon: LucideIcons.house, label: l10n.navHome),
+                  AppNavItem(
+                    icon: LucideIcons.bookOpen,
+                    label: l10n.navVocabulary,
+                  ),
+                  AppNavItem(icon: LucideIcons.history, label: l10n.navHistory),
+                  AppNavItem(
+                    icon: LucideIcons.settings,
+                    label: l10n.navSettings,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
