@@ -1751,6 +1751,20 @@ class AppLocalizationsKo extends AppLocalizations {
   String get builtInJaN1Hint => '일본어 능력 시험 고급';
 
   @override
+  String builtInDailyLanguage(String language) {
+    return '일상 $language';
+  }
+
+  @override
+  String get builtInZhNews => '뉴스 중국어';
+
+  @override
+  String get builtInZhNewsHint => '정치 · 사회 기사 단어';
+
+  @override
+  String get builtInZhBusiness => '비즈니스 중국어';
+
+  @override
   String get vocabNoSample => '아직 단어가 없어요';
 
   @override

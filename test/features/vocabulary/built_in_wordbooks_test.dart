@@ -110,9 +110,16 @@ void main() {
           wordCount: 1299,
           sizeBytes: 1,
         ),
+        BuiltInWordbook(
+          id: 'es-daily',
+          language: 'es',
+          wordCount: 970,
+          sizeBytes: 1,
+        ),
       ],
     );
 
+    expect(find.text('일상 스페인어'), findsOneWidget);
     double y(String text) => tester.getTopLeft(find.text(text)).dy;
     expect(y('영어'), lessThan(y('토익 영어')));
     expect(y('토익 영어'), lessThan(y('일본어')));

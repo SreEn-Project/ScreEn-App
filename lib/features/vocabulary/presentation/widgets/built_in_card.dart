@@ -7,6 +7,7 @@ import '../../../../app/theme/app_tokens.dart';
 import '../../../../app/theme/app_type.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../language/domain/entities/supported_language.dart';
 import '../../domain/entities/built_in_wordbook.dart';
 import '../view_models/built_in_wordbooks_view_model.dart';
 import '../view_models/wordbooks_view_model.dart';
@@ -24,6 +25,16 @@ import '../view_models/wordbooks_view_model.dart';
       'ja-n3' => (l10n.builtInJaN3, l10n.builtInJaN3Hint),
       'ja-n2' => (l10n.builtInJaN2, l10n.builtInJaN2Hint),
       'ja-n1' => (l10n.builtInJaN1, l10n.builtInJaN1Hint),
+      'zh-news' => (l10n.builtInZhNews, l10n.builtInZhNewsHint),
+      'zh-business' => (l10n.builtInZhBusiness, l10n.builtInBusinessHint),
+      // 나머지 언어는 "일상 <언어>" 한 권씩
+      _ when id.endsWith('-daily') => (
+        l10n.builtInDailyLanguage(
+          SupportedLanguage.byCode(id.split('-').first)
+              .displayName(l10n.localeName),
+        ),
+        l10n.builtInDailyHint,
+      ),
       _ => (id, ''),
     };
 

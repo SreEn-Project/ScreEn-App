@@ -3302,6 +3302,30 @@ abstract class AppLocalizations {
   /// **'Advanced Japanese test words'**
   String get builtInJaN1Hint;
 
+  /// No description provided for @builtInDailyLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday {language}'**
+  String builtInDailyLanguage(String language);
+
+  /// No description provided for @builtInZhNews.
+  ///
+  /// In en, this message translates to:
+  /// **'News Chinese'**
+  String get builtInZhNews;
+
+  /// No description provided for @builtInZhNewsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Politics and society words'**
+  String get builtInZhNewsHint;
+
+  /// No description provided for @builtInZhBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business Chinese'**
+  String get builtInZhBusiness;
+
   /// No description provided for @vocabNoSample.
   ///
   /// In en, this message translates to:

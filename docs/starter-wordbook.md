@@ -102,4 +102,7 @@ Wiktextract(kaikki.org)로 만든 **한 단어 · 여러 뜻** 데이터. 앱의
 ## 앱에서 받는 파일 (AD-24)
 - `dist/wordbooks/app/en-ko/<id>.json`: `{schema, id, language, target, license, licenseUrl, source, count, words:[{w 단어, p 품사, m 뜻, i 발음?, x 예문?}]}`. 자주 쓰는 순서.
 - 일본어: `meanings/ja_ko.txt`(급수 · 단어 · 읽기 · 뜻) → `python tools/starter_wordbook/build_app_ja.py .word-data/out/ja.jsonl.gz dist/wordbooks`. 책은 일상 1,500(N5~N3에서 자주 쓰는 순) · N5·N4 1,299 · N3 2,072 · N2 1,603 · N1 2,616. 발음 칸에는 IPA 대신 가나 읽기를 넣고, 가나로만 된 단어는 비운다. 읽기는 JMdict와 대조했다.
+- 중국어(간체): `meanings/zh_ko.txt`(종류 · 단어 · 병음 · 뜻) → `python tools/starter_wordbook/build_app_zh.py .word-data/out/zh.jsonl.gz .word-data/cedict/cedict.txt.gz dist/wordbooks`. wordfreq에서 자주 쓰는 2,678개를 일상 2,001 · 뉴스 371 · 비즈니스 306으로 직접 나눴다(HSK 목록은 저작권 때문에 쓰지 않음). 번체 예문은 CC-CEDICT로 간체로 바꾼다.
+- 스페인어 · 프랑스어 · 독일어 · 이탈리아어 · 포르투갈어 · 러시아어 · 베트남어 · 인도네시아어 · 태국어: `meanings/<언어>_ko.txt`(단어 · 뜻) → `python tools/starter_wordbook/build_app_daily.py .word-data/out dist/wordbooks`. "일상" 한 권씩 664~970개. 생활에서 쓰는 단어를 직접 골랐다. 태국어는 빈도 · 예문이 없다.
+- 읽어 보고 뺀 예문은 `meanings/skip_examples.txt`에 적는다(중국어와 위 9개 언어).
 - 뜻을 고칠 때: `meanings/en_ko.txt` 수정 → `python tools/starter_wordbook/build_app.py dist/wordbooks` → 커밋 · push → `BuiltInWordbooks.kt`의 커밋 · 크기 · 해시를 바꾼다. `BuiltInWordbooksTest`가 파일과 값이 같은지 검사한다. 이미 받은 사용자의 단어장은 바뀌지 않는다.

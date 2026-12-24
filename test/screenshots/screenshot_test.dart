@@ -338,6 +338,19 @@ void main() {
             wordCount: count,
             sizeBytes: 100000,
           ),
+        for (final (id, count) in const [
+          ('zh-daily', 2001),
+          ('zh-news', 371),
+          ('zh-business', 306),
+          ('es-daily', 970),
+          ('fr-daily', 684),
+        ])
+          BuiltInWordbook(
+            id: id,
+            language: id.split('-').first,
+            wordCount: count,
+            sizeBytes: 100000,
+          ),
       ],
     );
     await _setSize(tester, _phone);

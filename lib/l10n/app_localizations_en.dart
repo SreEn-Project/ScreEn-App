@@ -1791,6 +1791,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get builtInJaN1Hint => 'Advanced Japanese test words';
 
   @override
+  String builtInDailyLanguage(String language) {
+    return 'Everyday $language';
+  }
+
+  @override
+  String get builtInZhNews => 'News Chinese';
+
+  @override
+  String get builtInZhNewsHint => 'Politics and society words';
+
+  @override
+  String get builtInZhBusiness => 'Business Chinese';
+
+  @override
   String get vocabNoSample => 'No words yet';
 
   @override
