@@ -83,6 +83,8 @@ class TranslatorService : LifecycleService() {
             },
             detect = { ocr, target -> languageDetector.detect(ocr.blocks, target) },
             engineFor = ::engineFor,
+            // AI가 오래 걸리니 ML Kit 번역을 먼저 보여 주고 AI 결과로 바꾼다 (NA-27).
+            previewEngineFor = { s -> if (usesAi(s)) mlKit() else null },
             settings = { AppGraph.settingsRepository(this).current() },
             onTimings = { Log.i(TAG, "번역 시간 $it total=${it.total}ms") },
             log = { Log.i(TAG, it) },
@@ -179,9 +181,11 @@ class TranslatorService : LifecycleService() {
      * 이번 번역에 쓸 엔진 (NA-27). 기본은 ML Kit. 설정에서 AI를 켰고 모델을 받았고 기기가 받쳐 주면 AI를 먼저 쓰고,
      * 지원 밖 언어쌍이나 실패는 ML Kit이 대신한다. 모델이 없다고 번역 중에 받지는 않는다.
      */
+    private fun usesAi(settings: Settings) = settings.aiTranslation && AppGraph.hyMtModels(this).isReady()
+
     private fun engineFor(settings: Settings): TranslationEngine {
         val mlKit = mlKit()
-        if (!settings.aiTranslation || !AppGraph.hyMtModels(this).isReady()) return mlKit
+        if (!usesAi(settings)) return mlKit
         val ai = hyMtEngine ?: HyMtTranslationEngine(AppGraph.hyMtRuntime(this)).also { hyMtEngine = it }
         // 대체 엔진 묶음은 매번 만들어도 가볍다. 닫을 때 ML Kit까지 닫히지 않게 묶음은 닫지 않고 [ai]만 따로 닫는다.
         return FallbackTranslationEngine(ai, mlKit, languages = mlKit)
