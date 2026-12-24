@@ -8,7 +8,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 
 /** 번역 엔진 종류. 엔진이 늘면 여기에 추가한다 (NA-11). */
-enum class EngineId { ML_KIT }
+enum class EngineId { ML_KIT, HYMT }
 
 /** 원문 언어를 엔진이 알아서 고르게 할 때 쓰는 값. */
 const val AUTO_LANGUAGE = "auto"

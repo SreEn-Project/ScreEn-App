@@ -4,4 +4,10 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <application>
+        <!-- NA-27: adb로 온디바이스 번역 AI 시험 (디버그 빌드 전용) -->
+        <receiver
+            android:name=".translate.HyMtDebugReceiver"
+            android:exported="true" />
+    </application>
 </manifest>

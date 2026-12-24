@@ -573,3 +573,11 @@ Material Symbols Rounded 선 아이콘을 위해 `material_symbols_icons` 추가
 - 함께 뺀 것: 사용할 엔진 고르기, API 키 · PIN · Hugging Face 토큰, 만 18세 확인, Gemma 모델 받기, 단어 카드의 AI 풀이, MediaPipe 라이브러리.
 - 남긴 것: `TranslationEngine` 인터페이스, `FallbackTranslationEngine`(실패하면 ML Kit), `GuardedTranslationEngine`(번역문이 아닌 응답 거르기), 말투 · 용어집 코드와 저장된 값. 새 AI를 붙일 때 쓴다. 말투 · 용어집은 ML Kit이 따르지 않아 화면에서는 숨겼다.
 - 예전 엔진 설정이 저장돼 있어도 읽지 않으므로 업데이트하면 바로 ML Kit으로 번역한다.
+
+## D-099. 온디바이스 번역 AI는 llama.cpp(JNI)로 돌리고 ML Kit을 기본·대체로 둔다 (NA-27, 이슈 #246)
+- 모델: Hy-MT3 1.8B Q4_K_M GGUF(약 1.1GB). 런타임: llama.cpp 태그 b13647을 git submodule(`android/app/src/main/cpp/llama.cpp`)로 고정해 CMake로 같이 빌드. arm64만 만든다.
+- CPU 백엔드는 변형(dotprod · i8mm …)별 .so + 실행 시 선택(GGML_BACKEND_DL)이라 `useLegacyPackaging = true`로 .so를 풀어 둔다.
+- GGUF의 eos 값이 틀려 있을 수 있어(3) 로드할 때 `tokenizer.ggml.eos_token_id=120020`을 덮어쓰고, 생성 중에도 120020이면 멈춘다. 프롬프트 `<｜hy_begin▁of▁sentence｜><｜hy_User｜>…<｜hy_Assistant｜>`, 그리디(온도 0), 스레드 4.
+- 엔진 `HyMtTranslationEngine`(EngineId.HYMT): 1단계는 한국어 → 영어 · 일본어만. 그 밖의 언어쌍 · 모델 없음 · 실행 실패는 오류로 돌려주고 `FallbackTranslationEngine`이 ML Kit으로 넘긴다.
+- 모델은 앱에 넣지 않는다 (라이선스 확인 전, 호스팅은 GitHub Releases 예정). 개발용은 `adb`로 `files/hymt.gguf`에 넣고 디버그 수신기(`HyMtDebugReceiver`)로 시험.
+- 아직 안 한 것: 설정 · 모델 받기 UI, 엔진 선택 설정 연결, RAM 기준 켜기 제한 (PoC 결과 보고 후 정한다).
