@@ -1,0 +1,667 @@
+tôi	나
+bạn	너, 당신
+anh ấy	그
+cô ấy	그녀
+chúng ta	우리
+họ	그들
+cái này	이것
+cái kia	저것, 그것
+gì	무엇
+ai	누구
+đâu	어디
+khi nào	언제
+tại sao	왜
+thế nào	어떻게
+bao nhiêu	얼마나
+vâng	네, 예
+không	아니요
+và	그리고
+hoặc	또는
+nhưng	그러나, 하지만
+bởi vì	왜냐하면
+nếu	만약
+với	~와 함께
+không có	~ 없이
+cho	~을 위해, 주다
+trong	~ 안에
+trên	~ 위에, 위로, 위에
+dưới	~ 아래에, 아래에
+giữa	~ 사이에
+từ	~부터, 단어
+đến	~까지, 오다
+trước	~ 전에
+sau	~ 후에
+về	~에 대하여
+chống	~에 반대하여
+trong khi	~ 동안
+vì	~ 때문에
+cũng	~도, 또한
+rất	아주, 매우
+quá	너무
+hơn	더
+ít hơn	덜
+nhiều	많은
+ít	조금
+đủ	충분히
+tất cả	모든
+gần như	거의
+chỉ	오직, 단지
+lại	다시
+đã	이미, 벌써
+vẫn	아직
+luôn luôn	항상
+thường	자주
+đôi khi	가끔
+không bao giờ	결코 ~ 않다
+có lẽ	아마
+thật sự	정말로
+cùng nhau	함께
+một mình	혼자
+bây giờ	지금
+sắp	곧
+sau này	나중에
+hôm nay	오늘
+ngày mai	내일
+hôm qua	어제
+đây	여기
+đó	저기, 거기
+cái gì đó	무언가
+ai đó	누군가
+không ai	아무도 (없다)
+mỗi	각각의
+khác	다른
+giống	같은
+xin chào	안녕하세요
+tạm biệt	안녕히 가세요
+cảm ơn	감사합니다
+xin lỗi	미안합니다
+làm ơn	부탁합니다
+một	하나
+hai	둘
+ba	셋, 아빠
+bốn	넷
+năm	다섯, 해, 년
+sáu	여섯
+bảy	일곱
+tám	여덟
+chín	아홉
+mười	열
+hai mươi	스물
+trăm	백
+nghìn	천
+triệu	백만
+đầu tiên	첫 번째의
+thứ hai	두 번째의, 월요일
+cuối cùng	마지막의, 마침내
+tiếp theo	다음의
+một nửa	절반
+số	숫자, 번호
+thứ ba	화요일
+thứ tư	수요일
+thứ năm	목요일
+thứ sáu	금요일
+thứ bảy	토요일
+chủ nhật	일요일
+tháng một	1월
+tháng hai	2월
+tháng ba	3월
+tháng tư	4월
+tháng năm	5월
+tháng sáu	6월
+tháng bảy	7월
+tháng tám	8월
+tháng chín	9월
+tháng mười	10월
+tháng mười một	11월
+tháng mười hai	12월
+thời gian	시간
+giờ	시(시각), 시간
+phút	분(시간)
+giây	초(시간)
+ngày	날, 하루
+tuần	주(기간)
+tháng	달, 월
+thế kỷ	세기
+buổi sáng	아침
+buổi chiều	오후
+buổi tối	저녁
+đêm	밤
+cuối tuần	주말
+mùa xuân	봄
+mùa hè	여름
+mùa thu	가을
+mùa đông	겨울
+ngày tháng	날짜
+tương lai	미래
+quá khứ	과거
+sinh nhật	생일
+người	사람
+đàn ông	남자
+phụ nữ	여자
+trẻ em	아이
+con trai	남자아이
+con gái	여자아이
+em bé	아기
+người lớn	어른
+gia đình	가족
+cha mẹ	부모
+bố	아버지
+mẹ	어머니
+má	엄마
+anh em	형제
+chị em	자매
+ông	할아버지
+bà	할머니
+chú	삼촌, 아저씨
+cô	이모, 고모
+anh họ	사촌
+chồng	남편
+vợ	아내
+bạn bè	친구
+hàng xóm	이웃
+khách	손님
+tên	이름
+tuổi	나이
+hôn nhân	결혼
+cơ thể	몸
+đầu	머리
+tóc	머리카락
+mặt	얼굴
+mắt	눈(신체)
+tai	귀
+mũi	코
+miệng	입
+răng	이, 치아
+cổ	목
+vai	어깨
+cánh tay	팔
+tay	손
+ngón tay	손가락
+chân	다리(신체)
+bàn chân	발
+lưng	등
+bụng	배(신체)
+trái tim	심장, 마음
+máu	피
+da	피부
+xương	뼈
+sức khỏe	건강
+bệnh	병
+ốm	아픈
+đau	통증
+sốt	열(병)
+cảm lạnh	감기
+thuốc	약
+bệnh viện	병원
+nhà thuốc	약국
+bác sĩ	의사
+y tá	간호사
+thức ăn	음식
+nước	물
+bánh mì	빵
+cơm	쌀, 밥
+thịt	고기
+thịt gà	닭고기
+thịt lợn	돼지고기
+thịt bò	소고기
+cá	생선, 물고기
+trứng	달걀
+sữa	우유
+phô mai	치즈
+bơ	버터
+muối	소금
+đường	설탕
+dầu	기름
+trái cây	과일
+táo	사과
+chuối	바나나
+cam	오렌지
+nho	포도
+chanh	레몬
+rau	채소
+khoai tây	감자
+cà chua	토마토
+hành tây	양파
+cà rốt	당근
+súp	수프
+xà lách	샐러드
+bánh ngọt	케이크
+sô cô la	초콜릿
+cà phê	커피
+trà	차(음료)
+nước ép	주스
+bia	맥주
+rượu vang	포도주
+bữa sáng	아침 식사
+bữa trưa	점심 식사
+bữa tối	저녁 식사
+đói	배고픔
+khát	갈증
+đĩa	접시
+cốc	컵, 잔
+chai	병(용기)
+thìa	숟가락
+nĩa	포크
+dao	칼
+nhà hàng	식당
+thực đơn	메뉴
+hóa đơn	계산서
+nhà	집
+căn hộ	아파트
+phòng	방
+nhà bếp	부엌
+phòng tắm	욕실
+nhà vệ sinh	화장실
+cửa	문
+cửa sổ	창문
+tường	벽
+sàn	바닥
+mái nhà	지붕
+cầu thang	계단
+vườn	정원
+chìa khóa	열쇠
+bàn	탁자
+ghế	의자
+giường	침대
+đèn	램프, 등
+gương	거울
+đồng hồ	시계
+ánh sáng	빛
+xà phòng	비누
+khăn	수건
+quần áo	옷
+áo sơ mi	셔츠
+quần	바지
+váy	치마
+áo khoác	외투
+giày	신발
+tất	양말
+mũ	모자
+kính	안경
+ô	우산
+nhẫn	반지
+túi	가방
+ví	지갑
+thành phố	도시
+làng	마을
+đất nước	나라
+thế giới	세계
+thủ đô	수도
+đường phố	거리, 길
+con đường	길, 방법
+cầu	다리(건축물)
+quảng trường	광장
+công viên	공원
+tòa nhà	건물
+cửa hàng	가게
+chợ	시장
+siêu thị	슈퍼마켓
+tiệm bánh	빵집
+ngân hàng	은행
+bưu điện	우체국
+khách sạn	호텔
+bảo tàng	박물관
+thư viện	도서관
+nhà hát	극장
+rạp chiếu phim	영화관
+nhà thờ	교회
+trường học	학교
+đại học	대학교
+cảnh sát	경찰
+văn phòng	사무실
+nhà máy	공장
+nhà ga	역
+sân bay	공항
+cảng	항구
+ô tô	자동차
+xe buýt	버스
+tàu hỏa	기차
+tàu điện ngầm	지하철
+taxi	택시
+xe đạp	자전거
+xe máy	오토바이
+máy bay	비행기
+thuyền	배(탈것)
+vé	표
+chuyến đi	여행
+va li	여행 가방
+hộ chiếu	여권
+bản đồ	지도
+kỳ nghỉ	휴가, 방학
+du khách	관광객
+lối vào	입구
+lối ra	출구
+trái	왼쪽
+phải	오른쪽, ~해야 한다
+thẳng	똑바로
+phía trước	앞에
+phía sau	뒤에
+bên ngoài	밖에
+bên trong	안쪽에
+bên cạnh	옆
+góc	모퉁이
+bắc	북쪽
+nam	남쪽, 남자의
+đông	동쪽, 붐비는
+tây	서쪽
+thiên nhiên	자연
+bầu trời	하늘
+mặt trời	해, 태양
+mặt trăng	달(천체)
+ngôi sao	별
+đất	땅
+biển	바다
+bãi biển	해변
+đảo	섬
+sông	강
+hồ	호수
+núi	산
+rừng	숲
+cây	나무
+hoa	꽃
+lá	잎
+cỏ	풀
+đá	돌
+lửa	불
+không khí	공기
+thời tiết	날씨
+mưa	비
+tuyết	눈(날씨)
+gió	바람
+mây	구름
+băng	얼음
+động vật	동물
+chó	개
+mèo	고양이
+chim	새
+ngựa	말(동물)
+bò	소
+sinh viên	학생
+học sinh	학생(초중고)
+giáo viên	선생님
+lớp	수업, 반
+kỳ thi	시험
+bài tập	숙제
+sách	책
+vở	공책
+bút	펜
+bút chì	연필
+giấy	종이
+ngôn ngữ	언어
+câu	문장
+câu hỏi	질문
+câu trả lời	대답
+ví dụ	예, 본보기
+lỗi	실수, 오류
+công việc	일, 직장
+nghề nghiệp	직업
+công ty	회사
+sếp	상사
+đồng nghiệp	동료
+cuộc họp	회의
+luật sư	변호사
+đầu bếp	요리사
+nhà văn	작가
+nghệ sĩ	예술가
+tiền	돈
+giá	가격
+rẻ	값싼
+đắt	비싼
+miễn phí	무료의
+điện thoại	전화
+điện thoại di động	휴대폰
+máy tính	컴퓨터
+internet	인터넷
+tivi	텔레비전
+thư	편지
+địa chỉ	주소
+ảnh	사진
+tranh	그림
+báo	신문
+tin tức	뉴스, 소식
+âm nhạc	음악
+bài hát	노래
+phim	영화
+thể thao	운동, 스포츠
+bóng đá	축구
+trò chơi	게임, 놀이
+quà	선물
+lễ hội	축제, 파티
+câu chuyện	이야기
+ý tưởng	생각
+vấn đề	문제
+giải pháp	해결책
+lý do	이유
+kết quả	결과
+cơ hội	기회
+may mắn	행운
+sự giúp đỡ	도움
+tình yêu	사랑
+hạnh phúc	행복
+nỗi buồn	슬픔
+nỗi sợ	두려움
+hy vọng	희망
+giấc mơ	꿈
+sự thật	진실
+lời nói dối	거짓말
+cuộc sống	삶, 인생
+cái chết	죽음
+hòa bình	평화
+chiến tranh	전쟁
+tự do	자유
+sức mạnh	힘
+luật	법
+chính phủ	정부
+xã hội	사회
+văn hóa	문화
+giáo dục	교육
+khoa học	과학
+công nghệ	기술
+kinh tế	경제
+nghệ thuật	예술
+tôn giáo	종교
+thần	신
+vua	왕
+giọng nói	목소리
+màu	색
+đỏ	빨간색(의)
+xanh	파란색(의)
+xanh lá cây	초록색(의)
+vàng	노란색(의)
+đen	검은색(의)
+trắng	흰색(의)
+xám	회색(의)
+nâu	갈색(의)
+to	큰
+nhỏ	작은
+dài	긴
+ngắn	짧은
+cao	높은
+thấp	낮은
+rộng	넓은
+hẹp	좁은
+nặng	무거운
+nhẹ	가벼운
+tốt	좋은
+xấu	나쁜
+mới	새로운
+già	늙은, 오래된
+trẻ	젊은
+đẹp	아름다운
+xấu xí	못생긴
+nhanh	빠른
+chậm	느린
+nóng	뜨거운
+lạnh	차가운
+ấm	따뜻한
+dễ	쉬운
+khó	어려운
+mạnh	강한
+yếu	약한
+sạch	깨끗한
+bẩn	더러운
+đầy	가득 찬
+trống	빈
+gần	가까운
+xa	먼, 멀리
+quan trọng	중요한
+cần thiết	필요한
+có thể	가능한
+không thể	불가능한
+đúng	맞는, 올바른
+sai	틀린
+nguy hiểm	위험한
+an toàn	안전한
+buồn	슬픈
+giận	화난
+mệt	피곤한
+bận	바쁜
+tử tế	친절한
+thông minh	똑똑한
+ngu	어리석은
+thú vị	재미있는
+chán	지루한
+buồn cười	웃긴
+lạ	이상한
+nổi tiếng	유명한
+giàu	부유한
+nghèo	가난한
+yên tĩnh	조용한
+ồn ào	시끄러운
+ngọt	단, 달콤한
+mặn	짠
+cay	매운
+đắng	쓴
+ngon	맛있는
+là	~이다
+có	있다, 가지고 있다
+làm	하다
+tạo	만들다
+đi	가다
+trở về	돌아가다, 돌아오다
+đến nơi	도착하다
+rời	떠나다
+vào	들어가다
+ra	나가다
+ở lại	머무르다, 남다
+thấy	보다
+nhìn	바라보다
+nghe	듣다
+nói	말하다
+nói chuyện	이야기하다
+hỏi	묻다
+trả lời	대답하다
+giải thích	설명하다
+đọc	읽다
+viết	쓰다(글)
+học	배우다
+dạy	가르치다
+biết	알다
+hiểu	이해하다
+nghĩ	생각하다
+tin	믿다
+nhớ	기억하다
+quên	잊다
+muốn	원하다
+cần	필요로 하다
+thích	좋아하다
+yêu	사랑하다
+ghét	싫어하다
+ăn	먹다
+uống	마시다
+nấu ăn	요리하다
+ngủ	자다
+thức dậy	일어나다, 깨다
+học tập	공부하다
+nghỉ	쉬다
+chơi	놀다
+hát	노래하다
+nhảy múa	춤추다
+đi bộ	걷다
+chạy	달리다
+bơi	수영하다
+bay	날다
+lái xe	운전하다
+du lịch	여행하다
+ngồi	앉다
+đứng	서다
+mở	열다
+đóng	닫다
+bắt đầu	시작하다
+kết thúc	끝내다
+tiếp tục	계속하다
+dừng lại	멈추다
+đợi	기다리다
+tìm	찾다
+tìm thấy	발견하다
+mất	잃다
+nhận	받다
+lấy	잡다, 가지고 가다
+đặt	놓다
+mang	가져오다
+gửi	보내다
+mua	사다
+bán	팔다
+trả tiền	지불하다
+thắng	이기다
+sử dụng	사용하다
+giúp	돕다
+gặp	만나다
+gọi	부르다
+sống	살다
+sinh ra	태어나다
+chết	죽다
+rửa	씻다
+mặc	입다
+thay đổi	바꾸다
+chọn	고르다
+thử	시도하다
+cảm thấy	느끼다
+cười	웃다
+khóc	울다
+cho xem	보여 주다
+cắt	자르다
+phá	부수다
+rơi	떨어지다
+xây	짓다
+cho phép	허락하다
+hứa	약속하다
+chấp nhận	받아들이다
+quyết định	결정하다
+trường hợp	경우, 사건
+đồ vật	것, 물건
+nơi	장소
+phần	부분
+nhóm	그룹
+loại	종류
+cách	방식
+lần	번, 회
+trung tâm	중심
+thông tin	정보
+mục tiêu	목표
+quan hệ	관계
+kinh nghiệm	경험
+tai nạn	사고
+kế hoạch	계획
+lựa chọn	선택
+sự khác biệt	차이
+ảnh hưởng	영향
+quyền	권리
+ký ức	기억
+cảm giác	느낌, 감정
+sự ngạc nhiên	놀라움
+kích thước	크기
+sự im lặng	침묵
+niềm vui	기쁨
+chú ý	주의
+người nước ngoài	외국인
+hoan nghênh	환영합니다
+bão	태풍, 폭풍
+cẩn thận	조심
+lâu	오래
+sớm	일찍
+muộn	늦게
+giỏi	잘
+đặc biệt	특히
+vì vậy	그래서
+sau đó	그러면, 그다음에

@@ -1,0 +1,669 @@
+saya	나
+kamu	너, 당신
+dia	그
+kita	우리
+mereka	그들
+ini	이것
+itu	저것, 그것
+apa	무엇
+siapa	누구
+di mana	어디
+kapan	언제
+mengapa	왜
+bagaimana	어떻게
+berapa	얼마나
+ya	네, 예
+tidak	아니요
+dan	그리고
+atau	또는
+tetapi	그러나, 하지만
+karena	왜냐하면
+jika	만약
+dengan	~와 함께
+tanpa	~ 없이
+untuk	~을 위해
+di dalam	~ 안에
+di atas	~ 위에
+di bawah	~ 아래에
+antara	~ 사이에
+dari	~부터
+sampai	~까지
+sebelum	~ 전에
+setelah	~ 후에
+tentang	~에 대하여
+melawan	~에 반대하여
+selama	~ 동안
+gara-gara	~ 때문에
+juga	~도, 또한
+sangat	아주, 매우
+terlalu	너무
+lebih	더
+kurang	덜
+banyak	많은
+sedikit	조금
+cukup	충분히
+semua	모든
+hampir	거의
+hanya	오직, 단지
+lagi	다시
+sudah	이미, 벌써
+masih	아직
+selalu	항상
+sering	자주
+kadang-kadang	가끔
+tidak pernah	결코 ~ 않다
+mungkin	아마
+benar-benar	정말로
+bersama	함께
+sendiri	혼자
+sekarang	지금
+segera	곧
+nanti	나중에
+hari ini	오늘
+besok	내일
+kemarin	어제
+di sini	여기
+di sana	저기, 거기
+sesuatu	무언가
+seseorang	누군가
+setiap	각각의
+lain	다른
+sama	같은
+halo	안녕하세요
+selamat tinggal	안녕히 가세요
+terima kasih	감사합니다
+maaf	미안합니다
+tolong	부탁합니다
+satu	하나
+dua	둘
+tiga	셋
+empat	넷
+lima	다섯
+enam	여섯
+tujuh	일곱
+delapan	여덟
+sembilan	아홉
+sepuluh	열
+dua puluh	스물
+seratus	백
+seribu	천
+juta	백만
+pertama	첫 번째의
+kedua	두 번째의
+terakhir	마지막의
+berikutnya	다음의
+setengah	절반
+nomor	숫자, 번호
+Senin	월요일
+Selasa	화요일
+Rabu	수요일
+Kamis	목요일
+Jumat	금요일
+Sabtu	토요일
+Minggu	일요일
+Januari	1월
+Februari	2월
+Maret	3월
+April	4월
+Mei	5월
+Juni	6월
+Juli	7월
+Agustus	8월
+September	9월
+Oktober	10월
+November	11월
+Desember	12월
+waktu	시간
+jam	시(시각), 시간
+menit	분(시간)
+detik	초(시간)
+hari	날, 하루
+minggu	주(기간)
+bulan	달, 월
+tahun	해, 년
+abad	세기
+pagi	아침
+sore	오후
+malam	밤
+akhir pekan	주말
+musim semi	봄
+musim panas	여름
+musim gugur	가을
+musim dingin	겨울
+tanggal	날짜
+masa depan	미래
+masa lalu	과거
+ulang tahun	생일
+orang	사람
+laki-laki	남자
+perempuan	여자
+anak	아이
+gadis	여자아이
+bayi	아기
+dewasa	어른
+keluarga	가족
+orang tua	부모
+ayah	아버지
+ibu	어머니
+putra	아들
+putri	딸
+saudara	형제
+kakek	할아버지
+nenek	할머니
+paman	삼촌, 아저씨
+bibi	이모, 고모
+sepupu	사촌
+suami	남편
+istri	아내
+teman	친구
+tetangga	이웃
+tamu	손님
+nama	이름
+umur	나이
+pernikahan	결혼
+tubuh	몸
+kepala	머리
+rambut	머리카락
+wajah	얼굴
+mata	눈(신체)
+telinga	귀
+hidung	코
+mulut	입
+gigi	이, 치아
+leher	목
+bahu	어깨
+lengan	팔
+tangan	손
+jari	손가락
+kaki	다리(신체)
+punggung	등
+perut	배(신체)
+jantung	심장, 마음
+darah	피
+kulit	피부
+tulang	뼈
+kesehatan	건강
+penyakit	병
+sakit	아픈
+nyeri	통증
+demam	열(병)
+pilek	감기
+obat	약
+rumah sakit	병원
+apotek	약국
+dokter	의사
+perawat	간호사
+makanan	음식
+air	물
+roti	빵
+nasi	쌀, 밥
+daging	고기
+ayam	닭고기
+daging babi	돼지고기
+daging sapi	소고기
+ikan	생선, 물고기
+telur	달걀
+susu	우유
+keju	치즈
+mentega	버터
+garam	소금
+gula	설탕
+minyak	기름
+buah	과일
+apel	사과
+pisang	바나나
+jeruk	오렌지
+anggur	포도
+limau	레몬
+sayur	채소
+kentang	감자
+tomat	토마토
+bawang	양파
+wortel	당근
+sup	수프
+salad	샐러드
+kue	케이크
+cokelat	초콜릿, 갈색(의)
+kopi	커피
+teh	차(음료)
+jus	주스
+bir	맥주
+sarapan	아침 식사
+makan siang	점심 식사
+makan malam	저녁 식사
+lapar	배고픔
+haus	갈증
+piring	접시
+gelas	컵, 잔
+botol	병(용기)
+sendok	숟가락
+garpu	포크
+pisau	칼
+restoran	식당
+menu	메뉴
+tagihan	계산서
+rumah	집
+apartemen	아파트
+kamar	방
+dapur	부엌
+kamar mandi	욕실
+toilet	화장실
+pintu	문
+jendela	창문
+dinding	벽
+lantai	바닥
+atap	지붕
+tangga	계단
+taman	정원
+kunci	열쇠
+meja	탁자
+kursi	의자
+tempat tidur	침대
+lampu	램프, 등
+cermin	거울
+cahaya	빛
+sabun	비누
+handuk	수건
+pakaian	옷
+kemeja	셔츠
+celana	바지
+rok	치마
+gaun	원피스
+jaket	외투
+sepatu	신발
+kaus kaki	양말
+topi	모자
+kacamata	안경
+payung	우산
+cincin	반지
+tas	가방
+dompet	지갑
+kota	도시
+desa	마을
+negara	나라
+dunia	세계
+ibu kota	수도
+jalan	거리, 길
+jembatan	다리(건축물)
+alun-alun	광장
+gedung	건물
+toko	가게
+pasar	시장
+supermarket	슈퍼마켓
+toko roti	빵집
+bank	은행
+kantor pos	우체국
+hotel	호텔
+museum	박물관
+perpustakaan	도서관
+teater	극장
+bioskop	영화관
+gereja	교회
+sekolah	학교
+universitas	대학교
+polisi	경찰
+kantor	사무실
+pabrik	공장
+stasiun	역
+bandara	공항
+pelabuhan	항구
+mobil	자동차
+bus	버스
+kereta api	기차
+taksi	택시
+sepeda	자전거
+sepeda motor	오토바이
+pesawat	비행기
+kapal	배(탈것)
+tiket	표
+perjalanan	여행
+koper	여행 가방
+paspor	여권
+peta	지도
+liburan	휴가, 방학
+turis	관광객
+pintu masuk	입구
+pintu keluar	출구
+kiri	왼쪽
+kanan	오른쪽
+lurus	똑바로
+atas	위로, 위에
+bawah	아래에
+depan	앞에
+belakang	뒤에
+luar	밖에
+dalam	안쪽에
+sebelah	옆
+sudut	모퉁이
+utara	북쪽
+selatan	남쪽
+timur	동쪽
+barat	서쪽
+alam	자연
+langit	하늘
+matahari	해, 태양
+bintang	별
+tanah	땅
+laut	바다
+pantai	해변
+pulau	섬
+sungai	강
+danau	호수
+gunung	산
+hutan	숲
+pohon	나무
+bunga	꽃
+daun	잎
+rumput	풀
+batu	돌
+api	불
+udara	공기
+cuaca	날씨
+hujan	비
+salju	눈(날씨)
+angin	바람
+awan	구름
+es	얼음
+panas	더위, 열
+hewan	동물
+anjing	개
+kucing	고양이
+burung	새
+kuda	말(동물)
+sapi	소
+mahasiswa	학생
+murid	학생(초중고)
+guru	선생님
+kelas	수업, 반
+ujian	시험
+pekerjaan rumah	숙제
+buku	책
+buku tulis	공책
+pena	펜
+pensil	연필
+kertas	종이
+kata	단어, 말
+bahasa	언어
+kalimat	문장
+pertanyaan	질문
+jawaban	대답
+contoh	예, 본보기
+kesalahan	실수, 오류
+pekerjaan	일, 직장
+profesi	직업
+perusahaan	회사
+bos	상사
+rekan kerja	동료
+rapat	회의
+pengacara	변호사
+koki	요리사
+penulis	작가
+seniman	예술가
+uang	돈
+harga	가격
+murah	값싼
+mahal	비싼
+gratis	무료의
+telepon	전화
+ponsel	휴대폰
+komputer	컴퓨터
+internet	인터넷
+televisi	텔레비전
+surat	편지
+alamat	주소
+foto	사진
+gambar	그림
+koran	신문
+berita	뉴스, 소식
+musik	음악
+lagu	노래
+tarian	춤
+film	영화
+olahraga	운동, 스포츠
+sepak bola	축구
+permainan	게임, 놀이
+hadiah	선물
+pesta	축제, 파티
+cerita	이야기
+ide	생각
+masalah	문제
+solusi	해결책
+alasan	이유
+hasil	결과
+kesempatan	기회
+keberuntungan	행운
+bantuan	도움
+cinta	사랑
+kebahagiaan	행복
+kesedihan	슬픔
+ketakutan	두려움
+harapan	희망
+mimpi	꿈
+kebenaran	진실
+kebohongan	거짓말
+kehidupan	삶, 인생
+kematian	죽음
+perdamaian	평화
+perang	전쟁
+kebebasan	자유
+kekuatan	힘
+hukum	법
+pemerintah	정부
+masyarakat	사회
+budaya	문화
+pendidikan	교육
+ilmu	과학
+teknologi	기술
+ekonomi	경제
+seni	예술
+agama	종교
+dewa	신
+raja	왕
+suara	목소리
+warna	색
+merah	빨간색(의)
+biru	파란색(의)
+hijau	초록색(의)
+kuning	노란색(의)
+hitam	검은색(의)
+putih	흰색(의)
+abu-abu	회색(의)
+besar	큰
+kecil	작은
+panjang	긴
+pendek	짧은
+tinggi	높은
+rendah	낮은
+lebar	넓은
+sempit	좁은
+berat	무거운
+ringan	가벼운
+baik	좋은
+buruk	나쁜
+baru	새로운
+tua	늙은, 오래된
+muda	젊은
+indah	아름다운
+jelek	못생긴
+cepat	빠른
+lambat	느린
+dingin	차가운
+hangat	따뜻한
+mudah	쉬운
+sulit	어려운
+kuat	강한
+lemah	약한
+bersih	깨끗한
+kotor	더러운
+penuh	가득 찬
+kosong	빈
+dekat	가까운
+jauh	먼, 멀리
+penting	중요한
+perlu	필요한
+mustahil	불가능한
+benar	맞는, 올바른
+salah	틀린
+berbahaya	위험한
+aman	안전한
+bahagia	행복한
+sedih	슬픈
+marah	화난
+lelah	피곤한
+sibuk	바쁜
+ramah	친절한
+pintar	똑똑한
+bodoh	어리석은
+menarik	재미있는
+membosankan	지루한
+lucu	웃긴
+aneh	이상한
+terkenal	유명한
+kaya	부유한
+miskin	가난한
+tenang	조용한
+ribut	시끄러운
+manis	단, 달콤한
+asin	짠
+pedas	매운
+pahit	쓴
+enak	맛있는
+adalah	~이다
+punya	가지다
+melakukan	하다
+membuat	만들다
+pergi	가다
+datang	오다
+kembali	돌아가다, 돌아오다
+tiba	도착하다
+berangkat	떠나다
+masuk	들어가다
+keluar	나가다
+tinggal	머무르다, 남다
+melihat	보다
+memandang	바라보다
+mendengar	듣다
+mengatakan	말하다
+berbicara	이야기하다
+bertanya	묻다
+menjawab	대답하다
+menjelaskan	설명하다
+membaca	읽다
+menulis	쓰다(글)
+belajar	배우다
+mengajar	가르치다
+tahu	알다
+mengerti	이해하다
+berpikir	생각하다
+percaya	믿다
+ingat	기억하다
+lupa	잊다
+ingin	원하다
+membutuhkan	필요로 하다
+bisa	~할 수 있다
+harus	~해야 한다
+suka	좋아하다
+mencintai	사랑하다
+benci	싫어하다
+makan	먹다
+minum	마시다
+memasak	요리하다
+tidur	자다
+bangun	일어나다, 깨다
+bekerja	일하다
+istirahat	쉬다
+bermain	놀다
+menyanyi	노래하다
+menari	춤추다
+berjalan	걷다
+berlari	달리다
+berenang	수영하다
+terbang	날다
+menyetir	운전하다
+bepergian	여행하다
+duduk	앉다
+berdiri	서다
+membuka	열다
+menutup	닫다
+mulai	시작하다
+selesai	끝내다
+melanjutkan	계속하다
+berhenti	멈추다
+menunggu	기다리다
+mencari	찾다
+menemukan	발견하다
+kehilangan	잃다
+memberi	주다
+menerima	받다
+mengambil	잡다, 가지고 가다
+menaruh	놓다
+membawa	가져오다
+mengirim	보내다
+membeli	사다
+menjual	팔다
+membayar	지불하다
+menang	이기다
+menggunakan	사용하다
+membantu	돕다
+bertemu	만나다
+memanggil	부르다
+hidup	살다
+lahir	태어나다
+mati	죽다
+mencuci	씻다
+memakai	입다
+mengubah	바꾸다
+memilih	고르다
+mencoba	시도하다
+merasa	느끼다
+tertawa	웃다
+menangis	울다
+menunjukkan	보여 주다
+memotong	자르다
+merusak	부수다
+jatuh	떨어지다
+membangun	짓다
+mengizinkan	허락하다
+berjanji	약속하다
+memutuskan	결정하다
+kasus	경우, 사건
+benda	것, 물건
+tempat	장소
+bagian	부분
+kelompok	그룹
+jenis	종류
+cara	방식
+awal	시작, 일찍
+akhir	끝
+kali	번, 회
+pusat	중심
+informasi	정보
+perubahan	변화
+tujuan	목표
+hubungan	관계
+pengalaman	경험
+kecelakaan	사고
+bahaya	위험
+rencana	계획
+pilihan	선택
+perbedaan	차이
+pengaruh	영향
+hak	권리
+ingatan	기억
+perasaan	느낌, 감정
+kejutan	놀라움
+ukuran	크기
+kegembiraan	기쁨
+minat	관심
+perhatian	주의
+orang asing	외국인
+selamat datang	환영합니다
+badai	태풍, 폭풍
+hati-hati	조심
+lama	오래
+terlambat	늦게
+terutama	특히
+misalnya	예를 들어
+jadi	그래서
+kemudian	그러면, 그다음에
+akhirnya	마침내

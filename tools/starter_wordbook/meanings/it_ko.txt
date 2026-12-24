@@ -1,0 +1,685 @@
+io	나
+tu	너, 당신
+lui	그
+lei	그녀
+noi	우리
+loro	그들
+questo	이것
+quello	저것, 그것
+cosa	무엇, 것, 물건
+chi	누구
+dove	어디
+quando	언제
+perché	왜
+come	어떻게
+quanto	얼마나
+sì	네, 예
+no	아니요
+e	그리고
+o	또는
+ma	그러나, 하지만
+poiché	왜냐하면
+se	만약
+con	~와 함께
+senza	~ 없이
+per	~을 위해
+in	~ 안에
+su	~ 위에, 위로, 위에
+sotto	~ 아래에
+tra	~ 사이에
+da	~부터
+fino	~까지
+prima	~ 전에
+dopo	~ 후에
+contro	~에 반대하여
+durante	~ 동안
+a causa di	~ 때문에
+anche	~도, 또한
+molto	아주, 매우
+troppo	너무
+più	더
+meno	덜
+poco	조금
+abbastanza	충분히
+tutto	모든
+quasi	거의
+solo	오직, 단지
+di nuovo	다시
+già	이미, 벌써
+ancora	아직
+sempre	항상
+spesso	자주
+talvolta	가끔
+mai	결코 ~ 않다
+forse	아마
+davvero	정말로
+insieme	함께
+da solo	혼자
+adesso	지금
+presto	곧, 일찍
+più tardi	나중에
+oggi	오늘
+domani	내일
+ieri	어제
+qui	여기
+là	저기, 거기
+qualcosa	무언가
+niente	아무것도 (없다)
+qualcuno	누군가
+nessuno	아무도 (없다)
+ogni	각각의
+altro	다른
+stesso	같은
+buongiorno	안녕하세요
+arrivederci	안녕히 가세요
+grazie	감사합니다
+scusa	미안합니다
+per favore	부탁합니다
+uno	하나
+due	둘
+tre	셋
+quattro	넷
+cinque	다섯
+sei	여섯
+sette	일곱
+otto	여덟
+nove	아홉
+dieci	열
+venti	스물
+cento	백
+mille	천
+milione	백만
+primo	첫 번째의
+secondo	두 번째의, 초(시간)
+ultimo	마지막의
+prossimo	다음의
+metà	절반
+numero	숫자, 번호
+lunedì	월요일
+martedì	화요일
+mercoledì	수요일
+giovedì	목요일
+venerdì	금요일
+sabato	토요일
+domenica	일요일
+gennaio	1월
+febbraio	2월
+marzo	3월
+aprile	4월
+maggio	5월
+giugno	6월
+luglio	7월
+agosto	8월
+settembre	9월
+ottobre	10월
+novembre	11월
+dicembre	12월
+tempo	시간
+ora	시(시각), 시간
+minuto	분(시간)
+giorno	날, 하루
+settimana	주(기간)
+mese	달, 월
+anno	해, 년
+secolo	세기
+mattina	아침
+pomeriggio	오후
+sera	저녁
+notte	밤
+fine settimana	주말
+primavera	봄
+estate	여름
+autunno	가을
+inverno	겨울
+data	날짜
+futuro	미래
+passato	과거
+compleanno	생일
+persona	사람
+uomo	남자
+donna	여자
+bambino	아이
+ragazzo	남자아이
+ragazza	여자아이
+bimbo	아기
+adulto	어른
+famiglia	가족
+genitori	부모
+padre	아버지
+madre	어머니
+papà	아빠
+mamma	엄마
+figlio	아들
+figlia	딸
+fratello	형제
+sorella	자매
+nonno	할아버지
+nonna	할머니
+zio	삼촌, 아저씨
+zia	이모, 고모
+cugino	사촌
+marito	남편
+moglie	아내
+amico	친구
+vicino	이웃, 가까운
+ospite	손님
+nome	이름
+età	나이
+matrimonio	결혼
+corpo	몸
+testa	머리
+capelli	머리카락
+faccia	얼굴
+occhio	눈(신체)
+orecchio	귀
+naso	코
+bocca	입
+dente	이, 치아
+collo	목
+spalla	어깨
+braccio	팔
+mano	손
+dito	손가락
+gamba	다리(신체)
+piede	발
+schiena	등
+pancia	배(신체)
+cuore	심장, 마음
+sangue	피
+pelle	피부
+osso	뼈
+salute	건강
+malattia	병
+malato	아픈
+dolore	통증
+febbre	열(병)
+raffreddore	감기
+medicina	약
+ospedale	병원
+farmacia	약국
+medico	의사
+infermiere	간호사
+cibo	음식
+acqua	물
+pane	빵
+riso	쌀, 밥
+carne	고기
+pollo	닭고기
+maiale	돼지고기
+manzo	소고기
+pesce	생선, 물고기
+uovo	달걀
+latte	우유
+formaggio	치즈
+burro	버터
+sale	소금
+zucchero	설탕
+olio	기름
+frutta	과일
+mela	사과
+banana	바나나
+arancia	오렌지
+uva	포도
+limone	레몬
+verdura	채소
+patata	감자
+pomodoro	토마토
+cipolla	양파
+carota	당근
+zuppa	수프
+insalata	샐러드
+torta	케이크
+cioccolato	초콜릿
+caffè	커피
+tè	차(음료)
+succo	주스
+birra	맥주
+vino	포도주
+colazione	아침 식사
+pranzo	점심 식사
+cena	저녁 식사
+fame	배고픔
+sete	갈증
+piatto	접시
+bicchiere	컵, 잔
+bottiglia	병(용기)
+cucchiaio	숟가락
+forchetta	포크
+coltello	칼
+ristorante	식당
+menù	메뉴
+conto	계산서
+casa	집
+appartamento	아파트
+stanza	방
+cucina	부엌
+bagno	욕실
+gabinetto	화장실
+porta	문
+finestra	창문
+muro	벽
+pavimento	바닥
+tetto	지붕
+scala	계단
+giardino	정원
+chiave	열쇠
+tavolo	탁자
+sedia	의자
+letto	침대
+lampada	램프, 등
+specchio	거울
+orologio	시계
+luce	빛
+sapone	비누
+asciugamano	수건
+vestito	옷
+camicia	셔츠
+pantaloni	바지
+gonna	치마
+cappotto	외투
+scarpa	신발
+calzino	양말
+cappello	모자
+occhiali	안경
+ombrello	우산
+anello	반지
+borsa	가방
+portafoglio	지갑
+città	도시
+villaggio	마을
+paese	나라
+mondo	세계
+capitale	수도
+strada	거리, 길
+via	길, 방법
+ponte	다리(건축물)
+piazza	광장
+parco	공원
+edificio	건물
+negozio	가게
+mercato	시장
+supermercato	슈퍼마켓
+panetteria	빵집
+banca	은행
+ufficio postale	우체국
+hotel	호텔
+museo	박물관
+biblioteca	도서관
+teatro	극장
+cinema	영화관
+chiesa	교회
+scuola	학교
+università	대학교
+polizia	경찰
+ufficio	사무실
+fabbrica	공장
+stazione	역
+aeroporto	공항
+porto	항구
+macchina	자동차
+autobus	버스
+treno	기차
+metropolitana	지하철
+taxi	택시
+bicicletta	자전거
+moto	오토바이
+aereo	비행기
+nave	배(탈것)
+biglietto	표
+viaggio	여행
+valigia	여행 가방
+passaporto	여권
+mappa	지도
+vacanza	휴가, 방학
+turista	관광객
+entrata	입구
+uscita	출구
+sinistra	왼쪽
+destra	오른쪽
+dritto	똑바로
+giù	아래에
+davanti	앞에
+dietro	뒤에
+fuori	밖에
+dentro	안쪽에
+lato	옆
+angolo	모퉁이
+nord	북쪽
+sud	남쪽
+est	동쪽
+ovest	서쪽
+natura	자연
+cielo	하늘
+sole	해, 태양
+luna	달(천체)
+stella	별
+terra	땅
+mare	바다
+spiaggia	해변
+isola	섬
+fiume	강
+lago	호수
+montagna	산
+bosco	숲
+albero	나무
+fiore	꽃
+foglia	잎
+erba	풀
+pietra	돌
+fuoco	불
+aria	공기
+meteo	날씨
+pioggia	비
+neve	눈(날씨)
+vento	바람
+nuvola	구름
+ghiaccio	얼음
+calore	더위, 열
+animale	동물
+cane	개
+gatto	고양이
+uccello	새
+cavallo	말(동물)
+mucca	소
+studente	학생
+alunno	학생(초중고)
+insegnante	선생님
+lezione	수업, 반
+esame	시험
+compito	숙제
+libro	책
+quaderno	공책
+penna	펜
+matita	연필
+carta	종이, 카드
+parola	단어, 말
+lingua	언어
+frase	문장
+domanda	질문
+risposta	대답
+esempio	예, 본보기
+errore	실수, 오류
+lavoro	일, 직장
+professione	직업
+azienda	회사
+capo	상사
+collega	동료
+riunione	회의
+avvocato	변호사
+cuoco	요리사
+scrittore	작가
+artista	예술가
+soldi	돈
+prezzo	가격
+economico	값싼
+caro	비싼
+gratuito	무료의
+telefono	전화
+cellulare	휴대폰
+computer	컴퓨터
+internet	인터넷
+televisione	텔레비전
+lettera	편지
+indirizzo	주소
+foto	사진
+quadro	그림
+giornale	신문
+notizia	뉴스, 소식
+musica	음악
+canzone	노래
+danza	춤
+film	영화
+sport	운동, 스포츠
+calcio	축구
+gioco	게임, 놀이
+regalo	선물
+festa	축제, 파티
+storia	이야기, 역사
+idea	생각
+problema	문제
+soluzione	해결책
+ragione	이유
+risultato	결과
+opportunità	기회
+fortuna	행운
+aiuto	도움
+amore	사랑
+felicità	행복
+tristezza	슬픔
+paura	두려움
+speranza	희망
+sogno	꿈
+verità	진실
+bugia	거짓말
+vita	삶, 인생
+morte	죽음
+pace	평화
+guerra	전쟁
+libertà	자유
+forza	힘
+legge	법
+governo	정부
+società	사회
+cultura	문화
+educazione	교육
+scienza	과학
+tecnologia	기술
+economia	경제
+arte	예술
+religione	종교
+dio	신
+re	왕
+voce	목소리
+colore	색
+rosso	빨간색(의)
+blu	파란색(의)
+verde	초록색(의)
+giallo	노란색(의)
+nero	검은색(의)
+bianco	흰색(의)
+grigio	회색(의)
+marrone	갈색(의)
+grande	큰
+piccolo	작은
+lungo	긴
+corto	짧은
+alto	높은
+basso	낮은
+largo	넓은
+stretto	좁은
+pesante	무거운
+leggero	가벼운
+buono	좋은
+cattivo	나쁜
+nuovo	새로운
+vecchio	늙은, 오래된
+giovane	젊은
+bello	아름다운
+brutto	못생긴
+veloce	빠른
+lento	느린
+caldo	뜨거운
+freddo	차가운
+facile	쉬운
+difficile	어려운
+forte	강한
+debole	약한
+pulito	깨끗한
+sporco	더러운
+pieno	가득 찬
+vuoto	빈
+aperto	열린
+chiuso	닫힌
+lontano	먼, 멀리
+importante	중요한
+necessario	필요한
+possibile	가능한
+impossibile	불가능한
+giusto	맞는, 올바른
+sbagliato	틀린
+pericoloso	위험한
+sicuro	안전한
+felice	행복한
+triste	슬픈
+arrabbiato	화난
+stanco	피곤한
+occupato	바쁜
+gentile	친절한
+intelligente	똑똑한
+stupido	어리석은
+interessante	재미있는
+noioso	지루한
+divertente	웃긴
+strano	이상한
+famoso	유명한
+ricco	부유한
+povero	가난한
+tranquillo	조용한
+rumoroso	시끄러운
+dolce	단, 달콤한
+salato	짠
+piccante	매운
+amaro	쓴
+delizioso	맛있는
+essere	~이다, 있다
+avere	가지다
+fare	하다
+creare	만들다
+andare	가다
+venire	오다
+tornare	돌아가다, 돌아오다
+arrivare	도착하다
+partire	떠나다
+entrare	들어가다
+uscire	나가다
+rimanere	머무르다, 남다
+vedere	보다
+guardare	바라보다
+ascoltare	듣다
+dire	말하다
+parlare	이야기하다
+chiedere	묻다
+rispondere	대답하다
+spiegare	설명하다
+leggere	읽다
+scrivere	쓰다(글)
+imparare	배우다
+insegnare	가르치다
+sapere	알다
+capire	이해하다
+pensare	생각하다
+credere	믿다
+ricordare	기억하다
+dimenticare	잊다
+volere	원하다
+potere	~할 수 있다
+dovere	~해야 한다
+amare	사랑하다
+odiare	싫어하다
+mangiare	먹다
+bere	마시다
+cucinare	요리하다
+dormire	자다
+svegliare	일어나다, 깨다
+lavorare	일하다
+studiare	공부하다
+riposare	쉬다
+giocare	놀다
+cantare	노래하다
+ballare	춤추다
+camminare	걷다
+correre	달리다
+nuotare	수영하다
+volare	날다
+guidare	운전하다
+viaggiare	여행하다
+sedere	앉다
+stare	서다
+aprire	열다
+chiudere	닫다
+iniziare	시작하다
+finire	끝내다
+continuare	계속하다
+fermare	멈추다
+aspettare	기다리다
+cercare	찾다
+trovare	발견하다
+perdere	잃다
+dare	주다
+ricevere	받다
+prendere	잡다, 가지고 가다
+mettere	놓다
+portare	가져오다
+mandare	보내다
+comprare	사다
+vendere	팔다
+pagare	지불하다
+guadagnare	벌다
+usare	사용하다
+aiutare	돕다
+incontrare	만나다
+chiamare	부르다
+vivere	살다
+nascere	태어나다
+morire	죽다
+lavare	씻다
+indossare	입다
+cambiare	바꾸다
+scegliere	고르다
+provare	시도하다
+sentire	느끼다
+ridere	웃다
+piangere	울다
+mostrare	보여 주다
+tagliare	자르다
+rompere	부수다
+cadere	떨어지다
+costruire	짓다
+permettere	허락하다
+promettere	약속하다
+accettare	받아들이다
+decidere	결정하다
+caso	경우, 사건
+luogo	장소
+parte	부분
+gruppo	그룹
+tipo	종류
+modo	방식
+inizio	시작
+fine	끝
+volta	번, 회
+centro	중심
+informazione	정보
+cambiamento	변화
+obiettivo	목표
+relazione	관계
+esperienza	경험
+incidente	사고
+pericolo	위험
+piano	계획
+scelta	선택
+differenza	차이
+influenza	영향
+diritto	권리
+memoria	기억
+sentimento	느낌, 감정
+sorpresa	놀라움
+dimensione	크기
+silenzio	침묵
+gioia	기쁨
+interesse	관심
+attenzione	주의
+straniero	외국인
+benvenuto	환영합니다
+tempesta	태풍, 폭풍
+cautela	조심
+a lungo	오래
+velocemente	빨리
+tardi	늦게
+bene	잘
+male	나쁘게
+soprattutto	특히
+per esempio	예를 들어
+quindi	그래서
+poi	그러면, 그다음에
+finalmente	마침내
