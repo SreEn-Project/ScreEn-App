@@ -47,8 +47,9 @@ class _AiDownloadPromptHostState extends ConsumerState<AiDownloadPromptHost> {
       if (download == true && mounted) {
         await confirmAndDownloadAiModel(context, ref);
       }
-    } catch (_) {
-      // 안내 시트는 없어도 되는 보조 기능이라 실패하면 조용히 넘어간다.
+    } catch (e, st) {
+      // 안내 시트는 없어도 되는 보조 기능이라 앱을 막지 않고 로그만 남긴다.
+      debugPrint('AI 안내 시트 실패: $e\n$st');
     }
   }
 

@@ -9,7 +9,7 @@ import '../../domain/entities/ai_model_status.dart';
 part 'ai_model_view_model.g.dart';
 
 /// 온디바이스 번역 AI 모델 상태 (NA-27). 받는 중에는 1초마다 네이티브에서 다시 읽는다.
-@riverpod
+@Riverpod(keepAlive: true)
 class AiModelViewModel extends _$AiModelViewModel {
   Timer? _poll;
 
