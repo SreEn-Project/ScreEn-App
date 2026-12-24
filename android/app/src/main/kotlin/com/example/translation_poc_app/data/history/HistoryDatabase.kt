@@ -100,13 +100,14 @@ interface HistoryDao {
 /** 버전 2: 단어장 표 추가 (AD-03). 버전 3: 단어별 정답 · 시도 횟수 열 추가 (AD-18). 둘 다 자동 마이그레이션.
  * 버전 4: 한 단어를 여러 단어장에 넣으려고 단어장-단어 연결 표를 따로 둔다 ([MIGRATION_3_4], 직접 작성).
  * 버전 5: 뜻을 단어에서 떼어 여러 개 둘 수 있게 하고(`word_meanings`), 외움 · 정답률을 단어장별 연결 표로 옮긴다 ([MIGRATION_4_5]).
- * 버전 6: 외운 · 틀린 시각, 단어장 색 · 아이콘 · 언어, 학습 목표 · 체크 · 날짜별 학습 시간 (AD-23, [MIGRATION_5_6]). */
+ * 버전 6: 외운 · 틀린 시각, 단어장 색 · 아이콘 · 언어, 학습 목표 · 체크 · 날짜별 학습 시간 (AD-23, [MIGRATION_5_6]).
+ * 버전 7: 기본 제공 단어장 표시 `wordbooks.builtInId` (AD-24, [MIGRATION_6_7]). */
 @Database(
     entities = [
         TranslationRecord::class, WordbookEntity::class, WordEntity::class, WordMeaningEntity::class, WordbookWordEntity::class,
         StudyGoalEntity::class, StudyGoalCheckEntity::class, StudyDayEntity::class,
     ],
-    version = 6,
+    version = 7,
     exportSchema = true,
     autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
 )
@@ -159,7 +160,7 @@ abstract class AppDatabase : RoomDatabase() {
 
         fun create(context: Context): AppDatabase =
             Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, NAME)
-                .addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
+                .addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
                 .build()
 
         /**
@@ -219,6 +220,13 @@ abstract class AppDatabase : RoomDatabase() {
                 db.execSQL("CREATE INDEX IF NOT EXISTS `index_wordbook_words_wordId` ON `wordbook_words` (`wordId`)")
                 db.execSQL("DROP TABLE `meanings_tmp`")
                 db.execSQL("DROP TABLE `links_tmp`")
+            }
+        }
+
+        /** 열 하나만 더한다. 이미 있는 단어장은 모두 직접 만든 것이라 비워 둔다. */
+        val MIGRATION_6_7 = object : Migration(6, 7) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `wordbooks` ADD COLUMN `builtInId` TEXT")
             }
         }
 

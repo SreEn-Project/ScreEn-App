@@ -28,8 +28,8 @@ class AppNavAction {
   final bool active;
 }
 
-/// 화면 아래에 붙은 하단 탭바 (시안): 흰 면 + 위 모서리 20 + 위쪽 선 + 위로 퍼지는 그림자, 높이 72.
-/// 고른 탭은 아이콘 · 글자 초록 + 위쪽 짧은 초록 막대. [center]가 있으면 탭 가운데에
+/// 화면 아래에 붙은 하단 탭바 (시안): 흰 면 + 위쪽 얇은 선 하나, 높이 72. 그림자 · 위 모서리 · 막대 없음.
+/// 고른 탭은 아이콘 · 글자만 초록. [center]가 있으면 탭 가운데에
 /// 초록 원 버튼이 바 위로 튀어나온다.
 class AppBottomNav extends StatelessWidget {
   const AppBottomNav({
@@ -65,20 +65,6 @@ class AppBottomNav extends StatelessWidget {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              Positioned(
-                top: 0,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  width: on ? 30 : 0,
-                  height: 3,
-                  decoration: BoxDecoration(
-                    color: tokens.accentFill,
-                    borderRadius: const BorderRadius.vertical(
-                      bottom: Radius.circular(3),
-                    ),
-                  ),
-                ),
-              ),
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -127,14 +113,7 @@ class AppBottomNav extends StatelessWidget {
     final bar = DecoratedBox(
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(AppTokens.radiusL),
-        ),
         border: Border(top: BorderSide(color: barLineColor(colors))),
-        boxShadow: [
-          for (final s in tokens.barShadow)
-            s.copyWith(offset: Offset(s.offset.dx, -s.offset.dy)),
-        ],
       ),
       child: SafeArea(
         top: false,
@@ -171,7 +150,15 @@ class AppBottomNav extends StatelessWidget {
                 shape: BoxShape.circle,
                 color: tokens.accentFill,
                 border: Border.all(color: colors.surface, width: 5),
-                boxShadow: tokens.cardShadow,
+                boxShadow: tokens.usesBorders
+                    ? null
+                    : const [
+                        BoxShadow(
+                          color: Color(0x472F8A52),
+                          offset: Offset(0, 4),
+                          blurRadius: 10,
+                        ),
+                      ],
               ),
               child: Icon(action.icon, size: 26, color: colors.onTertiary),
             ),

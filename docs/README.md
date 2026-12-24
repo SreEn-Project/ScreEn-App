@@ -12,6 +12,7 @@
 | [design.md](design.md) | 디자인 가이드 (색 · 글자 · 모양) |
 | [contact-apps-script.md](contact-apps-script.md) | 문의를 앱에서 바로 받는 설정 (Apps Script) |
 | [ui-only.md](ui-only.md) | 모양만 있고 기능이 없는 UI · 시안과 다른 동작 |
+| [starter-wordbook.md](starter-wordbook.md) | 기본 단어장 데이터 (Wiktextract) · 라이선스 |
 | [git.md](git.md) | 브랜치 · 커밋 · PR · merge 규칙 |
 
 명세 원본: [Notion 화면 번역 앱 개발 문서](https://app.notion.com/p/3eac450c43a58134937ccc94e2c722fa)

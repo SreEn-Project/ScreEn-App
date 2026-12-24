@@ -1671,6 +1671,100 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get builtInDownload => '받기';
+
+  @override
+  String get builtInDownloading => '받는 중';
+
+  @override
+  String builtInDone(String name) {
+    return '$name 단어장을 받았어요';
+  }
+
+  @override
+  String get builtInNoNetwork => '받지 못했어요. 인터넷 연결을 확인해 주세요';
+
+  @override
+  String get builtInFailed => '단어장을 넣지 못했어요. 잠시 뒤 다시 받아 주세요';
+
+  @override
+  String get builtInDeleteBody => '외운 단어 기록도 함께 지워져요. 단어장은 다시 받을 수 있어요.';
+
+  @override
+  String get builtInDaily => '일상 영어';
+
+  @override
+  String get builtInDailyHint => '가장 자주 쓰는 핵심 단어';
+
+  @override
+  String get builtInSpoken => '회화 영어';
+
+  @override
+  String get builtInSpokenHint => '말할 때 자주 쓰는 단어';
+
+  @override
+  String get builtInToeic => '토익 영어';
+
+  @override
+  String get builtInToeicHint => '토익에 자주 나오는 단어';
+
+  @override
+  String get builtInBusiness => '비즈니스 영어';
+
+  @override
+  String get builtInBusinessHint => '업무 · 경제 단어';
+
+  @override
+  String get builtInAcademic => '학술 영어';
+
+  @override
+  String get builtInAcademicHint => '대학 교재 · 논문 단어';
+
+  @override
+  String get builtInJaDaily => '일상 일본어';
+
+  @override
+  String get builtInJaDailyHint => '가장 자주 쓰는 핵심 단어';
+
+  @override
+  String get builtInJaN5N4 => 'JLPT N5 · N4';
+
+  @override
+  String get builtInJaN5N4Hint => '일본어 능력 시험 기초';
+
+  @override
+  String get builtInJaN3 => 'JLPT N3';
+
+  @override
+  String get builtInJaN3Hint => '일본어 능력 시험 중급';
+
+  @override
+  String get builtInJaN2 => 'JLPT N2';
+
+  @override
+  String get builtInJaN2Hint => '일본어 능력 시험 중상급';
+
+  @override
+  String get builtInJaN1 => 'JLPT N1';
+
+  @override
+  String get builtInJaN1Hint => '일본어 능력 시험 고급';
+
+  @override
+  String builtInDailyLanguage(String language) {
+    return '일상 $language';
+  }
+
+  @override
+  String get builtInZhNews => '뉴스 중국어';
+
+  @override
+  String get builtInZhNewsHint => '정치 · 사회 기사 단어';
+
+  @override
+  String get builtInZhBusiness => '비즈니스 중국어';
+
+  @override
   String get vocabNoSample => '아직 단어가 없어요';
 
   @override

@@ -140,6 +140,8 @@ class AppProgressRing extends StatelessWidget {
             value: value.clamp(0.0, 1.0),
             strokeWidth: strokeWidth,
             strokeCap: StrokeCap.butt,
+            // 선을 안쪽으로 그려 링이 size를 넘지 않게 한다 (기본은 선 굵기의 절반이 밖으로 나간다).
+            strokeAlign: CircularProgressIndicator.strokeAlignInside,
             color: context.tokens.accentFill,
             backgroundColor: colors.surfaceContainerHighest,
           ),

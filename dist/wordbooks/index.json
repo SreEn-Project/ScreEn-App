@@ -1,0 +1,88 @@
+{
+ "schema": 3,
+ "version": "2026-12-07",
+ "license": "CC BY-SA 4.0",
+ "glossLanguage": "en",
+ "books": [
+  {
+   "language": "en",
+   "id": "academic",
+   "name": "학술 영어",
+   "description": "대학 · 논문 단어 (NAWL 1.2)",
+   "file": "en/academic.json",
+   "words": 950,
+   "bytes": 394362,
+   "sha256": "d7efc52ffa35e863b164407c2ce85ac050dbd3e22071210b5dbf27e0e42c0ae5"
+  },
+  {
+   "language": "en",
+   "id": "business",
+   "name": "비즈니스 영어",
+   "description": "업무 · 비즈니스 단어 (BSL 1.2)",
+   "file": "en/business.json",
+   "words": 1732,
+   "bytes": 683553,
+   "sha256": "a8bd1c6c8063376e3cc98551c0b1aaae9d4b4c5b78ac68ab81d00dd9c029861d"
+  },
+  {
+   "language": "en",
+   "id": "daily",
+   "name": "일상 영어",
+   "description": "일상 영어 핵심 단어 (NGSL 1.2)",
+   "file": "en/daily.json",
+   "words": 2796,
+   "bytes": 1436653,
+   "sha256": "7955cd6c6d7f0967e1824430868817dca556928bd93b2d6854c60b98a754d542"
+  },
+  {
+   "language": "en",
+   "id": "spoken",
+   "name": "회화 영어",
+   "description": "말하기에서 자주 쓰는 단어 (NGSL-Spoken 1.2)",
+   "file": "en/spoken.json",
+   "words": 719,
+   "bytes": 391889,
+   "sha256": "93d3c6def74b59e97962013123e2bde8454555d08d7b6a1e6503156228d98ac6"
+  },
+  {
+   "language": "en",
+   "id": "toeic",
+   "name": "토익 영어",
+   "description": "토익 시험에 자주 나오는 단어 (TSL 1.2)",
+   "file": "en/toeic.json",
+   "words": 1231,
+   "bytes": 478383,
+   "sha256": "b5421838e0e7154893244bf79455960a912ad640c3bc8c847965ff5f41d1be36"
+  },
+  {
+   "language": "ja",
+   "id": "common",
+   "name": "자주 쓰는 단어",
+   "description": "빈도 상위 단어 (wordfreq)",
+   "file": "ja/common.json",
+   "words": 1000,
+   "bytes": 263754,
+   "sha256": "a8d64978a7761799210600cc614b54eb19a515bbbea1fd43f7051aef1597e3dd"
+  },
+  {
+   "language": "ko",
+   "id": "common",
+   "name": "자주 쓰는 단어",
+   "description": "빈도 상위 단어 (wordfreq)",
+   "file": "ko/common.json",
+   "words": 1000,
+   "bytes": 202616,
+   "sha256": "96c67f78c6fd508f8729195f49507194b58bf7aef541f3c67a6185d684b587c6"
+  },
+  {
+   "language": "zh",
+   "id": "common",
+   "name": "자주 쓰는 단어",
+   "description": "빈도 상위 단어 (wordfreq)",
+   "file": "zh/common.json",
+   "words": 1000,
+   "bytes": 210551,
+   "sha256": "07d4789ef65d164fc0d3b4471d0961b5470cc790a9f710ef1b98fd060a07a327"
+  }
+ ]
+}

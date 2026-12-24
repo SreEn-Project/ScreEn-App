@@ -23,6 +23,10 @@ HistoryHostApi historyHostApi(Ref ref) => HistoryHostApi();
 VocabularyHostApi vocabularyHostApi(Ref ref) => VocabularyHostApi();
 
 @Riverpod(keepAlive: true)
+BuiltInWordbookHostApi builtInWordbookHostApi(Ref ref) =>
+    BuiltInWordbookHostApi();
+
+@Riverpod(keepAlive: true)
 StudyHostApi studyHostApi(Ref ref) => StudyHostApi();
 
 @Riverpod(keepAlive: true)

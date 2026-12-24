@@ -35,7 +35,7 @@ class AppSettingRow extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: AppTokens.rowHeight),
       child: Padding(
         padding: const EdgeInsets.symmetric(
-          horizontal: AppTokens.pagePadding,
+          horizontal: AppTokens.rowPaddingH,
           vertical: AppTokens.rowPaddingV,
         ),
         child: Row(

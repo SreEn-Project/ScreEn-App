@@ -1,0 +1,970 @@
+de	~의, ~에서 온
+que	~라는 것, ~하는
+no	아니요, ~이 아니다
+en	~에, ~에서
+y	그리고
+a	~에게, ~으로
+con	~와 함께
+para	~을 위해
+por	~ 때문에, ~을 통해
+su	그의, 그녀의, 당신의
+como	~처럼, ~같이
+más	더, 더 많이
+pero	그러나, 하지만
+mi	나의
+este	이, 이것의
+todo	모든, 전부
+ya	이미, 벌써
+cuando	~할 때
+yo	나
+ser	~이다
+sin	~ 없이
+sobre	~에 대하여, ~ 위에
+también	~도, 또한
+nos	우리를, 우리에게
+porque	왜냐하면
+qué	무엇
+así	이렇게, 그렇게
+bien	잘, 좋게
+entre	~ 사이에
+desde	~부터
+hasta	~까지
+hacer	하다, 만들다
+ahora	지금
+esto	이것
+vez	번, 회
+nada	아무것도
+ni	~도 아니다
+donde	~하는 곳
+parte	부분
+solo	혼자, 오직
+algo	무언가
+tiempo	시간, 날씨
+día	날, 하루
+mejor	더 좋은
+mucho	많은, 많이
+tan	그렇게, 매우
+ver	보다
+vida	삶, 인생
+mismo	같은, 자신
+siempre	항상
+cada	각각의, ~마다
+después	나중에, 후에
+gente	사람들
+estado	상태, 국가
+mundo	세계
+año	해, 년
+otro	다른
+gracias	감사합니다
+menos	더 적은, 덜
+nunca	결코 ~ 않다
+tanto	그렇게 많은
+antes	전에, 먼저
+poco	적은, 조금
+tener	가지다
+trabajo	일, 직장
+durante	~ 동안
+lugar	장소
+cómo	어떻게
+aunque	비록 ~이지만
+contra	~에 반대하여
+cuenta	계산서, 계좌
+decir	말하다
+gobierno	정부
+país	나라
+casa	집
+forma	형태, 방식
+nuevo	새로운
+él	그
+ella	그녀
+aquí	여기
+sí	네, 예
+alguien	누군가
+hoy	오늘
+estar	(상태·위치가) ~이다, 있다
+quien	~하는 사람
+caso	경우, 사건
+momento	순간
+bueno	좋은
+ciudad	도시
+nuestro	우리의
+luego	나중에, 그다음에
+nacional	국가의, 전국적인
+poder	~할 수 있다, 힘
+pues	그러면, 글쎄
+verdad	진실, 사실
+historia	역사, 이야기
+mientras	~하는 동안
+nadie	아무도
+entonces	그때, 그러면
+ir	가다
+tipo	종류, 유형
+mayor	더 큰, 나이가 많은
+tal	그러한
+además	게다가
+mal	나쁘게, 악
+según	~에 따르면
+acuerdo	합의, 동의
+dios	신
+manera	방법, 방식
+nombre	이름
+ley	법
+medio	중간의, 수단
+partido	정당, 경기
+bajo	낮은, ~ 아래
+fuera	밖에
+hacia	~ 쪽으로
+sino	~이 아니라
+grupo	그룹, 무리
+haber	있다, ~해 버렸다
+hombre	남자
+mujer	여자, 아내
+persona	사람
+sistema	시스템, 체계
+casi	거의
+noche	밤
+nosotros	우리
+pasado	과거, 지난
+ahí	거기
+cosa	것, 물건
+dentro	안에
+familia	가족
+lado	쪽, 옆
+aún	아직
+pueblo	마을, 민중
+final	끝, 마지막의
+política	정치, 정책
+problema	문제
+punto	점, 지점
+agua	물
+equipo	팀, 장비
+guerra	전쟁
+saber	알다
+dar	주다
+favor	부탁, 호의
+importante	중요한
+información	정보
+mañana	내일, 아침
+semana	주
+claro	분명한, 물론
+dinero	돈
+ejemplo	예, 본보기
+igual	같은
+número	숫자, 번호
+hablar	말하다
+hora	시간, 시각
+madre	어머니
+señor	~ 씨, 신사
+centro	중심, 시내
+derecho	권리, 곧장
+falta	부족, 잘못
+cambio	변화, 잔돈
+idea	생각, 아이디어
+muerte	죽음
+tarde	오후, 늦게
+tras	~ 뒤에
+realidad	현실
+amor	사랑
+frente	이마, 앞면
+incluso	심지어
+primero	첫 번째의, 먼저
+real	진짜의, 왕의
+hijo	아들
+sociedad	사회
+tema	주제
+varios	여러 가지의
+nivel	수준
+seguro	확실한, 안전한
+juego	게임, 놀이
+llegar	도착하다
+mano	손
+paso	걸음, 단계
+posible	가능한
+proyecto	프로젝트, 계획
+uso	사용
+artículo	기사, 물품
+cerca	가까이
+cierto	확실한, 어떤
+grande	큰
+quién	누구
+razón	이유, 이성
+todavía	아직
+amigo	친구
+mayoría	대다수
+padre	아버지
+salir	나가다
+seguridad	안전
+tierra	땅, 지구
+único	유일한
+cuerpo	몸
+programa	프로그램
+segundo	두 번째의, 초
+universidad	대학교
+último	마지막의
+cabeza	머리
+foto	사진
+internacional	국제적인
+pasar	지나가다, 보내다
+público	공공의, 관객
+seguir	계속하다, 따르다
+servicio	서비스, 화장실
+situación	상황
+ayuda	도움
+libro	책
+siguiente	다음의
+dejar	놓아두다, 그만두다
+educación	교육
+proceso	과정
+sentido	감각, 의미
+clase	수업, 종류
+mes	달, 월
+usted	당신
+largo	긴
+orden	순서, 명령
+puesto	자리, 노점
+realmente	정말로
+alto	높은, 키가 큰
+español	스페인어, 스페인의
+junto	함께
+lista	목록
+personal	개인의, 직원
+total	전체의, 합계
+base	기초, 바탕
+camino	길
+empresa	회사
+especial	특별한
+hola	안녕
+paz	평화
+policía	경찰
+salud	건강
+sitio	장소, 사이트
+tomar	잡다, 마시다
+zona	구역
+calle	거리
+cara	얼굴
+línea	선, 줄
+mundial	세계적인
+obra	작품, 공사
+pensar	생각하다
+allí	저기, 거기
+atención	주의, 관심
+escuela	학교
+respecto	~에 관해서
+vivir	살다
+capital	수도, 자본
+libre	자유로운, 비어 있는
+luz	빛, 전등
+población	인구
+relación	관계
+suerte	행운
+bastante	충분히, 꽤
+cultura	문화
+difícil	어려운
+fuerte	강한
+fácil	쉬운
+miedo	두려움
+música	음악
+poner	놓다, 두다
+pregunta	질문
+rey	왕
+apoyo	지지, 지원
+demasiado	너무
+fuerza	힘
+oficial	공식적인
+propio	자신의
+control	통제, 관리
+encontrar	찾다, 발견하다
+inglés	영어, 영국의
+serie	시리즈
+sur	남쪽
+trabajar	일하다
+edad	나이
+futuro	미래
+justicia	정의
+libertad	자유
+tampoco	~도 아니다
+allá	저쪽에
+cantidad	양
+corazón	심장, 마음
+imagen	이미지, 그림
+norte	북쪽
+vista	시력, 경치
+volver	돌아오다
+voz	목소리
+actual	현재의
+estudio	공부, 연구
+modo	방법
+palabra	단어, 말
+campo	시골, 분야
+joven	젊은, 젊은이
+plan	계획
+región	지역
+comunidad	공동체
+dirección	주소, 방향
+película	영화
+consejo	조언
+dónde	어디
+mercado	시장
+movimiento	움직임
+papel	종이, 역할
+precio	가격
+respuesta	대답
+simplemente	단순히
+cargo	직책, 책임
+comida	음식, 점심
+experiencia	경험
+jefe	상사, 우두머리
+leer	읽다
+llamar	부르다, 전화하다
+llevar	가지고 가다, 입다
+pena	슬픔, 벌
+siglo	세기
+común	공통의, 흔한
+economía	경제
+espacio	공간, 우주
+opinión	의견
+oportunidad	기회
+página	페이지
+acción	행동
+arte	예술
+conocer	알다, 만나다
+plaza	광장
+usar	사용하다
+valor	가치, 용기
+vivo	살아 있는, 생생한
+calidad	품질
+causa	원인
+duda	의심
+fecha	날짜
+feliz	행복한
+iglesia	교회
+necesario	필요한
+pronto	곧
+resultado	결과
+cambiar	바꾸다
+hermano	형제, 남동생
+local	지역의, 가게
+mar	바다
+viaje	여행
+alrededor	주위에
+campaña	캠페인
+carrera	경주, 전공
+encima	위에
+interés	관심
+mensaje	메시지
+negro	검은색
+niño	남자아이, 어린이
+objetivo	목표
+popular	인기 있는
+principio	시작, 원칙
+río	강
+ayer	어제
+blanco	흰색
+comer	먹다
+interior	내부
+lucha	싸움, 투쟁
+nota	메모, 성적
+pequeño	작은
+prueba	시험, 증거
+sol	해, 태양
+anterior	이전의
+buscar	찾다
+justo	공정한, 딱
+medida	조치, 치수
+éxito	성공
+adelante	앞으로, 들어오세요
+aire	공기
+arriba	위에
+diferencia	차이
+entrar	들어가다
+estilo	스타일
+lejos	멀리
+oro	금
+puerta	문
+ayudar	돕다
+canción	노래
+color	색
+contigo	너와 함께
+conmigo	나와 함께
+fondo	바닥, 배경
+fútbol	축구
+hija	딸
+puerto	항구
+recuerdo	기억, 기념품
+esperar	기다리다, 바라다
+evitar	피하다
+finalmente	마침내
+jugar	놀다, 경기하다
+época	시대, 시기
+actividad	활동
+banco	은행, 벤치
+conseguir	얻다, 해내다
+corte	자르기, 법정
+cualquiera	누구든지, 아무나
+mitad	절반
+oficina	사무실
+serio	진지한
+boca	입
+capacidad	능력, 용량
+comprar	사다
+crear	만들다, 창조하다
+diferente	다른
+energía	에너지
+malo	나쁜
+mantener	유지하다
+natural	자연의
+necesidad	필요
+viejo	늙은, 오래된
+culpa	잘못, 탓
+diario	일기, 매일의
+domingo	일요일
+lunes	월요일
+martes	화요일
+miércoles	수요일
+jueves	목요일
+viernes	금요일
+sábado	토요일
+enero	1월
+febrero	2월
+marzo	3월
+abril	4월
+mayo	5월
+junio	6월
+julio	7월
+agosto	8월
+septiembre	9월
+octubre	10월
+noviembre	11월
+diciembre	12월
+uno	하나
+dos	둘
+tres	셋
+cuatro	넷
+cinco	다섯
+seis	여섯
+siete	일곱
+ocho	여덟
+nueve	아홉
+diez	열
+veinte	스물
+cien	백
+ciento	백(뒤에 수가 올 때)
+mil	천
+millón	백만
+empezar	시작하다
+entender	이해하다
+fuego	불
+perder	잃다, 지다
+suficiente	충분한
+título	제목, 학위
+actualmente	현재
+creer	믿다
+mamá	엄마
+papá	아빠
+sangre	피
+carta	편지, 메뉴판
+probablemente	아마도
+rápido	빠른, 빨리
+solamente	오직
+colegio	학교(초중등)
+decisión	결정
+encuentro	만남
+entrada	입구, 입장권
+fiesta	파티, 축제
+imposible	불가능한
+pagar	지불하다
+televisión	텔레비전
+abajo	아래에
+atrás	뒤로, 뒤에
+capaz	~할 수 있는
+error	실수, 오류
+gusto	취향, 기쁨
+normal	보통의
+texto	글, 텍스트
+apenas	거의 ~ 않다, 겨우
+chica	여자아이
+chico	남자아이
+dolor	통증, 고통
+efecto	효과
+isla	섬
+izquierda	왼쪽
+derecha	오른쪽
+mente	마음, 정신
+respeto	존중
+ropa	옷
+totalmente	완전히
+cielo	하늘
+cine	영화관
+escribir	쓰다
+importancia	중요성
+loco	미친
+premio	상
+rico	부유한, 맛있는
+pobre	가난한, 불쌍한
+simple	단순한
+vino	포도주
+interesante	재미있는, 흥미로운
+jamás	결코
+noticia	뉴스, 소식
+peso	무게
+prensa	언론, 신문
+asunto	일, 문제
+completamente	완전히
+conocimiento	지식
+hospital	병원
+humano	인간의
+pie	발
+tecnología	기술
+verano	여름
+invierno	겨울
+primavera	봄
+otoño	가을
+aprender	배우다
+curso	강좌, 과정
+fe	믿음
+ganas	의욕, ~하고 싶은 마음
+género	장르, 성
+muerto	죽은
+negocio	사업
+posibilidad	가능성
+profesional	전문적인
+suelo	바닥
+visita	방문
+ambiente	분위기, 환경
+edificio	건물
+lengua	혀, 언어
+idioma	언어
+mesa	탁자
+silla	의자
+naturaleza	자연
+señora	부인, 아주머니
+señorita	아가씨
+sueño	꿈, 졸음
+teléfono	전화
+transporte	교통
+completo	완전한
+cuidado	조심, 돌봄
+deseo	소망
+detrás	뒤에
+doctor	박사, 의사
+médico	의사
+escuchar	듣다
+oír	들리다, 듣다
+pareja	커플, 짝
+perfecto	완벽한
+venta	판매
+vender	팔다
+confianza	신뢰
+destino	운명, 목적지
+esposa	아내
+marido	남편
+hambre	배고픔
+sed	갈증
+pedir	부탁하다, 주문하다
+perro	개
+gato	고양이
+propuesta	제안
+responsabilidad	책임
+reunión	회의, 모임
+revista	잡지
+solución	해결책
+aplicación	앱, 적용
+cama	침대
+ciencia	과학
+distancia	거리
+doble	두 배의
+marca	상표, 표시
+memoria	기억
+motivo	이유
+opción	선택지
+realizar	실현하다, 실행하다
+riesgo	위험
+sacar	꺼내다, 빼다
+sentir	느끼다
+silencio	침묵
+temporada	시즌, 철
+terminar	끝내다
+esfuerzo	노력
+gratis	무료의
+miembro	회원, 구성원
+producto	제품
+próximo	다음의, 가까운
+salida	출구, 출발
+contar	세다, 이야기하다
+excelente	훌륭한
+función	기능, 공연
+término	용어, 끝
+verdadero	진정한
+verde	초록색
+cruz	십자가
+dormir	자다
+esperanza	희망
+hermana	자매, 여동생
+rato	잠깐
+tratar	다루다, 시도하다
+usuario	사용자
+barrio	동네
+copa	잔, 우승컵
+mejorar	개선하다
+morir	죽다
+nacer	태어나다
+parque	공원
+triste	슬픈
+contento	만족한, 기쁜
+contrato	계약
+hogar	가정, 집
+niña	여자아이
+recibir	받다
+rojo	빨간색
+similar	비슷한
+azul	파란색
+amarillo	노란색
+gris	회색
+marrón	갈색
+rosa	장미, 분홍색
+carne	고기
+pollo	닭고기
+pescado	생선
+huevo	달걀
+arroz	쌀, 밥
+pan	빵
+queso	치즈
+leche	우유
+fruta	과일
+manzana	사과
+naranja	오렌지, 주황색
+verdura	채소
+azúcar	설탕
+sal	소금
+aceite	기름
+sopa	수프
+postre	디저트
+helado	아이스크림
+café	커피
+té	차
+cerveza	맥주
+zumo	주스
+desayuno	아침 식사
+almuerzo	점심 식사
+cena	저녁 식사
+cenar	저녁을 먹다
+cocinar	요리하다
+cocina	부엌, 요리
+cuchara	숟가락
+tenedor	포크
+cuchillo	칼
+plato	접시, 요리
+vaso	컵
+botella	병
+restaurante	식당
+camarero	종업원
+propina	팁
+barato	값싼
+caro	비싼
+tienda	가게
+supermercado	슈퍼마켓
+panadería	빵집
+farmacia	약국
+biblioteca	도서관
+museo	박물관
+teatro	극장
+hotel	호텔
+aeropuerto	공항
+estación	역, 계절
+tren	기차
+autobús	버스
+metro	지하철, 미터
+coche	자동차
+taxi	택시
+bicicleta	자전거
+avión	비행기
+barco	배
+billete	표, 지폐
+maleta	여행 가방
+pasaporte	여권
+mapa	지도
+viajar	여행하다
+llegada	도착
+playa	해변
+montaña	산
+bosque	숲
+lago	호수
+árbol	나무
+flor	꽃
+animal	동물
+pájaro	새
+caballo	말(동물)
+vaca	소
+pez	물고기
+lluvia	비
+llover	비가 오다
+nieve	눈(날씨)
+viento	바람
+nube	구름
+calor	더위, 열
+frío	추위, 추운
+caliente	뜨거운
+luna	달
+estrella	별
+planeta	행성
+habitación	방
+baño	화장실, 욕실
+ducha	샤워
+ventana	창문
+pared	벽
+techo	지붕, 천장
+piso	층, 아파트
+jardín	정원
+llave	열쇠
+lámpara	램프
+espejo	거울
+sofá	소파
+reloj	시계
+cumpleaños	생일
+regalo	선물
+navidad	크리스마스
+vacaciones	휴가, 방학
+hermoso	아름다운
+bonito	예쁜
+guapo	잘생긴
+feo	못생긴
+bajar	내려가다, 내리다
+subir	올라가다
+abrir	열다
+cerrar	닫다
+abierto	열린
+cerrado	닫힌
+empleo	일자리
+enfermedad	병
+enfermo	아픈
+medicina	약, 의학
+fiebre	열(병)
+ojo	눈
+oreja	귀
+nariz	코
+diente	이, 치아
+pelo	머리카락
+cuello	목
+brazo	팔
+pierna	다리
+dedo	손가락
+espalda	등
+estómago	위, 배
+piel	피부
+hueso	뼈
+cansado	피곤한
+enojado	화난
+nervioso	긴장한
+tranquilo	조용한, 침착한
+aburrido	지루한
+divertido	재미있는
+débil	약한
+limpio	깨끗한
+sucio	더러운
+limpiar	청소하다
+lavar	씻다
+nadar	수영하다
+correr	달리다
+caminar	걷다
+bailar	춤추다
+cantar	노래하다
+reír	웃다
+sonreír	미소 짓다
+llorar	울다
+mirar	보다, 바라보다
+mostrar	보여 주다
+enseñar	가르치다
+estudiar	공부하다
+estudiante	학생
+alumno	학생, 제자
+profesor	교수, 선생님
+maestro	교사, 스승
+preguntar	묻다
+responder	대답하다
+contestar	대답하다
+explicar	설명하다
+recordar	기억하다
+olvidar	잊다
+elegir	고르다
+decidir	결정하다
+intentar	시도하다
+necesitar	필요로 하다
+querer	원하다, 좋아하다
+gustar	마음에 들다
+amar	사랑하다
+odiar	싫어하다
+desear	바라다
+venir	오다
+regresar	돌아가다
+quedar	남다, 만나기로 하다
+parar	멈추다
+caer	떨어지다
+levantar	들어 올리다
+sentar	앉히다
+beber	마시다
+probar	시험해 보다, 맛보다
+cortar	자르다
+romper	부수다, 깨뜨리다
+construir	짓다
+enviar	보내다
+traer	가져오다
+ganar	이기다, 벌다
+gastar	쓰다, 소비하다
+ahorrar	저축하다
+alquilar	빌리다, 세놓다
+aceptar	받아들이다
+rechazar	거절하다
+permitir	허락하다
+prohibir	금지하다
+prometer	약속하다
+mentir	거짓말하다
+mentira	거짓말
+casar	결혼시키다
+boda	결혼식
+matrimonio	결혼
+novio	남자 친구, 신랑
+novia	여자 친구, 신부
+esposo	남편
+abuelo	할아버지
+abuela	할머니
+tío	삼촌, 아저씨
+tía	이모, 고모
+primo	사촌
+sobrino	조카
+bebé	아기
+adulto	어른
+vecino	이웃
+compañero	동료, 친구
+abogado	변호사
+enfermera	간호사
+ingeniero	엔지니어
+periodista	기자
+escritor	작가
+artista	예술가
+actor	배우
+cantante	가수
+cocinero	요리사
+bombero	소방관
+juez	판사
+soldado	군인
+computadora	컴퓨터
+ordenador	컴퓨터
+pantalla	화면
+teclado	키보드
+móvil	휴대폰
+celular	휴대폰
+internet	인터넷
+correo	우편, 이메일
+contraseña	비밀번호
+archivo	파일
+documento	문서
+periódico	신문
+radio	라디오
+cámara	카메라
+fotografía	사진
+novela	소설
+cuento	동화, 이야기
+poema	시
+pintura	그림
+baile	춤
+deporte	운동, 스포츠
+jugador	선수
+pelota	공
+partida	출발, 한 판
+examen	시험
+tarea	숙제, 과제
+ejercicio	운동, 연습
+lección	과, 수업
+pluma	펜, 깃털
+lápiz	연필
+cuaderno	공책
+mochila	배낭
+bolsa	가방, 봉지
+bolso	핸드백
+zapato	신발
+camisa	셔츠
+camiseta	티셔츠
+pantalón	바지
+falda	치마
+vestido	원피스
+abrigo	외투
+sombrero	모자
+gafas	안경
+paraguas	우산
+anillo	반지
+minuto	분
+ocasión	기회, 경우
+temprano	일찍
+despacio	천천히
+quizás	아마
+tal vez	아마
+claramente	분명히
+exactamente	정확히
+especialmente	특히
+normalmente	보통
+generalmente	일반적으로
+rápidamente	빨리
+inmediatamente	즉시
+cuánto	얼마나
+cuándo	언제
+cuál	어느 것
+algún	어떤
+ninguno	아무도, 하나도
+ambos	둘 다
+demás	나머지
+debajo	밑에
+delante	앞에
+enfrente	맞은편에
+esquina	모퉁이
+puente	다리
+carretera	도로
+semáforo	신호등
+tráfico	교통량
+accidente	사고
+peligro	위험
+peligroso	위험한
+salvo	~을 제외하고
+seguramente	틀림없이
+tamaño	크기
+precioso	소중한, 아주 예쁜
+nuevamente	다시
+lento	느린
+corto	짧은
+ancho	넓은
+estrecho	좁은
+pesado	무거운
+ligero	가벼운
+duro	딱딱한
+blando	부드러운
+dulce	단, 사탕
+salado	짠
+amargo	쓴
+lleno	가득 찬
+vacío	빈
+antiguo	오래된
+moderno	현대적인
+extraño	이상한
+increíble	믿을 수 없는
+famoso	유명한
+inteligente	똑똑한
+amable	친절한
+simpático	상냥한
+perezoso	게으른
+ocupado	바쁜
+listo	준비된, 영리한
+correcto	맞는, 올바른
+extranjero	외국의, 외국인
+ciudadano	시민
+alegría	기쁨
+tristeza	슬픔
+sorpresa	놀라움
+paciencia	인내
+belleza	아름다움
+amistad	우정
+juventud	젊음
+infancia	어린 시절
+perdón	용서, 미안합니다
+permiso	허가, 실례합니다
+bienvenido	환영합니다
+adiós	안녕히 가세요
+ojalá	~하면 좋겠다

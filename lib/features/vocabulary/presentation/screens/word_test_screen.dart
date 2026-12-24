@@ -37,26 +37,6 @@ class WordTestScreen extends ConsumerWidget {
   }
 }
 
-/// 화면 아래에 고정하는 버튼 영역.
-class _BottomBar extends StatelessWidget {
-  const _BottomBar({required this.children});
-
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppTokens.pagePadding,
-        AppTokens.space8,
-        AppTokens.pagePadding,
-        AppTokens.space16,
-      ),
-      child: Column(mainAxisSize: MainAxisSize.min, children: children),
-    );
-  }
-}
-
 class _Setup extends ConsumerWidget {
   const _Setup({required this.selection, required this.state});
 
@@ -75,13 +55,9 @@ class _Setup extends ConsumerWidget {
 
     return AppPage(
       title: l10n.testTitle,
-      bottom: _BottomBar(
-        children: [
-          AppButton(
-            label: l10n.testStart,
-            onPressed: count == 0 ? null : model.start,
-          ),
-        ],
+      bottom: AppButton(
+        label: l10n.testStart,
+        onPressed: count == 0 ? null : model.start,
       ),
       children: [
         StudySetupHeader(

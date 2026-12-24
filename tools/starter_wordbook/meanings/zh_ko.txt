@@ -1,0 +1,2678 @@
+daily	一个	yī ge	하나, 한 개
+daily	我们	wǒ men	우리
+daily	他们	tā men	그들
+daily	没有	méi yǒu	없다, ~하지 않았다
+daily	可以	kě yǐ	~할 수 있다, ~해도 된다
+daily	什么	shén me	무엇, 무슨
+daily	这个	zhè ge	이것, 이
+news	国家	guó jiā	국가, 나라
+daily	自己	zì jǐ	자기, 자신
+daily	问题	wèn tí	문제, 질문
+daily	因为	yīn wèi	왜냐하면, ~ 때문에
+daily	不是	bù shì	~이 아니다
+daily	现在	xiàn zài	지금, 현재
+daily	怎么	zěn me	어떻게, 왜
+daily	就是	jiù shì	바로 ~이다
+daily	已经	yǐ jīng	이미, 벌써
+daily	这些	zhè xiē	이것들, 이런
+business	发展	fā zhǎn	발전하다
+daily	开始	kāi shǐ	시작하다
+daily	这样	zhè yàng	이렇게, 이러한
+business	公司	gōng sī	회사
+news	政府	zhèng fǔ	정부
+daily	可能	kě néng	아마, 가능하다
+business	工作	gōng zuò	일, 일하다
+news	社会	shè huì	사회
+daily	如果	rú guǒ	만약
+daily	知道	zhī dào	알다
+daily	进行	jìn xíng	진행하다
+daily	世界	shì jiè	세계
+daily	不能	bù néng	~할 수 없다, ~하면 안 된다
+business	计划	jì huà	계획, 계획하다
+daily	成为	chéng wéi	~이 되다
+daily	时间	shí jiān	시간
+daily	认为	rèn wéi	~라고 생각하다, 여기다
+daily	需要	xū yào	필요하다
+news	国际	guó jì	국제
+news	地区	dì qū	지역
+daily	时候	shí hou	때
+daily	使用	shǐ yòng	사용하다
+business	经济	jīng jì	경제
+daily	活动	huó dòng	활동, 행사
+daily	但是	dàn shì	그러나, 하지만
+news	历史	lì shǐ	역사
+daily	应该	yīng gāi	(마땅히) ~해야 한다
+news	政治	zhèng zhì	정치
+daily	不会	bù huì	~할 줄 모르다, ~할 리 없다
+daily	以及	yǐ jí	및, 그리고
+daily	情况	qíng kuàng	상황
+daily	真的	zhēn de	정말, 진짜로
+news	组织	zǔ zhī	조직, 조직하다
+news	人民	rén mín	인민, 국민
+daily	其他	qí tā	기타, 그 밖의
+daily	发生	fā shēng	발생하다, 일어나다
+daily	主要	zhǔ yào	주요한, 주로
+daily	地方	dì fāng	곳, 장소
+daily	网站	wǎng zhàn	웹사이트
+daily	生活	shēng huó	생활, 생활하다
+daily	你们	nǐ men	너희, 당신들
+daily	通过	tōng guò	통과하다, ~을 통해
+daily	为了	wèi le	~을 위하여
+daily	同时	tóng shí	동시에
+daily	必须	bì xū	반드시 ~해야 한다
+daily	所以	suǒ yǐ	그래서
+daily	所有	suǒ yǒu	모든
+daily	包括	bāo kuò	포함하다
+daily	发现	fā xiàn	발견하다
+daily	还有	hái yǒu	그리고, 또한
+daily	一些	yī xiē	약간, 조금
+daily	为什么	wèi shén me	왜
+news	全国	quán guó	전국
+daily	决定	jué dìng	결정하다, 결정
+daily	出现	chū xiàn	나타나다, 출현하다
+daily	如何	rú hé	어떻게
+daily	还是	hái shi	아니면, 여전히
+daily	一样	yī yàng	같다
+business	企业	qǐ yè	기업
+daily	其中	qí zhōng	그중
+daily	觉得	jué de	~라고 느끼다, 생각하다
+daily	重要	zhòng yào	중요하다
+daily	影响	yǐng xiǎng	영향, 영향을 주다
+daily	喜欢	xǐ huan	좋아하다
+daily	文化	wén huà	문화
+daily	起来	qǐ lai	일어나다
+daily	不过	bù guò	그런데, 다만
+daily	作为	zuò wéi	~로서
+daily	学生	xué sheng	학생
+daily	希望	xī wàng	희망하다, 바라다
+business	技术	jì shù	기술
+business	提供	tí gōng	제공하다
+business	要求	yāo qiú	요구하다, 요구
+daily	那么	nà me	그렇게, 그러면
+daily	一定	yī dìng	반드시, 꼭
+daily	不同	bù tóng	다르다
+daily	电影	diàn yǐng	영화
+daily	不要	bù yào	~하지 마라, 원하지 않다
+daily	关系	guān xi	관계
+daily	只是	zhǐ shì	단지, 다만
+daily	研究	yán jiū	연구하다, 연구
+daily	这么	zhè me	이렇게
+daily	出来	chū lái	나오다
+daily	根据	gēn jù	~에 근거하여, 근거
+business	系统	xì tǒng	시스템, 체계
+daily	任何	rèn hé	어떠한, 무슨
+daily	只有	zhǐ yǒu	~만 있다, ~해야만
+business	服务	fú wù	서비스, 봉사하다
+daily	结果	jiē guǒ	결과
+daily	一起	yī qǐ	함께, 같이
+daily	因此	yīn cǐ	그래서, 이 때문에
+daily	游戏	yóu xì	게임, 놀이
+daily	看到	kàn dào	보다, 보이다
+daily	虽然	suī rán	비록 ~하지만
+daily	中心	zhōng xīn	중심, 센터
+daily	人们	rén men	사람들
+daily	今天	jīn tiān	오늘
+news	代表	dài biǎo	대표, 대표하다
+daily	支持	zhī chí	지지하다, 지원하다
+daily	而且	ér qiě	게다가, 또한
+daily	一直	yī zhí	계속, 줄곧
+daily	城市	chéng shì	도시
+business	市场	shì chǎng	시장
+daily	最后	zuì hòu	마지막, 최후
+daily	继续	jì xù	계속하다
+daily	东西	dōng xī	물건, 것
+daily	之后	zhī hòu	~한 후, 그 뒤
+daily	内容	nèi róng	내용
+daily	对于	duì yú	~에 대하여
+daily	教育	jiào yù	교육
+daily	特别	tè bié	특별하다, 특히
+daily	由于	yóu yú	~ 때문에
+daily	获得	huò dé	얻다, 획득하다
+daily	许多	xǔ duō	매우 많은
+daily	大学	dà xué	대학교
+daily	学校	xué xiào	학교
+daily	方式	fāng shì	방식
+daily	朋友	péng you	친구
+daily	目前	mù qián	현재, 지금
+daily	表示	biǎo shì	나타내다, 표시하다
+business	资料	zī liào	자료
+daily	一种	yī zhǒng	한 종류
+daily	关于	guān yú	~에 관하여
+daily	孩子	hái zi	아이, 자녀
+daily	安全	ān quán	안전, 안전하다
+daily	大家	dà jiā	모두, 여러분
+daily	运动	yùn dòng	운동, 운동하다
+daily	部分	bù fen	부분
+daily	很多	hěn duō	아주 많다
+daily	非常	fēi cháng	매우, 대단히
+news	建设	jiàn shè	건설하다
+news	新闻	xīn wén	뉴스
+daily	有人	yǒu rén	누군가, 어떤 사람
+daily	自由	zì yóu	자유, 자유롭다
+daily	参加	cān jiā	참가하다
+daily	当时	dāng shí	당시, 그때
+daily	过去	guò qù	과거, 지나가다
+daily	那些	nà xiē	그것들, 저것들
+business	产品	chǎn pǐn	제품
+business	会议	huì yì	회의
+business	单位	dān wèi	기관, 단위
+daily	完全	wán quán	완전히
+daily	建立	jiàn lì	세우다, 맺다
+daily	有关	yǒu guān	관련이 있다
+business	生产	shēng chǎn	생산하다
+daily	相关	xiāng guān	관련되다
+news	国内	guó nèi	국내
+news	委员会	wěi yuán huì	위원회
+daily	然后	rán hòu	그런 다음
+daily	选择	xuǎn zé	선택하다, 선택
+daily	那个	nà ge	그것, 저것
+daily	一切	yī qiè	모든 것, 일체
+daily	一次	yī cì	한 번
+news	人口	rén kǒu	인구
+daily	无法	wú fǎ	~할 방법이 없다
+business	管理	guǎn lǐ	관리하다
+daily	能够	néng gòu	~할 수 있다
+news	记者	jì zhě	기자
+daily	进入	jìn rù	들어가다, 진입하다
+business	领导	lǐng dǎo	지도자, 이끌다
+daily	个人	gè rén	개인
+daily	一般	yī bān	일반적이다, 보통
+daily	完成	wán chéng	완성하다, 끝내다
+daily	环境	huán jìng	환경
+business	网络	wǎng luò	네트워크, 인터넷
+daily	一点	yī diǎn	조금
+daily	保护	bǎo hù	보호하다
+daily	提出	tí chū	제기하다, 제시하다
+news	民主	mín zhǔ	민주
+daily	甚至	shèn zhì	심지어
+news	事件	shì jiàn	사건
+daily	当然	dāng rán	당연하다, 물론
+news	机构	jī gòu	기구, 기관
+news	法律	fǎ lǜ	법률
+daily	视频	shì pín	동영상
+daily	过程	guò chéng	과정
+daily	准备	zhǔn bèi	준비하다
+daily	直接	zhí jiē	직접, 직접적이다
+business	设计	shè jì	설계하다, 디자인
+daily	之间	zhī jiān	~ 사이
+daily	事情	shì qing	일, 사건
+business	人员	rén yuán	인원, 직원
+business	信息	xìn xī	정보, 소식
+daily	哪里	nǎ lǐ	어디
+daily	存在	cún zài	존재하다
+daily	学习	xué xí	공부하다, 학습하다
+news	总统	zǒng tǒng	대통령
+daily	成功	chéng gōng	성공하다, 성공
+daily	或者	huò zhě	혹은, 또는
+news	战争	zhàn zhēng	전쟁
+business	报告	bào gào	보고, 보고서
+daily	最大	zuì dà	가장 크다, 최대
+daily	比较	bǐ jiào	비교하다, 비교적
+daily	照片	zhào piàn	사진
+daily	接受	jiē shòu	받아들이다
+daily	改变	gǎi biàn	바꾸다, 변하다
+news	政策	zhèng cè	정책
+daily	方法	fāng fǎ	방법
+news	时期	shí qī	시기
+business	科技	kē jì	과학 기술
+business	项目	xiàng mù	프로젝트, 항목
+daily	一下	yī xià	한번, 잠깐
+daily	不断	bù duàn	끊임없이
+daily	以后	yǐ hòu	이후, 나중
+business	合作	hé zuò	협력하다
+daily	故事	gù shì	이야기
+daily	方面	fāng miàn	방면, 쪽
+daily	有些	yǒu xiē	일부, 조금
+daily	认识	rèn shi	알다, 인식하다
+business	资源	zī yuán	자원
+business	集团	jí tuán	그룹, 집단
+daily	专业	zhuān yè	전공, 전문적이다
+daily	之前	zhī qián	~하기 전, 이전
+business	任务	rèn wu	임무
+daily	原因	yuán yīn	원인
+daily	参与	cān yù	참여하다
+daily	女人	nǚ rén	여자
+daily	小时	xiǎo shí	시간(단위)
+business	成立	chéng lì	설립하다, 성립하다
+daily	是否	shì fǒu	~인지 아닌지
+daily	科学	kē xué	과학
+news	规定	guī dìng	규정하다, 규정
+daily	举行	jǔ xíng	거행하다, 열다
+daily	了解	liǎo jiě	이해하다, 알다
+business	处理	chǔ lǐ	처리하다
+daily	多少	duō shǎo	얼마, 몇
+daily	感觉	gǎn jué	느낌, 느끼다
+daily	拥有	yōng yǒu	가지다, 보유하다
+daily	时代	shí dài	시대
+daily	电话	diàn huà	전화
+daily	能力	néng lì	능력
+daily	艺术	yì shù	예술
+daily	解决	jiě jué	해결하다
+daily	传统	chuán tǒng	전통, 전통적이다
+news	全球	quán qiú	전 세계
+daily	其实	qí shí	사실은
+daily	机会	jī huì	기회
+news	独立	dú lì	독립하다, 독립적이다
+daily	行为	xíng wéi	행위
+daily	超过	chāo guò	초과하다, 넘다
+daily	产生	chǎn shēng	생기다, 발생하다
+daily	人类	rén lèi	인류
+business	分析	fēn xī	분석하다
+daily	各种	gè zhǒng	여러 가지, 각종
+daily	告诉	gào sù	알려 주다, 말하다
+daily	它们	tā men	그것들
+daily	手机	shǒu jī	휴대폰
+business	投资	tóu zī	투자하다, 투자
+daily	期间	qī jiān	기간
+daily	目标	mù biāo	목표
+daily	真正	zhēn zhèng	진정한
+news	调查	diào chá	조사하다
+news	世纪	shì jì	세기
+daily	严重	yán zhòng	심각하다
+daily	增加	zēng jiā	늘리다, 증가하다
+daily	帮助	bāng zhù	돕다, 도움
+daily	并且	bìng qiě	그리고, 또한
+daily	行动	xíng dòng	행동, 행동하다
+daily	造成	zào chéng	초래하다, 야기하다
+daily	作品	zuò pǐn	작품
+daily	受到	shòu dào	받다
+daily	基础	jī chǔ	기초
+daily	家庭	jiā tíng	가정
+business	工业	gōng yè	공업
+daily	相信	xiāng xìn	믿다
+daily	第一	dì yī	첫째, 제일
+business	负责	fù zé	책임지다
+daily	具有	jù yǒu	가지고 있다
+daily	实现	shí xiàn	실현하다
+daily	怎样	zěn yàng	어떻게
+daily	控制	kòng zhì	통제하다, 조절하다
+daily	根本	gēn běn	근본, 전혀
+daily	男人	nán rén	남자
+daily	结束	jié shù	끝나다, 마치다
+daily	努力	nǔ lì	노력하다
+daily	只要	zhǐ yào	~하기만 하면
+daily	如此	rú cǐ	이와 같다, 이렇게
+news	媒体	méi tǐ	미디어, 언론
+daily	才能	cái néng	재능
+daily	整个	zhěng gè	전체의, 온
+daily	来自	lái zì	~에서 오다
+daily	经过	jīng guò	거치다, 지나다
+news	群众	qún zhòng	군중, 대중
+news	选举	xuǎn jǔ	선거, 선출하다
+daily	以下	yǐ xià	이하, 다음
+daily	利用	lì yòng	이용하다
+news	制度	zhì dù	제도
+news	我国	wǒ guó	우리나라
+daily	比赛	bǐ sài	시합, 경기
+daily	表现	biǎo xiàn	표현하다, 태도
+daily	达到	dá dào	도달하다
+news	主席	zhǔ xí	주석, 의장
+daily	以上	yǐ shàng	이상
+daily	以来	yǐ lái	~ 이래
+daily	几个	jǐ ge	몇 개
+daily	办法	bàn fǎ	방법
+daily	图片	tú piàn	그림, 사진
+daily	年代	nián dài	연대, 시대
+business	开发	kāi fā	개발하다
+business	成员	chéng yuán	구성원
+daily	未来	wèi lái	미래
+news	革命	gé mìng	혁명
+business	价值	jià zhí	가치
+daily	基本	jī běn	기본적인, 기본
+daily	导致	dǎo zhì	초래하다
+daily	注意	zhù yì	주의하다
+daily	的话	de huà	~하다면
+daily	离开	lí kāi	떠나다
+daily	除了	chú le	~을 제외하고
+daily	加入	jiā rù	가입하다, 넣다
+daily	反对	fǎn duì	반대하다
+news	发布	fā bù	발표하다, 공개하다
+daily	属于	shǔ yú	~에 속하다
+daily	建筑	jiàn zhù	건축, 건축물
+daily	形成	xíng chéng	형성하다
+business	数据	shù jù	데이터
+news	行政	xíng zhèng	행정
+business	银行	yín háng	은행
+daily	音乐	yīn yuè	음악
+daily	之一	zhī yī	~ 중 하나
+daily	变化	biàn huà	변화, 변화하다
+business	增长	zēng zhǎng	증가하다, 성장하다
+news	官方	guān fāng	정부 측, 공식
+daily	是不是	shì bu shì	~인가 아닌가
+daily	显示	xiǎn shì	보여 주다, 나타내다
+daily	经验	jīng yàn	경험
+daily	语言	yǔ yán	언어
+daily	专家	zhuān jiā	전문가
+business	价格	jià gé	가격
+daily	医院	yī yuàn	병원
+daily	建议	jiàn yì	건의하다, 제안
+daily	怎么样	zěn me yàng	어떠하다
+news	指出	zhǐ chū	지적하다
+news	权利	quán lì	권리
+daily	条件	tiáo jiàn	조건
+business	标准	biāo zhǔn	표준, 기준
+daily	说明	shuō míng	설명하다
+business	部门	bù mén	부서
+daily	可是	kě shì	그러나, 하지만
+news	改革	gǎi gé	개혁, 개혁하다
+daily	母亲	mǔ qīn	어머니
+daily	系列	xì liè	시리즈
+news	警察	jǐng chá	경찰
+daily	记录	jì lù	기록, 기록하다
+daily	不仅	bù jǐn	~뿐만 아니라
+daily	人物	rén wù	인물
+daily	别人	bié ren	다른 사람, 남
+daily	后来	hòu lái	그 후, 나중에
+daily	女性	nǚ xìng	여성
+daily	意见	yì jiàn	의견
+business	执行	zhí xíng	집행하다, 실행하다
+daily	最高	zuì gāo	가장 높다, 최고
+news	机关	jī guān	기관
+business	用户	yòng hù	사용자, 가입자
+daily	确定	què dìng	확정하다, 확실하다
+daily	解释	jiě shì	해석하다, 설명하다
+news	中央	zhōng yāng	중앙
+daily	以前	yǐ qián	이전, 예전
+daily	先生	xiān sheng	선생님, ~ 씨
+daily	关注	guān zhù	관심을 가지다
+daily	分别	fēn bié	각각, 헤어지다
+daily	区域	qū yù	구역
+business	工程	gōng chéng	공사, 공정
+daily	父亲	fù qīn	아버지
+daily	理论	lǐ lùn	이론
+daily	简单	jiǎn dān	간단하다
+daily	结构	jié gòu	구조
+daily	综合	zōng hé	종합하다
+daily	老师	lǎo shī	선생님
+daily	讨论	tǎo lùn	토론하다
+daily	证明	zhèng míng	증명하다
+business	采用	cǎi yòng	채택하다
+daily	不到	bù dào	~에 못 미치다
+daily	儿子	ér zi	아들
+daily	全部	quán bù	전부
+news	公开	gōng kāi	공개하다, 공개적이다
+news	发表	fā biǎo	발표하다
+news	宣布	xuān bù	선포하다, 발표하다
+daily	当地	dāng dì	현지
+daily	最近	zuì jìn	최근, 요즘
+daily	社区	shè qū	지역 사회, 커뮤니티
+daily	自然	zì rán	자연, 자연스럽다
+daily	今年	jīn nián	올해
+daily	介绍	jiè shào	소개하다
+daily	以为	yǐ wéi	~인 줄 알다
+daily	功能	gōng néng	기능
+daily	坚持	jiān chí	고수하다, 꾸준히 하다
+daily	学院	xué yuàn	단과 대학
+daily	意思	yì si	의미, 뜻
+daily	找到	zhǎo dào	찾아내다
+daily	提高	tí gāo	높이다, 향상시키다
+daily	范围	fàn wéi	범위
+daily	例如	lì rú	예를 들면
+daily	共同	gòng tóng	공동의, 함께
+business	农业	nóng yè	농업
+daily	力量	lì liang	힘, 역량
+daily	取得	qǔ dé	얻다, 취득하다
+daily	同样	tóng yàng	같다, 마찬가지로
+daily	土地	tǔ dì	토지, 땅
+news	实施	shí shī	실시하다
+daily	旅游	lǚ yóu	여행하다, 관광
+daily	正式	zhèng shì	정식의, 공식적인
+news	民族	mín zú	민족
+daily	组成	zǔ chéng	구성하다
+daily	一天	yì tiān	하루
+daily	保证	bǎo zhèng	보증하다, 보장하다
+daily	健康	jiàn kāng	건강, 건강하다
+daily	大量	dà liàng	대량의, 많은
+daily	实际	shí jì	실제, 실제적이다
+daily	容易	róng yì	쉽다
+daily	开放	kāi fàng	개방하다
+daily	持续	chí xù	지속하다
+news	权力	quán lì	권력
+daily	永远	yǒng yuǎn	영원히
+daily	消息	xiāo xi	소식
+daily	然而	rán ér	그러나
+daily	电视	diàn shì	텔레비전
+daily	看看	kàn kan	좀 보다
+daily	精神	jīng shén	정신
+daily	考虑	kǎo lǜ	고려하다
+daily	重点	zhòng diǎn	중점, 핵심
+daily	位于	wèi yú	~에 위치하다
+daily	免费	miǎn fèi	무료이다
+daily	变成	biàn chéng	~으로 변하다
+daily	另外	lìng wài	그 밖에, 따로
+daily	声音	shēng yīn	소리, 목소리
+daily	女儿	nǚ ér	딸
+daily	妈妈	mā ma	엄마
+daily	应用	yìng yòng	응용하다, 앱
+daily	想要	xiǎng yào	원하다, ~하고 싶다
+daily	明白	míng bai	이해하다, 분명하다
+daily	最终	zuì zhōng	최종의, 결국
+daily	汽车	qì chē	자동차
+daily	相当	xiāng dāng	상당히, 상당하다
+daily	空间	kōng jiān	공간
+daily	终于	zhōng yú	마침내, 드디어
+business	美元	měi yuán	미국 달러
+business	设备	shè bèi	설비, 장비
+daily	足球	zú qiú	축구
+daily	领域	lǐng yù	영역, 분야
+business	产业	chǎn yè	산업
+daily	作用	zuò yòng	작용, 역할
+daily	几乎	jī hū	거의
+daily	分钟	fēn zhōng	분(시간)
+daily	十分	shí fēn	매우
+daily	回来	huí lai	돌아오다
+daily	意义	yì yì	의의, 의미
+daily	文章	wén zhāng	글, 문장
+daily	生命	shēng mìng	생명
+daily	面积	miàn jī	면적
+daily	原来	yuán lái	원래, 알고 보니
+daily	名字	míng zi	이름
+daily	唯一	wéi yī	유일한
+news	居民	jū mín	주민
+daily	所谓	suǒ wèi	이른바
+daily	曾经	céng jīng	일찍이, 이전에
+daily	真是	zhēn shi	정말, 참
+daily	结合	jié hé	결합하다
+news	统一	tǒng yī	통일하다, 통일된
+daily	而是	ér shì	~이 아니라 ~이다
+daily	肯定	kěn dìng	틀림없이, 긍정하다
+news	人士	rén shì	인사
+news	军队	jūn duì	군대
+news	大陆	dà lù	대륙
+news	官员	guān yuán	관리, 공무원
+daily	引起	yǐn qǐ	일으키다, 야기하다
+daily	明显	míng xiǎn	뚜렷하다, 분명하다
+news	现场	xiàn chǎng	현장
+daily	现象	xiàn xiàng	현상
+daily	目的	mù dì	목적
+daily	确实	què shí	확실히, 확실하다
+daily	稳定	wěn dìng	안정되다, 안정적이다
+daily	重新	chóng xīn	다시, 새로
+daily	加强	jiā qiáng	강화하다
+daily	强调	qiáng diào	강조하다
+daily	总是	zǒng shì	늘, 항상
+daily	教师	jiào shī	교사
+business	模式	mó shì	모델, 패턴
+news	死亡	sǐ wáng	사망하다
+daily	职业	zhí yè	직업
+news	联合	lián hé	연합하다
+daily	西方	xī fāng	서양, 서쪽
+daily	也许	yě xǔ	아마도, 어쩌면
+news	军事	jūn shì	군사
+news	宣传	xuān chuán	선전하다, 홍보하다
+daily	带来	dài lái	가져오다
+business	平台	píng tái	플랫폼
+daily	更加	gèng jiā	더욱
+daily	每天	měi tiān	매일
+business	电子	diàn zǐ	전자
+daily	节目	jié mù	프로그램
+daily	阅读	yuè dú	읽다, 독해하다
+daily	事实	shì shí	사실
+news	公民	gōng mín	공민, 시민
+news	实行	shí xíng	실행하다
+daily	小说	xiǎo shuō	소설
+daily	感到	gǎn dào	느끼다
+daily	愿意	yuàn yì	원하다, 기꺼이 ~하다
+daily	来源	lái yuán	근원, 출처
+daily	现代	xiàn dài	현대
+daily	理解	lǐ jiě	이해하다
+daily	知识	zhī shi	지식
+business	行业	háng yè	업종, 업계
+business	责任	zé rèn	책임
+daily	长期	cháng qī	장기간
+daily	飞机	fēi jī	비행기
+daily	下来	xià lai	내려오다
+daily	保持	bǎo chí	유지하다
+daily	内部	nèi bù	내부
+news	农民	nóng mín	농민
+daily	减少	jiǎn shǎo	줄이다, 감소하다
+daily	失去	shī qù	잃다
+daily	女孩	nǚ hái	여자아이, 소녀
+daily	形式	xíng shì	형식
+news	报道	bào dào	보도하다, 보도
+news	攻击	gōng jī	공격하다
+daily	最好	zuì hǎo	가장 좋다, ~하는 게 좋다
+daily	机场	jī chǎng	공항
+daily	欢迎	huān yíng	환영하다
+daily	状态	zhuàng tài	상태
+daily	看见	kàn jiàn	보다, 보이다
+daily	真实	zhēn shí	진실하다
+daily	经历	jīng lì	겪다, 경험
+daily	至少	zhì shǎo	최소한, 적어도
+business	规模	guī mó	규모
+daily	进一步	jìn yī bù	한 걸음 더, 더욱
+daily	错误	cuò wù	잘못, 틀리다
+business	交易	jiāo yì	거래, 거래하다
+daily	仍然	réng rán	여전히
+daily	动物	dòng wù	동물
+daily	反应	fǎn yìng	반응, 반응하다
+daily	只能	zhǐ néng	~할 수밖에 없다
+daily	思想	sī xiǎng	사상, 생각
+daily	承认	chéng rèn	인정하다
+daily	担心	dān xīn	걱정하다
+daily	此外	cǐ wài	이 밖에
+daily	清楚	qīng chu	분명하다, 뚜렷하다
+daily	积极	jī jí	적극적이다, 긍정적이다
+daily	经常	jīng cháng	자주, 늘
+business	经营	jīng yíng	경영하다
+daily	绝对	jué duì	절대적이다, 절대로
+daily	谢谢	xiè xie	고맙습니다
+daily	身体	shēn tǐ	몸, 신체
+daily	那样	nà yàng	그렇게, 저렇게
+news	采取	cǎi qǔ	취하다, 채택하다
+daily	一名	yì míng	한 명
+daily	不想	bù xiǎng	~하고 싶지 않다
+daily	体育	tǐ yù	체육, 스포츠
+news	农村	nóng cūn	농촌
+daily	分享	fēn xiǎng	나누다, 공유하다
+daily	到底	dào dǐ	도대체, 끝까지
+daily	同意	tóng yì	동의하다
+news	和平	hé píng	평화
+daily	好像	hǎo xiàng	마치 ~ 같다
+daily	尤其	yóu qí	특히, 더욱
+daily	尽管	jǐn guǎn	비록 ~일지라도
+business	方案	fāng àn	방안
+daily	每年	měi nián	매년
+daily	第一次	dì yī cì	처음, 첫 번째
+daily	观点	guān diǎn	관점
+daily	青年	qīng nián	청년
+news	公布	gōng bù	공포하다, 발표하다
+business	创新	chuàng xīn	혁신하다, 혁신
+daily	创造	chuàng zào	창조하다
+business	协议	xié yì	합의, 협의
+daily	即使	jí shǐ	설령 ~하더라도
+daily	在于	zài yú	~에 있다
+daily	外国	wài guó	외국
+daily	她们	tā men	그녀들
+daily	工具	gōng jù	도구
+news	总理	zǒng lǐ	총리
+daily	无论	wú lùn	~을 막론하고
+daily	晚上	wǎn shang	저녁, 밤
+daily	正常	zhèng cháng	정상적이다
+daily	类似	lèi sì	유사하다
+business	设立	shè lì	설립하다
+business	资金	zī jīn	자금
+daily	限制	xiàn zhì	제한하다, 제한
+daily	不再	bù zài	더는 ~하지 않다
+daily	交通	jiāo tōng	교통
+business	利益	lì yì	이익
+daily	制作	zhì zuò	제작하다
+daily	加拿大	jiā ná dà	캐나다
+daily	压力	yā lì	스트레스, 압력
+news	宪法	xiàn fǎ	헌법
+daily	方向	fāng xiàng	방향
+daily	有点	yǒu diǎn	조금, 약간
+daily	电脑	diàn nǎo	컴퓨터
+daily	破坏	pò huài	파괴하다
+daily	突然	tū rán	갑자기, 갑작스럽다
+daily	规律	guī lǜ	규칙, 법칙
+daily	说话	shuō huà	말하다
+news	部长	bù zhǎng	장관, 부장
+business	金融	jīn róng	금융
+daily	不了	bù liǎo	~할 수 없다
+daily	不错	bù cuò	좋다, 괜찮다
+business	主任	zhǔ rèn	주임
+daily	举办	jǔ bàn	개최하다
+daily	交流	jiāo liú	교류하다
+daily	作者	zuò zhě	작가, 저자
+business	制造	zhì zào	제조하다, 만들다
+daily	医疗	yī liáo	의료
+daily	原则	yuán zé	원칙
+news	同志	tóng zhì	동지
+daily	团体	tuán tǐ	단체
+news	委员	wěi yuán	위원
+daily	宗教	zōng jiào	종교
+daily	意识	yì shí	의식, 의식하다
+daily	正确	zhèng què	정확하다, 올바르다
+daily	版本	bǎn běn	버전, 판본
+daily	看来	kàn lai	보아하니
+daily	训练	xùn liàn	훈련하다
+daily	逐渐	zhú jiàn	점점, 차츰
+business	销售	xiāo shòu	판매하다
+daily	附近	fù jìn	근처, 부근
+daily	不少	bù shǎo	적지 않다
+daily	人数	rén shù	인원수
+daily	儿童	ér tóng	아동
+daily	允许	yǔn xǔ	허락하다
+daily	出版	chū bǎn	출판하다
+daily	回到	huí dào	되돌아가다
+daily	失败	shī bài	실패하다
+daily	快乐	kuài lè	즐겁다, 행복하다
+business	战略	zhàn lüè	전략
+news	推动	tuī dòng	추진하다
+daily	教授	jiāo shòu	교수
+daily	有效	yǒu xiào	유효하다, 효과적이다
+daily	程度	chéng dù	정도
+daily	编辑	biān jí	편집하다, 편집자
+news	联盟	lián méng	연맹, 동맹
+business	质量	zhì liàng	품질, 질
+business	资本	zī běn	자본
+daily	阶段	jiē duàn	단계
+business	业务	yè wù	업무
+daily	今日	jīn rì	오늘
+daily	体系	tǐ xì	체계
+daily	全面	quán miàn	전면적이다
+news	协会	xié huì	협회
+business	双方	shuāng fāng	쌍방, 양측
+daily	困难	kùn nan	어려움, 어렵다
+business	广告	guǎng gào	광고
+daily	态度	tài du	태도
+news	政权	zhèng quán	정권
+daily	数字	shù zì	숫자, 디지털
+daily	检查	jiǎn chá	검사하다
+news	武器	wǔ qì	무기
+daily	水平	shuǐ píng	수준
+daily	状况	zhuàng kuàng	상황, 상태
+business	申请	shēn qǐng	신청하다
+daily	第二	dì èr	두 번째, 둘째
+business	调整	tiáo zhěng	조정하다
+business	购买	gòu mǎi	구매하다
+daily	身上	shēn shang	몸, 몸에
+business	需求	xū qiú	수요, 필요
+daily	首先	shǒu xiān	우선, 먼저
+daily	危险	wēi xiǎn	위험하다, 위험
+business	商业	shāng yè	상업
+news	大会	dà huì	대회, 총회
+news	妇女	fù nǚ	여성, 부녀자
+daily	左右	zuǒ yòu	좌우, 가량
+daily	广场	guǎng chǎng	광장
+daily	拒绝	jù jué	거절하다
+daily	治疗	zhì liáo	치료하다
+daily	现实	xiàn shí	현실, 현실적이다
+news	监督	jiān dū	감독하다
+daily	网址	wǎng zhǐ	웹 주소
+business	规划	guī huà	계획, 기획하다
+daily	速度	sù dù	속도
+daily	针对	zhēn duì	겨냥하다, ~에 맞추어
+daily	面对	miàn duì	마주하다, 직면하다
+daily	主题	zhǔ tí	주제
+business	事业	shì yè	사업, 일
+daily	作家	zuò jiā	작가
+daily	再次	zài cì	재차, 다시
+daily	创作	chuàng zuò	창작하다
+daily	及其	jí qí	및 그
+business	发行	fā xíng	발행하다
+news	召开	zhào kāi	소집하다, 열다
+daily	国外	guó wài	국외, 해외
+daily	多年	duō nián	여러 해
+daily	平均	píng jūn	평균, 평균적이다
+daily	数量	shù liàng	수량
+business	文件	wén jiàn	문서, 파일
+daily	明天	míng tiān	내일
+daily	评论	píng lùn	평론하다, 댓글
+business	软件	ruǎn jiàn	소프트웨어
+daily	通常	tōng cháng	보통, 통상
+news	部队	bù duì	부대
+daily	铁路	tiě lù	철도
+daily	难道	nán dào	설마 ~란 말인가
+daily	不用	bù yòng	~할 필요 없다
+daily	不管	bù guǎn	~에 관계없이
+daily	似乎	sì hū	마치 ~인 듯하다
+daily	兄弟	xiōng dì	형제
+daily	公里	gōng lǐ	킬로미터
+daily	具体	jù tǐ	구체적이다
+business	办公室	bàn gōng shì	사무실
+daily	妻子	qī zǐ	아내
+daily	实在	shí zài	정말, 확실히
+daily	年轻	nián qīng	젊다
+news	开展	kāi zhǎn	전개하다, 펼치다
+daily	律师	lǜ shī	변호사
+news	战斗	zhàn dòu	전투하다, 싸우다
+daily	放弃	fàng qì	포기하다
+daily	父母	fù mǔ	부모
+daily	称为	chēng wéi	~라고 부르다
+daily	角色	jué sè	역할, 배역
+daily	记得	jì de	기억하고 있다
+daily	越来越	yuè lái yuè	점점 더
+daily	过来	guò lái	오다, 건너오다
+news	重大	zhòng dà	중대하다
+daily	于是	yú shì	그래서, 그리하여
+news	人权	rén quán	인권
+business	促进	cù jìn	촉진하다
+daily	关心	guān xīn	관심을 갖다, 챙기다
+daily	前往	qián wǎng	~로 가다, 향하다
+daily	医生	yī shēng	의사
+news	各国	gè guó	각국
+daily	各地	gè dì	각지
+daily	回家	huí jiā	집으로 돌아가다
+daily	广泛	guǎng fàn	광범위하다
+daily	感谢	gǎn xiè	감사하다
+daily	直到	zhí dào	~할 때까지
+daily	相同	xiāng tóng	서로 같다
+daily	维护	wéi hù	지키다, 유지하다
+daily	论坛	lùn tán	포럼, 게시판
+daily	道路	dào lù	도로, 길
+daily	停止	tíng zhǐ	정지하다, 멈추다
+daily	先进	xiān jìn	선진적이다, 앞서다
+daily	公共	gōng gòng	공공의
+news	危机	wēi jī	위기
+daily	去年	qù nián	작년
+daily	取消	qǔ xiāo	취소하다
+daily	地位	dì wèi	지위
+daily	基地	jī dì	기지
+daily	多数	duō shù	다수
+daily	寻找	xún zhǎo	찾다
+business	工人	gōng rén	노동자
+daily	影片	yǐng piàn	영화, 영상
+daily	成绩	chéng jì	성적
+daily	批评	pī píng	비평하다, 꾸짖다
+business	担任	dān rèn	맡다, 담당하다
+daily	按照	àn zhào	~에 따라
+daily	改善	gǎi shàn	개선하다
+daily	效果	xiào guǒ	효과
+daily	文学	wén xué	문학
+daily	更新	gēng xīn	업데이트하다, 갱신하다
+business	有限公司	yǒu xiàn gōng sī	유한 회사
+daily	毕业	bì yè	졸업하다
+business	统计	tǒng jì	통계, 집계하다
+business	风险	fēng xiǎn	위험, 리스크
+daily	下载	xià zǎi	다운로드하다
+daily	丰富	fēng fù	풍부하다
+daily	为何	wèi hé	왜
+daily	位置	wèi zhi	위치
+daily	值得	zhí de	~할 가치가 있다
+daily	变得	biàn de	~하게 변하다
+daily	回答	huí dá	대답하다
+news	威胁	wēi xié	위협하다, 위협
+daily	必要	bì yào	필요하다, 필요
+daily	恢复	huī fù	회복하다
+daily	或许	huò xǔ	아마도, 어쩌면
+business	推出	tuī chū	출시하다, 내놓다
+news	统治	tǒng zhì	통치하다
+daily	胜利	shèng lì	승리, 승리하다
+daily	设置	shè zhì	설치하다, 설정하다
+daily	随着	suí zhe	~함에 따라
+daily	一家	yī jiā	한 집, 한 가족
+daily	一部分	yī bù fen	일부분
+news	主张	zhǔ zhāng	주장하다, 주장
+daily	伟大	wěi dà	위대하다
+business	团队	tuán duì	팀, 단체
+business	安排	ān pái	안배하다, 일정을 짜다
+daily	怎么办	zěn me bàn	어떻게 하지
+business	收入	shōu rù	수입, 소득
+daily	普通	pǔ tōng	보통이다, 평범하다
+daily	有时	yǒu shí	때로는
+daily	本来	běn lái	본래, 원래
+daily	本身	běn shēn	그 자체
+daily	规则	guī zé	규칙
+business	贸易	mào yì	무역
+daily	这位	zhè wèi	이분
+daily	面临	miàn lín	직면하다
+daily	依据	yī jù	근거, ~에 근거하여
+daily	关键	guān jiàn	관건, 핵심
+business	劳动	láo dòng	노동, 일하다
+daily	发出	fā chū	내다, 보내다
+news	合法	hé fǎ	합법적이다
+daily	成长	chéng zhǎng	성장하다, 자라다
+business	扩大	kuò dà	확대하다
+daily	推荐	tuī jiàn	추천하다
+daily	样子	yàng zi	모양, 모습
+daily	漂亮	piào liang	예쁘다
+daily	相对	xiāng duì	상대적이다
+daily	秘密	mì mì	비밀
+daily	程序	chéng xù	프로그램, 절차
+daily	运用	yùn yòng	활용하다, 운용하다
+daily	适合	shì hé	알맞다, 어울리다
+daily	避免	bì miǎn	피하다
+daily	链接	liàn jiē	링크
+daily	下午	xià wǔ	오후
+daily	下去	xià qù	내려가다, 계속해 나가다
+daily	不可	bù kě	~해서는 안 된다
+daily	不够	bù gòu	부족하다, 모자라다
+daily	习惯	xí guàn	습관, 익숙해지다
+news	书记	shū ji	서기(직책)
+news	公众	gōng zhòng	대중, 공중
+daily	公园	gōng yuán	공원
+daily	分布	fēn bù	분포하다
+daily	地球	dì qiú	지구
+daily	大型	dà xíng	대형의
+daily	巨大	jù dà	거대하다
+news	干部	gàn bù	간부
+daily	快速	kuài sù	빠르다, 신속하다
+news	敌人	dí rén	적
+news	民众	mín zhòng	민중, 대중
+daily	特色	tè sè	특색
+daily	男子	nán zǐ	남자
+daily	背景	bèi jǐng	배경
+daily	著名	zhù míng	유명하다, 저명하다
+daily	见到	jiàn dào	만나다, 보다
+daily	认真	rèn zhēn	성실하다, 진지하다
+daily	身份	shēn fèn	신분
+business	通知	tōng zhī	통지하다, 알림
+daily	专门	zhuān mén	전문적인, 일부러
+daily	中学	zhōng xué	중고등학교
+daily	体现	tǐ xiàn	구현하다, 드러내다
+daily	兴趣	xìng qù	흥미, 취미
+daily	几天	jǐ tiān	며칠
+daily	复杂	fù zá	복잡하다
+daily	女子	nǚ zǐ	여자
+business	对方	duì fāng	상대방
+daily	少数	shǎo shù	소수
+daily	打开	dǎ kāi	열다, 켜다
+daily	指导	zhǐ dǎo	지도하다
+daily	明确	míng què	명확하다
+daily	来到	lái dào	오다, 도착하다
+daily	比如	bǐ rú	예를 들어
+news	法院	fǎ yuàn	법원
+news	犯罪	fàn zuì	죄를 짓다, 범죄
+daily	理由	lǐ yóu	이유
+daily	结婚	jié hūn	결혼하다
+daily	缺乏	quē fá	모자라다, 결핍되다
+daily	苹果	píng guǒ	사과
+daily	表演	biǎo yǎn	공연하다, 연기하다
+daily	计算	jì suàn	계산하다
+business	货币	huò bì	화폐
+daily	邀请	yāo qǐng	초대하다, 초청하다
+daily	高兴	gāo xìng	기쁘다
+daily	不得	bù dé	~해서는 안 된다
+daily	争取	zhēng qǔ	쟁취하다, 노력하다
+news	传播	chuán bō	전파하다, 퍼뜨리다
+news	体制	tǐ zhì	체제
+daily	否则	fǒu zé	그렇지 않으면
+business	基金	jī jīn	기금, 펀드
+daily	学者	xué zhě	학자
+daily	杂志	zá zhì	잡지
+daily	材料	cái liào	재료, 자료
+business	核心	hé xīn	핵심
+daily	满足	mǎn zú	만족하다, 만족시키다
+daily	特殊	tè shū	특수하다
+news	移民	yí mín	이민하다, 이민자
+daily	类型	lèi xíng	유형
+daily	进步	jìn bù	진보하다, 발전하다
+daily	连续	lián xù	연속하다
+daily	鼓励	gǔ lì	격려하다
+daily	人生	rén shēng	인생
+business	从事	cóng shì	종사하다
+daily	优秀	yōu xiù	우수하다
+daily	刚刚	gāng gang	방금, 막
+news	制定	zhì dìng	제정하다
+business	员工	yuán gōng	직원
+daily	因素	yīn sù	요소, 원인
+daily	家里	jiā lǐ	집, 집안
+daily	强烈	qiáng liè	강렬하다
+daily	手段	shǒu duàn	수단
+daily	挑战	tiǎo zhàn	도전하다, 도전
+news	推进	tuī jìn	추진하다
+news	措施	cuò shī	조치, 대책
+daily	整体	zhěng tǐ	전체
+daily	文明	wén míng	문명, 교양 있다
+daily	显然	xiǎn rán	분명하다
+daily	概念	gài niàn	개념
+daily	特点	tè diǎn	특징
+daily	等等	děng děng	기다리다, 등등
+daily	美丽	měi lì	아름답다
+daily	老婆	lǎo pó	아내, 마누라
+daily	英文	yīng wén	영어, 영문
+news	警方	jǐng fāng	경찰 측
+news	访问	fǎng wèn	방문하다
+daily	评价	píng jià	평가하다, 평가
+daily	贡献	gòng xiàn	공헌하다, 공헌
+business	财产	cái chǎn	재산
+daily	距离	jù lí	거리
+daily	重视	zhòng shì	중시하다
+daily	食品	shí pǐn	식품
+daily	不好	bù hǎo	좋지 않다
+business	优势	yōu shì	우세, 장점
+daily	伤害	shāng hài	상처를 주다, 해치다
+news	保障	bǎo zhàng	보장하다
+business	出口	chū kǒu	수출하다, 출구
+daily	加上	jiā shàng	더하다, 게다가
+daily	博士	bó shì	박사
+daily	害怕	hài pà	무서워하다
+daily	对象	duì xiàng	대상, 연인
+daily	感受	gǎn shòu	느끼다, 느낌
+business	投入	tóu rù	투입하다, 몰두하다
+daily	最佳	zuì jiā	최적이다, 가장 좋다
+news	法规	fǎ guī	법규
+daily	漫画	màn huà	만화
+daily	物质	wù zhì	물질
+daily	生物	shēng wù	생물
+daily	移动	yí dòng	이동하다
+daily	翻译	fān yì	번역하다, 통역하다
+daily	英雄	yīng xióng	영웅
+daily	表达	biǎo dá	표현하다, 나타내다
+news	设施	shè shī	시설
+news	队伍	duì wǔ	대열, 팀
+daily	中文	zhōng wén	중국어
+daily	人人	rén rén	사람마다, 누구나
+daily	开心	kāi xīn	즐겁다, 기쁘다
+daily	更好	gèng hǎo	더 좋다
+daily	最新	zuì xīn	최신의
+news	案件	àn jiàn	사건, 안건
+daily	男性	nán xìng	남성
+business	福利	fú lì	복리, 복지
+daily	自动	zì dòng	자동의
+news	证据	zhèng jù	증거
+daily	路线	lù xiàn	노선
+daily	身边	shēn biān	곁, 신변
+daily	迅速	xùn sù	신속하다
+daily	遇到	yù dào	만나다, 부딪치다
+daily	高级	gāo jí	고급의
+news	主义	zhǔ yì	주의, 이념
+daily	享受	xiǎng shòu	누리다, 즐기다
+business	人才	rén cái	인재
+daily	从而	cóng ér	따라서
+daily	估计	gū jì	추측하다, 짐작하다
+news	冲突	chōng tū	충돌하다, 충돌
+daily	发挥	fā huī	발휘하다
+daily	受伤	shòu shāng	부상을 당하다
+news	命令	mìng lìng	명령, 명령하다
+daily	哪个	nǎ ge	어느 것
+business	商品	shāng pǐn	상품
+news	国民	guó mín	국민
+news	境内	jìng nèi	경내, 국내
+daily	大部分	dà bù fen	대부분
+daily	学会	xué huì	배워서 할 줄 알다, 학회
+daily	当年	dāng nián	그 당시
+daily	文字	wén zì	문자, 글
+daily	海外	hǎi wài	해외
+business	消费	xiāo fèi	소비하다
+daily	眼睛	yǎn jing	눈(신체)
+daily	网友	wǎng yǒu	네티즌, 온라인 친구
+daily	至今	zhì jīn	지금까지
+daily	课程	kè chéng	교육 과정, 수업
+daily	资格	zī gé	자격
+daily	超级	chāo jí	슈퍼, 뛰어난
+daily	难以	nán yǐ	~하기 어렵다
+daily	首次	shǒu cì	최초, 첫 번째
+daily	之中	zhī zhōng	~ 중에
+daily	修改	xiū gǎi	고치다, 수정하다
+business	培训	péi xùn	교육하다, 훈련하다
+daily	如今	rú jīn	지금, 오늘날
+news	帝国	dì guó	제국
+news	打击	dǎ jī	타격을 주다, 타격
+business	推广	tuī guǎng	널리 보급하다
+business	提升	tí shēng	끌어올리다, 승진시키다
+news	机制	jī zhì	메커니즘, 구조
+daily	机器	jī qì	기계
+news	爆发	bào fā	폭발하다, 발발하다
+daily	留下	liú xià	남기다, 남다
+news	社会主义	shè huì zhǔ yì	사회주의
+business	竞争	jìng zhēng	경쟁하다, 경쟁
+daily	紧张	jǐn zhāng	긴장하다
+daily	纪念	jì niàn	기념하다
+daily	自身	zì shēn	자신, 자체
+daily	运行	yùn xíng	운행하다, 작동하다
+daily	集中	jí zhōng	집중하다
+daily	面前	miàn qián	면전, 앞
+daily	食物	shí wù	음식물
+daily	不知	bù zhī	모르다
+daily	不足	bù zú	부족하다
+daily	东北	dōng běi	동북쪽
+news	事务	shì wù	사무, 업무
+daily	充满	chōng mǎn	가득 차다
+daily	出去	chū qù	나가다
+daily	区别	qū bié	구별, 차이
+daily	反映	fǎn yìng	반영하다
+daily	名称	míng chēng	명칭
+daily	吸引	xī yǐn	끌다, 매료시키다
+daily	哥哥	gē ge	형, 오빠
+daily	处于	chǔ yú	~에 처하다
+daily	娱乐	yú lè	오락, 즐기다
+daily	实验	shí yàn	실험, 실험하다
+daily	家人	jiā rén	가족
+daily	展开	zhǎn kāi	펼치다, 전개하다
+daily	形象	xíng xiàng	이미지, 형상
+daily	打算	dǎ suàn	~할 계획이다
+business	支付	zhī fù	지불하다
+daily	收到	shōu dào	받다
+daily	教学	jiāo xué	수업, 가르치다
+news	斗争	dòu zhēng	투쟁하다
+daily	昨天	zuó tiān	어제
+business	机械	jī xiè	기계, 기계 장치
+daily	用于	yòng yú	~에 쓰다
+daily	符合	fú hé	부합하다, 맞다
+daily	粮食	liáng shi	양식, 식량
+daily	给予	jǐ yǔ	주다
+daily	维持	wéi chí	유지하다
+daily	观众	guān zhòng	관중, 시청자
+daily	上面	shàng miàn	위, 위쪽
+news	发动	fā dòng	일으키다, 시동을 걸다
+daily	同学	tóng xué	학우, 반 친구
+news	团结	tuán jié	단결하다
+daily	好好	hǎo hǎo	잘, 푹
+daily	实际上	shí jì shàng	실제로는
+business	客户	kè hù	고객, 거래처
+daily	小学	xiǎo xué	초등학교
+daily	强大	qiáng dà	강대하다
+daily	彻底	chè dǐ	철저하다
+daily	想到	xiǎng dào	생각나다
+news	批准	pī zhǔn	비준하다, 승인하다
+daily	早上	zǎo shang	아침
+business	比例	bǐ lì	비율
+daily	生态	shēng tài	생태
+daily	观察	guān chá	관찰하다
+news	规范	guī fàn	규범, 표준
+business	运输	yùn shū	운송하다
+business	降低	jiàng dī	낮추다, 내리다
+news	非法	fēi fǎ	불법적이다
+daily	风格	fēng gé	스타일, 풍격
+daily	使得	shǐ de	~하게 하다
+daily	出发	chū fā	출발하다
+daily	各个	gè gè	각각의
+daily	各位	gè wèi	여러분
+daily	听说	tīng shuō	듣자 하니
+daily	培养	péi yǎng	기르다, 양성하다
+daily	天下	tiān xià	천하, 온 세상
+daily	完美	wán měi	완벽하다
+daily	并非	bìng fēi	결코 ~이 아니다
+daily	心里	xīn li	마음속
+daily	怀疑	huái yí	의심하다
+daily	性质	xìng zhì	성질
+daily	想法	xiǎng fǎ	생각, 의견
+business	成本	chéng běn	원가, 비용
+daily	描述	miáo shù	묘사하다
+daily	操作	cāo zuò	조작하다, 다루다
+daily	正是	zhèng shì	바로 ~이다
+business	注册	zhù cè	등록하다, 가입하다
+daily	测试	cè shì	테스트하다
+daily	私人	sī rén	개인의, 사적인
+daily	网上	wǎng shàng	인터넷, 온라인
+daily	考试	kǎo shì	시험, 시험을 보다
+news	议员	yì yuán	의원
+business	资产	zī chǎn	자산
+daily	一旦	yī dàn	일단
+daily	从来	cóng lái	지금까지, 여태껏
+daily	升级	shēng jí	업그레이드하다, 승급하다
+daily	大约	dà yuē	대략
+daily	完整	wán zhěng	완전하다, 온전하다
+news	审查	shěn chá	심사하다
+business	就业	jiù yè	취업하다
+daily	情绪	qíng xù	기분, 정서
+daily	消失	xiāo shī	사라지다
+news	游行	yóu xíng	행진, 시위하다
+daily	直播	zhí bō	생방송하다, 생중계
+business	确保	què bǎo	확보하다, 보장하다
+daily	禁止	jìn zhǐ	금지하다
+daily	良好	liáng hǎo	양호하다
+daily	衣服	yī fu	옷
+news	领导人	lǐng dǎo rén	지도자
+daily	一步	yí bù	한 걸음
+daily	下面	xià miàn	아래, 다음
+daily	东方	dōng fāng	동쪽, 동양
+daily	众多	zhòng duō	아주 많다
+daily	依然	yī rán	여전히
+daily	公平	gōng píng	공평하다
+daily	包含	bāo hán	포함하다
+daily	卫生	wèi shēng	위생
+daily	国王	guó wáng	국왕
+daily	多么	duō me	얼마나, 참으로
+daily	太阳	tài yang	태양, 해
+daily	实践	shí jiàn	실천하다
+daily	少女	shào nǚ	소녀
+business	工厂	gōng chǎng	공장
+daily	心理	xīn lǐ	심리
+daily	忘记	wàng jì	잊다
+daily	或是	huò shì	또는
+news	投票	tóu piào	투표하다
+daily	接触	jiē chù	접촉하다
+daily	日子	rì zi	날, 생활
+daily	构成	gòu chéng	구성하다
+daily	某些	mǒu xiē	몇몇, 어떤
+daily	民间	mín jiān	민간
+daily	爱情	ài qíng	사랑, 애정
+daily	特征	tè zhēng	특징
+business	石油	shí yóu	석유
+daily	立即	lì jí	즉시, 바로
+news	立法	lì fǎ	입법하다
+daily	自我	zì wǒ	자아, 자기 자신
+daily	道德	dào dé	도덕
+daily	高度	gāo dù	높이, 고도의
+daily	一边	yī biān	한쪽, ~하면서
+daily	不敢	bù gǎn	감히 ~하지 못하다
+daily	严格	yán gé	엄격하다
+daily	几年	jǐ nián	몇 년
+daily	大概	dà gài	대략, 아마
+news	审判	shěn pàn	재판하다
+daily	尊重	zūn zhòng	존중하다
+daily	小姐	xiǎo jie	아가씨, ~ 양
+daily	少年	shào nián	소년
+news	平等	píng děng	평등하다
+news	引发	yǐn fā	일으키다, 유발하다
+news	当局	dāng jú	당국
+daily	普遍	pǔ biàn	보편적이다
+daily	毕竟	bì jìng	결국, 어쨌든
+daily	爸爸	bà ba	아빠
+daily	用来	yòng lái	~하는 데 쓰다
+news	监狱	jiān yù	감옥
+news	联邦	lián bāng	연방
+daily	说法	shuō fǎ	표현, 견해
+daily	读者	dú zhě	독자
+business	费用	fèi yòng	비용
+news	违法	wéi fǎ	법을 어기다
+daily	酒店	jiǔ diàn	호텔
+business	代理	dài lǐ	대리하다, 대리
+daily	全世界	quán shì jiè	전 세계
+daily	共有	gòng yǒu	모두 ~이 있다
+daily	关闭	guān bì	닫다, 끄다
+daily	冠军	guàn jūn	우승, 우승자
+business	出席	chū xí	참석하다
+daily	判断	pàn duàn	판단하다
+news	势力	shì li	세력
+daily	后面	hòu mian	뒤, 뒤쪽
+business	品牌	pǐn pái	브랜드
+daily	导演	dǎo yǎn	감독, 연출하다
+daily	小组	xiǎo zǔ	소그룹, 팀
+daily	就要	jiù yào	곧 ~하려 하다
+business	年度	nián dù	연도
+daily	广播	guǎng bō	방송하다, 라디오 방송
+daily	拍摄	pāi shè	촬영하다
+news	正义	zhèng yì	정의
+daily	疯狂	fēng kuáng	미치다, 광적이다
+business	趋势	qū shì	추세
+daily	足够	zú gòu	충분하다
+daily	转移	zhuǎn yí	옮기다, 이전하다
+business	预算	yù suàn	예산
+daily	一句	yī jù	한마디
+daily	一部	yí bù	한 부, 한 편
+daily	任何人	rèn hé rén	누구든지
+daily	作出	zuò chū	하다, 내리다(결정)
+daily	做出	zuò chū	만들어 내다, 하다
+daily	分类	fēn lèi	분류하다
+daily	动作	dòng zuò	동작
+business	协助	xié zhù	협조하다, 돕다
+news	城镇	chéng zhèn	도시와 읍
+daily	姐姐	jiě jie	누나, 언니
+daily	家族	jiā zú	가족, 가문
+daily	就算	jiù suàn	설령 ~하더라도
+news	市长	shì zhǎng	시장(직책)
+daily	往往	wǎng wǎng	흔히, 종종
+news	抗议	kàng yì	항의하다
+business	损失	sǔn shī	손실, 손해 보다
+daily	时刻	shí kè	시각, 순간
+daily	本人	běn rén	본인
+daily	标志	biāo zhì	상징, 표지
+daily	梦想	mèng xiǎng	꿈, 간절히 바라다
+daily	痛苦	tòng kǔ	고통스럽다
+daily	的确	dí què	확실히, 정말
+business	确认	què rèn	확인하다
+news	立场	lì chǎng	입장
+daily	网页	wǎng yè	웹 페이지
+business	进口	jìn kǒu	수입하다, 입구
+business	预测	yù cè	예측하다
+daily	频道	pín dào	채널
+daily	主动	zhǔ dòng	주동적이다, 자발적이다
+daily	之外	zhī wài	~ 외에
+daily	信号	xìn hào	신호
+daily	像是	xiàng shì	~인 것 같다
+daily	刚才	gāng cái	방금
+daily	名单	míng dān	명단
+news	地震	dì zhèn	지진
+daily	展示	zhǎn shì	전시하다, 보여 주다
+daily	年龄	nián líng	나이, 연령
+daily	应当	yīng dāng	마땅히 ~해야 한다
+daily	当中	dāng zhōng	그 가운데
+daily	微信	wēi xìn	위챗(중국 메신저)
+daily	成就	chéng jiù	성취, 업적
+daily	接近	jiē jìn	접근하다, 가깝다
+daily	森林	sēn lín	숲
+daily	涉及	shè jí	관련되다, 미치다
+daily	演员	yǎn yuán	배우
+daily	补充	bǔ chōng	보충하다
+business	贷款	dài kuǎn	대출, 대출하다
+daily	遭到	zāo dào	당하다, 겪다
+daily	阻止	zǔ zhǐ	저지하다, 막다
+daily	上帝	shàng dì	하느님
+daily	上述	shàng shù	상술한, 위에서 말한
+daily	临时	lín shí	임시의
+news	争议	zhēng yì	논쟁, 이견
+daily	他人	tā rén	타인
+daily	古代	gǔ dài	고대
+daily	命运	mìng yùn	운명
+daily	因而	yīn ér	그러므로
+daily	地图	dì tú	지도
+daily	地点	dì diǎn	장소, 지점
+news	声明	shēng míng	성명, 성명을 내다
+daily	多次	duō cì	여러 번
+daily	始终	shǐ zhōng	시종일관, 줄곧
+daily	实力	shí lì	실력
+daily	小孩	xiǎo hái	어린아이
+daily	幸福	xìng fú	행복하다, 행복
+daily	广大	guǎng dà	광대하다, 많은
+daily	演出	yǎn chū	공연하다, 공연
+daily	照顾	zhào gu	돌보다
+daily	百度	bǎi dù	바이두(중국 검색 사이트)
+daily	竟然	jìng rán	뜻밖에도
+business	股份	gǔ fèn	주식, 지분
+daily	西部	xī bù	서부
+daily	角度	jiǎo dù	각도, 관점
+daily	试图	shì tú	시도하다
+news	采访	cǎi fǎng	취재하다, 인터뷰하다
+daily	随后	suí hòu	뒤이어, 그다음에
+daily	颜色	yán sè	색깔
+daily	丈夫	zhàng fu	남편
+daily	不行	bù xíng	안 된다
+daily	中间	zhōng jiān	중간, 가운데
+daily	交换	jiāo huàn	교환하다
+daily	体验	tǐ yàn	체험하다
+daily	做到	zuò dào	해내다
+daily	别的	bié de	다른 것
+daily	参考	cān kǎo	참고하다
+daily	基于	jī yú	~에 기초하여
+daily	大多数	dà duō shù	대다수
+daily	天天	tiān tiān	날마다
+daily	思考	sī kǎo	깊이 생각하다
+daily	恐怖	kǒng bù	무섭다, 공포
+business	授权	shòu quán	권한을 주다
+daily	播放	bō fàng	재생하다, 방송하다
+daily	有趣	yǒu qù	재미있다
+news	武装	wǔ zhuāng	무장, 무장하다
+news	爆炸	bào zhà	폭발하다
+daily	第三	dì sān	셋째, 세 번째
+daily	等待	děng dài	기다리다
+daily	组合	zǔ hé	조합하다, 조합
+daily	经典	jīng diǎn	고전, 고전적인
+daily	绿色	lǜ sè	녹색, 친환경적인
+daily	至于	zhì yú	~에 관해서는
+daily	计算机	jì suàn jī	컴퓨터
+news	议会	yì huì	의회
+business	财富	cái fù	부, 재산
+daily	适应	shì yìng	적응하다
+daily	适当	shì dàng	적당하다
+daily	一群	yì qún	한 무리
+daily	事实上	shì shí shàng	사실상
+daily	动力	dòng lì	동력, 원동력
+daily	南部	nán bù	남부
+daily	即将	jí jiāng	곧, 머지않아
+daily	周年	zhōu nián	주년
+daily	咱们	zán men	우리(듣는 사람 포함)
+daily	对待	duì dài	대하다, 다루다
+daily	尝试	cháng shì	시도해 보다
+daily	居住	jū zhù	거주하다
+daily	房子	fáng zi	집
+daily	报纸	bào zhǐ	신문
+news	指挥	zhǐ huī	지휘하다
+daily	方便	fāng biàn	편리하다
+daily	既然	jì rán	기왕 ~한 이상
+daily	病毒	bìng dú	바이러스
+daily	连结	lián jié	연결하다
+business	配合	pèi hé	협력하다, 호흡을 맞추다
+daily	首都	shǒu dū	수도
+daily	黑人	hēi rén	흑인
+business	上市	shàng shì	상장하다, 시장에 나오다
+daily	之下	zhī xià	~ 아래
+daily	互相	hù xiāng	서로
+business	人民币	rén mín bì	인민폐, 위안화
+daily	令人	lìng rén	~하게 만들다
+daily	会员	huì yuán	회원
+daily	俱乐部	jù lè bù	클럽
+daily	公路	gōng lù	도로
+daily	出生	chū shēng	태어나다
+daily	十年	shí nián	십 년
+news	司法	sī fǎ	사법
+daily	天气	tiān qì	날씨
+daily	完善	wán shàn	완벽하게 하다, 완비하다
+daily	定义	dìng yì	정의, 정의하다
+daily	家长	jiā zhǎng	학부모, 가장
+daily	建造	jiàn zào	짓다, 건조하다
+news	当前	dāng qián	현재, 눈앞
+daily	意外	yì wài	뜻밖이다, 의외의 사고
+daily	感情	gǎn qíng	감정
+business	承诺	chéng nuò	약속하다, 약속
+news	污染	wū rǎn	오염시키다, 오염
+daily	没什么	méi shén me	아무것도 아니다, 괜찮다
+daily	疾病	jí bìng	질병
+daily	究竟	jiū jìng	도대체
+daily	答案	dá àn	답, 정답
+daily	红色	hóng sè	빨간색
+daily	背后	bèi hòu	뒤, 배후
+business	能源	néng yuán	에너지
+news	讲话	jiǎng huà	말하다, 연설
+daily	详细	xiáng xì	상세하다
+daily	进去	jìn qù	들어가다
+news	领袖	lǐng xiù	영수, 지도자
+daily	马上	mǎ shàng	곧, 바로
+daily	高中	gāo zhōng	고등학교
+business	下降	xià jiàng	떨어지다, 낮아지다
+daily	不久	bù jiǔ	머지않아, 오래지 않다
+daily	东部	dōng bù	동부
+daily	乡村	xiāng cūn	시골
+daily	信仰	xìn yǎng	신앙
+daily	先后	xiān hòu	앞뒤, 잇따라
+news	决议	jué yì	결의
+daily	原本	yuán běn	원래
+daily	及时	jí shí	제때에, 시기적절하다
+daily	可怕	kě pà	두렵다, 무섭다
+daily	合理	hé lǐ	합리적이다
+daily	地址	dì zhǐ	주소
+daily	增强	zēng qiáng	강화하다
+daily	大学生	dà xué shēng	대학생
+daily	女生	nǚ shēng	여학생
+daily	如下	rú xià	다음과 같다
+daily	妹妹	mèi mei	여동생
+daily	尚未	shàng wèi	아직 ~하지 않다
+business	工资	gōng zī	임금, 월급
+business	成果	chéng guǒ	성과
+daily	所有人	suǒ yǒu rén	모든 사람, 소유자
+daily	掌握	zhǎng wò	숙달하다, 장악하다
+daily	收集	shōu jí	수집하다
+news	暴力	bào lì	폭력
+daily	期待	qī dài	기대하다
+daily	生存	shēng cún	생존하다
+daily	要是	yào shi	만약 ~하면
+daily	赢得	yíng dé	얻다, 이기다
+daily	为主	wéi zhǔ	~을 위주로 하다
+daily	分子	fèn zǐ	분자
+business	办理	bàn lǐ	처리하다, 수속하다
+daily	动态	dòng tài	동태, 움직임
+news	发射	fā shè	발사하다
+daily	可爱	kě ài	귀엽다
+daily	启动	qǐ dòng	작동을 시작하다, 시동하다
+daily	在线	zài xiàn	온라인
+daily	地理	dì lǐ	지리
+news	外交	wài jiāo	외교
+daily	大小	dà xiǎo	크기
+daily	婚姻	hūn yīn	혼인, 결혼
+news	将军	jiāng jūn	장군
+business	总结	zǒng jié	총정리하다, 총결산
+daily	成熟	chéng shú	성숙하다, 익다
+news	政党	zhèng dǎng	정당
+daily	数学	shù xué	수학
+daily	有着	yǒu zhe	가지고 있다
+news	条例	tiáo lì	조례
+daily	植物	zhí wù	식물
+daily	深入	shēn rù	깊이 들어가다, 깊다
+news	现代化	xiàn dài huà	현대화
+business	电力	diàn lì	전력
+daily	看法	kàn fǎ	견해
+daily	科学家	kē xué jiā	과학자
+daily	突破	tū pò	돌파하다
+daily	简直	jiǎn zhí	그야말로
+daily	简称	jiǎn chēng	약칭
+daily	航空	háng kōng	항공
+daily	讨厌	tǎo yàn	싫어하다, 밉살스럽다
+business	证券	zhèng quàn	증권
+daily	请求	qǐng qiú	부탁하다, 요청하다
+business	财政	cái zhèng	재정
+daily	走向	zǒu xiàng	~로 나아가다
+business	达成	dá chéng	도달하다, 달성하다
+daily	进来	jìn lái	들어오다
+daily	追求	zhuī qiú	추구하다
+daily	逻辑	luó ji	논리
+daily	集体	jí tǐ	단체, 집단
+daily	顺利	shùn lì	순조롭다
+daily	麻烦	má fan	귀찮다, 번거롭게 하다
+daily	人家	rén jiā	남, 다른 사람
+news	党员	dǎng yuán	당원
+daily	具备	jù bèi	갖추다
+daily	厉害	lì hai	대단하다, 심하다
+daily	司机	sī jī	운전기사
+daily	周围	zhōu wéi	주위
+daily	多久	duō jiǔ	얼마나 오래
+daily	大众	dà zhòng	대중
+daily	提醒	tí xǐng	일깨우다, 상기시키다
+daily	暂时	zàn shí	잠시, 잠깐
+business	沟通	gōu tōng	소통하다
+daily	特定	tè dìng	특정한
+business	策略	cè lüè	전략, 책략
+daily	转变	zhuǎn biàn	바뀌다, 전환하다
+news	违反	wéi fǎn	위반하다
+news	释放	shì fàng	석방하다, 방출하다
+business	预计	yù jì	예상하다
+daily	一半	yī bàn	절반
+daily	一致	yī zhì	일치하다
+daily	传说	chuán shuō	전설
+daily	全体	quán tǐ	전체
+daily	刺激	cì jī	자극하다, 자극적이다
+business	协调	xié tiáo	조율하다, 어울리다
+daily	哪些	nǎ xiē	어떤 것들
+daily	哲学	zhé xué	철학
+news	士兵	shì bīng	병사
+daily	大多	dà duō	대부분
+daily	奇怪	qí guài	이상하다
+daily	差异	chā yì	차이
+news	市民	shì mín	시민
+daily	幸运	xìng yùn	운이 좋다
+business	承担	chéng dān	맡다, 감당하다
+business	收购	shōu gòu	사들이다, 인수하다
+business	收费	shōu fèi	비용을 받다, 유료
+daily	日常	rì cháng	일상의
+daily	星期	xīng qī	요일, 주
+daily	每次	měi cì	매번
+news	治理	zhì lǐ	다스리다, 정비하다
+business	消费者	xiāo fèi zhě	소비자
+daily	理想	lǐ xiǎng	이상, 이상적이다
+daily	看起来	kàn qǐ lai	보아하니, ~해 보이다
+news	签署	qiān shǔ	서명하다
+daily	美女	měi nǚ	미녀
+news	落实	luò shí	실현하다, 구체화하다
+news	装备	zhuāng bèi	장비, 갖추다
+news	解放	jiě fàng	해방하다
+daily	警告	jǐng gào	경고하다
+daily	退出	tuì chū	퇴장하다, 탈퇴하다
+daily	适用	shì yòng	적용되다, 쓰기에 알맞다
+daily	以外	yǐ wài	이외
+news	作战	zuò zhàn	작전하다, 싸우다
+business	保险	bǎo xiǎn	보험
+news	全民	quán mín	전 국민
+daily	到处	dào chù	도처, 곳곳
+daily	前进	qián jìn	전진하다
+daily	化学	huà xué	화학
+daily	博物馆	bó wù guǎn	박물관
+news	占领	zhàn lǐng	점령하다
+news	发起	fā qǐ	발기하다, 시작하다
+daily	同一	tóng yī	같은, 동일한
+daily	年底	nián dǐ	연말
+news	当选	dāng xuǎn	당선되다
+daily	心中	xīn zhōng	마음속
+daily	想起	xiǎng qǐ	떠올리다, 생각나다
+daily	提到	tí dào	언급하다
+daily	摄影	shè yǐng	사진을 찍다, 촬영
+news	日报	rì bào	일간지
+daily	明星	míng xīng	스타, 유명 연예인
+news	法庭	fǎ tíng	법정
+daily	皇帝	huáng dì	황제
+daily	相互	xiāng hù	상호, 서로
+daily	相应	xiāng yìng	상응하다
+daily	立刻	lì kè	즉시, 곧
+daily	结论	jié lùn	결론
+news	表明	biǎo míng	분명히 나타내다
+daily	记忆	jì yì	기억, 기억하다
+daily	试验	shì yàn	시험하다, 실험
+daily	随时	suí shí	언제나, 아무 때나
+daily	一生	yī shēng	일생
+daily	主持	zhǔ chí	사회를 보다, 주관하다
+news	事故	shì gù	사고
+daily	事物	shì wù	사물
+daily	分为	fēn wéi	~로 나누다
+daily	反而	fǎn ér	오히려
+news	大规模	dà guī mó	대규모의
+daily	安装	ān zhuāng	설치하다
+daily	将会	jiāng huì	~하게 될 것이다
+daily	年轻人	nián qīng rén	젊은이
+business	总部	zǒng bù	본부, 본사
+daily	改造	gǎi zào	개조하다
+daily	本地	běn dì	이 지방, 현지
+news	海军	hǎi jūn	해군
+daily	热情	rè qíng	열정, 친절하다
+news	牺牲	xī shēng	희생하다
+daily	睡觉	shuì jiào	잠을 자다
+daily	空气	kōng qì	공기
+business	职务	zhí wù	직무
+business	股东	gǔ dōng	주주
+daily	街道	jiē dào	거리
+news	袭击	xí jī	습격하다
+daily	连接	lián jiē	연결하다
+daily	一片	yí piàn	한 조각, 한 면
+daily	一系列	yī xì liè	일련의
+daily	仅仅	jǐn jǐn	단지, 겨우
+daily	公主	gōng zhǔ	공주
+daily	卫星	wèi xīng	위성
+daily	固定	gù dìng	고정되다, 고정하다
+daily	垃圾	lā jī	쓰레기
+daily	好看	hǎo kàn	보기 좋다, 재미있다
+daily	学术	xué shù	학술
+news	对外	duì wài	대외의
+daily	常常	cháng cháng	자주, 늘
+daily	旅行	lǚ xíng	여행하다
+daily	有所	yǒu suǒ	다소 ~하다
+daily	校长	xiào zhǎng	교장, 총장
+news	档案	dàng àn	문서, 기록
+daily	此次	cǐ cì	이번
+daily	满意	mǎn yì	만족하다
+news	环保	huán bǎo	환경 보호
+daily	矛盾	máo dùn	모순, 갈등
+daily	种种	zhǒng zhǒng	갖가지
+news	紧急	jǐn jí	긴급하다
+daily	美好	měi hǎo	아름답다, 행복하다
+business	谈判	tán pàn	협상하다, 담판
+daily	车辆	chē liàng	차량
+news	阶级	jiē jí	계급
+daily	高速	gāo sù	고속의
+daily	黑暗	hēi àn	어둡다
+daily	今晚	jīn wǎn	오늘 밤
+daily	休息	xiū xi	쉬다
+business	优惠	yōu huì	할인 혜택, 우대
+business	供应	gōng yìng	공급하다
+daily	信任	xìn rèn	신임하다, 믿다
+daily	充分	chōng fèn	충분하다
+daily	剩下	shèng xià	남다, 남기다
+daily	发明	fā míng	발명하다
+news	呼吁	hū yù	호소하다
+news	回应	huí yìng	응답하다
+daily	大师	dà shī	대가, 거장
+daily	夫人	fū ren	부인
+daily	奴隶	nú lì	노예
+daily	对话	duì huà	대화하다, 대화
+daily	患者	huàn zhě	환자
+news	情报	qíng bào	정보, 첩보
+daily	房间	fáng jiān	방
+news	执政	zhí zhèng	집권하다
+business	指数	zhǐ shù	지수
+daily	探索	tàn suǒ	탐색하다
+daily	接着	jiē zhe	이어서, 잇따라
+daily	搜索	sōu suǒ	검색하다, 수색하다
+daily	校园	xiào yuán	캠퍼스, 교정
+daily	每日	měi rì	매일
+news	法官	fǎ guān	판사
+daily	海洋	hǎi yáng	해양
+daily	独特	dú tè	독특하다
+daily	登记	dēng jì	등록하다, 체크인하다
+daily	真相	zhēn xiàng	진상, 진실
+daily	而言	ér yán	~에 대해 말하자면
+daily	能量	néng liàng	에너지
+daily	话题	huà tí	화제
+daily	选手	xuǎn shǒu	선수
+daily	飞行	fēi xíng	비행하다
+daily	黄金	huáng jīn	황금
+business	上升	shàng shēng	상승하다, 오르다
+daily	不该	bù gāi	~하지 말아야 한다
+daily	倾向	qīng xiàng	경향, 치우치다
+business	分配	fēn pèi	분배하다
+business	利润	lì rùn	이윤
+daily	前面	qián miàn	앞, 앞쪽
+daily	可见	kě jiàn	~임을 알 수 있다
+daily	吃饭	chī fàn	밥을 먹다
+daily	各自	gè zì	각자
+daily	呈现	chéng xiàn	나타나다, 드러내다
+daily	回去	huí qu	돌아가다
+daily	地铁	dì tiě	지하철
+daily	好处	hǎo chù	장점, 이로운 점
+daily	姑娘	gū niang	아가씨
+daily	年间	nián jiān	~ 연간
+daily	必然	bì rán	필연적이다
+daily	想象	xiǎng xiàng	상상하다
+daily	手术	shǒu shù	수술
+daily	有限	yǒu xiàn	유한하다, 한계가 있다
+daily	流行	liú xíng	유행하다
+daily	灵魂	líng hún	영혼
+news	爱国	ài guó	애국하다
+daily	电台	diàn tái	라디오 방송국
+daily	知名	zhī míng	유명하다
+daily	纪录	jì lù	기록(최고 성적)
+daily	纷纷	fēn fēn	잇달아, 분분하다
+daily	群体	qún tǐ	집단
+business	股票	gǔ piào	주식
+daily	自从	zì cóng	~부터
+daily	装置	zhuāng zhì	장치
+daily	观看	guān kàn	관람하다
+news	证实	zhèng shí	실증하다, 확인하다
+daily	谈话	tán huà	담화하다, 이야기하다
+daily	资讯	zī xùn	정보, 뉴스
+daily	路上	lù shang	길 위, 도중
+business	运作	yùn zuò	운영하다, 돌아가다
+news	进攻	jìn gōng	공격하다, 진격하다
+daily	透过	tòu guò	뚫고 나오다, ~을 통해
+daily	那时	nà shí	그때
+business	预期	yù qī	예상하다, 기대하다
+daily	一级	yī jí	1급
+daily	一面	yī miàn	한 면, 한편으로
+daily	不如	bù rú	~만 못하다
+daily	不必	bù bì	~할 필요 없다
+daily	不满	bù mǎn	불만이다
+business	产量	chǎn liàng	생산량
+daily	保留	bǎo liú	보존하다, 남겨 두다
+daily	加速	jiā sù	속도를 내다
+daily	印象	yìn xiàng	인상
+daily	可惜	kě xī	아쉽다
+daily	坚决	jiān jué	단호하다
+daily	将来	jiāng lái	장래, 미래
+daily	小心	xiǎo xīn	조심하다
+daily	慢慢	màn màn	천천히
+daily	排名	pái míng	순위, 순위를 매기다
+daily	本质	běn zhì	본질
+news	条约	tiáo yuē	조약
+daily	游客	yóu kè	관광객
+business	秘书	mì shū	비서
+daily	老人	lǎo rén	노인
+daily	表面	biǎo miàn	표면
+business	负责人	fù zé rén	책임자
+news	逮捕	dài bǔ	체포하다
+daily	万人	wàn rén	만 명
+daily	仪式	yí shì	의식
+news	共和国	gòng hé guó	공화국
+daily	兴奋	xīng fèn	흥분하다
+daily	到达	dào dá	도착하다
+daily	厕所	cè suǒ	화장실
+daily	发达	fā dá	발달하다
+business	同事	tóng shì	동료
+news	建成	jiàn chéng	완공하다
+daily	弟弟	dì di	남동생
+news	形势	xíng shì	형세, 정세
+daily	彼此	bǐ cǐ	서로, 피차
+daily	房屋	fáng wū	집, 가옥
+daily	日期	rì qī	날짜
+daily	智慧	zhì huì	지혜
+daily	欣赏	xīn shǎng	감상하다, 마음에 들어 하다
+daily	此时	cǐ shí	이때
+news	消灭	xiāo miè	소멸시키다, 없애다
+daily	熟悉	shú xī	잘 알다, 익숙하다
+daily	现有	xiàn yǒu	현존하는, 지금 있는
+daily	生长	shēng zhǎng	자라다, 생장하다
+daily	皮肤	pí fū	피부
+daily	等级	děng jí	등급
+daily	舞台	wǔ tái	무대
+daily	著作	zhù zuò	저서
+daily	观念	guān niàn	관념
+business	评估	píng gū	평가하다
+daily	象征	xiàng zhēng	상징하다, 상징
+news	重建	chóng jiàn	재건하다
+news	领土	lǐng tǔ	영토
+daily	黑色	hēi sè	검은색
+daily	上来	shàng lái	올라오다
+daily	不得不	bù dé bù	어쩔 수 없이 ~하다
+daily	主人	zhǔ rén	주인
+daily	你好	nǐ hǎo	안녕하세요
+daily	信心	xìn xīn	자신감, 믿음
+news	候选人	hòu xuǎn rén	후보자
+daily	做好	zuò hǎo	잘 해내다
+business	决策	jué cè	정책을 결정하다, 결정
+daily	创建	chuàng jiàn	창건하다, 만들다
+daily	医学	yī xué	의학
+news	受害者	shòu hài zhě	피해자
+daily	失望	shī wàng	실망하다
+daily	女士	nǚ shì	여사, 숙녀
+daily	学科	xué kē	학과, 교과목
+daily	平衡	píng héng	균형, 균형을 맞추다
+daily	很少	hěn shǎo	아주 적다, 드물게
+daily	得以	dé yǐ	~할 수 있게 되다
+daily	心情	xīn qíng	기분, 심정
+daily	思维	sī wéi	사유, 사고
+news	撤销	chè xiāo	취소하다, 철회하다
+daily	旁边	páng biān	옆
+daily	早就	zǎo jiù	진작에
+daily	模型	mó xíng	모형
+daily	气候	qì hòu	기후
+daily	浪费	làng fèi	낭비하다
+daily	混乱	hùn luàn	혼란하다
+daily	相比	xiāng bǐ	비교하다
+news	祖国	zǔ guó	조국
+daily	等于	děng yú	~와 같다
+business	经理	jīng lǐ	매니저, 지배인
+news	腐败	fǔ bài	부패하다
+daily	视为	shì wéi	~로 보다, 간주하다
+business	认证	rèn zhèng	인증하다
+daily	记载	jì zǎi	기재하다, 기록하다
+daily	通讯	tōng xùn	통신
+daily	防止	fáng zhǐ	방지하다
+daily	一块	yī kuài	함께, 한 덩어리
+daily	一路	yī lù	가는 내내
+daily	上传	shàng chuán	업로드하다
+daily	上午	shàng wǔ	오전
+daily	不论	bù lùn	~을 막론하고
+daily	保存	bǎo cún	보존하다, 저장하다
+news	冲击	chōng jī	충격을 주다, 충격
+daily	单独	dān dú	단독으로, 혼자
+daily	原始	yuán shǐ	원시의, 최초의
+daily	大大	dà dà	크게, 대단히
+daily	寻求	xún qiú	찾다, 구하다
+daily	常见	cháng jiàn	흔하다
+daily	庆祝	qìng zhù	경축하다, 축하하다
+daily	强化	qiáng huà	강화하다
+news	战士	zhàn shì	전사, 병사
+daily	打电话	dǎ diàn huà	전화를 걸다
+daily	教堂	jiào táng	교회, 성당
+daily	显得	xiǎn de	~하게 보이다
+daily	最低	zuì dī	최저, 가장 낮다
+daily	歌曲	gē qǔ	노래
+daily	激烈	jī liè	격렬하다, 치열하다
+business	研发	yán fā	연구 개발하다
+daily	素质	sù zhì	소양, 자질
+daily	细节	xì jié	세부 사항, 디테일
+daily	老公	lǎo gōng	남편
+daily	自行	zì xíng	스스로
+news	贫困	pín kùn	빈곤하다
+daily	超越	chāo yuè	뛰어넘다
+daily	轻松	qīng sōng	홀가분하다, 수월하다
+daily	途径	tú jìng	경로, 방법
+business	金额	jīn é	금액
+daily	骗子	piàn zi	사기꾼
+daily	一带	yī dài	일대
+daily	不但	bù dàn	~뿐만 아니라
+daily	什么样	shén me yàng	어떤 모양, 어떤
+daily	作业	zuò yè	숙제, 작업
+daily	再也	zài yě	더는, 다시는
+daily	准确	zhǔn què	정확하다
+daily	叫做	jiào zuò	~라고 부르다
+daily	可怜	kě lián	불쌍하다
+daily	品质	pǐn zhì	품질, 품성
+daily	回忆	huí yì	회상하다, 추억
+daily	头发	tóu fa	머리카락
+daily	宇宙	yǔ zhòu	우주
+daily	实验室	shí yàn shì	실험실
+daily	当初	dāng chū	당초, 처음
+daily	当天	dāng tiān	그날, 당일
+news	批判	pī pàn	비판하다
+daily	毫无	háo wú	조금도 ~이 없다
+daily	火车	huǒ chē	기차
+daily	男女	nán nǚ	남녀
+daily	相似	xiāng sì	비슷하다
+daily	相反	xiāng fǎn	상반되다, 반대로
+daily	礼物	lǐ wù	선물
+daily	简介	jiǎn jiè	간단한 소개
+daily	算是	suàn shì	~인 셈이다
+business	经费	jīng fèi	경비
+news	自治区	zì zhì qū	자치구
+daily	艺术家	yì shù jiā	예술가
+daily	获取	huò qǔ	얻다, 획득하다
+daily	诗人	shī rén	시인
+business	赚钱	zhuàn qián	돈을 벌다
+news	起诉	qǐ sù	기소하다, 고소하다
+business	退休	tuì xiū	퇴직하다
+daily	餐厅	cān tīng	식당, 레스토랑
+daily	为止	wéi zhǐ	~까지
+business	主管	zhǔ guǎn	주관하다, 팀장
+daily	享有	xiǎng yǒu	누리다, 향유하다
+daily	人为	rén wéi	인위적인
+daily	典型	diǎn xíng	전형적이다
+daily	加油	jiā yóu	힘내다, 기름을 넣다
+daily	北部	běi bù	북부
+daily	合适	hé shì	적당하다, 알맞다
+daily	后果	hòu guǒ	(나쁜) 결과
+daily	听见	tīng jiàn	들리다, 듣다
+daily	咖啡	kā fēi	커피
+daily	图书馆	tú shū guǎn	도서관
+daily	外部	wài bù	외부
+daily	子女	zǐ nǚ	자녀
+daily	对不起	duì bu qǐ	미안합니다
+daily	对手	duì shǒu	상대, 라이벌
+daily	尽快	jǐn kuài	되도록 빨리
+daily	年前	nián qián	작년 말, ~년 전
+news	强制	qiáng zhì	강제하다
+daily	循环	xún huán	순환하다
+daily	怀孕	huái yùn	임신하다
+daily	感染	gǎn rǎn	감염되다
+daily	拿到	ná dào	손에 넣다, 받다
+daily	整理	zhěng lǐ	정리하다
+daily	早已	zǎo yǐ	일찍이, 이미
+news	杀人	shā rén	살인하다
+daily	深刻	shēn kè	깊다, 심오하다
+news	炸弹	zhà dàn	폭탄
+daily	生日	shēng rì	생일
+daily	男孩	nán hái	남자아이, 소년
+daily	神秘	shén mì	신비하다
+daily	第四	dì sì	넷째, 네 번째
+daily	见面	jiàn miàn	만나다
+business	运营	yùn yíng	운영하다
+daily	金属	jīn shǔ	금속
+daily	随便	suí biàn	마음대로, 아무렇게나
+daily	障碍	zhàng ài	장애, 방해
+daily	五月	wǔ yuè	5월
+news	企图	qǐ tú	기도하다, 꾀하다
+daily	到来	dào lái	도래하다, 오다
+daily	周末	zhōu mò	주말
+daily	围绕	wéi rào	둘러싸다
+daily	地下	dì xià	지하, 땅속
+daily	大道	dà dào	큰길
+daily	密码	mì mǎ	비밀번호
+daily	对付	duì fu	대처하다, 상대하다
+news	对抗	duì kàng	대항하다
+daily	干净	gān jìng	깨끗하다
+business	待遇	dài yù	대우
+daily	恐惧	kǒng jù	두려워하다
+daily	情形	qíng xing	상황, 형편
+daily	打破	dǎ pò	깨다, 타파하다
+daily	技能	jì néng	기능, 스킬
+news	援助	yuán zhù	원조하다
+daily	教会	jiāo huì	교회
+daily	歌手	gē shǒu	가수
+daily	突出	tū chū	두드러지다, 뛰어나다
+daily	答应	dā ying	승낙하다, 대답하다
+daily	继承	jì chéng	상속하다, 계승하다
+business	职工	zhí gōng	직원과 노동자
+daily	聪明	cōng ming	똑똑하다
+daily	脱离	tuō lí	벗어나다, 이탈하다
+news	舆论	yú lùn	여론
+daily	药物	yào wù	약물
+business	转型	zhuǎn xíng	전환하다, 구조를 바꾸다
+daily	遗憾	yí hàn	유감스럽다, 아쉽다
+daily	部落	bù luò	부락, 부족
+daily	院长	yuàn zhǎng	원장
+daily	之类	zhī lèi	~ 따위, ~ 종류
+daily	代码	dài mǎ	코드
+daily	做法	zuò fǎ	방법, 만드는 법
+daily	写作	xiě zuò	글을 쓰다
+daily	划分	huà fēn	구분하다, 나누다
+business	加工	jiā gōng	가공하다
+daily	动画	dòng huà	애니메이션
+daily	号码	hào mǎ	번호
+business	合同	hé tong	계약, 계약서
+daily	名为	míng wéi	이름이 ~이다
+daily	在家	zài jiā	집에 있다
+daily	多种	duō zhǒng	여러 종류
+news	大使	dà shǐ	대사
+daily	大楼	dà lóu	빌딩
+daily	居然	jū rán	뜻밖에, 놀랍게도
+news	工会	gōng huì	노동조합
+daily	带领	dài lǐng	이끌다, 인솔하다
+daily	帮忙	bāng máng	일을 돕다
+daily	异常	yì cháng	이상하다, 몹시
+daily	意味着	yì wèi zhe	의미하다
+daily	愤怒	fèn nù	분노하다
+business	房地产	fáng dì chǎn	부동산
+daily	所在	suǒ zài	소재지, 있는 곳
+business	扩展	kuò zhǎn	확장하다
+daily	拯救	zhěng jiù	구하다, 구출하다
+daily	新型	xīn xíng	신형의
+daily	球队	qiú duì	구기 종목 팀
+daily	生气	shēng qì	화내다
+news	监管	jiān guǎn	감독 관리하다
+daily	离婚	lí hūn	이혼하다
+daily	穆斯林	mù sī lín	이슬람교도
+business	签订	qiān dìng	체결하다
+daily	细胞	xì bāo	세포
+news	自治	zì zhì	자치하다
+daily	色彩	sè cǎi	색채
+news	许可	xǔ kě	허가하다, 허가
+daily	输入	shū rù	입력하다, 수입하다
+daily	道歉	dào qiàn	사과하다
+news	部署	bù shǔ	배치하다
+daily	阳光	yáng guāng	햇빛
+daily	驾驶	jià shǐ	운전하다, 조종하다
+daily	高校	gāo xiào	대학교
+daily	不见	bù jiàn	보이지 않다, 만나지 않다
+daily	个性	gè xìng	개성
+daily	主体	zhǔ tǐ	주체
+daily	人体	rén tǐ	인체
+daily	从未	cóng wèi	여태껏 ~한 적 없다
+business	伙伴	huǒ bàn	동료, 파트너
+news	依法	yī fǎ	법에 따라
+daily	内地	nèi dì	내륙, 중국 본토
+business	出售	chū shòu	팔다, 판매하다
+daily	分离	fēn lí	분리하다, 헤어지다
+business	创业	chuàng yè	창업하다
+daily	初期	chū qī	초기
+daily	南方	nán fāng	남쪽, 남방
+daily	博客	bó kè	블로그
+daily	和谐	hé xié	조화롭다
+daily	地上	dì shang	땅 위, 바닥
+daily	夏天	xià tiān	여름
+daily	天堂	tiān táng	천국
+business	失业	shī yè	실업하다, 직장을 잃다
+news	局长	jú zhǎng	국장
+daily	市区	shì qū	시내, 시가지
+daily	性格	xìng gé	성격
+daily	懂得	dǒng de	알다, 이해하다
+business	指标	zhǐ biāo	지표, 목표
+daily	接下来	jiē xià lái	다음으로, 이어서
+daily	提前	tí qián	앞당기다
+business	改进	gǎi jìn	개선하다
+daily	教训	jiào xun	교훈, 훈계하다
+daily	文献	wén xiàn	문헌
+business	现金	xiàn jīn	현금
+daily	球员	qiú yuán	(구기) 선수
+daily	电视剧	diàn shì jù	텔레비전 드라마
+daily	监控	jiān kòng	감시하다, 모니터링하다
+news	种族	zhǒng zú	인종, 종족
+daily	质疑	zhì yí	의문을 제기하다
+business	进展	jìn zhǎn	진전되다, 진전
+daily	重复	chóng fù	반복하다, 중복되다
+business	顾问	gù wèn	고문
+daily	与其	yǔ qí	~하느니
+daily	书籍	shū jí	서적, 책
+daily	互动	hù dòng	상호 작용하다
+daily	人工	rén gōng	인공의
+daily	人性	rén xìng	인성, 인간성
+daily	人群	rén qún	무리, 군중
+daily	例子	lì zi	예, 보기
+daily	全都	quán dōu	모두, 전부
+news	内阁	nèi gé	내각
+news	军人	jūn rén	군인
+news	判决	pàn jué	판결하다, 판결
+daily	加以	jiā yǐ	~을 가하다, 게다가
+business	发言	fā yán	발언하다
+daily	取代	qǔ dài	대체하다, 자리를 대신하다
+business	合并	hé bìng	합병하다, 합치다
+news	名义	míng yì	명의, 명목
+daily	味道	wèi dao	맛, 냄새
+daily	回归	huí guī	돌아가다, 복귀하다
+daily	地面	dì miàn	지면, 바닥
+news	大战	dà zhàn	큰 전쟁
+daily	大批	dà pī	대량의
+daily	奋斗	fèn dòu	분투하다
+news	废除	fèi chú	폐지하다
+news	摧毁	cuī huǐ	때려 부수다, 파괴하다
+news	支援	zhī yuán	지원하다
+daily	改为	gǎi wéi	~로 바꾸다
+daily	效应	xiào yìng	효과, 반응
+daily	无限	wú xiàn	무한하다
+daily	有时候	yǒu shí hou	가끔, 때로는
+news	有权	yǒu quán	권리가 있다
+daily	极端	jí duān	극단적이다
+daily	深度	shēn dù	깊이
+daily	温度	wēn dù	온도
+daily	王国	wáng guó	왕국
+daily	舞蹈	wǔ dǎo	춤, 무용
+news	被捕	bèi bǔ	체포되다
+daily	被迫	bèi pò	강요당하다, 어쩔 수 없이 ~하다
+news	边界	biān jiè	경계, 국경
+daily	进程	jìn chéng	진행 과정
+daily	道理	dào li	도리, 이치
+daily	邪恶	xié è	사악하다
+daily	配置	pèi zhì	배치하다, 사양
+business	上班	shàng bān	출근하다
+daily	两岸	liǎng àn	양안, 양쪽 기슭
+news	义务	yì wù	의무
+news	公正	gōng zhèng	공정하다
+daily	内心	nèi xīn	마음속, 내심
+daily	千万	qiān wàn	제발, 부디
+daily	却是	què shì	오히려 ~이다
+news	反抗	fǎn kàng	반항하다, 저항하다
+daily	只不过	zhǐ bu guò	단지 ~일 뿐이다
+daily	场所	chǎng suǒ	장소
+news	外交部	wài jiāo bù	외교부
+daily	天使	tiān shǐ	천사
+daily	天空	tiān kōng	하늘
+news	导弹	dǎo dàn	미사일
+business	工程师	gōng chéng shī	엔지니어, 기술자
+daily	差不多	chà bu duō	비슷하다, 거의
+daily	引导	yǐn dǎo	이끌다, 인도하다
+daily	引用	yǐn yòng	인용하다
+news	扩张	kuò zhāng	확장하다, 팽창하다
+news	报导	bào dǎo	보도하다
+daily	抵达	dǐ dá	도착하다
+daily	最初	zuì chū	최초, 처음
+daily	服装	fú zhuāng	의상, 의류
+daily	检测	jiǎn cè	검사하다, 측정하다
+news	法案	fǎ àn	법안
+daily	物理	wù lǐ	물리
+daily	种子	zhǒng zi	씨앗
+daily	聊天	liáo tiān	잡담하다, 채팅하다
+daily	荣誉	róng yù	영예, 명예
+daily	街头	jiē tóu	길거리
+daily	覆盖	fù gài	덮다, 커버하다
+news	言论	yán lùn	언론, 발언
+daily	论文	lùn wén	논문
+daily	转化	zhuǎn huà	바뀌다, 전환하다
+daily	近期	jìn qī	가까운 시기, 근래
+daily	陆续	lù xù	잇따라, 계속해서
+daily	难过	nán guò	괴롭다, 슬프다
+business	顾客	gù kè	고객, 손님
+daily	预防	yù fáng	예방하다
+daily	不幸	bù xìng	불행하다
+news	主权	zhǔ quán	주권
+daily	亲自	qīn zì	직접, 몸소
+daily	付出	fù chū	지불하다, 들이다
+daily	代价	dài jià	대가
+daily	优先	yōu xiān	우선하다
+daily	冒险	mào xiǎn	모험하다
+daily	加快	jiā kuài	빠르게 하다, 속도를 올리다
+daily	反正	fǎn zhèng	어쨌든, 아무튼
+news	否认	fǒu rèn	부인하다
+daily	商店	shāng diàn	상점, 가게
+daily	外面	wài miàn	바깥, 밖
+news	失踪	shī zōng	실종되다
+daily	客观	kè guān	객관적이다
+daily	对比	duì bǐ	대비하다, 비교하다
+daily	床上	chuáng shang	침대 위
+news	建国	jiàn guó	건국하다
+business	引进	yǐn jìn	도입하다, 끌어들이다
+daily	戏剧	xì jù	연극, 희극
+daily	成人	chéng rén	성인, 어른
+daily	所属	suǒ shǔ	소속의
+daily	损害	sǔn hài	손해를 끼치다, 해치다
+daily	早期	zǎo qī	조기, 초기
+daily	最早	zuì zǎo	최초, 가장 이르다
+daily	极为	jí wéi	아주, 몹시
+daily	某种	mǒu zhǒng	어떤, 어느 종류의
+daily	玩家	wán jiā	게이머, 플레이어
+daily	理念	lǐ niàn	이념
+daily	白色	bái sè	흰색
+daily	种植	zhòng zhí	심다, 재배하다
+daily	落后	luò hòu	뒤떨어지다, 낙후하다
+daily	读书	dú shū	책을 읽다, 공부하다
+daily	输出	shū chū	출력하다, 수출하다
+news	选民	xuǎn mín	유권자
+daily	逐步	zhú bù	점차, 차츰차츰
+daily	通信	tōng xìn	통신하다
+daily	遭遇	zāo yù	(나쁜 일을) 만나다, 처지
+news	镇压	zhèn yā	진압하다
+daily	长大	zhǎng dà	자라다, 크다
+daily	一把	yì bǎ	한 줌, 한 자루
+business	上涨	shàng zhǎng	(물가가) 오르다
+daily	乘客	chéng kè	승객
+daily	今后	jīn hòu	앞으로
+daily	仔细	zǐ xì	꼼꼼하다, 자세하다
+daily	传递	chuán dì	전달하다
+news	公告	gōng gào	공고, 공고하다
+daily	再度	zài dù	재차, 또다시
+daily	再说	zài shuō	나중에 정하다, 게다가
+daily	删除	shān chú	삭제하다
+daily	品种	pǐn zhǒng	품종
+business	商人	shāng rén	상인
+news	国防	guó fáng	국방
+business	奖励	jiǎng lì	장려하다, 상
+daily	婴儿	yīng ér	아기, 영아
+daily	宝宝	bǎo bao	아기, 귀염둥이
+news	宣言	xuān yán	선언
+daily	岛屿	dǎo yǔ	섬
+daily	忽视	hū shì	소홀히 하다, 무시하다
+daily	性别	xìng bié	성별
+daily	惩罚	chéng fá	징벌하다, 처벌하다
+news	战役	zhàn yì	전투, 전역
+daily	指定	zhǐ dìng	지정하다
+news	方针	fāng zhēn	방침
+daily	日前	rì qián	며칠 전
+news	曝光	bào guāng	폭로되다, 노출되다
+daily	月份	yuè fèn	월, 달
+daily	机器人	jī qì rén	로봇
+news	权益	quán yì	권익
+daily	查看	chá kàn	살펴보다, 확인하다
+daily	正面	zhèng miàn	정면, 긍정적인 면
+daily	活跃	huó yuè	활기차다, 활발하다
+daily	演讲	yǎn jiǎng	연설하다, 강연
+business	电信	diàn xìn	전기 통신
+daily	画面	huà miàn	화면
+business	股权	gǔ quán	주주권, 지분
+daily	药品	yào pǐn	약품
+news	认定	rèn dìng	인정하다, 확정하다
+daily	负担	fù dān	부담, 부담하다
+daily	轨道	guǐ dào	궤도
+daily	较为	jiào wéi	비교적
+daily	都市	dū shì	도시
+daily	陷入	xiàn rù	빠지다
+daily	页面	yè miàn	페이지, 화면
+daily	不然	bù rán	그렇지 않으면
+daily	专题	zhuān tí	특집, 특정 주제
+daily	住宅	zhù zhái	주택
+news	入侵	rù qīn	침입하다, 침략하다
+daily	公寓	gōng yù	아파트
+news	分裂	fēn liè	분열하다
+daily	天然	tiān rán	천연의
+news	封锁	fēng suǒ	봉쇄하다
+news	尸体	shī tǐ	시체
+daily	工艺	gōng yì	공예, 기술
+daily	干嘛	gàn má	뭐 해, 왜
+news	平民	píng mín	평민, 민간인
+daily	并未	bìng wèi	결코 ~하지 않았다
+daily	幻想	huàn xiǎng	환상, 공상하다
+daily	总之	zǒng zhī	어쨌든, 요컨대
+daily	恐怕	kǒng pà	아마 ~일 것이다, 걱정되다
+daily	想想	xiǎng xiang	생각해 보다
+news	执法	zhí fǎ	법을 집행하다
+daily	摆脱	bǎi tuō	벗어나다
+daily	教练	jiào liàn	코치, 감독
+business	整合	zhěng hé	통합하다
+daily	无关	wú guān	무관하다, 상관없다
+daily	没错	méi cuò	맞다, 틀림없다
+business	物资	wù zī	물자
+daily	病人	bìng rén	환자
+daily	研究所	yán jiū suǒ	연구소
+news	纳入	nà rù	받아 넣다, 포함시키다
+news	解除	jiě chú	해제하다, 없애다
+daily	认同	rèn tóng	인정하다, 동의하다
+news	谋杀	móu shā	살해하다
+daily	转向	zhuǎn xiàng	방향을 바꾸다
+news	边境	biān jìng	국경, 변경
+daily	近日	jìn rì	최근, 요 며칠
+news	迫害	pò hài	박해하다
+daily	除非	chú fēi	~하지 않는 한
+daily	一同	yī tóng	함께, 같이
+daily	不停	bù tíng	멈추지 않다, 끊임없이
+daily	主流	zhǔ liú	주류
+daily	伊拉克	yī lā kè	이라크
+daily	依赖	yī lài	의존하다
+daily	便宜	pián yi	싸다
+news	兴建	xīng jiàn	건설하다
+daily	其余	qí yú	나머지
+daily	勇气	yǒng qì	용기
+daily	吸收	xī shōu	흡수하다
+daily	在内	zài nèi	~을 포함하여
+business	外汇	wài huì	외화, 외환
+daily	好多	hǎo duō	아주 많다
+daily	尽量	jǐn liàng	가능한 한, 되도록
+business	布局	bù jú	배치, 구도
+daily	平时	píng shí	평소
+daily	开车	kāi chē	운전하다
+daily	强迫	qiǎng pò	강요하다
+daily	形态	xíng tài	형태
+daily	得知	dé zhī	알게 되다
+daily	心灵	xīn líng	마음, 영혼
+daily	性能	xìng néng	성능
+daily	总会	zǒng huì	반드시 ~하기 마련이다
+business	总裁	zǒng cái	총재, 회장
+news	抗日	kàng rì	항일
+daily	据说	jù shuō	듣자 하니, 말에 의하면
+business	效率	xiào lǜ	효율, 능률
+daily	文物	wén wù	문화재
+daily	无数	wú shù	무수하다
+news	杀害	shā hài	살해하다
+daily	此后	cǐ hòu	이후, 이다음
+daily	没想到	méi xiǎng dào	뜻밖에도, 생각지 못하다
+daily	活着	huó zhe	살아 있다
+daily	流动	liú dòng	흐르다, 이동하다
+daily	测量	cè liáng	측량하다, 재다
+daily	激动	jī dòng	감격하다, 흥분하다
+news	焦点	jiāo diǎn	초점
+daily	皇家	huáng jiā	황실, 왕실
+daily	眼前	yǎn qián	눈앞, 현재
+daily	种类	zhǒng lèi	종류
+news	竞选	jìng xuǎn	선거 운동을 하다
+daily	精彩	jīng cǎi	훌륭하다, 멋지다
+daily	联络	lián luò	연락하다
+daily	认可	rèn kě	승인하다, 인정하다
+daily	诞生	dàn shēng	탄생하다
+news	透露	tòu lù	(정보를) 흘리다, 드러내다
+daily	一人	yī rén	한 사람
+daily	主持人	zhǔ chí rén	사회자, 진행자
+business	事项	shì xiàng	사항
+daily	农场	nóng chǎng	농장
+daily	分开	fēn kāi	나누다, 헤어지다
+news	列为	liè wéi	~에 넣다, 지정하다
+business	创立	chuàng lì	창립하다
+news	协定	xié dìng	협정
+daily	哪儿	nǎ r	어디
+daily	场景	chǎng jǐng	장면, 정경
+daily	大人	dà ren	어른, 성인
+business	大幅	dà fú	대폭
+daily	宝贝	bǎo bèi	보배, 귀염둥이
+daily	实体	shí tǐ	실체, 오프라인의
+daily	总体	zǒng tǐ	총체, 전체
+daily	情感	qíng gǎn	감정
+news	指控	zhǐ kòng	고발하다, 혐의를 제기하다
+news	提名	tí míng	후보로 지명하다
+daily	放心	fàng xīn	안심하다
+daily	无人	wú rén	사람이 없다, 무인의
+daily	无疑	wú yí	의심할 바 없다
+daily	气氛	qì fēn	분위기
+daily	消除	xiāo chú	없애다, 제거하다
+daily	登陆	dēng lù	상륙하다
+news	秘书长	mì shū zhǎng	사무총장
+daily	竞赛	jìng sài	경기, 시합
+daily	线路	xiàn lù	노선, 회로
+daily	舒服	shū fu	편안하다
+daily	赶紧	gǎn jǐn	서둘러, 얼른
+daily	转换	zhuǎn huàn	전환하다, 바꾸다
+daily	遗址	yí zhǐ	유적지
+news	遭受	zāo shòu	(불행을) 입다, 당하다
+news	难民	nàn mín	난민
+daily	一批	yì pī	한 무더기, 한 무리
+daily	上去	shàng qù	올라가다
+daily	个别	gè bié	개별적인, 일부의
+business	主办	zhǔ bàn	주최하다
+daily	争论	zhēng lùn	논쟁하다
+daily	从此	cóng cǐ	이때부터
+daily	依靠	yī kào	의지하다, 기대다
+news	侵犯	qīn fàn	침범하다
+daily	共享	gòng xiǎng	함께 누리다, 공유하다
+daily	前来	qián lái	~로 오다
+daily	北方	běi fāng	북쪽, 북방
+news	口号	kǒu hào	구호
+daily	可靠	kě kào	믿을 만하다
+daily	各类	gè lèi	각종
+daily	回国	huí guó	귀국하다
+news	国有	guó yǒu	국유의
+news	坦克	tǎn kè	탱크, 전차
+news	基层	jī céng	기층, 말단
+daily	基本上	jī běn shang	기본적으로, 대체로
+daily	当代	dāng dài	당대, 현대
+daily	当作	dàng zuò	~로 여기다
+daily	微博	wēi bó	웨이보(중국 소셜 미디어)
+news	截至	jié zhì	~까지(기한)
+daily	最为	zuì wéi	가장, 제일
+daily	标题	biāo tí	제목
+business	检验	jiǎn yàn	검증하다, 검사하다
+daily	社交	shè jiāo	사교
+daily	空中	kōng zhōng	공중
+daily	自主	zì zhǔ	자주적이다, 스스로 결정하다
+daily	蓝色	lán sè	파란색
+news	诉讼	sù sòng	소송, 소송하다
+daily	说出	shuō chū	말하다, 입 밖에 내다
+daily	说道	shuō dào	~라고 말하다
+news	谴责	qiǎn zé	비난하다, 규탄하다
+daily	贵族	guì zú	귀족
+business	资助	zī zhù	경제적으로 돕다, 지원하다
+daily	赶快	gǎn kuài	빨리, 얼른
+business	辞职	cí zhí	사직하다
+daily	还好	hái hǎo	그런대로 괜찮다, 다행히
+daily	遵守	zūn shǒu	준수하다, 지키다
+daily	骄傲	jiāo ào	자랑스럽다, 거만하다
+daily	一会	yī huì	잠깐, 잠시
+daily	下次	xià cì	다음번
+daily	专用	zhuān yòng	전용의
+business	优质	yōu zhì	우수한 품질의
+daily	依照	yī zhào	~에 따라
+daily	假设	jiǎ shè	가정하다
+news	内战	nèi zhàn	내전
+news	动员	dòng yuán	동원하다
+daily	勇敢	yǒng gǎn	용감하다
+daily	单纯	dān chún	단순하다
+daily	另一方面	lìng yī fāng miàn	다른 한편으로는
+daily	周期	zhōu qī	주기
+daily	喜爱	xǐ ài	좋아하다, 애호하다
+daily	多元	duō yuán	다원적인, 다양한
+news	大选	dà xuǎn	총선, 대선
+daily	女友	nǚ yǒu	여자 친구
+daily	好事	hǎo shì	좋은 일
+daily	小型	xiǎo xíng	소형의
+daily	层面	céng miàn	방면, 차원
+daily	山西	shān xī	산시성(중국 지명)
+daily	差别	chā bié	차이, 차별
+daily	延长	yán cháng	연장하다
+daily	悲剧	bēi jù	비극
+daily	愚蠢	yú chǔn	어리석다
+daily	技巧	jì qiǎo	기교, 테크닉
+business	投诉	tóu sù	불만을 신고하다, 클레임
+daily	指示	zhǐ shì	지시하다
+news	推翻	tuī fān	뒤집다, 전복하다
+business	提议	tí yì	제의하다, 제안
+daily	昨晚	zuó wǎn	어젯밤
+daily	本文	běn wén	이 글, 본문
+daily	村民	cūn mín	마을 주민
+news	歧视	qí shì	차별하다
+daily	混合	hùn hé	혼합하다, 섞다
+daily	清理	qīng lǐ	깨끗이 정리하다
+news	现任	xiàn rèn	현직의, 현재 맡고 있다
+daily	百万	bǎi wàn	백만
+news	秩序	zhì xù	질서
+daily	篮球	lán qiú	농구
+daily	网路	wǎng lù	네트워크, 인터넷
+business	职责	zhí zé	직책, 책무
+business	融资	róng zī	자금을 조달하다
+daily	表情	biǎo qíng	표정
+daily	设计师	shè jì shī	디자이너, 설계사
+daily	询问	xún wèn	묻다, 문의하다
+business	财务	cái wù	재무
+daily	购物	gòu wù	쇼핑하다
+business	采购	cǎi gòu	구입하다, 구매하다
+daily	高层	gāo céng	고층의, 고위층
+daily	两者	liǎng zhě	양자, 둘
+daily	主角	zhǔ jué	주인공, 주연
+daily	亲爱	qīn ài	사랑하는, 친애하는
+daily	便是	biàn shì	바로 ~이다
+news	公务员	gōng wù yuán	공무원
+daily	前后	qián hòu	전후, 앞뒤
+daily	原理	yuán lǐ	원리
+news	变革	biàn gé	변혁, 변혁하다
+daily	周边	zhōu biān	주변
+daily	女神	nǚ shén	여신
+business	工作人员	gōng zuò rén yuán	직원, 스태프
+daily	当今	dāng jīn	현재, 오늘날
+daily	影响力	yǐng xiǎng lì	영향력
+news	揭露	jiē lù	폭로하다
+daily	敏感	mǐn gǎn	민감하다
+daily	有机	yǒu jī	유기농의, 유기의
+daily	物品	wù pǐn	물품
+daily	特性	tè xìng	특성
+daily	百姓	bǎi xìng	백성, 일반 국민
+daily	积累	jī lěi	쌓다, 축적하다
+daily	线上	xiàn shàng	온라인
+business	组建	zǔ jiàn	조직하다, 결성하다
+business	营业	yíng yè	영업하다
+business	营销	yíng xiāo	마케팅, 마케팅하다
+daily	记住	jì zhu	기억해 두다
+daily	赋予	fù yǔ	부여하다
+daily	边缘	biān yuán	가장자리, 언저리
+daily	返回	fǎn huí	돌아가다, 되돌아오다
+daily	那边	nà bian	그쪽, 저쪽
+daily	镜头	jìng tóu	렌즈, 장면
+daily	门口	mén kǒu	입구, 문 앞
+daily	青少年	qīng shào nián	청소년
+daily	一代	yī dài	한 세대
+daily	一会儿	yī huì r	잠깐, 잠시
+business	一方	yī fāng	한쪽, 한편
+news	举报	jǔ bào	신고하다, 제보하다
+daily	之所以	zhī suǒ yǐ	~한 까닭은
+business	买卖	mǎi mài	장사, 매매
+daily	以往	yǐ wǎng	이전, 과거
+business	优化	yōu huà	최적화하다
+daily	依旧	yī jiù	여전히, 예전대로
+daily	假如	jiǎ rú	만약
+daily	全新	quán xīn	완전히 새롭다
+daily	公斤	gōng jīn	킬로그램
+daily	决心	jué xīn	결심, 결심하다
+daily	决赛	jué sài	결승전
+daily	前提	qián tí	전제
+news	半岛	bàn dǎo	반도
+daily	即可	jí kě	~하면 된다
+daily	发动机	fā dòng jī	엔진, 모터
+daily	地狱	dì yù	지옥
+daily	女王	nǚ wáng	여왕
+daily	学位	xué wèi	학위
+daily	家中	jiā zhōng	집안, 집
+news	局势	jú shì	정세, 형세
+daily	开启	kāi qǐ	열다, 시작하다
+daily	微笑	wēi xiào	미소, 미소 짓다
+daily	愿望	yuàn wàng	소망, 바람
+daily	支撑	zhī chēng	버티다, 지탱하다
+daily	文艺	wén yì	문예, 문학과 예술
+business	施工	shī gōng	시공하다
+daily	旅客	lǚ kè	여행객, 승객
+daily	日益	rì yì	날로, 나날이
+daily	时尚	shí shàng	유행, 패션
+daily	极大	jí dà	지극히 크다
+business	案例	àn lì	사례
+daily	没事	méi shì	괜찮다, 일이 없다
+daily	火箭	huǒ jiàn	로켓
+daily	玻璃	bō li	유리
+daily	理性	lǐ xìng	이성, 이성적이다
+daily	祈祷	qí dǎo	기도하다
+daily	第二次	dì èr cì	두 번째
+daily	粉丝	fěn sī	팬
+news	绑架	bǎng jià	납치하다
+business	编制	biān zhì	편성하다, 작성하다
+news	草案	cǎo àn	초안
+daily	西北	xī běi	서북쪽
+daily	遗产	yí chǎn	유산
+daily	金钱	jīn qián	돈, 금전
+daily	队长	duì zhǎng	팀장, 주장
+daily	饭店	fàn diàn	호텔, 식당
+daily	中部	zhōng bù	중부
+business	主导	zhǔ dǎo	주도하다
+daily	代替	dài tì	대신하다
+news	任期	rèn qī	임기
+news	会见	huì jiàn	접견하다, 만나다
+daily	入口	rù kǒu	입구
+business	创办	chuàng bàn	창립하다, 설립하다
+daily	危害	wēi hài	해를 끼치다, 위해
+daily	去世	qù shì	세상을 떠나다
+daily	可能性	kě néng xìng	가능성
+daily	大事	dà shì	큰일, 중대사
+news	大臣	dà chén	대신, 장관
+daily	夫妇	fū fù	부부
+daily	夫妻	fū qī	부부, 남편과 아내
+daily	好友	hǎo yǒu	친한 친구
+daily	如同	rú tóng	마치 ~와 같다
+business	定位	dìng wèi	위치를 정하다, 포지셔닝
+news	局面	jú miàn	국면
+daily	展览	zhǎn lǎn	전람, 전시회
+daily	年纪	nián jì	나이
+daily	恶心	ě xīn	역겹다, 속이 메스껍다
+daily	成分	chéng fèn	성분
+daily	打败	dǎ bài	이기다, 물리치다
+daily	抓住	zhuā zhù	붙잡다, 잡다
+business	投资者	tóu zī zhě	투자자
+daily	探讨	tàn tǎo	연구 토론하다
+daily	播出	bō chū	방송되다
+daily	故意	gù yì	고의로, 일부러
+business	旗下	qí xià	산하, 휘하
+news	本国	běn guó	본국, 자기 나라
+business	条款	tiáo kuǎn	조항
+daily	模拟	mó nǐ	모의하다, 시뮬레이션
+daily	模特	mó tè	모델
+daily	沉默	chén mò	침묵하다, 과묵하다
+business	短期	duǎn qī	단기간
+daily	穿着	chuān zhuó	옷차림
+business	职位	zhí wèi	직위
+daily	能否	néng fǒu	~할 수 있는가
+daily	若干	ruò gān	약간의, 여러
+daily	融合	róng hé	융합하다
+news	行使	xíng shǐ	행사하다
+daily	讲述	jiǎng shù	이야기하다, 진술하다
+daily	请问	qǐng wèn	말씀 좀 여쭙겠습니다
+daily	账号	zhàng hào	계정, 계좌 번호
+news	资本主义	zī běn zhǔ yì	자본주의
+daily	跟着	gēn zhe	따라가다, 뒤따라
+daily	运动员	yùn dòng yuán	운동선수
+daily	这儿	zhè r	여기
+daily	邻居	lín jū	이웃
+daily	阿拉伯	ā lā bó	아랍
+daily	首页	shǒu yè	홈페이지, 첫 페이지
+daily	黄色	huáng sè	노란색
+daily	一对	yī duì	한 쌍
+daily	一本	yì běn	한 권
+daily	上网	shàng wǎng	인터넷을 하다
+daily	个体	gè tǐ	개체, 개인
+daily	伦理	lún lǐ	윤리
+daily	佛教	fó jiào	불교
+business	协商	xié shāng	협상하다, 협의하다
+daily	参观	cān guān	참관하다, 견학하다
+daily	同步	tóng bù	동시에 진행하다, 동기화하다
+daily	大赛	dà sài	큰 대회
+daily	太空	tài kōng	우주
+business	定期	dìng qī	정기적인
+news	审议	shěn yì	심의하다
+daily	家属	jiā shǔ	가족, 가솔
+daily	密切	mì qiè	밀접하다
+daily	展现	zhǎn xiàn	드러내다, 펼쳐 보이다
+daily	庞大	páng dà	방대하다
+daily	心态	xīn tài	심리 상태, 마음가짐
+business	总额	zǒng é	총액
+news	战场	zhàn chǎng	전쟁터
+daily	承受	chéng shòu	견디다, 감당하다
+daily	新人	xīn rén	신인, 신입
+daily	权威	quán wēi	권위, 권위 있는
+daily	毫米	háo mǐ	밀리미터
+daily	流量	liú liàng	트래픽, 유량
+news	灾难	zāi nàn	재난
+daily	爷爷	yé ye	할아버지
+news	现状	xiàn zhuàng	현 상황
+business	生意	shēng yì	장사, 사업
+daily	白人	bái rén	백인
+daily	百科	bǎi kē	백과
+daily	石头	shí tou	돌
+news	管制	guǎn zhì	통제하다, 규제하다
+business	累计	lěi jì	누계하다
+daily	绝不	jué bù	결코 ~하지 않다
+daily	美食	měi shí	맛있는 음식
+daily	脑袋	nǎo dai	머리
+news	行政区划	xíng zhèng qū huà	행정 구역
+news	被告	bèi gào	피고
+business	货物	huò wù	화물, 상품
+daily	隐藏	yǐn cáng	숨기다
+daily	一辈子	yī bèi zi	한평생
+business	上级	shàng jí	상급자, 상부
+daily	严肃	yán sù	엄숙하다, 진지하다
+daily	元素	yuán sù	원소, 요소
+daily	关联	guān lián	관련되다
+daily	出门	chū mén	외출하다
+news	制裁	zhì cái	제재하다
+business	劳动力	láo dòng lì	노동력
+daily	可用	kě yòng	사용할 수 있다
+daily	回顾	huí gù	회고하다, 돌아보다
+news	声称	shēng chēng	주장하다, 공언하다
+daily	外国人	wài guó rén	외국인
+daily	大胆	dà dǎn	대담하다
+business	奖金	jiǎng jīn	상금, 보너스
+daily	女朋友	nǚ péng you	여자 친구
+daily	好吃	hǎo chī	맛있다
+daily	年初	nián chū	연초
+daily	延伸	yán shēn	뻗다, 확장되다
+daily	延续	yán xù	계속되다, 지속하다
+daily	建筑物	jiàn zhù wù	건축물
+business	打造	dǎ zào	만들다, 조성하다
+daily	护士	hù shi	간호사
+daily	授予	shòu yǔ	수여하다
+daily	日记	rì jì	일기
+daily	智能	zhì néng	지능, 스마트
+daily	暂停	zàn tíng	일시 정지하다
+daily	游泳	yóu yǒng	수영하다
+daily	留言	liú yán	메시지를 남기다
+daily	目录	mù lù	목록, 목차
+daily	研究生	yán jiū shēng	대학원생
+business	繁荣	fán róng	번영하다
+daily	美术	měi shù	미술
+daily	花园	huā yuán	화원, 정원
+daily	装饰	zhuāng shì	장식하다
+daily	设有	shè yǒu	설치되어 있다
+daily	诗歌	shī gē	시, 시가
+daily	过度	guò dù	과도하다
+daily	这边	zhè biān	이쪽
+daily	靠近	kào jìn	가까이 다가가다, 가깝다
+daily	领先	lǐng xiān	앞서다, 선두에 서다
+daily	题材	tí cái	소재, 제재
+daily	一方面	yī fāng miàn	한편으로는
+daily	之内	zhī nèi	~ 이내
+daily	事儿	shì r	일
+daily	住房	zhù fáng	주택
+daily	其次	qí cì	그다음, 둘째
+daily	出于	chū yú	~에서 나오다, 비롯되다
+business	创意	chuàng yì	창의적인 아이디어
+daily	初步	chū bù	초보적인, 1차적인
+daily	友好	yǒu hǎo	우호적이다
+news	发言人	fā yán rén	대변인
+daily	含有	hán yǒu	함유하다
+business	回报	huí bào	보답하다, 수익
+business	地产	dì chǎn	부동산, 토지
+business	垄断	lǒng duàn	독점하다
+daily	基因	jī yīn	유전자
+daily	婚礼	hūn lǐ	결혼식
+daily	学员	xué yuán	수강생
+daily	尊严	zūn yán	존엄
+business	岗位	gǎng wèi	직장, 근무 위치
+daily	情节	qíng jié	줄거리
+daily	惊人	jīng rén	놀랍다
+daily	感动	gǎn dòng	감동하다
+daily	扮演	bàn yǎn	~ 역을 맡다
+news	抵制	dǐ zhì	보이콧하다, 배척하다
+daily	排除	pái chú	배제하다, 제거하다
+daily	接到	jiē dào	받다
+daily	时光	shí guāng	시절, 시간
+daily	期望	qī wàng	기대하다
+daily	果然	guǒ rán	과연, 역시
+daily	桥梁	qiáo liáng	다리, 교량
+daily	正如	zhèng rú	바로 ~와 같다
+daily	正当	zhèng dāng	정당하다
+daily	没法	méi fǎ	방법이 없다
+daily	海上	hǎi shàng	해상, 바다 위
+daily	温暖	wēn nuǎn	따뜻하다
+daily	玩具	wán jù	장난감
+business	环节	huán jié	단계, 부분
+daily	男朋友	nán péng you	남자 친구
+business	经济学	jīng jì xué	경제학
+daily	考察	kǎo chá	현지 조사하다, 시찰하다
+business	考核	kǎo hé	심사하다, 평가하다
+daily	节日	jié rì	명절, 기념일
+daily	西南	xī nán	서남쪽
+daily	风暴	fēng bào	폭풍
+daily	上学	shàng xué	등교하다, 학교에 다니다
+business	任职	rèn zhí	재직하다, 직무를 맡다
+daily	何时	hé shí	언제
+daily	全身	quán shēn	전신, 온몸
+daily	再见	zài jiàn	안녕히 가세요, 또 봐요
+daily	凌晨	líng chén	새벽
+daily	函数	hán shù	함수
+daily	列车	liè chē	열차
+daily	办事	bàn shì	일을 처리하다
+business	包装	bāo zhuāng	포장하다
+daily	医药	yī yào	의약, 의약품
+daily	单一	dān yī	단일하다
+daily	参数	cān shù	매개 변수, 파라미터
+daily	友谊	yǒu yì	우정
+daily	叙述	xù shù	서술하다
+news	号召	hào zhào	호소하다, 부르짖다
+daily	后期	hòu qī	후기, 후반
+daily	外界	wài jiè	외부, 바깥세상
+daily	大声	dà shēng	큰 소리로
+daily	客人	kè rén	손님
+daily	富有	fù yǒu	부유하다, 풍부하다
+news	对立	duì lì	대립하다
+daily	巴士	bā shì	버스
+daily	形容	xíng róng	형용하다, 묘사하다
+daily	愉快	yú kuài	유쾌하다, 즐겁다
+daily	手法	shǒu fǎ	수법, 기법
+news	指责	zhǐ zé	질책하다, 비난하다
+business	收益	shōu yì	수익
+daily	更为	gèng wéi	더욱
+business	欧元	ōu yuán	유로(화폐)
+daily	正好	zhèng hǎo	마침, 딱 맞다
+daily	残酷	cán kù	잔혹하다
+business	流通	liú tōng	유통되다
+daily	渐渐	jiàn jiàn	점점
+daily	热爱	rè ài	열렬히 사랑하다
+daily	男生	nán shēng	남학생
+news	疫情	yì qíng	전염병 발생 상황
+daily	直升机	zhí shēng jī	헬리콥터
+daily	神经	shén jīng	신경
+business	策划	cè huà	기획하다
+daily	糟糕	zāo gāo	엉망이다, 큰일 나다
+daily	结局	jié jú	결말
+daily	维修	wéi xiū	수리하다, 정비하다
+daily	自称	zì chēng	스스로 ~라고 하다
+daily	设定	shè dìng	설정하다
+daily	诸多	zhū duō	수많은
+business	账户	zhàng hù	계좌
+news	贯彻	guàn chè	관철하다
+daily	车站	chē zhàn	정류장, 역
+daily	选出	xuǎn chū	뽑다, 선출하다
+daily	透明	tòu míng	투명하다
+news	通报	tōng bào	통보하다
+news	颁布	bān bù	반포하다, 공포하다
+daily	饮食	yǐn shí	음식, 식사
+daily	高等	gāo děng	고등의
+daily	一道	yī dào	함께, 한 줄기
+news	下令	xià lìng	명령을 내리다
+daily	不准	bù zhǔn	허락하지 않다
+daily	专辑	zhuān jí	앨범, 음반
+daily	世上	shì shàng	세상, 세상에
+daily	丧失	sàng shī	상실하다, 잃다
+business	人均	rén jūn	1인당 평균
+daily	以便	yǐ biàn	~하기 편하도록
+news	任命	rèn mìng	임명하다
+daily	传奇	chuán qí	전기, 전설적인
+news	传媒	chuán méi	대중 매체
+daily	保守	bǎo shǒu	보수적이다, 지키다
+news	公安	gōng ān	공안, 경찰
+business	共识	gòng shí	공통된 인식, 합의
+news	刑事	xíng shì	형사(사건)
+daily	初中	chū zhōng	중학교
+daily	动手	dòng shǒu	시작하다, 손을 대다
+daily	动机	dòng jī	동기
+business	助理	zhù lǐ	비서, 보조
+news	包围	bāo wéi	포위하다
+daily	匿名	nì míng	익명
+business	发放	fā fàng	나누어 주다, 지급하다
+daily	只好	zhǐ hǎo	어쩔 수 없이, 할 수 없이
+news	各界	gè jiè	각계
+daily	后者	hòu zhě	후자
+daily	命名	mìng míng	이름을 짓다
+daily	地质	dì zhì	지질
+daily	大厅	dà tīng	로비, 홀
+daily	大奖	dà jiǎng	대상, 큰 상
+daily	姓名	xìng míng	성명, 이름
+daily	差距	chā jù	격차
+business	带动	dài dòng	이끌어 나가다, 선도하다
+daily	度过	dù guò	(시간을) 보내다
+business	总数	zǒng shù	총수, 합계
+news	抗战	kàng zhàn	항전
+news	推行	tuī xíng	널리 시행하다
+daily	晚安	wǎn ān	안녕히 주무세요
+daily	水果	shuǐ guǒ	과일
+daily	河流	hé liú	강, 하천
+news	示威	shì wēi	시위하다
+daily	神话	shén huà	신화
+news	管辖	guǎn xiá	관할하다
+daily	要么	yào me	~하든지, 아니면
+daily	调节	tiáo jié	조절하다
+daily	轻易	qīng yì	쉽사리, 함부로
+daily	较大	jiào dà	비교적 크다
+daily	辅助	fǔ zhù	보조하다
+daily	过于	guò yú	지나치게
+daily	进而	jìn ér	더 나아가
+daily	远离	yuǎn lí	멀리하다, 멀리 떠나다
+news	迫使	pò shǐ	강요하여 ~하게 하다
+daily	阻碍	zǔ ài	가로막다, 방해하다
+news	集会	jí huì	집회, 모이다
+daily	青春	qīng chūn	청춘
+business	面向	miàn xiàng	~로 향하다, ~을 대상으로 하다
+daily	高速公路	gāo sù gōng lù	고속 도로
+daily	上下	shàng xià	위아래, 상하
+business	信用	xìn yòng	신용
+business	债务	zhài wù	채무, 빚
+daily	出身	chū shēn	출신
+news	压迫	yā pò	억압하다
+business	原料	yuán liào	원료
+daily	古老	gǔ lǎo	오래되다
+daily	呼吸	hū xī	호흡하다, 숨쉬다
+news	大力	dà lì	힘껏, 강력하게
+daily	太太	tài tai	부인, 아내
+daily	奇迹	qí jì	기적
+daily	奶奶	nǎi nai	할머니
+daily	好奇	hào qí	호기심이 많다, 궁금하다
+daily	实质	shí zhì	본질, 실질
+daily	山区	shān qū	산간 지역
+daily	带有	dài yǒu	띠고 있다, 지니다
+daily	干扰	gān rǎo	방해하다
+news	干涉	gān shè	간섭하다
+daily	应付	yìng fu	대처하다, 대강 때우다
+business	应对	yìng duì	대응하다
+business	开设	kāi shè	개설하다
+business	控股	kòng gǔ	지배 지분을 보유하다
+daily	普及	pǔ jí	보급되다
+daily	暴露	bào lù	드러내다, 노출하다
+daily	替代	tì dài	대체하다
+news	检察院	jiǎn chá yuàn	검찰청
+daily	欲望	yù wàng	욕망
+daily	每周	měi zhōu	매주
+news	毒品	dú pǐn	마약
+news	法治	fǎ zhì	법치
+daily	注重	zhù zhòng	중시하다
+daily	渴望	kě wàng	갈망하다
+daily	演变	yǎn biàn	변천하다, 변화 발전하다
+daily	生成	shēng chéng	생성하다
+daily	症状	zhèng zhuàng	증상
+daily	码头	mǎ tou	부두
+daily	笑话	xiào hua	농담, 비웃다
+daily	绝望	jué wàng	절망하다
+business	职能	zhí néng	직능, 기능
+daily	聚集	jù jí	모이다, 집중하다

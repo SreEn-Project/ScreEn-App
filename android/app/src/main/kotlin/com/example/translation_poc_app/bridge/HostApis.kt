@@ -11,6 +11,9 @@ import com.example.translation_poc_app.data.settings.ThemeChoice
 import com.example.translation_poc_app.data.settings.GlossaryEntry as NativeGlossaryEntry
 import com.example.translation_poc_app.data.settings.SettingsRepository
 import com.example.translation_poc_app.data.study.StudyRepository
+import com.example.translation_poc_app.data.vocabulary.BuiltInDownloadOutcome
+import com.example.translation_poc_app.data.vocabulary.BuiltInWordbookSource
+import com.example.translation_poc_app.data.vocabulary.BuiltInWordbooks
 import com.example.translation_poc_app.data.vocabulary.VocabularyRepository
 import com.example.translation_poc_app.data.vocabulary.WordDraft
 import com.example.translation_poc_app.data.vocabulary.WordSort
@@ -101,6 +104,25 @@ class HistoryHostApiImpl(private val repository: HistoryRepository) : HistoryHos
     override suspend fun deleteHistory(id: Long) = repository.delete(id)
 
     override suspend fun clearHistory() = repository.clear()
+}
+
+/** 기본 제공 단어장 목록 · 받기 (AD-24). */
+class BuiltInWordbookHostApiImpl(private val books: BuiltInWordbooks) : BuiltInWordbookHostApi {
+    override fun getBuiltInWordbooks(): List<BuiltInWordbook> = BuiltInWordbookSource.entries.map {
+        BuiltInWordbook(
+            id = it.id,
+            language = it.language,
+            wordCount = it.wordCount.toLong(),
+            sizeBytes = it.sizeBytes.toLong(),
+        )
+    }
+
+    override suspend fun downloadBuiltInWordbook(id: String, name: String): BuiltInDownloadResult =
+        when (books.download(id, name)) {
+            BuiltInDownloadOutcome.DONE -> BuiltInDownloadResult.DONE
+            BuiltInDownloadOutcome.NETWORK -> BuiltInDownloadResult.NETWORK
+            BuiltInDownloadOutcome.FAILED -> BuiltInDownloadResult.FAILED
+        }
 }
 
 /** 단어장 · 단어 관리 (AD-04 ~ AD-06)와 앱에서 단어 저장. 오버레이는 저장소를 직접 부른다. */

@@ -91,6 +91,7 @@ fun com.example.translation_poc_app.data.vocabulary.WordbookRow.toPigeon() = Wor
     icon = icon,
     language = language,
     lastStudiedAtMs = lastStudiedAt?.takeIf { it > 0 },
+    builtInId = builtInId,
 )
 
 fun com.example.translation_poc_app.data.vocabulary.WordMeaningEntity.toPigeon() = WordMeaning(

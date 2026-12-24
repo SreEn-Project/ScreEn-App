@@ -23,6 +23,8 @@ data class WordbookEntity(
     val icon: String? = null,
     /** 단어장 언어 코드 (AD-23). */
     val language: String? = null,
+    /** 기본 제공 단어장이면 [BuiltInWordbookSource.id], 직접 만든 것이면 null (AD-24). */
+    val builtInId: String? = null,
 )
 
 /**
@@ -121,6 +123,7 @@ data class WordbookRow(
     val lastStudiedAt: Long? = null,
     val correctCount: Int,
     val attemptCount: Int,
+    val builtInId: String? = null,
 )
 
 /** 최근 틀린 단어 한 줄 (AD-23). */
@@ -156,18 +159,63 @@ private const val WORD_ROW_SELECT =
 
 @Dao
 interface VocabularyDao {
+    /** 직접 만든 단어장이 먼저, 기본 제공은 뒤에. 각각 만든 순서. */
     @Query(
         "SELECT b.id AS id, b.name AS name, b.createdAt AS createdAt, b.color AS color, b.icon AS icon, " +
-            "b.language AS language, COUNT(l.wordId) AS wordCount, COALESCE(SUM(l.memorized), 0) AS memorizedCount, " +
+            "b.language AS language, b.builtInId AS builtInId, COUNT(l.wordId) AS wordCount, COALESCE(SUM(l.memorized), 0) AS memorizedCount, " +
             "COALESCE(SUM(l.correctCount), 0) AS correctCount, COALESCE(SUM(l.attemptCount), 0) AS attemptCount, " +
             "MAX(MAX(COALESCE(l.memorizedAt, 0), COALESCE(l.lastWrongAt, 0))) AS lastStudiedAt " +
             "FROM wordbooks b LEFT JOIN wordbook_words l ON l.wordbookId = b.id " +
-            "GROUP BY b.id ORDER BY b.createdAt ASC, b.id ASC",
+            "GROUP BY b.id ORDER BY b.builtInId IS NOT NULL, b.createdAt ASC, b.id ASC",
     )
     suspend fun wordbooks(): List<WordbookRow>
 
     @Query("SELECT * FROM wordbooks WHERE name = :name LIMIT 1")
     suspend fun wordbookByName(name: String): WordbookEntity?
+
+    @Query("SELECT * FROM wordbooks WHERE builtInId = :builtInId LIMIT 1")
+    suspend fun wordbookByBuiltInId(builtInId: String): WordbookEntity?
+
+    @Query(
+        "SELECT * FROM vocabulary_words WHERE sourceLanguage = :sourceLanguage AND targetLanguage = :targetLanguage " +
+            "ORDER BY id ASC",
+    )
+    suspend fun wordsOfLanguages(sourceLanguage: String, targetLanguage: String): List<WordEntity>
+
+    @Insert
+    suspend fun insertWords(words: List<WordEntity>): List<Long>
+
+    @Insert
+    suspend fun insertMeanings(meanings: List<WordMeaningEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertLinks(links: List<WordbookWordEntity>)
+
+    /**
+     * 기본 제공 단어장 하나를 한 번에 넣는다 (AD-24). 중간에 멈추면 아무것도 남지 않는다.
+     * 이름이 직접 만든 단어장과 겹치면 뒤에 번호를 붙인다. 이미 저장한 같은 단어는 [saveWord]와 같은 규칙으로
+     * 그 단어를 함께 쓰고, 없던 뜻이면 더한다. 단어 수천 개라 새 단어는 묶어서 넣는다.
+     */
+    @Transaction
+    suspend fun importBuiltIn(book: WordbookEntity, words: List<Pair<WordEntity, WordMeaningEntity>>): Long {
+        var name = book.name
+        var number = 2
+        while (wordbookByName(name) != null) name = "${book.name} (${number++})"
+        val bookId = insertWordbook(book.copy(name = name))
+        val first = words.firstOrNull()?.first ?: return bookId
+        val saved = HashMap<String, Long>()
+        for (w in wordsOfLanguages(first.sourceLanguage, first.targetLanguage)) saved.putIfAbsent(w.word, w.id)
+        val (known, fresh) = words.distinctBy { it.first.word }.partition { it.first.word in saved }
+        val ids = insertWords(fresh.map { it.first })
+        insertMeanings(fresh.mapIndexed { i, (_, meaning) -> meaning.copy(wordId = ids[i]) })
+        for ((word, meaning) in known) {
+            val id = saved.getValue(word.word)
+            fillWord(id, word.pronunciation, word.partOfSpeech)
+            addOrFillMeaning(id, meaning)
+        }
+        insertLinks((ids + known.map { saved.getValue(it.first.word) }).map { WordbookWordEntity(bookId, it) })
+        return bookId
+    }
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertWordbook(wordbook: WordbookEntity): Long
