@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../app/theme/app_type.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../view_models/app_info_view_model.dart';
-
-final _gemmaTermsUrl = Uri.parse('https://ai.google.dev/gemma/terms');
 
 /// 앱 정보 (S-08, FL-14, 시안 "앱 정보").
 /// 버전은 package_info_plus, 라이선스는 showLicensePage. 이용 약관 · 개인정보 처리방침은 주소가 정해지면 연다.
@@ -65,13 +62,6 @@ class AboutScreen extends ConsumerWidget {
                 context: context,
                 applicationName: l10n.appTitle,
                 applicationVersion: version,
-              ),
-            ),
-            AppSettingRow(
-              title: l10n.aboutGemmaTerms,
-              onTap: () => launchUrl(
-                _gemmaTermsUrl,
-                mode: LaunchMode.externalApplication,
               ),
             ),
           ],

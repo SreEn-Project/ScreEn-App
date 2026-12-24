@@ -31,7 +31,7 @@ class _FoldSectionState extends State<FoldSection> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     return Padding(
-      padding: EdgeInsets.only(bottom: _open ? 20 : AppTokens.space16),
+      padding: EdgeInsets.only(bottom: _open ? 12 : AppTokens.space4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -39,15 +39,9 @@ class _FoldSectionState extends State<FoldSection> {
             onTap: () => setState(() => _open = !_open),
             scale: 1,
             child: Container(
-              constraints: const BoxConstraints(minHeight: 56),
+              constraints: const BoxConstraints(minHeight: 44),
               padding: const EdgeInsets.symmetric(
-                horizontal: AppTokens.pagePadding,
-              ),
-              decoration: BoxDecoration(
-                color: colors.surfaceContainer,
-                border: Border.symmetric(
-                  horizontal: BorderSide(color: colors.outline),
-                ),
+                horizontal: AppTokens.pagePadding + AppTokens.space4,
               ),
               child: Row(
                 children: [
@@ -59,7 +53,7 @@ class _FoldSectionState extends State<FoldSection> {
                       style: theme.textTheme.labelLarge?.copyWith(
                         fontSize: AppType.body,
                         fontWeight: FontWeight.w700,
-                        color: colors.primary,
+                        color: colors.onSurface,
                       ),
                     ),
                   ),

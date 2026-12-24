@@ -21,7 +21,6 @@ void main() {
   setUp(() {
     repository = _MockSettingsRepository();
     when(() => repository.watch()).thenAnswer((_) => const Stream.empty());
-    when(() => repository.setAgeConfirmed(any())).thenAnswer((_) async {});
     when(() => repository.setAiTone(any())).thenAnswer((_) async {});
     when(() => repository.setGlossary(any())).thenAnswer((_) async {});
     container = ProviderContainer(
@@ -43,22 +42,19 @@ void main() {
       verify(() => repository.setGlossary(captureAny())).captured.last
           as List<GlossaryEntry>;
 
-  test('기본값: 확인 안 함 · 말투 기본 · 용어집 비어 있음', () async {
+  test('기본값: 말투 기본 · 용어집 비어 있음', () async {
     final options = await ready();
 
-    expect(options.ageConfirmed, isFalse);
     expect(options.tone, AiTone.standard);
     expect(options.glossary, isEmpty);
   });
 
-  test('연령 확인 · 말투를 저장소로 전달한다', () async {
+  test('말투를 저장소로 전달한다', () async {
     await ready();
     final viewModel = container.read(aiOptionsViewModelProvider.notifier);
 
-    await viewModel.setAgeConfirmed(true);
     await viewModel.setTone(AiTone.formal);
 
-    verify(() => repository.setAgeConfirmed(true)).called(1);
     verify(() => repository.setAiTone(AiTone.formal)).called(1);
   });
 

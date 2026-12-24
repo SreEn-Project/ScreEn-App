@@ -3,8 +3,6 @@ package com.example.translation_poc_app
 import android.content.Intent
 import com.example.translation_poc_app.bridge.ContactHostApi
 import com.example.translation_poc_app.bridge.EventsStreamHandler
-import com.example.translation_poc_app.bridge.GemmaHostApi
-import com.example.translation_poc_app.bridge.GemmaHostApiImpl
 import com.example.translation_poc_app.bridge.HistoryHostApi
 import com.example.translation_poc_app.bridge.HistoryHostApiImpl
 import com.example.translation_poc_app.bridge.VocabularyHostApi
@@ -36,15 +34,11 @@ class MainActivity : FlutterActivity() {
         val messenger = flutterEngine.dartExecutor.binaryMessenger
         val settingsRepository = AppGraph.settingsRepository(this)
 
-        SettingsHostApi.setUp(messenger, SettingsHostApiImpl(settingsRepository, AppGraph.apiKeyStore(this), cacheDir))
+        SettingsHostApi.setUp(messenger, SettingsHostApiImpl(settingsRepository, cacheDir))
         ServiceHostApi.setUp(messenger, ServiceHostApiImpl(applicationContext))
         speech = SpeechHostApiImpl(applicationContext).also { SpeechHostApi.setUp(messenger, it) }
         contact = ContactMailer(this).also { ContactHostApi.setUp(messenger, it) }
         ModelHostApi.setUp(messenger, ModelHostApiImpl())
-        GemmaHostApi.setUp(
-            messenger,
-            GemmaHostApiImpl(AppGraph.gemmaModelManager(this), AppGraph.gemmaRuntime(this), AppGraph.apiKeyStore(this)),
-        )
         HistoryHostApi.setUp(messenger, HistoryHostApiImpl(AppGraph.historyRepository(this)))
         VocabularyHostApi.setUp(messenger, VocabularyHostApiImpl(AppGraph.vocabularyRepository(this)))
         StudyHostApi.setUp(messenger, StudyHostApiImpl(AppGraph.studyRepository(this)))
@@ -69,7 +63,6 @@ class MainActivity : FlutterActivity() {
         ContactHostApi.setUp(messenger, null)
         contact = null
         ModelHostApi.setUp(messenger, null)
-        GemmaHostApi.setUp(messenger, null)
         HistoryHostApi.setUp(messenger, null)
         VocabularyHostApi.setUp(messenger, null)
         StudyHostApi.setUp(messenger, null)

@@ -221,10 +221,10 @@ private fun ColumnScope.Card(state: WordCardState.Ready, actions: WordCardAction
                 style = OverlayTheme.caption.copy(color = colors.onSurfaceVariant, fontStyle = FontStyle.Italic),
             )
         }
-        if (definition == null) {
+        if (entry.aiError != null) {
             Spacer(Modifier.height(12.dp))
             BasicText(
-                stringResource(if (entry.aiError == null) R.string.word_ai_hint else R.string.word_ai_failed),
+                stringResource(R.string.word_ai_failed),
                 style = OverlayTheme.caption.copy(color = colors.onSurfaceVariant),
             )
         }

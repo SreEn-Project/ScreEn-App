@@ -18,11 +18,13 @@ import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import com.example.translation_poc_app.capture.CaptureResult
 import com.example.translation_poc_app.capture.ScreenCapturer
+import com.example.translation_poc_app.ocr.LineReader
+import com.example.translation_poc_app.ocr.OcrBlock
 import com.example.translation_poc_app.ocr.OcrResult
+import com.example.translation_poc_app.ocr.PaddleLineReader
 import com.example.translation_poc_app.ocr.ScreenTextRecognizer
 import com.example.translation_poc_app.AppGraph
 import com.example.translation_poc_app.R
-import com.example.translation_poc_app.data.settings.Engine
 import com.example.translation_poc_app.data.settings.Settings
 import com.example.translation_poc_app.overlay.OverlayController
 import com.example.translation_poc_app.overlay.OverlayToast
@@ -30,23 +32,14 @@ import com.example.translation_poc_app.overlay.ToastKind
 import com.example.translation_poc_app.overlay.WordTarget
 import com.example.translation_poc_app.translate.DetectedBlock
 import com.example.translation_poc_app.translate.LanguageDetector
-import com.example.translation_poc_app.translate.ApiKeyProvider
-import com.example.translation_poc_app.translate.FallbackTranslationEngine
-import com.example.translation_poc_app.translate.GeminiDictionary
 import com.example.translation_poc_app.translate.WordLookup
 import com.example.translation_poc_app.translate.WordLookupOutcome
-import com.example.translation_poc_app.translate.GeminiTranslationEngine
-import com.example.translation_poc_app.translate.GemmaTranslationEngine
-import com.example.translation_poc_app.translate.GroqDictionary
-import com.example.translation_poc_app.translate.GuardedTranslationEngine
-import com.example.translation_poc_app.translate.GroqTranslationEngine
 import com.example.translation_poc_app.translate.MlKitTranslationEngine
 import com.example.translation_poc_app.translate.ModelDownloadPolicy
-import com.example.translation_poc_app.translate.TranslationEngine
-import com.example.translation_poc_app.translate.TranslationError
 import com.example.translation_poc_app.translate.TranslationOutcome
 import com.example.translation_poc_app.translate.TranslationPipeline
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -61,7 +54,11 @@ class TranslatorService : LifecycleService() {
 
     private var projection: MediaProjection? = null
     private var capturer: ScreenCapturer? = null
-    private val textRecognizer by lazy { ScreenTextRecognizer() }
+    private val textRecognizer by lazy { ScreenTextRecognizer(::secondReader) }
+
+    /** 자신 없는 줄을 다시 읽는 PaddleOCR (#239). 모델을 받은 뒤 처음 필요할 때 만든다. */
+    private var paddleReader: PaddleLineReader? = null
+    private var paddleDownload: Job? = null
     private val languageDetector by lazy { LanguageDetector() }
     private var overlay: OverlayController? = null
 
@@ -77,14 +74,12 @@ class TranslatorService : LifecycleService() {
                 capturer?.awaitFreshFrame()
                 captureFrame()
             },
-            recognize = { frame, incremental ->
+            recognize = { frame, incremental, onProvisional, skipRescue, onRescued ->
                 val source = AppGraph.settingsRepository(this).current().sourceLanguage
-                recognizeText(frame, source.takeIf { it != Settings.SOURCE_LANGUAGE_AUTO }, incremental)
+                recognizeText(frame, source.takeIf { it != Settings.SOURCE_LANGUAGE_AUTO }, incremental, onProvisional, skipRescue, onRescued)
             },
             detect = { ocr, target -> languageDetector.detect(ocr.blocks, target) },
-            engineFor = { translationEngine(it) },
-            // AI 번역은 ML Kit 결과를 먼저 보여 주고 AI 결과가 오면 바꾼다.
-            previewEngineFor = { if (usableEngines(it).first().isAi) mlKit() else null },
+            engineFor = { mlKit() },
             settings = { AppGraph.settingsRepository(this).current() },
             onTimings = { Log.i(TAG, "번역 시간 $it total=${it.total}ms") },
             log = { Log.i(TAG, it) },
@@ -168,92 +163,17 @@ class TranslatorService : LifecycleService() {
         warmUp()
     }
 
-    /**
-     * 설정(FL-06)의 우선순위대로 번역하는 엔진 (NA-11): ML Kit(NA-12), Gemini · Groq(NA-13), Gemma 온디바이스(#174).
-     * 위에서부터 시도하고 실패하면 다음 엔진으로 넘어간다. 꺼 두었거나 준비되지 않은 AI는 건너뛴다.
-     * ML Kit보다 아래에 있는 AI는 ML Kit이 실패할 때만 쓰인다.
-     */
-    private fun translationEngine(settings: Settings): TranslationEngine {
-        val mlKit = mlKit()
-        val order = usableEngines(settings)
-        fun create(engine: Engine) = if (engine.isAi) aiEngine(engine) else mlKit
-        var chain = create(order.last())
-        for (i in order.lastIndex - 1 downTo 0) {
-            val engine = order[i]
-            val next = order[i + 1]
-            val notice: (TranslationError) -> Unit = when {
-                !engine.isAi -> { error -> Log.w(TAG, "ML Kit 번역 실패 → AI: $error") }
-                next.isAi -> ::notifyAiSwitch
-                else -> ::notifyAiFallback
-            }
-            chain = FallbackTranslationEngine(create(engine), chain, languages = mlKit, onFallback = notice)
-        }
-        return chain
-    }
-
-    private fun usableEngines(settings: Settings): List<Engine> = settings.usableEngines(::isReady)
-
-    private fun isReady(engine: Engine) =
-        if (engine.needsApiKey) hasKey(engine) else AppGraph.gemmaModelManager(this).isReady()
-
-    // 대답 문장 · 지시문 · 원문 되풀이가 섞인 응답은 걸러 다음 엔진(ML Kit)이 맡게 한다.
-    private fun aiEngine(engine: Engine): TranslationEngine = GuardedTranslationEngine(
-        when (engine) {
-            Engine.GROQ -> GroqTranslationEngine(keysFor(Engine.GROQ))
-            Engine.GEMMA -> GemmaTranslationEngine(AppGraph.gemmaRuntime(this))
-            else -> GeminiTranslationEngine(keysFor(Engine.GEMINI))
-        },
-    )
-
-    // 엔진을 만드는 시점의 조회라 짧게 블로킹한다 (암호화 저장소 읽기).
-    private fun hasKey(engine: Engine) = !AppGraph.apiKeyStore(this).get(engine).isNullOrBlank()
-
+    /** 번역 엔진 (NA-12). 지금은 ML Kit 하나다. 다른 엔진을 넣을 때는 FallbackTranslationEngine으로 감싸 ML Kit이 대신하게 한다 (D-098). */
     private fun mlKit(): MlKitTranslationEngine = mlKitEngine ?: MlKitTranslationEngine(
         downloadPolicyProvider = {
             ModelDownloadPolicy(AppGraph.settingsRepository(this).current().wifiOnlyModelDownload)
         },
     ).also { mlKitEngine = it }
 
-    /**
-     * 고른 단어의 사전 카드 내용 (AD-02): 번역은 ML Kit, 뜻 · 발음 · 품사 · 문맥 뜻은 AI 엔진을 쓰고 있을 때만 (키 · 연령 확인 포함).
-     */
-    private suspend fun lookupWord(target: WordTarget, targetLanguage: String): WordLookupOutcome {
-        val settings = AppGraph.settingsRepository(this).current()
-        val first = withContext(Dispatchers.IO) { usableEngines(settings).first() }
-        val dictionary = when {
-            !first.needsApiKey -> null
-            first == Engine.GROQ -> GroqDictionary(keysFor(Engine.GROQ))
-            else -> GeminiDictionary(keysFor(Engine.GEMINI))
-        }
-        return WordLookup(mlKit(), dictionary)
+    /** 고른 단어의 사전 카드 내용 (AD-02). */
+    private suspend fun lookupWord(target: WordTarget, targetLanguage: String): WordLookupOutcome =
+        WordLookup(mlKit(), dictionary = null)
             .lookup(target.word, target.sentence, target.sourceLanguage, targetLanguage)
-    }
-
-    private var lastFallbackNoticeMs = 0L
-
-    /** AI 번역이 실패해 ML Kit으로 대신 번역했음을 짧게 알린다 (NA-13). 블록마다 뜨지 않게 일정 시간에 한 번만. */
-    private fun notifyAiFallback(error: TranslationError) {
-        Log.w(TAG, "AI 번역 실패 → ML Kit: $error")
-        val now = android.os.SystemClock.elapsedRealtime()
-        if (now - lastFallbackNoticeMs < FALLBACK_NOTICE_INTERVAL_MS) return
-        lastFallbackNoticeMs = now
-        val message = when (error) {
-            TranslationError.NoApiKey -> R.string.ai_fallback_no_key
-            TranslationError.InvalidApiKey -> R.string.ai_fallback_invalid_key
-            TranslationError.AccessDenied -> R.string.ai_fallback_denied
-            TranslationError.ServiceBusy -> R.string.ai_fallback_busy
-            TranslationError.Network -> R.string.ai_fallback_offline
-            else -> R.string.ai_fallback_failed
-        }
-        Handler(Looper.getMainLooper()).post { toast.show(getString(message), ToastKind.INFO) }
-    }
-
-    /** 1순위 AI가 실패해 다른 AI 엔진으로 넘어갔음을 알린다. 실제 안내는 ML Kit까지 갈 때만 띄운다 (로그만). */
-    private fun notifyAiSwitch(error: TranslationError) {
-        Log.w(TAG, "1순위 AI 번역 실패 → 2순위 AI: $error")
-    }
-
-    private fun keysFor(engine: Engine) = ApiKeyProvider { AppGraph.apiKeyStore(this).get(engine) }
 
     /** 번역 결과를 기록에 남긴다 (NA-23). 실패해도 번역에는 영향이 없다. */
     private fun recordHistory(outcome: TranslationOutcome.Translated) {
@@ -267,8 +187,33 @@ class TranslatorService : LifecycleService() {
         }
     }
 
+    /** 모델이 있으면 보조 인식기, 없으면 null을 주고 뒤에서 받는다. */
+    private fun secondReader(): LineReader? {
+        val models = AppGraph.paddleModels(this)
+        if (!models.isReady()) {
+            downloadPaddleModels()
+            return null
+        }
+        return synchronized(this) { paddleReader ?: PaddleLineReader(models.dir).also { paddleReader = it } }
+    }
+
+    /** "Wi-Fi에서만 받기" 설정을 따른다. 실패해도 ML Kit만으로 번역한다. */
+    @Synchronized
+    private fun downloadPaddleModels() {
+        if (paddleDownload?.isActive == true) return
+        paddleDownload = lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                AppGraph.paddleModels(this@TranslatorService)
+                    .ensure(AppGraph.settingsRepository(this@TranslatorService).current().wifiOnlyModelDownload)
+            } catch (e: Exception) {
+                Log.w(TAG, "보조 인식 모델 받기 실패", e)
+            }
+        }
+    }
+
     /** 첫 번역이 느리지 않도록 문자 인식기를 미리 불러 둔다 (#11). 실패해도 번역 때 다시 시도한다. */
     private fun warmUp() {
+        if (!AppGraph.paddleModels(this).isReady()) downloadPaddleModels()
         lifecycleScope.launch(Dispatchers.Default) {
             try {
                 textRecognizer.warmUp()
@@ -290,14 +235,6 @@ class TranslatorService : LifecycleService() {
             onStopRequested = { stopSelf() },
             onTranslated = ::recordHistory,
             onNotice = { message -> toast.show(getString(message), ToastKind.INFO) },
-            hasAiKey = { engine ->
-                if (engine == Engine.GEMMA) {
-                    AppGraph.gemmaModelManager(this).isReady()
-                } else {
-                    AppGraph.settingsRepository(this).current().ageConfirmed &&
-                        !AppGraph.apiKeyStore(this).get(engine).isNullOrBlank()
-                }
-            },
             vocabulary = AppGraph.vocabularyRepository(this),
             lookupWord = ::lookupWord,
         ).takeIf { it.show() }
@@ -317,8 +254,15 @@ class TranslatorService : LifecycleService() {
         capturer?.capture() ?: CaptureResult.Failed("서비스가 실행 중이 아님")
 
     /** 캡처한 화면에서 글자를 읽는다 (NA-09). [sourceLanguage] null = 자동. */
-    suspend fun recognizeText(frame: CaptureResult.Frame, sourceLanguage: String? = null, incremental: Boolean = false): OcrResult =
-        textRecognizer.recognize(frame.bitmap, sourceLanguage, incremental)
+    suspend fun recognizeText(
+        frame: CaptureResult.Frame,
+        sourceLanguage: String? = null,
+        incremental: Boolean = false,
+        onProvisional: (OcrResult) -> Unit = {},
+        skipRescue: (String) -> Boolean = { false },
+        onRescued: (OcrBlock) -> Unit = {},
+    ): OcrResult =
+        textRecognizer.recognize(frame.bitmap, sourceLanguage, incremental, onProvisional, skipRescue, onRescued)
 
     /** 블록별 원문 언어를 감지해 번역할지 정한다 (NA-10). 대상 언어는 저장된 설정(NA-16)을 쓴다. */
     suspend fun detectLanguages(ocr: OcrResult): List<DetectedBlock> {
@@ -381,6 +325,7 @@ class TranslatorService : LifecycleService() {
         mlKitEngine?.close()
         mlKitEngine = null
         textRecognizer.close()
+        synchronized(this) { paddleReader.also { paddleReader = null } }?.close()
         languageDetector.close()
         capturer?.release()
         capturer = null
@@ -395,7 +340,6 @@ class TranslatorService : LifecycleService() {
 
     companion object {
         private const val TAG = "TranslatorService"
-        private const val FALLBACK_NOTICE_INTERVAL_MS = 20_000L
         private const val ACTION_START = "com.example.translation_poc_app.action.START"
         const val ACTION_STOP = "com.example.translation_poc_app.action.STOP"
         private const val ACTION_DEBUG_CAPTURE = "com.example.translation_poc_app.action.DEBUG_CAPTURE"

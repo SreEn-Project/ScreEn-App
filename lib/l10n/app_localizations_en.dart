@@ -200,9 +200,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeEngine => 'Engine';
-
-  @override
   String get homeAreaHint =>
       'Long-press the floating button to change the capture area';
 
@@ -282,42 +279,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureModeFixed => 'Fixed area';
 
   @override
-  String get engineMlKit => 'On-device';
-
-  @override
-  String get engineMlKitDetail => 'ML Kit · offline · free';
-
-  @override
-  String get engineGemini => 'My Gemini key';
-
-  @override
-  String get engineGeminiDetail =>
-      'More natural AI translation · API key needed';
-
-  @override
-  String get engineGroq => 'My Groq key';
-
-  @override
-  String get engineGroqDetail => 'Fast AI translation (Llama) · API key needed';
-
-  @override
-  String get engineNeedsKey => 'Add an API key to use this';
-
-  @override
-  String get engineNeedsAge =>
-      'Confirm you are 18 or older in AI translation setup';
-
-  @override
-  String get aiOrderTitle => 'First-choice engine';
-
-  @override
-  String get aiOrderDetail =>
-      'If it hits a limit or fails, the other AI engine is tried, then ML Kit';
-
-  @override
-  String get aiOrderNone => 'Not set';
-
-  @override
   String get settingsTitle => 'Settings';
 
   @override
@@ -332,143 +293,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsLanguageModelsDetail =>
       'Language files for on-device translation';
-
-  @override
-  String get settingsSectionEngine => 'Translation engine';
-
-  @override
-  String get settingsAiSetup => 'AI translation setup';
-
-  @override
-  String get settingsAiSetupDetail => 'Gemini · Groq API keys';
-
-  @override
-  String get apiKeyTitle => 'External AI keys';
-
-  @override
-  String get apiKeyHint => 'Paste your Gemini API key';
-
-  @override
-  String get apiKeyIntro =>
-      'Get your own key from Google AI Studio and paste it here. It is encrypted and stored only on this device. Translated text is sent to Google; if anything fails, ML Kit takes over.';
-
-  @override
-  String get apiKeySave => 'Save key';
-
-  @override
-  String get apiKeyRemove => 'Remove key';
-
-  @override
-  String get apiKeyRegistered => 'A key is registered';
-
-  @override
-  String get apiKeySavedToast => 'Key saved';
-
-  @override
-  String get apiKeyRemovedToast => 'Key removed';
-
-  @override
-  String get apiKeyShow => 'Show';
-
-  @override
-  String get apiKeyHide => 'Hide';
-
-  @override
-  String get apiKeyTest => 'Test key';
-
-  @override
-  String get apiKeyTestOk => 'The key works';
-
-  @override
-  String apiKeyTestFailed(String reason) {
-    return 'Rejected: $reason';
-  }
-
-  @override
-  String get apiKeyHintGroq => 'Paste your Groq API key (gsk_...)';
-
-  @override
-  String get apiKeyIntroGroq =>
-      'Get your own key from the Groq Console and paste it here. It is encrypted and stored only on this device. Translated text is sent to Groq; if anything fails, ML Kit takes over.';
-
-  @override
-  String get apiKeyGetGroq => 'Get a key from the Groq Console';
-
-  @override
-  String get apiKeyGet => 'Get a key from Google AI Studio';
-
-  @override
-  String get apiKeyPinTitle => 'Key PIN lock';
-
-  @override
-  String get apiKeyPinDetail =>
-      'Ask for a 4-digit PIN before viewing, editing or deleting the key';
-
-  @override
-  String get apiKeyPinChange => 'Change PIN';
-
-  @override
-  String get apiKeyLockedTitle => 'API key is locked';
-
-  @override
-  String get apiKeyLockedBody => 'Enter your PIN to view or edit the key.';
-
-  @override
-  String get apiKeyUnlock => 'Enter PIN';
-
-  @override
-  String get apiKeyPinForgot => 'I forgot my PIN';
-
-  @override
-  String get pinEnterTitle => 'Enter PIN';
-
-  @override
-  String get pinEnterBody => 'Enter your 4-digit PIN.';
-
-  @override
-  String get pinCurrentTitle => 'Current PIN';
-
-  @override
-  String get pinNewTitle => 'Create a new PIN';
-
-  @override
-  String get pinNewBody => '4 digits to lock the key.';
-
-  @override
-  String get pinConfirmTitle => 'Enter PIN again';
-
-  @override
-  String get pinWrong => 'Wrong PIN';
-
-  @override
-  String get pinMismatch => 'Doesn\'t match the first PIN';
-
-  @override
-  String get pinResetTitle => 'Delete the key and reset?';
-
-  @override
-  String get pinResetBody =>
-      'If you forgot the PIN, the saved API key and the PIN are deleted. You\'ll need to add the key again, and the AI engine goes back to ML Kit.';
-
-  @override
-  String get pinResetConfirm => 'Delete key and reset';
-
-  @override
-  String get pinCancel => 'Cancel';
-
-  @override
-  String get aiAgeTitle => 'I am 18 or older';
-
-  @override
-  String get aiAgeDetail =>
-      'Under the Gemini and Groq terms, AI translation is only for people 18 or older. Confirm to turn it on.';
-
-  @override
-  String get aiNoticeTitle => 'About data sent';
-
-  @override
-  String get aiNoticeBody =>
-      'When AI translation is on, the text read from your screen is sent to the AI provider you chose (Google Gemini or Groq). On the Gemini free tier, Google may use it to improve and review its services. Don\'t translate screens that show passwords or personal information.';
 
   @override
   String get aiOptionsTitle => 'Translation options';
@@ -1376,120 +1200,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vocabStudyHint => 'Check what you know with a word test';
 
   @override
-  String get engineGemma => 'Gemma (on-device AI)';
-
-  @override
-  String get engineGemmaDetail =>
-      'AI translation on your phone · no key or internet · model download required';
-
-  @override
-  String get engineNeedsModel => 'Download the Gemma model first';
-
-  @override
-  String get settingsGemma => 'Gemma model';
-
-  @override
-  String get settingsGemmaDetail => 'Download or delete the on-device AI model';
-
-  @override
-  String get gemmaTitle => 'On-device AI';
-
-  @override
-  String get gemmaIntro =>
-      'The Gemma AI model translates right on your phone, so the text is never sent over the internet and no API key is needed. You download the model once, and the phone may get slow or warm while translating.';
-
-  @override
-  String get gemmaModelName => 'Gemma 3 1B (int4)';
-
-  @override
-  String get gemmaStateReady => 'Downloaded · ready to use';
-
-  @override
-  String gemmaStateDownloading(int percent, int size) {
-    return 'Downloading $percent% · about ${size}MB';
-  }
-
-  @override
-  String gemmaStateNotDownloaded(int size) {
-    return 'Not downloaded · about ${size}MB';
-  }
-
-  @override
-  String get gemmaCancel => 'Cancel download';
-
-  @override
-  String get gemmaResume => 'Resume download';
-
-  @override
-  String get gemmaDeleteTitle => 'Delete the Gemma model?';
-
-  @override
-  String get gemmaDeleteBody =>
-      'The model file is removed from this phone. You will need to download it again to use it.';
-
-  @override
-  String get gemmaUse => 'Translate with Gemma';
-
-  @override
-  String get gemmaUseDetail =>
-      'When on, Gemma is tried first. If it fails, the other AI engine and then ML Kit take over';
-
-  @override
-  String gemmaRamLow(String device, String min) {
-    return 'This phone\'s memory (${device}GB) is too low to run the model. At least ${min}GB is needed.';
-  }
-
-  @override
-  String get gemmaTokenTitle => 'Hugging Face token';
-
-  @override
-  String get gemmaTokenIntro =>
-      'The Gemma model can only be downloaded after you accept its terms. 1) Sign in to Hugging Face and accept the Gemma terms on the model page, 2) create a Read token and paste it below. The token is encrypted and stays on this phone.';
-
-  @override
-  String get gemmaTokenHint => 'Hugging Face token (hf_...)';
-
-  @override
-  String get gemmaTokenSavedHint =>
-      'A token is saved · paste a new one to replace it';
-
-  @override
-  String get gemmaTokenSaved => 'Token saved';
-
-  @override
-  String get gemmaTokenRemove => 'Remove saved token';
-
-  @override
-  String get gemmaLicenseLink => 'Accept the terms on the model page';
-
-  @override
-  String get gemmaTokenLink => 'Create a token on Hugging Face';
-
-  @override
-  String get gemmaErrorToken =>
-      'A Hugging Face token is needed to download the model. Paste and save one, then try again.';
-
-  @override
-  String get gemmaErrorLicense =>
-      'Your token works, but you have not accepted the Gemma terms yet. Accept them on the model page, then try again.';
-
-  @override
-  String get gemmaErrorNetwork =>
-      'Download failed. Check your connection, or connect to Wi-Fi if downloads are Wi-Fi only.';
-
-  @override
-  String get gemmaErrorSpace =>
-      'Not enough storage. Free some space and try again.';
-
-  @override
-  String get gemmaErrorUnknown =>
-      'Could not download the model. Please try again later.';
-
-  @override
-  String get gemmaFootnote =>
-      'The model stays on this device and translates offline. The Gemma Terms of Use apply.';
-
-  @override
   String get navVocabulary => 'Words';
 
   @override
@@ -1857,8 +1567,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get translateSettingsTitle => 'Translation settings';
 
   @override
-  String get translateSettingsHint =>
-      'Engine · capture · display · auto translate';
+  String get translateSettingsHint => 'Capture · display · auto translate';
 
   @override
   String get learnRange => 'Range';
@@ -2133,9 +1842,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupImportHint => 'Restore from an exported file';
 
   @override
-  String get backupKeyNote => 'API keys are not included in backups.';
-
-  @override
   String get notReady => 'Not available yet';
 
   @override
@@ -2146,9 +1852,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutTerms => 'Terms of service';
-
-  @override
-  String get aboutGemmaTerms => 'Gemma terms of use';
 
   @override
   String quickLanguagesNote(int max) {
@@ -2202,49 +1905,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modelsDownloadFailedShort => 'Download failed';
 
   @override
-  String get enginePickTitle => 'Engine';
-
-  @override
-  String get enginePickHint =>
-      'Engines are tried from the top; if one fails the next takes over. Drag to reorder, and turn off any AI you don’t want.';
-
-  @override
-  String get enginePriority => 'Priority';
-
-  @override
-  String get engineAlways => 'Always on';
-
-  @override
-  String get engineMlKitShort => 'Default · free · offline';
-
-  @override
-  String get engineInUse => 'In use';
-
-  @override
-  String get engineReady => 'Ready';
-
-  @override
-  String get engineOff => 'Off';
-
-  @override
-  String get engineNotDownloaded => 'Not downloaded';
-
-  @override
-  String get engineKeyNeeded => 'Key needed';
-
-  @override
-  String get enginePrivateAi => 'Translation AI';
-
-  @override
-  String get enginePrivateAiHint => 'Fast on-device translation';
-
-  @override
-  String get externalKeysTitle => 'External AI keys';
-
-  @override
-  String get externalKeysHint => 'Gemini · Groq · age check';
-
-  @override
   String get vocabViewBothShort => 'Word + meaning';
 
   @override
@@ -2288,161 +1948,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vocabKeepOneBook => 'A word must stay in at least one wordbook';
-
-  @override
-  String get aiAgeBand => 'Age check';
-
-  @override
-  String get aiAgeRow => 'I\'m 18 or older';
-
-  @override
-  String get aiAgeRowSub => 'Required by the Gemini · Groq terms';
-
-  @override
-  String get apiKeyRow => 'API key';
-
-  @override
-  String get apiKeyNone => 'Not set';
-
-  @override
-  String get apiKeySet => 'Saved';
-
-  @override
-  String get apiKeyFootnote =>
-      'Keys are encrypted and stored only on this device. They are never sent to our servers.';
-
-  @override
-  String get aiAgeNeeded => 'Turn on the age check first';
-
-  @override
-  String get aiAdvancedBand => 'More';
-
-  @override
-  String get aiAdvancedRow => 'Advanced';
-
-  @override
-  String get aiAdvancedRowSub => 'Tone · glossary · key PIN';
-
-  @override
-  String apiKeySheetTitle(String brand) {
-    return '$brand API key';
-  }
-
-  @override
-  String get apiKeySheetHintGemini =>
-      'Paste a key from Google AI Studio. Text to translate is sent to Google.';
-
-  @override
-  String get apiKeySheetHintGroq =>
-      'Paste a key from the Groq Console. Text to translate is sent to Groq.';
-
-  @override
-  String get apiKeyDelete => 'Delete key';
-
-  @override
-  String apiKeyDeleteTitle(String brand) {
-    return 'Delete the $brand API key?';
-  }
-
-  @override
-  String apiKeyDeleteBody(String brand) {
-    return 'The key stored on this device is erased. Enter it again to use $brand.';
-  }
-
-  @override
-  String get apiKeySavedTested => 'Key saved and verified';
-
-  @override
-  String apiKeySavedUntested(String reason) {
-    return 'Key saved, but the check failed: $reason';
-  }
-
-  @override
-  String get gemmaHeading => 'ScreEn Translation AI';
-
-  @override
-  String get gemmaTagline => 'An on-device model tuned for game and UI text.';
-
-  @override
-  String get gemmaBadgeNone => 'Not downloaded';
-
-  @override
-  String get gemmaBadgeLoading => 'Downloading';
-
-  @override
-  String get gemmaBadgeReady => 'Ready';
-
-  @override
-  String get gemmaBadgeInUse => 'In use';
-
-  @override
-  String get gemmaDeviceBand => 'This device';
-
-  @override
-  String get gemmaRecommended => 'Recommended model';
-
-  @override
-  String gemmaRamBasis(String gb) {
-    return 'Based on ${gb}GB RAM';
-  }
-
-  @override
-  String get gemmaTierStandard => 'Standard';
-
-  @override
-  String get gemmaTierUnsupported => 'Not enough RAM';
-
-  @override
-  String get gemmaSizeRow => 'Model size';
-
-  @override
-  String gemmaAbout(String size) {
-    return 'About $size';
-  }
-
-  @override
-  String get gemmaFreeRow => 'Free storage';
-
-  @override
-  String get gemmaDownloadBand => 'Download';
-
-  @override
-  String get gemmaWifiOnly => 'Download on Wi-Fi only';
-
-  @override
-  String gemmaDownloadButton(String size) {
-    return 'Download model · about $size';
-  }
-
-  @override
-  String get gemmaProgressRow => 'Downloading model';
-
-  @override
-  String get gemmaModelBand => 'Model';
-
-  @override
-  String get gemmaVersionRow => 'Version';
-
-  @override
-  String get gemmaVersionValue => 'Gemma 3 1B · Standard';
-
-  @override
-  String get gemmaUsedRow => 'Space used';
-
-  @override
-  String get gemmaUpdateRow => 'Check for updates';
-
-  @override
-  String get gemmaUpToDate => 'Up to date';
-
-  @override
-  String get gemmaManageBand => 'Manage';
-
-  @override
-  String get gemmaDeleteRow => 'Delete model';
-
-  @override
-  String get gemmaDeleteRowSub => 'You can download it again later';
 
   @override
   String get learnStartTitle => 'Start studying';

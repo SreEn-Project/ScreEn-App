@@ -10,7 +10,6 @@ import '../../../../app/theme/theme_mode_provider.dart';
 import '../../../../core/l10n/labels.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../gemma/presentation/view_models/gemma_view_model.dart';
 import '../../../language/presentation/widgets/language_pair_bar.dart';
 import '../../../study_goal/presentation/view_models/study_record_view_model.dart';
 import '../../../vocabulary/presentation/view_models/word_view_mode.dart';
@@ -21,7 +20,6 @@ import '../view_models/auto_translate_view_model.dart';
 import '../view_models/capture_settings_view_model.dart';
 import '../view_models/data_view_model.dart';
 import '../view_models/display_settings_view_model.dart';
-import '../view_models/engine_order_view_model.dart';
 import '../view_models/hide_after_interaction_view_model.dart';
 import '../widgets/setting_sheets.dart';
 
@@ -34,7 +32,7 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return AppPage(
-      header: const AppHeader.blank(),
+      header: AppHeader.page(title: l10n.settingsTitle),
       topPadding: 0,
       withBottomNav: true,
       padding: EdgeInsets.zero,
@@ -79,8 +77,8 @@ class _TranslateSection extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.only(
-                left: AppTokens.pagePadding,
-                right: AppTokens.pagePadding,
+                left: AppTokens.rowPaddingH,
+                right: AppTokens.rowPaddingH,
                 top: AppTokens.space12,
               ),
               child: Row(
@@ -119,10 +117,11 @@ class _TranslateSection extends StatelessWidget {
               ),
             ),
             const LanguagePairBar(
+              inGroup: true,
               padding: EdgeInsets.fromLTRB(
-                AppTokens.pagePadding,
+                AppTokens.rowPaddingH,
                 AppTokens.space8,
-                AppTokens.pagePadding,
+                AppTokens.rowPaddingH,
                 AppTokens.rowPaddingV,
               ),
             ),
@@ -213,7 +212,7 @@ class _DataSection extends ConsumerWidget {
   }
 }
 
-/// 번역 설정 (시안 "번역 설정"): 언어 · 엔진 · 캡처 · 표시 · 자동 번역. 설정 허브와 플로팅 버튼에서 들어온다.
+/// 번역 설정 (시안 "번역 설정"): 언어 · 캡처 · 표시 · 자동 번역. 설정 허브와 플로팅 버튼에서 들어온다.
 /// 값은 네이티브 설정(DataStore)에 바로 저장되고 실행 중인 오버레이에 반영된다.
 class TranslateSettingsScreen extends StatelessWidget {
   const TranslateSettingsScreen({super.key});
@@ -227,45 +226,9 @@ class TranslateSettingsScreen extends StatelessWidget {
       topPadding: 0,
       children: const [
         LanguagePairBar(showChevron: false),
-        _EngineSection(),
         _CaptureSection(),
         _DisplaySection(),
         _AutoTranslateSection(),
-      ],
-    );
-  }
-}
-
-/// 번역 엔진: 사용할 엔진(우선순위) · 전용 번역 AI · 외부 AI 키.
-class _EngineSection extends ConsumerWidget {
-  const _EngineSection();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final engine = ref.watch(activeEngineProvider);
-    final gemmaReady =
-        ref.watch(gemmaViewModelProvider).value?.isReady ?? false;
-
-    return AppRowSection(
-      title: l10n.settingsSectionEngine,
-      children: [
-        AppSettingRow(
-          title: l10n.enginePickTitle,
-          value: l10n.engineShortName(engine),
-          onTap: () => context.push(AppRoutes.engines),
-        ),
-        AppSettingRow(
-          title: l10n.enginePrivateAi,
-          subtitle: l10n.enginePrivateAiHint,
-          value: gemmaReady ? l10n.engineReady : l10n.engineNotDownloaded,
-          onTap: () => context.push(AppRoutes.gemma),
-        ),
-        AppSettingRow(
-          title: l10n.externalKeysTitle,
-          subtitle: l10n.externalKeysHint,
-          onTap: () => context.push(AppRoutes.aiSetup),
-        ),
       ],
     );
   }
@@ -554,7 +517,7 @@ class _ThemeSection extends ConsumerWidget {
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: AppTokens.pagePadding,
+            horizontal: AppTokens.rowPaddingH,
             vertical: AppTokens.space12,
           ),
           child: AppSegmented<ThemeMode>(

@@ -116,9 +116,7 @@ Color cardEdgeColor(ColorScheme colors) => colors.brightness == Brightness.light
 
 /// 떠 보이는 카드 테두리: 라이트는 그림자를 돕는 아주 옅은 선, 다크는 구분선(층 나눔).
 Color floatEdgeColor(ColorScheme colors) =>
-    colors.brightness == Brightness.light
-    ? const Color(0x1414281E)
-    : colors.outline;
+    colors.brightness == Brightness.light ? Colors.transparent : colors.outline;
 
 /// 떠 보이는 카드 · tile 묶음의 그림자 (라이트만, 다크는 빈 목록).
 List<BoxShadow> tileShadow(BuildContext context) => context.tokens.cardShadow;

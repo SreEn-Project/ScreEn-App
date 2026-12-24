@@ -14,9 +14,19 @@ object OcrTinyTextFilter {
     const val TINY_HEIGHT_RATIO = 0.008f
     const val TINY_MIN_CONFIDENCE = 0.85f
 
+    /** 글자만으로 된 단어(공백 · 기호 · 숫자 없이 [WORD_MIN_LETTERS]자 이상, 한중일은 2자 이상)는 작아도 이 신뢰도면 남긴다 (#232). 단어표 · 목록의 단어가 빠지던 문제. */
+    const val WORD_MIN_CONFIDENCE = 0.6f
+    const val WORD_MIN_LETTERS = 3
+
+    /** 한중일 글자 3자 이상은 이 신뢰도부터. 실측에서 맞게 읽은 작은 줄이 0.4대까지 내려가고, 다른 언어를 잘못 읽은 줄은 0.3 이하였다. */
+    const val CJK_WORD_MIN_CONFIDENCE = 0.4f
+
     /** 라틴 글자만 있는 짧은 줄(이 글자 수 이하)은 [SHORT_MIN_CONFIDENCE] 미만이면 버린다. */
     const val SHORT_CHARS = 2
     const val SHORT_MIN_CONFIDENCE = 0.8f
+
+    /** 버튼 · 표시에 흔한 두 글자 낱말은 [WORD_MIN_CONFIDENCE]부터 남긴다. 실측에서 "OK"가 0.63~0.71로 읽혀 늘 빠졌다. */
+    private val SHORT_WORDS = setOf("OK", "Ok", "No", "NO", "On", "ON", "Go", "GO", "Up", "UP", "TV", "PC", "AM", "PM", "ID", "Hi", "My")
 
     fun filter(
         blocks: List<OcrBlock>,
@@ -31,14 +41,24 @@ object OcrTinyTextFilter {
         }
     }
 
+    private fun tinyMinConfidence(text: String): Float {
+        val t = text.trim()
+        // 어느 언어든 글자(문자)만으로 된 단어면 작아도 살린다. 한 글자가 한 단어인 한중일 글자는 2자부터 (#232).
+        val allLetters = t.isNotEmpty() && t.all { Character.isLetter(it) }
+        if (allLetters && t.length >= 3 && t.all { it.code >= 0x2E80 }) return CJK_WORD_MIN_CONFIDENCE
+        val minLetters = if (t.any { it.code >= 0x2E80 || it.code in 0x1100..0x11FF }) 2 else WORD_MIN_LETTERS
+        val plainWord = allLetters && t.length >= minLetters
+        return if (plainWord) WORD_MIN_CONFIDENCE else TINY_MIN_CONFIDENCE
+    }
+
     internal fun keep(line: OcrLine, referenceHeight: Float, height: Int?): Boolean {
         if (height != null && height > 0 && referenceHeight > 0f) {
             val ratio = height / referenceHeight
             if (ratio < DROP_HEIGHT_RATIO) return false
-            if (ratio < TINY_HEIGHT_RATIO && line.confidence < TINY_MIN_CONFIDENCE) return false
+            if (ratio < TINY_HEIGHT_RATIO && line.confidence < tinyMinConfidence(line.text)) return false
         }
         val letters = line.text.filter { !it.isWhitespace() }
-        if (letters.length <= SHORT_CHARS && letters.all { it.code < 0x2E80 } && line.confidence < SHORT_MIN_CONFIDENCE) {
+        if (letters.length <= SHORT_CHARS && letters.all { it.code < 0x2E80 } && line.confidence < (if (letters in SHORT_WORDS) WORD_MIN_CONFIDENCE else SHORT_MIN_CONFIDENCE)) {
             return false
         }
         return true

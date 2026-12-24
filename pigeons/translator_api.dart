@@ -13,10 +13,6 @@ import 'package:pigeon/pigeon.dart';
     dartPackageName: 'translation_poc_app',
   ),
 )
-/// 번역 엔진 (NA-11). mlKit = 기기 내 번역, gemini · groq = 내 API 키 (NA-13),
-/// gemma = 기기 안에서 도는 AI 모델 (Gemma, #174). 키 · 인터넷 없이 쓰지만 모델을 먼저 받아야 한다.
-enum EngineType { mlKit, gemini, groq, gemma }
-
 /// 캡처 범위 (NA-06). 1단계는 fullScreen만 동작.
 enum CaptureMode { fullScreen, dragRegion, fixedRegion }
 
@@ -42,7 +38,6 @@ class GlossaryEntry {
 class AppSettings {
   AppSettings({
     required this.targetLanguage,
-    required this.engine,
     required this.captureMode,
     required this.displayMode,
     required this.onboardingCompleted,
@@ -54,18 +49,14 @@ class AppSettings {
     required this.buttonSizeDp,
     required this.buttonOpacityPercent,
     required this.hasFixedRegion,
-    required this.ageConfirmed,
     required this.aiTone,
     required this.glossary,
     required this.sourceLanguage,
     required this.saveHistory,
-    required this.engineOrder,
-    required this.disabledEngines,
   });
 
   /// BCP-47 언어 코드. 예: "ko", "en", "ja".
   String targetLanguage;
-  EngineType engine;
   CaptureMode captureMode;
   DisplayMode displayMode;
   bool onboardingCompleted;
@@ -95,9 +86,6 @@ class AppSettings {
   /// 고정 영역이 저장돼 있다 (FL-08). 영역 자체는 네이티브 전용이다.
   bool hasFixedRegion;
 
-  /// 만 18세 이상임을 확인했다 (FL-09). 확인하기 전에는 AI 엔진을 고를 수 없다.
-  bool ageConfirmed;
-
   /// AI 번역 말투 (FL-11).
   AiTone aiTone;
 
@@ -109,12 +97,6 @@ class AppSettings {
 
   /// 번역 기록을 저장할지 (NA-23). 기본 켜짐.
   bool saveHistory;
-
-  /// 번역 엔진 우선순위 (ML Kit 포함). 위에서부터 시도한다.
-  List<EngineType> engineOrder;
-
-  /// 꺼 둔 AI 엔진. ML Kit은 끌 수 없다.
-  List<EngineType> disabledEngines;
 }
 
 /// 앱 테마. 네이티브 화면(플로팅 버튼 · 오버레이)이 같은 테마를 쓰도록 넘긴다.
@@ -130,9 +112,6 @@ abstract class SettingsHostApi {
 
   @async
   void setTargetLanguage(String languageCode);
-
-  @async
-  void setEngine(EngineType engine);
 
   @async
   void setCaptureMode(CaptureMode mode);
@@ -168,10 +147,6 @@ abstract class SettingsHostApi {
   @async
   void setOnboardingCompleted(bool completed);
 
-  /// 만 18세 이상 확인을 기록한다 (FL-09).
-  @async
-  void setAgeConfirmed(bool confirmed);
-
   @async
   void setAiTone(AiTone tone);
 
@@ -180,12 +155,6 @@ abstract class SettingsHostApi {
 
   @async
   void setSaveHistory(bool enabled);
-
-  @async
-  void setEngineOrder(List<EngineType> order);
-
-  @async
-  void setEngineEnabled(EngineType engine, bool enabled);
 
   /// 앱 캐시 폴더 용량 (바이트).
   @async
@@ -198,41 +167,6 @@ abstract class SettingsHostApi {
   /// 용어집 전체를 바꾼다 (FL-11). 네이티브가 빈 칸 · 중복 · 개수를 정리해 저장한다.
   @async
   void setGlossary(List<GlossaryEntry> entries);
-
-  /// 저장된 AI 번역 API 키 (NA-13). 없으면 null. 설정 화면에서 가려서 보여 주고 고치게 하려고 내보낸다.
-  @async
-  String? getApiKey(EngineType engine);
-
-  /// API 키를 Keystore로 암호화해 기기에만 저장한다.
-  @async
-  void setApiKey(EngineType engine, String apiKey);
-
-  @async
-  void clearApiKey(EngineType engine);
-
-  /// 입력한 키로 아주 짧은 번역을 해 본다 (NA-13). 성공이면 null, 실패면 서비스가 알려 준 이유(사람이 읽는 문장).
-  @async
-  String? testApiKey(EngineType engine, String apiKey);
-
-  /// API 키 접근 PIN이 켜져 있는지 (NA-13).
-  @async
-  bool isApiKeyPinEnabled();
-
-  /// 4자리 PIN이 맞는지. PIN이 없으면 true.
-  @async
-  bool verifyApiKeyPin(String pin);
-
-  /// PIN을 켜거나 바꾼다. 이미 PIN이 있으면 [currentPin]이 맞아야 하고, 틀리면 false.
-  @async
-  bool setApiKeyPin(String newPin, String? currentPin);
-
-  /// PIN을 끈다. [currentPin]이 맞아야 하고, 틀리면 false.
-  @async
-  bool clearApiKeyPin(String currentPin);
-
-  /// PIN 분실: 키와 PIN을 함께 지운다.
-  @async
-  void resetApiKeyProtection();
 }
 
 /// 언어 모델 관리 (FL-05, NA-12). 모델의 원본은 ML Kit이 기기에 받아 둔 파일이다.
@@ -249,84 +183,6 @@ abstract class ModelHostApi {
 
   @async
   void deleteLanguage(String languageCode);
-}
-
-/// Gemma 온디바이스 모델 상태 (#174).
-enum GemmaState { notDownloaded, downloading, ready }
-
-/// Gemma 모델 받기 실패 이유. none = 실패 없음.
-enum GemmaError {
-  none,
-
-  /// 모델이 잠겨 있어 Hugging Face 토큰이 필요하다 (토큰 없음 · 잘못된 토큰).
-  tokenRequired,
-
-  /// 토큰은 맞지만 Gemma 사용 조건(라이선스)에 동의하지 않았다.
-  licenseNotAccepted,
-
-  /// Wi-Fi 전용인데 Wi-Fi가 아니거나, 네트워크가 끊겼다.
-  network,
-  notEnoughSpace,
-  unknown,
-}
-
-/// Gemma 온디바이스 모델 상태 한 장 (#174). 받는 중에는 화면이 주기적으로 불러 진행률을 갱신한다.
-class GemmaStatus {
-  GemmaStatus({
-    required this.state,
-    required this.downloadedBytes,
-    required this.totalBytes,
-    required this.error,
-    required this.hasToken,
-    required this.deviceRamMb,
-    required this.minRamMb,
-    required this.freeBytes,
-  });
-
-  GemmaState state;
-
-  /// 받은 크기와 전체 크기 (바이트). 전체를 모르면 대략의 크기.
-  int downloadedBytes;
-  int totalBytes;
-
-  /// 마지막 받기가 실패했을 때의 이유. 받기를 다시 시작하면 none으로 돌아간다.
-  GemmaError error;
-
-  /// Hugging Face 토큰이 저장돼 있다. 토큰 값은 Flutter로 내보내지 않는다.
-  bool hasToken;
-
-  /// 기기 전체 메모리와 모델을 돌리는 데 필요한 최소 메모리 (MB). 모자라면 받기를 막는다.
-  int deviceRamMb;
-  int minRamMb;
-
-  /// 모델을 둘 저장공간의 남은 크기 (바이트).
-  int freeBytes;
-}
-
-/// Gemma 온디바이스 번역 모델 관리 (#174): 받기 · 취소 · 삭제 · Hugging Face 토큰.
-@HostApi()
-abstract class GemmaHostApi {
-  @async
-  GemmaStatus getStatus();
-
-  /// 모델 받기를 시작하고 바로 돌아온다 (진행률은 [getStatus]). 이미 받는 중이면 무시. 이어받기를 지원한다.
-  @async
-  void startDownload(bool wifiOnly);
-
-  /// 받기를 멈춘다. 받던 파일은 이어받을 수 있게 남긴다.
-  @async
-  void cancelDownload();
-
-  /// 받은 모델과 받던 파일을 지운다.
-  @async
-  void deleteModel();
-
-  /// Hugging Face 토큰을 Keystore로 암호화해 기기에만 저장한다.
-  @async
-  void setHuggingFaceToken(String token);
-
-  @async
-  void clearHuggingFaceToken();
 }
 
 /// 문의 메일 한 통. [recipient]가 비면 메일 앱에서 직접 넣는다.
@@ -420,7 +276,6 @@ class TranslationRecord {
     required this.translated,
     required this.sourceLanguage,
     required this.targetLanguage,
-    required this.engine,
     required this.createdAtMs,
   });
 
@@ -429,7 +284,6 @@ class TranslationRecord {
   String translated;
   String sourceLanguage;
   String targetLanguage;
-  EngineType engine;
 
   /// 마지막으로 번역한 시각 (epoch ms).
   int createdAtMs;

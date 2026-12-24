@@ -2,14 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme/app_tokens.dart';
 import '../../app/theme/app_type.dart';
-import 'app_card.dart';
 import 'pressable.dart';
 
-/// 섹션 띠 높이 (시안 44).
-const double _bandHeight = 44;
-
-/// 화면 끝까지 닿는 섹션 띠 (리디자인 #188): 회녹색 바탕 + 위아래 가는 선 + 초록 작은 제목.
-/// 오른쪽에 "전체 보기" 같은 [trailing]을 둘 수 있다. 화면 좌우 여백 밖으로 넓힌다.
+/// 구역 제목 (2026-12-24 시안 `.sbn`): 띠를 깔지 않고 여백과 회색 글자로 나눈다.
+/// 왼쪽은 구역 묶음 안쪽 글자에 맞춰 24. 오른쪽에 "전체 보기" 같은 [trailing]을 둘 수 있다.
+/// 이름은 예전 띠 때문에 남아 있다.
 class AppSectionBand extends StatelessWidget {
   const AppSectionBand(
     this.title, {
@@ -17,6 +14,7 @@ class AppSectionBand extends StatelessWidget {
     this.count,
     this.trailing,
     this.onTap,
+    this.first = false,
   });
 
   final String title;
@@ -25,19 +23,22 @@ class AppSectionBand extends StatelessWidget {
   final String? count;
   final Widget? trailing;
 
-  /// 띠 전체를 눌러 접기 · 펴기 같은 동작을 할 때.
+  /// 제목 전체를 눌러 접기 · 펴기 같은 동작을 할 때.
   final VoidCallback? onTap;
+
+  /// 화면 맨 위 첫 구역이면 위 여백을 줄인다.
+  final bool first;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final band = Container(
-      height: _bandHeight,
-      padding: const EdgeInsets.symmetric(horizontal: AppTokens.pagePadding),
-      decoration: BoxDecoration(
-        color: colors.surfaceContainer,
-        border: Border.symmetric(horizontal: BorderSide(color: colors.outline)),
+    final band = Padding(
+      padding: EdgeInsets.fromLTRB(
+        AppTokens.pagePadding + AppTokens.space4,
+        first ? AppTokens.space8 : AppTokens.space24,
+        AppTokens.pagePadding + AppTokens.space4,
+        AppTokens.space8,
       ),
       child: Row(
         children: [
@@ -49,17 +50,14 @@ class AppSectionBand extends StatelessWidget {
                   if (count != null)
                     TextSpan(
                       text: ' $count',
-                      style: TextStyle(
-                        color: colors.onSurfaceVariant,
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: const TextStyle(fontWeight: FontWeight.w500),
                     ),
                 ],
               ),
               style: theme.textTheme.labelMedium?.copyWith(
-                fontSize: AppType.caption,
-                color: colors.primary,
-                fontWeight: FontWeight.w700,
+                fontSize: AppType.body,
+                color: colors.onSurfaceVariant,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),
@@ -72,40 +70,55 @@ class AppSectionBand extends StatelessWidget {
   }
 }
 
-/// 화면 끝까지 닿는 tile 묶음 (리디자인 #188): 행 사이 구분선, 묶음 전체가 짧은 그림자로 떠 보인다.
-/// [elevated]가 false면 흰 바탕에 붙는다 (구분선만).
+/// 행 묶음 (2026-12-24 시안 `.gcard`): 옅은 면(surface2) 하나에 모서리 20, 그림자 · 테두리 없음.
+/// 행 사이에는 안쪽으로 들어간 얇은 선 하나. 화면 좌우 20에 맞춘다([inset]).
+/// 부모에 이미 좌우 여백이 있으면 `inset: false`.
 class AppTileGroup extends StatelessWidget {
-  const AppTileGroup({super.key, required this.children, this.elevated = true});
+  const AppTileGroup({super.key, required this.children, this.inset = true});
 
   final List<Widget> children;
-  final bool elevated;
+  final bool inset;
+
+  /// 묶음 모서리.
+  static const double radius = 20;
+
+  /// 행 사이 선의 좌우 들여쓰기.
+  static const double dividerInset = AppTokens.space16;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surface,
-        boxShadow: elevated ? tileShadow(context) : null,
-        border: elevated && context.tokens.usesBorders
-            ? Border.symmetric(horizontal: BorderSide(color: colors.outline))
-            : null,
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: inset ? AppTokens.pagePadding : 0,
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (var i = 0; i < children.length; i++) ...[
-            if (i > 0) Container(height: 1, color: colors.outlineVariant),
-            children[i],
-          ],
-        ],
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: ColoredBox(
+          color: colors.surfaceContainer,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 0; i < children.length; i++) ...[
+                if (i > 0)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: dividerInset,
+                    ),
+                    child: Container(height: 1, color: colors.outline),
+                  ),
+                children[i],
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }
 }
 
-/// 수채화 파스텔 카드 (리디자인 #188): 그라데이션 면 + 같은 계열 색 그림자, 모서리 16.
+/// 파스텔 카드: 옅은 한 색 면 + 옅은 회색 그림자(색 번짐 없음), 모서리 16.
 /// 홈 바로가기 · 학습 방식 카드처럼 눌러서 들어가는 덩어리에 쓴다.
 class AppPastelCard extends StatelessWidget {
   const AppPastelCard({
@@ -134,7 +147,7 @@ class AppPastelCard extends StatelessWidget {
     final card = Container(
       padding: padding,
       decoration: BoxDecoration(
-        gradient: style.surface,
+        color: style.tile,
         borderRadius: BorderRadius.circular(radius),
         border: selected ? Border.all(color: colors.primary, width: 2) : null,
         boxShadow: style.shadow,
