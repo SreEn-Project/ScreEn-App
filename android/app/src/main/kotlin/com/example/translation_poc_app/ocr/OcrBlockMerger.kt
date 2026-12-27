@@ -27,6 +27,9 @@ object OcrBlockMerger {
      */
     const val MAX_WIDE_GAP_RATIO = 1.3f
 
+    /** 줄 간격이 넓은 한중일 줄을 문단으로 묶으려면 앞 줄이 적어도 이만큼의 글자(여덟)여야 한다 (표의 칸을 세로로 묶지 않으려는 안전장치). */
+    const val MIN_WIDE_GAP_CJK_CHARS = 8
+
     /** 줄 높이가 이 비율 이상 달라지면 다른 글자 크기(제목 ↔ 본문)로 본다. */
     const val MIN_HEIGHT_RATIO = 0.75f
 
@@ -34,7 +37,8 @@ object OcrBlockMerger {
     const val MAX_LEFT_SHIFT_RATIO = 1.0f
 
     /** 위에서 아래로, 화면 순서대로 정렬한 [blocks] 중 이어지는 것을 합친다. 좌표 없는 블록은 그대로 둔다. */
-    fun merge(input: List<OcrBlock>): List<OcrBlock> {
+    fun merge(raw: List<OcrBlock>): List<OcrBlock> {
+        val input = splitLoose(raw.map(::orderVertical))
         if (input.size < 2) return input
         val blocks = absorbContained(input)
         if (blocks.size < 2) return blocks
@@ -52,6 +56,71 @@ object OcrBlockMerger {
         }
         return result
     }
+
+    /**
+     * ML Kit이 한 블록으로 묶었어도 줄 사이가 넓고 문단처럼 이어지지 않으면(표의 칸 · 목록 항목) 그 사이에서 가른다 (#256).
+     * 문단 판단은 [continues]와 같다: 간격이 [MAX_GAP_RATIO]를 넘으면 글자 크기 · 왼쪽 맞춤 · 줄 길이가 맞아야 문단이다.
+     * 가른 조각 중 문단인 것은 [merge]가 다시 묶는다.
+     */
+    fun splitLoose(blocks: List<OcrBlock>): List<OcrBlock> = blocks.flatMap { block ->
+        if (block.lines.size < 2) return@flatMap listOf(block)
+        val pieces = mutableListOf(mutableListOf(block.lines.first()))
+        for (i in 1 until block.lines.size) {
+            val a = block.lines[i - 1]
+            val b = block.lines[i]
+            val label = i == 1 && a.bounds != null && b.bounds != null && labelAbove(a.bounds.toBox(), a.text, b.bounds.toBox())
+            if (label || looseBetween(a, b)) pieces += mutableListOf(b) else pieces.last() += b
+        }
+        if (pieces.size == 1) listOf(block) else pieces.map { lines ->
+            val rects = lines.mapNotNull { it.bounds }
+            val union = if (rects.isEmpty()) null else Rect(rects.minOf { it.left }, rects.minOf { it.top }, rects.maxOf { it.right }, rects.maxOf { it.bottom })
+            OcrBlock(lines.joinToString("\n") { it.text }, union, lines, block.language)
+        }
+    }
+
+    /** 세로쓰기 블록(줄이 폭보다 훨씬 길다)은 줄을 오른쪽에서 왼쪽 순서로 읽는다. ML Kit은 왼쪽부터 주어 문장이 뒤집힌다 (#256). */
+    fun orderVertical(block: OcrBlock): OcrBlock {
+        if (block.lines.size < 2) return block
+        val vertical = block.lines.count { l -> l.bounds?.let { it.height() > it.width() * 1.5f && l.text.length >= 3 } == true }
+        if (vertical * 2 <= block.lines.size) return block
+        val ordered = block.lines.sortedByDescending { it.bounds?.left ?: Int.MIN_VALUE }
+        if (ordered == block.lines) return block
+        return block.copy(text = ordered.joinToString("\n") { it.text }, lines = ordered)
+    }
+
+    private fun looseBetween(a: OcrLine, b: OcrLine): Boolean {
+        val ba = a.bounds?.toBox() ?: return false
+        val bb = b.bounds?.toBox() ?: return false
+        return looseBetween(ba, a.text, bb)
+    }
+
+    /** 순수 판단. 위 줄 [ba]([textA])와 아래 줄 [bb] 사이가 한 문단 안이 아니라 따로 번역할 항목 경계인가. */
+    fun looseBetween(ba: Box, textA: String, bb: Box): Boolean {
+        if (ba.height <= 0 || bb.height <= 0) return false
+        val avg = (ba.height + bb.height) / 2f
+        val gap = bb.top - ba.bottom
+        if (gap <= avg * MAX_GAP_RATIO) return false
+        if (shortCjk(textA.trim())) return true
+        val heightRatio = minOf(ba.height, bb.height).toFloat() / maxOf(ba.height, bb.height)
+        val tight = heightRatio >= 0.9f && kotlin.math.abs(ba.left - bb.left) <= avg * 0.5f && ba.right >= bb.right - avg * 3f
+        return !tight
+    }
+
+    /** 짧은 이름 · 제목 줄이 훨씬 긴 본문 줄 위에 왼쪽을 맞춰 있는가 (게임 대사의 화자 이름 등). 순수 판단. */
+    fun labelAbove(a: Box, textA: String, b: Box): Boolean {
+        val t = textA.trim()
+        if (t.isEmpty() || t.last() in SENTENCE_END || t.last() in ",、，") return false
+        val cjk = t.any { it.code >= 0x2E80 }
+        val short = if (cjk) t.length <= 6 else t.length <= 14 && t.count { it.isWhitespace() } <= 1
+        if (!short || a.height <= 0 || b.height <= 0) return false
+        val avg = (a.height + b.height) / 2f
+        if (minOf(a.height, b.height).toFloat() / maxOf(a.height, b.height) < MIN_HEIGHT_RATIO) return false
+        if (b.top < a.bottom - avg * 0.5f || b.top - a.bottom > avg * MAX_GAP_RATIO) return false
+        if (kotlin.math.abs(a.left - b.left) > avg) return false
+        return b.width >= a.width * 2.2f && b.width >= a.width + avg * 3
+    }
+
+    private fun shortCjk(line: String) = line.length < MIN_WIDE_GAP_CJK_CHARS && line.any { it.code >= 0x2E80 }
 
     private fun continues(a: OcrBlock, b: OcrBlock, wideLimit: Float): Boolean {
         val boxA = a.bounds?.toBox() ?: return false
@@ -74,6 +143,8 @@ object OcrBlockMerger {
         wideLimit: Float = MAX_WIDE_GAP_RATIO,
     ): Boolean {
         if (lineHeightA <= 0 || lineHeightB <= 0) return false
+        // 대사 위의 화자 이름 · 본문 위의 짧은 제목은 따로 번역한다 (#256).
+        if (!textA.trim().contains('\n') && labelAbove(a, textA, b)) return false
         // 단어 하나뿐인 줄끼리는 문단이 아니라 단어표 · 목록의 행이다 (영어 단어장 등). 각각 따로 번역한다 (#232).
         val lastA = textA.trimEnd().substringAfterLast('\n').trim()
         val firstB = textB.trimStart().substringBefore('\n').trim()
@@ -90,6 +161,8 @@ object OcrBlockMerger {
         val overlap = minOf(a.right, b.right) - maxOf(a.left, b.left)
         if (overlap < minOf(a.width, b.width) * 0.5f) return false
         if (wideGap) {
+            // 한 줄이 여덟 글자도 안 되는 한중일 줄은 문단의 줄이 아니라 표의 칸 · 목록 항목이다 (#256).
+            if (shortCjk(lastA)) return false
             val tight = heightRatio >= 0.9f &&
                 kotlin.math.abs(a.left - b.left) <= avg * 0.5f &&
                 a.right >= b.right - avg * 3f

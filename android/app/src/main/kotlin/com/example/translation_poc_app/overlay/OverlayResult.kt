@@ -15,10 +15,12 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -239,17 +241,31 @@ internal fun OverlayResult(
             }
         }
         if (pending.isEmpty() && items.isNotEmpty()) {
-            BasicText(
-                stringResource(R.string.result_overlay_hint),
-                style = OverlayTheme.caption.copy(color = Color.White),
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .windowInsetsPadding(WindowInsets.navigationBars)
-                    .padding(bottom = 24.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(colors.onSurface.copy(alpha = 0.8f))
-                    .padding(horizontal = 14.dp, vertical = 6.dp),
-            )
+            // 안내 띠가 번역 막(게임 대사 등 화면 아래의 번역)을 가리지 않게 자리를 고른다 (#256).
+            val navBottom = WindowInsets.navigationBars.getBottom(density).toFloat()
+            val statusTop = WindowInsets.statusBars.getTop(density).toFloat()
+            val spot = remember(allBoxes, widthPx, heightPx, navBottom, statusTop) {
+                OverlayHint.spot(
+                    allBoxes, widthPx, heightPx,
+                    pillWidth = minOf(widthPx * 0.8f, with(density) { 280.dp.toPx() }),
+                    pillHeight = with(density) { 32.dp.toPx() },
+                    bottomInset = navBottom, topInset = statusTop,
+                    margin = with(density) { 24.dp.toPx() },
+                )
+            }
+            if (spot != HintSpot.HIDDEN) {
+                BasicText(
+                    stringResource(R.string.result_overlay_hint),
+                    style = OverlayTheme.caption.copy(color = Color.White),
+                    modifier = Modifier
+                        .align(if (spot == HintSpot.BOTTOM) Alignment.BottomCenter else Alignment.TopCenter)
+                        .then(if (spot == HintSpot.BOTTOM) Modifier.windowInsetsPadding(WindowInsets.navigationBars) else Modifier.windowInsetsPadding(WindowInsets.statusBars))
+                        .padding(if (spot == HintSpot.BOTTOM) PaddingValues(bottom = 24.dp) else PaddingValues(top = 24.dp))
+                        .clip(RoundedCornerShape(50))
+                        .background(colors.onSurface.copy(alpha = 0.8f))
+                        .padding(horizontal = 14.dp, vertical = 6.dp),
+                )
+            }
         }
     }
 }
