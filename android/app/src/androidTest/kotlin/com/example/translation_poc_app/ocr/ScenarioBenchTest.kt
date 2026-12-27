@@ -142,6 +142,28 @@ class ScenarioBenchTest {
         add(vertical("세로쓰기 일본어", listOf("吾輩は猫である。", "名前はまだ無い。", "どこで生れたか"), 48f))
     }
 
+    /** 같은 장면을 다른 해상도(작은 폰 · 태블릿)로 줄이거나 키운다. 글자와 정답 상자가 같이 바뀐다. [lossy]면 JPEG로 눌러 영상 캡처처럼 만든다. */
+    private fun scaled(scene: Scene, factor: Float, label: String, lossy: Boolean = false): Scene {
+        var bmp = if (factor == 1f) scene.bitmap else Bitmap.createScaledBitmap(scene.bitmap, (scene.bitmap.width * factor).toInt(), (scene.bitmap.height * factor).toInt(), true)
+        if (lossy) {
+            val bytes = java.io.ByteArrayOutputStream().also { bmp.compress(Bitmap.CompressFormat.JPEG, 55, it) }.toByteArray()
+            bmp = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+        }
+        val truths = scene.truths.map { t -> Truth(t.text, Rect((t.box.left * factor).toInt(), (t.box.top * factor).toInt(), (t.box.right * factor).toInt(), (t.box.bottom * factor).toInt()), t.group) }
+        return Scene("${scene.name} [$label]", bmp, truths)
+    }
+
+    private fun allScenes(): List<Scene> {
+        val only = androidx.test.platform.app.InstrumentationRegistry.getArguments().getString("profiles") ?: "base"
+        val base = scenes()
+        return buildList {
+            if ("base" in only) addAll(base)
+            if ("small" in only) addAll(base.map { scaled(it, 0.667f, "작은 폰 720") })
+            if ("tablet" in only) addAll(base.map { scaled(it, 1.5f, "태블릿 1620") })
+            if ("lossy" in only) addAll(base.map { scaled(it, 1f, "영상 캡처(JPEG 55)", lossy = true) })
+        }
+    }
+
     // ---- 평가 ----
 
     private fun squash(s: String) = s.replace('歲', '歳').filter { !it.isWhitespace() }.lowercase().trim('.', '|', '、', '。')
@@ -165,7 +187,7 @@ class ScenarioBenchTest {
         var scenesPassed = 0; var structFail = 0; var noise = 0; var total = 0
         ScreenTextRecognizer().use { pipeline ->
             runBlocking { pipeline.warmUp() }
-            for (scene in scenes()) {
+            for (scene in allScenes()) {
                 total++
                 androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext.getExternalFilesDir(null)?.let { dir ->
                     java.io.FileOutputStream(java.io.File(dir, "scene${total}.png")).use { scene.bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
