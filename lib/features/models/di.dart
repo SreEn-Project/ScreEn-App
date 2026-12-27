@@ -27,6 +27,10 @@ DownloadModel downloadModel(Ref ref) =>
     DownloadModel(ref.watch(modelRepositoryProvider));
 
 @riverpod
+PrefetchModels prefetchModels(Ref ref) =>
+    PrefetchModels(ref.watch(modelRepositoryProvider));
+
+@riverpod
 DeleteModel deleteModel(Ref ref) =>
     DeleteModel(ref.watch(modelRepositoryProvider));
 

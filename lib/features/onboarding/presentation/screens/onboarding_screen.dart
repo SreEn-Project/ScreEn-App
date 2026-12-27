@@ -51,6 +51,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   Future<void> _finish() async {
     await ref.read(completeOnboardingProvider)();
+    // 고른 언어(또는 기본 언어)의 번역 모델을 미리 받아 둔다 (NA-12).
+    await ref.read(targetLanguageViewModelProvider.notifier).prefetchModels();
     if (mounted) context.go(AppRoutes.permission);
   }
 

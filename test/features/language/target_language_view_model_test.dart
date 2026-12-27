@@ -2,14 +2,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:translation_poc_app/features/language/presentation/view_models/target_language_view_model.dart';
+import 'package:translation_poc_app/features/models/di.dart';
+import 'package:translation_poc_app/features/models/domain/repositories/model_repository.dart';
+import 'package:translation_poc_app/features/models/presentation/view_models/language_models_view_model.dart';
 import 'package:translation_poc_app/features/settings/di.dart';
 import 'package:translation_poc_app/features/settings/domain/entities/translator_settings.dart';
 import 'package:translation_poc_app/features/settings/domain/repositories/settings_repository.dart';
 
 class _MockSettingsRepository extends Mock implements SettingsRepository {}
 
+class _MockModelRepository extends Mock implements ModelRepository {}
+
 void main() {
   late _MockSettingsRepository repository;
+  late _MockModelRepository models;
   late ProviderContainer container;
 
   setUp(() {
@@ -21,8 +27,15 @@ void main() {
     when(() => repository.setTargetLanguage(any())).thenAnswer((_) async {});
     when(() => repository.setWifiOnlyModelDownload(any()))
         .thenAnswer((_) async {});
+    models = _MockModelRepository();
+    when(() => models.downloaded()).thenAnswer((_) async => {'ko'});
+    when(() => models.download(any(), wifiOnly: any(named: 'wifiOnly')))
+        .thenAnswer((_) async {});
     container = ProviderContainer(
-      overrides: [settingsRepositoryProvider.overrideWithValue(repository)],
+      overrides: [
+        settingsRepositoryProvider.overrideWithValue(repository),
+        modelRepositoryProvider.overrideWithValue(models),
+      ],
     );
   });
 
@@ -45,5 +58,18 @@ void main() {
         .setEnabled(false);
 
     verify(() => repository.setWifiOnlyModelDownload(false)).called(1);
+  });
+
+  test('미리 받기가 끝나면 언어 모델 목록을 다시 읽는다', () async {
+    container.listen(languageModelsViewModelProvider, (_, _) {});
+    final before = await container.read(languageModelsViewModelProvider.future);
+    expect(before.installed, {'ko'});
+
+    when(() => models.downloaded()).thenAnswer((_) async => {'ko', 'ja', 'en'});
+    await container.read(targetLanguageViewModelProvider.notifier).select('ja');
+    await Future<void>.delayed(Duration.zero);
+    final after = await container.read(languageModelsViewModelProvider.future);
+
+    expect(after.installed, {'ko', 'ja', 'en'});
   });
 }
