@@ -92,7 +92,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     }
 
     return AppPage(
-      header: const AppHeader.blank(),
       withBottomNav: true,
       padding: EdgeInsets.zero,
       topPadding: 28,
@@ -114,7 +113,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         const Padding(padding: side, child: WordOfTheDayCard()),
         const SizedBox(height: 20),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppTokens.space12),
+          padding: side,
           child: _ShortcutGrid(
             tiles: [
               _Shortcut(
@@ -230,110 +229,106 @@ class _StudyRecord extends StatelessWidget {
     final summary = l10n.homeMemorizedRatio(memorized, words);
     final at = summary.indexOf('$memorized');
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: colors.outlineVariant)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: 14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: side,
-              child: SectionLabel(
-                l10n.homeStudyRecord,
-                actionLabel: l10n.vocabTitle,
-                onAction: onOpen,
-              ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: side,
+            child: SectionLabel(
+              l10n.homeStudyRecord,
+              headline: true,
+              actionLabel: l10n.vocabTitle,
+              onAction: onOpen,
             ),
-            const SizedBox(height: AppTokens.space8),
-            Padding(
-              padding: side,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text.rich(
-                          TextSpan(
-                            children: [
-                              TextSpan(
-                                text: '${streak.current}',
-                                style: theme.textTheme.displaySmall?.copyWith(
-                                  fontSize: AppType.hero,
-                                  height: 1.1,
-                                  fontWeight: FontWeight.w700,
-                                  color: colors.onPrimaryContainer,
-                                ),
-                              ),
-                              TextSpan(
-                                text: ' ${l10n.homeStreakUnit}',
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  fontSize: AppType.titleL,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Text(streakHint, style: sub),
-                      ],
-                    ),
-                  ),
-                  AppProgressRing(
-                    value: ratio,
-                    label: '${(ratio * 100).round()}%',
-                  ),
-                ],
-              ),
-            ),
-            gap,
-            Padding(
-              padding: side,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text.rich(
-                      TextSpan(
-                        children: [
-                          if (at < 0)
-                            TextSpan(text: summary)
-                          else ...[
-                            TextSpan(text: summary.substring(0, at)),
+          ),
+          const SizedBox(height: AppTokens.space8),
+          Padding(
+            padding: side,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text.rich(
+                        TextSpan(
+                          children: [
                             TextSpan(
-                              text: '$memorized',
-                              style: TextStyle(
+                              text: '${streak.current}',
+                              style: theme.textTheme.displaySmall?.copyWith(
+                                fontSize: AppType.hero,
+                                height: 1.1,
                                 fontWeight: FontWeight.w700,
-                                color: colors.onSurface,
+                                color: colors.onPrimaryContainer,
                               ),
                             ),
                             TextSpan(
-                              text: summary.substring(at + '$memorized'.length),
+                              text: ' ${l10n.homeStreakUnit}',
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontSize: AppType.titleL,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ],
-                        ],
+                        ),
                       ),
+                      Text(streakHint, style: sub),
+                    ],
+                  ),
+                ),
+                AppProgressRing(
+                  value: ratio,
+                  label: '${(ratio * 100).round()}%',
+                ),
+              ],
+            ),
+          ),
+          gap,
+          Padding(
+            padding: side,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        if (at < 0)
+                          TextSpan(text: summary)
+                        else ...[
+                          TextSpan(text: summary.substring(0, at)),
+                          TextSpan(
+                            text: '$memorized',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: colors.onSurface,
+                            ),
+                          ),
+                          TextSpan(
+                            text: summary.substring(at + '$memorized'.length),
+                          ),
+                        ],
+                      ],
+                    ),
+                    style: sub,
+                  ),
+                ),
+                if (topBook != null)
+                  Flexible(
+                    child: Text(
+                      l10n.homeTopBook(topBook!.name),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: sub,
                     ),
                   ),
-                  if (topBook != null)
-                    Flexible(
-                      child: Text(
-                        l10n.homeTopBook(topBook!.name),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: sub,
-                      ),
-                    ),
-                ],
-              ),
+              ],
             ),
-            gap,
-            WeekStrip(streak: streak, ratios: ratios),
-          ],
-        ),
+          ),
+          gap,
+          WeekStrip(streak: streak, ratios: ratios),
+        ],
       ),
     );
   }
@@ -454,6 +449,8 @@ class _WrongWords extends StatelessWidget {
 }
 
 /// 파스텔 바로가기 2×2 (시안: 모서리 20 · 높이 96 · 제목 위 18 · 보조 글자 12 회색).
+const double _tileGap = 10;
+
 class _ShortcutGrid extends StatelessWidget {
   const _ShortcutGrid({required this.tiles});
 
@@ -530,11 +527,11 @@ class _ShortcutGrid extends StatelessWidget {
     return Column(
       children: [
         for (var r = 0; r < tiles.length; r += 2) ...[
-          if (r > 0) const SizedBox(height: AppTokens.space12),
+          if (r > 0) const SizedBox(height: _tileGap),
           Row(
             children: [
               tile(tiles[r]),
-              const SizedBox(width: AppTokens.space12),
+              const SizedBox(width: _tileGap),
               if (r + 1 < tiles.length) tile(tiles[r + 1]) else const Spacer(),
             ],
           ),
@@ -644,7 +641,7 @@ class _RecentSectionState extends ConsumerState<_RecentSection>
             scale: 0.99,
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: AppTokens.pagePadding,
+                horizontal: AppTokens.rowPaddingH,
                 vertical: AppTokens.space12,
               ),
               child: Row(

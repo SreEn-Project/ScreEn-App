@@ -86,7 +86,7 @@ class _MyWordbooksScreenState extends ConsumerState<MyWordbooksScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final model = ref.read(wordbooksViewModelProvider.notifier);
-    final books = ref.watch(wordbooksViewModelProvider).value;
+    final books = ref.watch(myWordbooksProvider).value;
     final samples = ref.watch(wordbookSamplesProvider).value ?? const {};
     final labels = {
       _Order.recent: l10n.vocabMineRecent,

@@ -174,23 +174,24 @@ class WordbookDetailScreen extends ConsumerWidget {
                             ),
                     )
                   else
-                    SliverToBoxAdapter(
-                      child: AppTileGroup(
-                        children: [
-                          for (final word in words)
-                            WordCard(
-                              word: word,
-                              onTap: () async {
-                                await context.push(AppRoutes.wordPath(word.id));
-                                // 상세에서 지우거나 옮겼을 수 있다.
-                                await model.refresh();
-                              },
-                              mode: viewMode,
-                              onMore: (anchor) =>
-                                  _showActions(context, anchor, ref, word),
-                            ),
-                        ],
-                      ),
+                    // 기본 제공 단어장은 수천 개라 보이는 줄만 그린다.
+                    AppTileSliver(
+                      itemCount: words.length,
+                      itemBuilder: (context, i) {
+                        final word = words[i];
+                        return WordCard(
+                          key: ValueKey(word.id),
+                          word: word,
+                          onTap: () async {
+                            await context.push(AppRoutes.wordPath(word.id));
+                            // 상세에서 지우거나 옮겼을 수 있다.
+                            await model.refresh();
+                          },
+                          mode: viewMode,
+                          onMore: (anchor) =>
+                              _showActions(context, anchor, ref, word),
+                        );
+                      },
                     ),
                   if (words.isNotEmpty)
                     const SliverToBoxAdapter(
@@ -203,15 +204,18 @@ class WordbookDetailScreen extends ConsumerWidget {
             AppBottomBar(
               child: Row(
                 children: [
-                  Expanded(
-                    child: AppButton.secondary(
-                      label: l10n.vocabAddWord,
-                      quietBorder: true,
-                      height: 52,
-                      onPressed: () => _addWord(context, model),
+                  // 기본 제공 단어장에는 단어를 직접 담지 않는다 (AD-24).
+                  if (!(book?.isBuiltIn ?? false)) ...[
+                    Expanded(
+                      child: AppButton.secondary(
+                        label: l10n.vocabAddWord,
+                        quietBorder: true,
+                        height: 52,
+                        onPressed: () => _addWord(context, model),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 10),
+                    const SizedBox(width: 10),
+                  ],
                   Expanded(
                     child: AppButton(
                       label: l10n.vocabTakeTest,
@@ -262,7 +266,8 @@ class WordbookDetailScreen extends ConsumerWidget {
       context,
       anchor: anchor,
       items: [
-        AppMenuItem(value: _BookAction.edit, label: l10n.vocabMenuEdit),
+        if (!book.isBuiltIn)
+          AppMenuItem(value: _BookAction.edit, label: l10n.vocabMenuEdit),
         AppMenuItem(
           value: _BookAction.delete,
           label: l10n.vocabMenuDeleteBook,
@@ -283,7 +288,9 @@ class WordbookDetailScreen extends ConsumerWidget {
                 ? '${book.name}${objectParticle(book.name)}'
                 : book.name,
           ),
-          body: l10n.vocabDeleteBookBody,
+          body: book.isBuiltIn
+              ? l10n.builtInDeleteBody
+              : l10n.vocabDeleteBookBody,
         );
         if (!confirmed) return;
         await books.delete(book.id);

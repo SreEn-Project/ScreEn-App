@@ -87,7 +87,7 @@ class _QuickLanguageSheetState extends State<_QuickLanguageSheet> {
                       ColoredBox(
                         color: _picked.contains(language.code)
                             ? colors.primaryContainer
-                            : colors.surface,
+                            : Colors.transparent,
                         child: AppSettingRow(
                           title: language.nativeName,
                           trailing: const SizedBox.shrink(),

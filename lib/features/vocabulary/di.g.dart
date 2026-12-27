@@ -57,6 +57,150 @@ final class VocabularyRepositoryProvider
 String _$vocabularyRepositoryHash() =>
     r'c5888ba1da91f23360e6e7bf93cc451191df8f13';
 
+@ProviderFor(builtInWordbookRepository)
+final builtInWordbookRepositoryProvider = BuiltInWordbookRepositoryProvider._();
+
+final class BuiltInWordbookRepositoryProvider
+    extends
+        $FunctionalProvider<
+          BuiltInWordbookRepository,
+          BuiltInWordbookRepository,
+          BuiltInWordbookRepository
+        >
+    with $Provider<BuiltInWordbookRepository> {
+  BuiltInWordbookRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'builtInWordbookRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$builtInWordbookRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<BuiltInWordbookRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  BuiltInWordbookRepository create(Ref ref) {
+    return builtInWordbookRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(BuiltInWordbookRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<BuiltInWordbookRepository>(value),
+    );
+  }
+}
+
+String _$builtInWordbookRepositoryHash() =>
+    r'c9de1f6d0ec7abe53a798d5184aa10fef2b588ee';
+
+@ProviderFor(getBuiltInWordbooks)
+final getBuiltInWordbooksProvider = GetBuiltInWordbooksProvider._();
+
+final class GetBuiltInWordbooksProvider
+    extends
+        $FunctionalProvider<
+          GetBuiltInWordbooks,
+          GetBuiltInWordbooks,
+          GetBuiltInWordbooks
+        >
+    with $Provider<GetBuiltInWordbooks> {
+  GetBuiltInWordbooksProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getBuiltInWordbooksProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getBuiltInWordbooksHash();
+
+  @$internal
+  @override
+  $ProviderElement<GetBuiltInWordbooks> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  GetBuiltInWordbooks create(Ref ref) {
+    return getBuiltInWordbooks(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GetBuiltInWordbooks value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GetBuiltInWordbooks>(value),
+    );
+  }
+}
+
+String _$getBuiltInWordbooksHash() =>
+    r'fa14abb5193dca9ab992e5bcaae57c509fc77b08';
+
+@ProviderFor(downloadBuiltInWordbook)
+final downloadBuiltInWordbookProvider = DownloadBuiltInWordbookProvider._();
+
+final class DownloadBuiltInWordbookProvider
+    extends
+        $FunctionalProvider<
+          DownloadBuiltInWordbook,
+          DownloadBuiltInWordbook,
+          DownloadBuiltInWordbook
+        >
+    with $Provider<DownloadBuiltInWordbook> {
+  DownloadBuiltInWordbookProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'downloadBuiltInWordbookProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$downloadBuiltInWordbookHash();
+
+  @$internal
+  @override
+  $ProviderElement<DownloadBuiltInWordbook> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  DownloadBuiltInWordbook create(Ref ref) {
+    return downloadBuiltInWordbook(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DownloadBuiltInWordbook value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DownloadBuiltInWordbook>(value),
+    );
+  }
+}
+
+String _$downloadBuiltInWordbookHash() =>
+    r'fde000ce1bdcebe4a7c6e6b52300cf2257a0d8cc';
+
 @ProviderFor(getWordbooks)
 final getWordbooksProvider = GetWordbooksProvider._();
 

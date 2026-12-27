@@ -63,6 +63,58 @@ abstract class _$WordbooksViewModel extends $AsyncNotifier<List<Wordbook>> {
   }
 }
 
+/// 직접 만든 단어장만 (내 단어장 · 단어를 저장할 곳). 기본 제공 단어장은 뺀다 (AD-24).
+
+@ProviderFor(myWordbooks)
+final myWordbooksProvider = MyWordbooksProvider._();
+
+/// 직접 만든 단어장만 (내 단어장 · 단어를 저장할 곳). 기본 제공 단어장은 뺀다 (AD-24).
+
+final class MyWordbooksProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Wordbook>>,
+          AsyncValue<List<Wordbook>>,
+          AsyncValue<List<Wordbook>>
+        >
+    with $Provider<AsyncValue<List<Wordbook>>> {
+  /// 직접 만든 단어장만 (내 단어장 · 단어를 저장할 곳). 기본 제공 단어장은 뺀다 (AD-24).
+  MyWordbooksProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'myWordbooksProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$myWordbooksHash();
+
+  @$internal
+  @override
+  $ProviderElement<AsyncValue<List<Wordbook>>> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AsyncValue<List<Wordbook>> create(Ref ref) {
+    return myWordbooks(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AsyncValue<List<Wordbook>> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AsyncValue<List<Wordbook>>>(value),
+    );
+  }
+}
+
+String _$myWordbooksHash() => r'235308da62f66dbf5420347d5406d9761f82d669';
+
 /// 단어장 줄에서 넘겨 보여 줄 "단어 · 뜻" (단어장마다 최근 것 3개).
 
 @ProviderFor(wordbookSamples)

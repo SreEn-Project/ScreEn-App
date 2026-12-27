@@ -60,6 +60,7 @@ class WordSearchState {
       for (final b in books)
         if (b.name.toLowerCase().contains(q) &&
             (language == null ||
+                b.language == language ||
                 words.any((w) => _speaks(w) && w.wordbookIds.contains(b.id))))
           b,
     ];

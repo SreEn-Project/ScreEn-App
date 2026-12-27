@@ -89,9 +89,9 @@ class AppPage extends StatelessWidget {
   }
 }
 
-/// 설정형 화면의 한 묶음 (새 시안 "설정"): 화면 끝까지 닿는 회녹색 띠 제목 + 흰 행 묶음.
-/// 부모(AppPage)는 좌우 여백 없이(`padding: EdgeInsets.zero`) 써야 끝까지 닿는다.
-/// 안쪽 [AppCard.flat] 행은 평평한 구역 여백(4)을 쓰므로 16을 더해 화면 여백 20에 맞춘다.
+/// 설정형 화면의 한 묶음 (시안 "설정"): 회색 구역 제목 + 옅은 면 행 묶음(모서리 20).
+/// 부모(AppPage)는 좌우 여백 없이(`padding: EdgeInsets.zero`) 써야 한다 (묶음이 스스로 20을 뗀다).
+/// 안쪽 [AppCard.flat] 행은 평평한 구역 여백(4)을 쓰므로 12를 더해 묶음 안쪽 16에 맞춘다.
 class AppSection extends StatelessWidget {
   const AppSection({super.key, required this.title, required this.child});
 
@@ -109,7 +109,7 @@ class AppSection extends StatelessWidget {
           AppTileGroup(
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: child,
               ),
             ],

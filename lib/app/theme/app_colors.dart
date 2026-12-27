@@ -31,7 +31,6 @@ abstract final class AppColors {
 
   // 입력칸 · 확인창 취소 버튼의 선 (시안 `.fld2` · `.dlg`).
   static const lightBodyInk = Color(0xFF555555);
-  static const lightFieldLine = Color(0xFFCFDCD4);
   static const lightQuietLine = Color(0xFFC9D6CE);
 
   // 플로팅 버튼 미리보기 (시안 `.pv`): 다른 앱 화면 · 버튼 면 · 버튼 아이콘 (라이트 · 다크 공통).

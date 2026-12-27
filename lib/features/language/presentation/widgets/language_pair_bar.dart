@@ -15,7 +15,15 @@ import '../view_models/target_language_view_model.dart';
 /// 칸을 누르면 바로 아래에 빠른 언어 목록이 뜬다. 번역할 언어에는 "자동 감지"가 맨 앞에 있고,
 /// 자동 감지일 때는 서로 바꿀 수 없다 (플로팅 버튼 메뉴와 같은 규칙).
 class LanguagePairBar extends ConsumerWidget {
-  const LanguagePairBar({super.key, this.showChevron = true, this.padding});
+  const LanguagePairBar({
+    super.key,
+    this.showChevron = true,
+    this.padding,
+    this.inGroup = false,
+  });
+
+  /// 옅은 면(행 묶음) 안에 둘 때: 칸을 흰색으로 그려 구분한다.
+  final bool inGroup;
 
   final bool showChevron;
   final EdgeInsetsGeometry? padding;
@@ -59,6 +67,7 @@ class LanguagePairBar extends ConsumerWidget {
               ],
               name: name,
               showChevron: showChevron,
+              inGroup: inGroup,
               onSelected: sourceModel.select,
             ),
           ),
@@ -95,6 +104,7 @@ class LanguagePairBar extends ConsumerWidget {
               codes: [...quick, if (!quick.contains(target)) target],
               name: name,
               showChevron: showChevron,
+              inGroup: inGroup,
               onSelected: targetModel.select,
             ),
           ),
@@ -112,6 +122,7 @@ class _LanguageBox extends StatefulWidget {
     required this.codes,
     required this.name,
     required this.showChevron,
+    required this.inGroup,
     required this.onSelected,
   });
 
@@ -121,6 +132,7 @@ class _LanguageBox extends StatefulWidget {
   final List<String> codes;
   final String Function(String) name;
   final bool showChevron;
+  final bool inGroup;
   final ValueChanged<String> onSelected;
 
   @override
@@ -211,7 +223,11 @@ class _LanguageBoxState extends State<_LanguageBox> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: _open ? colors.primaryContainer : colors.surfaceContainer,
+          color: _open
+              ? colors.primaryContainer
+              : widget.inGroup
+              ? colors.surface
+              : colors.surfaceContainer,
           borderRadius: BorderRadius.circular(AppTokens.radiusM),
           border: Border.all(
             color: _open ? colors.tertiary : Colors.transparent,

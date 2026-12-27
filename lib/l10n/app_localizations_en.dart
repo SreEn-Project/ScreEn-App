@@ -1708,6 +1708,103 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get builtInDownload => 'Get';
+
+  @override
+  String get builtInDownloading => 'Getting';
+
+  @override
+  String builtInDone(String name) {
+    return '$name is ready';
+  }
+
+  @override
+  String get builtInNoNetwork =>
+      'Couldn\'t download. Check your internet connection';
+
+  @override
+  String get builtInFailed =>
+      'Couldn\'t add the wordbook. Try again in a moment';
+
+  @override
+  String get builtInDeleteBody =>
+      'Your progress in it is deleted too. You can get the wordbook again.';
+
+  @override
+  String get builtInDaily => 'Everyday English';
+
+  @override
+  String get builtInDailyHint => 'The most common core words';
+
+  @override
+  String get builtInSpoken => 'Spoken English';
+
+  @override
+  String get builtInSpokenHint => 'Words used often in speech';
+
+  @override
+  String get builtInToeic => 'TOEIC English';
+
+  @override
+  String get builtInToeicHint => 'Words that often appear in TOEIC';
+
+  @override
+  String get builtInBusiness => 'Business English';
+
+  @override
+  String get builtInBusinessHint => 'Work and economy words';
+
+  @override
+  String get builtInAcademic => 'Academic English';
+
+  @override
+  String get builtInAcademicHint => 'Words from textbooks and papers';
+
+  @override
+  String get builtInJaDaily => 'Everyday Japanese';
+
+  @override
+  String get builtInJaDailyHint => 'The most common core words';
+
+  @override
+  String get builtInJaN5N4 => 'JLPT N5 · N4';
+
+  @override
+  String get builtInJaN5N4Hint => 'Beginner Japanese test words';
+
+  @override
+  String get builtInJaN3 => 'JLPT N3';
+
+  @override
+  String get builtInJaN3Hint => 'Intermediate Japanese test words';
+
+  @override
+  String get builtInJaN2 => 'JLPT N2';
+
+  @override
+  String get builtInJaN2Hint => 'Upper-intermediate test words';
+
+  @override
+  String get builtInJaN1 => 'JLPT N1';
+
+  @override
+  String get builtInJaN1Hint => 'Advanced Japanese test words';
+
+  @override
+  String builtInDailyLanguage(String language) {
+    return 'Everyday $language';
+  }
+
+  @override
+  String get builtInZhNews => 'News Chinese';
+
+  @override
+  String get builtInZhNewsHint => 'Politics and society words';
+
+  @override
+  String get builtInZhBusiness => 'Business Chinese';
+
+  @override
   String get vocabNoSample => 'No words yet';
 
   @override

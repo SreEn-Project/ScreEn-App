@@ -11,7 +11,11 @@ import '../../core/bridge/bridge_providers.dart';
 import '../study_log/di.dart';
 import 'data/datasources/vocabulary_native_data_source.dart';
 import 'data/repositories/vocabulary_repository_impl.dart';
+import 'data/datasources/built_in_wordbook_native_data_source.dart';
+import 'data/repositories/built_in_wordbook_repository_impl.dart';
+import 'domain/repositories/built_in_wordbook_repository.dart';
 import 'domain/repositories/vocabulary_repository.dart';
+import 'domain/usecases/built_in_wordbook_usecases.dart';
 import 'domain/usecases/vocabulary_usecases.dart';
 
 part 'di.g.dart';
@@ -23,6 +27,22 @@ VocabularyRepository vocabularyRepository(Ref ref) => VocabularyRepositoryImpl(
   VocabularyNativeDataSource(ref.watch(vocabularyHostApiProvider)),
   onStudied: ref.watch(studyLogRepositoryProvider).markToday,
 );
+
+@Riverpod(keepAlive: true)
+BuiltInWordbookRepository builtInWordbookRepository(Ref ref) =>
+    BuiltInWordbookRepositoryImpl(
+      BuiltInWordbookNativeDataSource(
+        ref.watch(builtInWordbookHostApiProvider),
+      ),
+    );
+
+@riverpod
+GetBuiltInWordbooks getBuiltInWordbooks(Ref ref) =>
+    GetBuiltInWordbooks(ref.watch(builtInWordbookRepositoryProvider));
+
+@riverpod
+DownloadBuiltInWordbook downloadBuiltInWordbook(Ref ref) =>
+    DownloadBuiltInWordbook(ref.watch(builtInWordbookRepositoryProvider));
 
 @riverpod
 GetWordbooks getWordbooks(Ref ref) =>

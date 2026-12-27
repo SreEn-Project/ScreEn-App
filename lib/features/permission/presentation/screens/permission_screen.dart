@@ -221,7 +221,7 @@ class _PermissionRow extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppTokens.space24,
+        horizontal: AppTokens.rowPaddingH,
         vertical: AppTokens.space16,
       ),
       child: Row(

@@ -96,7 +96,7 @@ class AppSheetChoices<T> extends StatelessWidget {
       children: [
         for (final v in values)
           ColoredBox(
-            color: v == selected ? colors.primaryContainer : colors.surface,
+            color: v == selected ? colors.primaryContainer : Colors.transparent,
             child: Semantics(
               selected: v == selected,
               child: AppSettingRow(

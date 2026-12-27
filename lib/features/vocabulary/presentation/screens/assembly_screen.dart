@@ -465,7 +465,7 @@ class _RunningState extends ConsumerState<_Running> {
                                 l10n.assembleTrap,
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   fontSize: AppType.body,
-                                  color: colors.primary,
+                                  color: colors.onSurfaceVariant,
                                 ),
                               ),
                       ),
@@ -491,11 +491,7 @@ class _RunningState extends ConsumerState<_Running> {
                             AppButton.secondary(
                               label: l10n.assembleUndo,
                               expand: false,
-                              leading: Icon(
-                                LucideIcons.undo2,
-                                size: 18,
-                                color: colors.primary,
-                              ),
+                              leading: const Icon(LucideIcons.undo2, size: 18),
                               onPressed: revealed || state.placed.isEmpty
                                   ? null
                                   : model.undo,

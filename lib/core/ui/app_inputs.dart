@@ -4,6 +4,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../app/theme/app_tokens.dart';
 import '../../app/theme/app_type.dart';
+import 'app_field_group.dart';
 import 'app_icon_button.dart';
 
 /// 검색 입력창: 흰 둥근 창 + 1dp 테두리(포커스 시 primary).
@@ -24,7 +25,7 @@ class AppSearchField extends StatelessWidget {
 
     OutlineInputBorder border(Color color, [double width = 1]) =>
         OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppTokens.radiusCard + 4),
+          borderRadius: BorderRadius.circular(AppTokens.radiusButton),
           borderSide: BorderSide(color: color, width: width),
         );
 
@@ -44,9 +45,9 @@ class AppSearchField extends StatelessWidget {
             color: colors.onSurfaceVariant,
           ),
           filled: true,
-          fillColor: colors.surface,
-          border: border(colors.outline),
-          enabledBorder: border(colors.outline),
+          fillColor: colors.surfaceContainer,
+          border: border(Colors.transparent),
+          enabledBorder: border(Colors.transparent),
           focusedBorder: border(colors.primary, 1.5),
           contentPadding: const EdgeInsets.symmetric(vertical: 16),
         ),
@@ -276,13 +277,12 @@ class AppTextField extends StatelessWidget {
           borderSide: BorderSide(color: color, width: width),
         );
 
-    final line = highlighted ? colors.tertiary : fieldLineColor(colors);
+    final line = highlighted ? colors.tertiary : Colors.transparent;
     final style = theme.textTheme.bodyLarge?.copyWith(fontSize: AppType.title);
 
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppTokens.radiusButton),
-        boxShadow: fieldShadow(colors),
       ),
       child: TextField(
         controller: controller,
@@ -312,7 +312,9 @@ class AppTextField extends StatelessWidget {
           isDense: true,
           suffixIcon: suffix,
           filled: true,
-          fillColor: highlighted ? colors.surfaceContainer : colors.surface,
+          fillColor: FieldGroupScope.of(context)
+              ? colors.surface
+              : colors.surfaceContainer,
           border: border(line),
           enabledBorder: border(line),
           disabledBorder: border(line),
