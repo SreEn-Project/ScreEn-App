@@ -10,9 +10,9 @@ import 'package:flutter/services.dart';
 import 'package:meta/meta.dart' show immutable, protected, visibleForTesting;
 
 Object? _extractReplyValueOrThrow(
-  List<Object?>? replyList,
-  String channelName, {
-  required bool isNullValid,
+    List<Object?>? replyList,
+    String channelName, {
+    required bool isNullValid,
 }) {
   if (replyList == null) {
     throw PlatformException(
@@ -46,9 +46,8 @@ bool _deepEquals(Object? a, Object? b) {
   }
   if (a is List && b is List) {
     return a.length == b.length &&
-        a.indexed.every(
-          ((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]),
-        );
+        a.indexed
+            .every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
   }
   if (a is Map && b is Map) {
     if (a.length != b.length) {
@@ -97,47 +96,101 @@ int _deepHash(Object? value) {
   return value.hashCode;
 }
 
+
 /// 캡처 범위 (NA-06). 1단계는 fullScreen만 동작.
-enum CaptureMode { fullScreen, dragRegion, fixedRegion }
+enum CaptureMode {
+  fullScreen,
+  dragRegion,
+  fixedRegion;
+}
 
 /// 결과 표시 방식 (FL-07). list = 블록별 카드, paragraph = 나누지 않고 한 문단, overlay = 원문 위에 덮기(NA-22).
-enum DisplayMode { list, paragraph, overlay }
+enum DisplayMode {
+  list,
+  paragraph,
+  overlay;
+}
 
 /// AI 번역 말투 (FL-11). standard = 지정하지 않음(AI가 원문에 맞춤).
-enum AiTone { standard, formal, informal }
+enum AiTone {
+  standard,
+  formal,
+  informal;
+}
 
 /// 포그라운드 서비스 상태 (NA-02). starting = 화면 캡처 동의 대기 중.
 /// error = 시작 실패 (동의 후 서비스 시작 실패 등). 다시 시작하면 벗어난다.
-enum ServiceState { stopped, starting, running, error }
+enum ServiceState {
+  stopped,
+  starting,
+  running,
+  error;
+}
 
 /// 앱 테마. 네이티브 화면(플로팅 버튼 · 오버레이)이 같은 테마를 쓰도록 넘긴다.
-enum ThemeSetting { system, light, dark }
+enum ThemeSetting {
+  system,
+  light,
+  dark;
+}
 
 /// 온디바이스 번역 AI 모델 상태 (NA-27).
-enum AiModelPhase { notInstalled, downloading, installed, failed }
+enum AiModelPhase {
+  notInstalled,
+  downloading,
+  installed,
+  failed;
+}
 
-enum AiModelFailure { none, network, notEnoughSpace, wifiRequired, unknown }
+enum AiModelFailure {
+  none,
+  network,
+  notEnoughSpace,
+  wifiRequired,
+  unknown;
+}
 
 /// 문의를 앱에서 바로 보낸 결과. unavailable = 보낼 주소(Apps Script 웹 앱)를 빌드에 넣지 않았다.
-enum ContactOnlineResult { sent, unavailable, failed, limited }
+enum ContactOnlineResult {
+  sent,
+  unavailable,
+  failed,
+  limited;
+}
 
-enum VocabSort { newest, oldest, alphabetical }
+/// 받기 결과: 끝남 · 인터넷 문제 · 파일이 잘못됨.
+enum BuiltInDownloadResult {
+  done,
+  network,
+  failed;
+}
+
+enum VocabSort {
+  newest,
+  oldest,
+  alphabetical;
+}
 
 /// AI 번역 용어집 한 줄 (FL-11): 원문 표현을 항상 이 번역어로 옮긴다.
 class GlossaryEntry {
-  GlossaryEntry({required this.source, required this.target});
+  GlossaryEntry({
+    required this.source,
+    required this.target,
+  });
 
   String source;
 
   String target;
 
   List<Object?> _toList() {
-    return <Object?>[source, target];
+    return <Object?>[
+      source,
+      target,
+    ];
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static GlossaryEntry decode(Object result) {
     result as List<Object?>;
@@ -156,8 +209,7 @@ class GlossaryEntry {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(source, other.source) &&
-        _deepEquals(target, other.target);
+    return _deepEquals(source, other.source) && _deepEquals(target, other.target);
   }
 
   @override
@@ -264,8 +316,7 @@ class AppSettings {
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static AppSettings decode(Object result) {
     result as List<Object?>;
@@ -299,23 +350,7 @@ class AppSettings {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(targetLanguage, other.targetLanguage) &&
-        _deepEquals(captureMode, other.captureMode) &&
-        _deepEquals(displayMode, other.displayMode) &&
-        _deepEquals(onboardingCompleted, other.onboardingCompleted) &&
-        _deepEquals(quickLanguages, other.quickLanguages) &&
-        _deepEquals(autoTranslate, other.autoTranslate) &&
-        _deepEquals(autoShowDelayMs, other.autoShowDelayMs) &&
-        _deepEquals(hideAfterInteractionMs, other.hideAfterInteractionMs) &&
-        _deepEquals(wifiOnlyModelDownload, other.wifiOnlyModelDownload) &&
-        _deepEquals(buttonSizeDp, other.buttonSizeDp) &&
-        _deepEquals(buttonOpacityPercent, other.buttonOpacityPercent) &&
-        _deepEquals(hasFixedRegion, other.hasFixedRegion) &&
-        _deepEquals(aiTone, other.aiTone) &&
-        _deepEquals(glossary, other.glossary) &&
-        _deepEquals(sourceLanguage, other.sourceLanguage) &&
-        _deepEquals(saveHistory, other.saveHistory) &&
-        _deepEquals(aiTranslation, other.aiTranslation);
+    return _deepEquals(targetLanguage, other.targetLanguage) && _deepEquals(captureMode, other.captureMode) && _deepEquals(displayMode, other.displayMode) && _deepEquals(onboardingCompleted, other.onboardingCompleted) && _deepEquals(quickLanguages, other.quickLanguages) && _deepEquals(autoTranslate, other.autoTranslate) && _deepEquals(autoShowDelayMs, other.autoShowDelayMs) && _deepEquals(hideAfterInteractionMs, other.hideAfterInteractionMs) && _deepEquals(wifiOnlyModelDownload, other.wifiOnlyModelDownload) && _deepEquals(buttonSizeDp, other.buttonSizeDp) && _deepEquals(buttonOpacityPercent, other.buttonOpacityPercent) && _deepEquals(hasFixedRegion, other.hasFixedRegion) && _deepEquals(aiTone, other.aiTone) && _deepEquals(glossary, other.glossary) && _deepEquals(sourceLanguage, other.sourceLanguage) && _deepEquals(saveHistory, other.saveHistory) && _deepEquals(aiTranslation, other.aiTranslation);
   }
 
   @override
@@ -371,8 +406,7 @@ class AiModelStatus {
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static AiModelStatus decode(Object result) {
     result as List<Object?>;
@@ -396,13 +430,7 @@ class AiModelStatus {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(phase, other.phase) &&
-        _deepEquals(downloadedBytes, other.downloadedBytes) &&
-        _deepEquals(totalBytes, other.totalBytes) &&
-        _deepEquals(failure, other.failure) &&
-        _deepEquals(supported, other.supported) &&
-        _deepEquals(configured, other.configured) &&
-        _deepEquals(installedVersion, other.installedVersion);
+    return _deepEquals(phase, other.phase) && _deepEquals(downloadedBytes, other.downloadedBytes) && _deepEquals(totalBytes, other.totalBytes) && _deepEquals(failure, other.failure) && _deepEquals(supported, other.supported) && _deepEquals(configured, other.configured) && _deepEquals(installedVersion, other.installedVersion);
   }
 
   @override
@@ -448,8 +476,7 @@ class AiModelDownloadInfo {
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static AiModelDownloadInfo decode(Object result) {
     result as List<Object?>;
@@ -471,11 +498,7 @@ class AiModelDownloadInfo {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(version, other.version) &&
-        _deepEquals(sizeBytes, other.sizeBytes) &&
-        _deepEquals(wifiConnected, other.wifiConnected) &&
-        _deepEquals(freeBytes, other.freeBytes) &&
-        _deepEquals(installedVersion, other.installedVersion);
+    return _deepEquals(version, other.version) && _deepEquals(sizeBytes, other.sizeBytes) && _deepEquals(wifiConnected, other.wifiConnected) && _deepEquals(freeBytes, other.freeBytes) && _deepEquals(installedVersion, other.installedVersion);
   }
 
   @override
@@ -511,12 +534,17 @@ class ContactMail {
   List<String> screenshots;
 
   List<Object?> _toList() {
-    return <Object?>[recipient, subject, body, includeDeviceInfo, screenshots];
+    return <Object?>[
+      recipient,
+      subject,
+      body,
+      includeDeviceInfo,
+      screenshots,
+    ];
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static ContactMail decode(Object result) {
     result as List<Object?>;
@@ -538,11 +566,7 @@ class ContactMail {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(recipient, other.recipient) &&
-        _deepEquals(subject, other.subject) &&
-        _deepEquals(body, other.body) &&
-        _deepEquals(includeDeviceInfo, other.includeDeviceInfo) &&
-        _deepEquals(screenshots, other.screenshots);
+    return _deepEquals(recipient, other.recipient) && _deepEquals(subject, other.subject) && _deepEquals(body, other.body) && _deepEquals(includeDeviceInfo, other.includeDeviceInfo) && _deepEquals(screenshots, other.screenshots);
   }
 
   @override
@@ -578,12 +602,17 @@ class OnlineInquiry {
   List<String> screenshots;
 
   List<Object?> _toList() {
-    return <Object?>[subject, message, replyTo, includeDeviceInfo, screenshots];
+    return <Object?>[
+      subject,
+      message,
+      replyTo,
+      includeDeviceInfo,
+      screenshots,
+    ];
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static OnlineInquiry decode(Object result) {
     result as List<Object?>;
@@ -605,11 +634,7 @@ class OnlineInquiry {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(subject, other.subject) &&
-        _deepEquals(message, other.message) &&
-        _deepEquals(replyTo, other.replyTo) &&
-        _deepEquals(includeDeviceInfo, other.includeDeviceInfo) &&
-        _deepEquals(screenshots, other.screenshots);
+    return _deepEquals(subject, other.subject) && _deepEquals(message, other.message) && _deepEquals(replyTo, other.replyTo) && _deepEquals(includeDeviceInfo, other.includeDeviceInfo) && _deepEquals(screenshots, other.screenshots);
   }
 
   @override
@@ -658,8 +683,7 @@ class TranslationRecord {
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static TranslationRecord decode(Object result) {
     result as List<Object?>;
@@ -682,12 +706,7 @@ class TranslationRecord {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(id, other.id) &&
-        _deepEquals(original, other.original) &&
-        _deepEquals(translated, other.translated) &&
-        _deepEquals(sourceLanguage, other.sourceLanguage) &&
-        _deepEquals(targetLanguage, other.targetLanguage) &&
-        _deepEquals(createdAtMs, other.createdAtMs);
+    return _deepEquals(id, other.id) && _deepEquals(original, other.original) && _deepEquals(translated, other.translated) && _deepEquals(sourceLanguage, other.sourceLanguage) && _deepEquals(targetLanguage, other.targetLanguage) && _deepEquals(createdAtMs, other.createdAtMs);
   }
 
   @override
@@ -714,6 +733,7 @@ class Wordbook {
     this.icon,
     this.language,
     this.lastStudiedAtMs,
+    this.builtInId,
   });
 
   int id;
@@ -741,6 +761,9 @@ class Wordbook {
   /// 마지막으로 외우거나 틀린 시각 (내 단어장 "최근 학습순"). 학습한 적 없으면 null.
   int? lastStudiedAtMs;
 
+  /// 기본 제공 단어장이면 [BuiltInWordbook.id], 직접 만든 것이면 null (AD-24).
+  String? builtInId;
+
   List<Object?> _toList() {
     return <Object?>[
       id,
@@ -754,12 +777,12 @@ class Wordbook {
       icon,
       language,
       lastStudiedAtMs,
+      builtInId,
     ];
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static Wordbook decode(Object result) {
     result as List<Object?>;
@@ -775,6 +798,7 @@ class Wordbook {
       icon: result[8] as String?,
       language: result[9] as String?,
       lastStudiedAtMs: result[10] as int?,
+      builtInId: result[11] as String?,
     );
   }
 
@@ -787,17 +811,7 @@ class Wordbook {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(id, other.id) &&
-        _deepEquals(name, other.name) &&
-        _deepEquals(wordCount, other.wordCount) &&
-        _deepEquals(memorizedCount, other.memorizedCount) &&
-        _deepEquals(correctCount, other.correctCount) &&
-        _deepEquals(attemptCount, other.attemptCount) &&
-        _deepEquals(createdAtMs, other.createdAtMs) &&
-        _deepEquals(color, other.color) &&
-        _deepEquals(icon, other.icon) &&
-        _deepEquals(language, other.language) &&
-        _deepEquals(lastStudiedAtMs, other.lastStudiedAtMs);
+    return _deepEquals(id, other.id) && _deepEquals(name, other.name) && _deepEquals(wordCount, other.wordCount) && _deepEquals(memorizedCount, other.memorizedCount) && _deepEquals(correctCount, other.correctCount) && _deepEquals(attemptCount, other.attemptCount) && _deepEquals(createdAtMs, other.createdAtMs) && _deepEquals(color, other.color) && _deepEquals(icon, other.icon) && _deepEquals(language, other.language) && _deepEquals(lastStudiedAtMs, other.lastStudiedAtMs) && _deepEquals(builtInId, other.builtInId);
   }
 
   @override
@@ -806,7 +820,68 @@ class Wordbook {
 
   @override
   String toString() {
-    return 'Wordbook(id: $id, name: $name, wordCount: $wordCount, memorizedCount: $memorizedCount, correctCount: $correctCount, attemptCount: $attemptCount, createdAtMs: $createdAtMs, color: $color, icon: $icon, language: $language, lastStudiedAtMs: $lastStudiedAtMs)';
+    return 'Wordbook(id: $id, name: $name, wordCount: $wordCount, memorizedCount: $memorizedCount, correctCount: $correctCount, attemptCount: $attemptCount, createdAtMs: $createdAtMs, color: $color, icon: $icon, language: $language, lastStudiedAtMs: $lastStudiedAtMs, builtInId: $builtInId)';
+  }
+}
+
+/// 받을 수 있는 기본 제공 단어장 (AD-24). 받으면 [Wordbook.builtInId]가 [id]인 단어장이 생긴다.
+class BuiltInWordbook {
+  BuiltInWordbook({
+    required this.id,
+    required this.language,
+    required this.wordCount,
+    required this.sizeBytes,
+  });
+
+  String id;
+
+  String language;
+
+  int wordCount;
+
+  int sizeBytes;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      id,
+      language,
+      wordCount,
+      sizeBytes,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static BuiltInWordbook decode(Object result) {
+    result as List<Object?>;
+    return BuiltInWordbook(
+      id: result[0]! as String,
+      language: result[1]! as String,
+      wordCount: result[2]! as int,
+      sizeBytes: result[3]! as int,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! BuiltInWordbook || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(id, other.id) && _deepEquals(language, other.language) && _deepEquals(wordCount, other.wordCount) && _deepEquals(sizeBytes, other.sizeBytes);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'BuiltInWordbook(id: $id, language: $language, wordCount: $wordCount, sizeBytes: $sizeBytes)';
   }
 }
 
@@ -845,8 +920,7 @@ class WrongWord {
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static WrongWord decode(Object result) {
     result as List<Object?>;
@@ -869,12 +943,7 @@ class WrongWord {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(id, other.id) &&
-        _deepEquals(word, other.word) &&
-        _deepEquals(pronunciation, other.pronunciation) &&
-        _deepEquals(meaning, other.meaning) &&
-        _deepEquals(wrongCount, other.wrongCount) &&
-        _deepEquals(lastWrongAtMs, other.lastWrongAtMs);
+    return _deepEquals(id, other.id) && _deepEquals(word, other.word) && _deepEquals(pronunciation, other.pronunciation) && _deepEquals(meaning, other.meaning) && _deepEquals(wrongCount, other.wrongCount) && _deepEquals(lastWrongAtMs, other.lastWrongAtMs);
   }
 
   @override
@@ -908,12 +977,17 @@ class WordMeaning {
   String? sourceApp;
 
   List<Object?> _toList() {
-    return <Object?>[id, meaning, contextMeaning, sentence, sourceApp];
+    return <Object?>[
+      id,
+      meaning,
+      contextMeaning,
+      sentence,
+      sourceApp,
+    ];
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static WordMeaning decode(Object result) {
     result as List<Object?>;
@@ -935,11 +1009,7 @@ class WordMeaning {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(id, other.id) &&
-        _deepEquals(meaning, other.meaning) &&
-        _deepEquals(contextMeaning, other.contextMeaning) &&
-        _deepEquals(sentence, other.sentence) &&
-        _deepEquals(sourceApp, other.sourceApp);
+    return _deepEquals(id, other.id) && _deepEquals(meaning, other.meaning) && _deepEquals(contextMeaning, other.contextMeaning) && _deepEquals(sentence, other.sentence) && _deepEquals(sourceApp, other.sourceApp);
   }
 
   @override
@@ -970,12 +1040,16 @@ class WordbookProgress {
   int attemptCount;
 
   List<Object?> _toList() {
-    return <Object?>[wordbookId, memorized, correctCount, attemptCount];
+    return <Object?>[
+      wordbookId,
+      memorized,
+      correctCount,
+      attemptCount,
+    ];
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static WordbookProgress decode(Object result) {
     result as List<Object?>;
@@ -996,10 +1070,7 @@ class WordbookProgress {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(wordbookId, other.wordbookId) &&
-        _deepEquals(memorized, other.memorized) &&
-        _deepEquals(correctCount, other.correctCount) &&
-        _deepEquals(attemptCount, other.attemptCount);
+    return _deepEquals(wordbookId, other.wordbookId) && _deepEquals(memorized, other.memorized) && _deepEquals(correctCount, other.correctCount) && _deepEquals(attemptCount, other.attemptCount);
   }
 
   @override
@@ -1094,8 +1165,7 @@ class VocabWord {
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static VocabWord decode(Object result) {
     result as List<Object?>;
@@ -1128,22 +1198,7 @@ class VocabWord {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(id, other.id) &&
-        _deepEquals(wordbookId, other.wordbookId) &&
-        _deepEquals(word, other.word) &&
-        _deepEquals(meaning, other.meaning) &&
-        _deepEquals(pronunciation, other.pronunciation) &&
-        _deepEquals(partOfSpeech, other.partOfSpeech) &&
-        _deepEquals(contextMeaning, other.contextMeaning) &&
-        _deepEquals(sentence, other.sentence) &&
-        _deepEquals(sourceApp, other.sourceApp) &&
-        _deepEquals(sourceLanguage, other.sourceLanguage) &&
-        _deepEquals(targetLanguage, other.targetLanguage) &&
-        _deepEquals(memorized, other.memorized) &&
-        _deepEquals(createdAtMs, other.createdAtMs) &&
-        _deepEquals(correctCount, other.correctCount) &&
-        _deepEquals(attemptCount, other.attemptCount) &&
-        _deepEquals(meanings, other.meanings);
+    return _deepEquals(id, other.id) && _deepEquals(wordbookId, other.wordbookId) && _deepEquals(word, other.word) && _deepEquals(meaning, other.meaning) && _deepEquals(pronunciation, other.pronunciation) && _deepEquals(partOfSpeech, other.partOfSpeech) && _deepEquals(contextMeaning, other.contextMeaning) && _deepEquals(sentence, other.sentence) && _deepEquals(sourceApp, other.sourceApp) && _deepEquals(sourceLanguage, other.sourceLanguage) && _deepEquals(targetLanguage, other.targetLanguage) && _deepEquals(memorized, other.memorized) && _deepEquals(createdAtMs, other.createdAtMs) && _deepEquals(correctCount, other.correctCount) && _deepEquals(attemptCount, other.attemptCount) && _deepEquals(meanings, other.meanings);
   }
 
   @override
@@ -1171,12 +1226,15 @@ class WordAnswer {
   bool correct;
 
   List<Object?> _toList() {
-    return <Object?>[wordbookId, wordId, correct];
+    return <Object?>[
+      wordbookId,
+      wordId,
+      correct,
+    ];
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static WordAnswer decode(Object result) {
     result as List<Object?>;
@@ -1196,9 +1254,7 @@ class WordAnswer {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(wordbookId, other.wordbookId) &&
-        _deepEquals(wordId, other.wordId) &&
-        _deepEquals(correct, other.correct);
+    return _deepEquals(wordbookId, other.wordbookId) && _deepEquals(wordId, other.wordId) && _deepEquals(correct, other.correct);
   }
 
   @override
@@ -1254,8 +1310,7 @@ class VocabWordInput {
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static VocabWordInput decode(Object result) {
     result as List<Object?>;
@@ -1280,14 +1335,7 @@ class VocabWordInput {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(word, other.word) &&
-        _deepEquals(meaning, other.meaning) &&
-        _deepEquals(pronunciation, other.pronunciation) &&
-        _deepEquals(partOfSpeech, other.partOfSpeech) &&
-        _deepEquals(contextMeaning, other.contextMeaning) &&
-        _deepEquals(sentence, other.sentence) &&
-        _deepEquals(sourceLanguage, other.sourceLanguage) &&
-        _deepEquals(targetLanguage, other.targetLanguage);
+    return _deepEquals(word, other.word) && _deepEquals(meaning, other.meaning) && _deepEquals(pronunciation, other.pronunciation) && _deepEquals(partOfSpeech, other.partOfSpeech) && _deepEquals(contextMeaning, other.contextMeaning) && _deepEquals(sentence, other.sentence) && _deepEquals(sourceLanguage, other.sourceLanguage) && _deepEquals(targetLanguage, other.targetLanguage);
   }
 
   @override
@@ -1325,12 +1373,18 @@ class StudyGoal {
   String? date;
 
   List<Object?> _toList() {
-    return <Object?>[id, kind, title, target, enabled, date];
+    return <Object?>[
+      id,
+      kind,
+      title,
+      target,
+      enabled,
+      date,
+    ];
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static StudyGoal decode(Object result) {
     result as List<Object?>;
@@ -1353,12 +1407,7 @@ class StudyGoal {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(id, other.id) &&
-        _deepEquals(kind, other.kind) &&
-        _deepEquals(title, other.title) &&
-        _deepEquals(target, other.target) &&
-        _deepEquals(enabled, other.enabled) &&
-        _deepEquals(date, other.date);
+    return _deepEquals(id, other.id) && _deepEquals(kind, other.kind) && _deepEquals(title, other.title) && _deepEquals(target, other.target) && _deepEquals(enabled, other.enabled) && _deepEquals(date, other.date);
   }
 
   @override
@@ -1389,12 +1438,16 @@ class StudyDay {
   int memorized;
 
   List<Object?> _toList() {
-    return <Object?>[date, seconds, sessions, memorized];
+    return <Object?>[
+      date,
+      seconds,
+      sessions,
+      memorized,
+    ];
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static StudyDay decode(Object result) {
     result as List<Object?>;
@@ -1415,10 +1468,7 @@ class StudyDay {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(date, other.date) &&
-        _deepEquals(seconds, other.seconds) &&
-        _deepEquals(sessions, other.sessions) &&
-        _deepEquals(memorized, other.memorized);
+    return _deepEquals(date, other.date) && _deepEquals(seconds, other.seconds) && _deepEquals(sessions, other.sessions) && _deepEquals(memorized, other.memorized);
   }
 
   @override
@@ -1432,24 +1482,30 @@ class StudyDay {
 }
 
 /// 네이티브 → Flutter 이벤트. 구독 시 현재 상태를 먼저 한 번씩 보낸다.
-sealed class TranslatorEvent {}
+sealed class TranslatorEvent {
+}
 
 class ServiceStateChanged extends TranslatorEvent {
-  ServiceStateChanged({required this.state});
+  ServiceStateChanged({
+    required this.state,
+  });
 
   ServiceState state;
 
   List<Object?> _toList() {
-    return <Object?>[state];
+    return <Object?>[
+      state,
+    ];
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static ServiceStateChanged decode(Object result) {
     result as List<Object?>;
-    return ServiceStateChanged(state: result[0]! as ServiceState);
+    return ServiceStateChanged(
+      state: result[0]! as ServiceState,
+    );
   }
 
   @override
@@ -1475,21 +1531,26 @@ class ServiceStateChanged extends TranslatorEvent {
 }
 
 class SettingsChanged extends TranslatorEvent {
-  SettingsChanged({required this.settings});
+  SettingsChanged({
+    required this.settings,
+  });
 
   AppSettings settings;
 
   List<Object?> _toList() {
-    return <Object?>[settings];
+    return <Object?>[
+      settings,
+    ];
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static SettingsChanged decode(Object result) {
     result as List<Object?>;
-    return SettingsChanged(settings: result[0]! as AppSettings);
+    return SettingsChanged(
+      settings: result[0]! as AppSettings,
+    );
   }
 
   @override
@@ -1514,6 +1575,7 @@ class SettingsChanged extends TranslatorEvent {
   }
 }
 
+
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -1521,86 +1583,92 @@ class _PigeonCodec extends StandardMessageCodec {
     if (value is int) {
       buffer.putUint8(4);
       buffer.putInt64(value);
-    } else if (value is CaptureMode) {
+    }    else if (value is CaptureMode) {
       buffer.putUint8(129);
       writeValue(buffer, value.index);
-    } else if (value is DisplayMode) {
+    }    else if (value is DisplayMode) {
       buffer.putUint8(130);
       writeValue(buffer, value.index);
-    } else if (value is AiTone) {
+    }    else if (value is AiTone) {
       buffer.putUint8(131);
       writeValue(buffer, value.index);
-    } else if (value is ServiceState) {
+    }    else if (value is ServiceState) {
       buffer.putUint8(132);
       writeValue(buffer, value.index);
-    } else if (value is ThemeSetting) {
+    }    else if (value is ThemeSetting) {
       buffer.putUint8(133);
       writeValue(buffer, value.index);
-    } else if (value is AiModelPhase) {
+    }    else if (value is AiModelPhase) {
       buffer.putUint8(134);
       writeValue(buffer, value.index);
-    } else if (value is AiModelFailure) {
+    }    else if (value is AiModelFailure) {
       buffer.putUint8(135);
       writeValue(buffer, value.index);
-    } else if (value is ContactOnlineResult) {
+    }    else if (value is ContactOnlineResult) {
       buffer.putUint8(136);
       writeValue(buffer, value.index);
-    } else if (value is VocabSort) {
+    }    else if (value is BuiltInDownloadResult) {
       buffer.putUint8(137);
       writeValue(buffer, value.index);
-    } else if (value is GlossaryEntry) {
+    }    else if (value is VocabSort) {
       buffer.putUint8(138);
-      writeValue(buffer, value.encode());
-    } else if (value is AppSettings) {
+      writeValue(buffer, value.index);
+    }    else if (value is GlossaryEntry) {
       buffer.putUint8(139);
       writeValue(buffer, value.encode());
-    } else if (value is AiModelStatus) {
+    }    else if (value is AppSettings) {
       buffer.putUint8(140);
       writeValue(buffer, value.encode());
-    } else if (value is AiModelDownloadInfo) {
+    }    else if (value is AiModelStatus) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    } else if (value is ContactMail) {
+    }    else if (value is AiModelDownloadInfo) {
       buffer.putUint8(142);
       writeValue(buffer, value.encode());
-    } else if (value is OnlineInquiry) {
+    }    else if (value is ContactMail) {
       buffer.putUint8(143);
       writeValue(buffer, value.encode());
-    } else if (value is TranslationRecord) {
+    }    else if (value is OnlineInquiry) {
       buffer.putUint8(144);
       writeValue(buffer, value.encode());
-    } else if (value is Wordbook) {
+    }    else if (value is TranslationRecord) {
       buffer.putUint8(145);
       writeValue(buffer, value.encode());
-    } else if (value is WrongWord) {
+    }    else if (value is Wordbook) {
       buffer.putUint8(146);
       writeValue(buffer, value.encode());
-    } else if (value is WordMeaning) {
+    }    else if (value is BuiltInWordbook) {
       buffer.putUint8(147);
       writeValue(buffer, value.encode());
-    } else if (value is WordbookProgress) {
+    }    else if (value is WrongWord) {
       buffer.putUint8(148);
       writeValue(buffer, value.encode());
-    } else if (value is VocabWord) {
+    }    else if (value is WordMeaning) {
       buffer.putUint8(149);
       writeValue(buffer, value.encode());
-    } else if (value is WordAnswer) {
+    }    else if (value is WordbookProgress) {
       buffer.putUint8(150);
       writeValue(buffer, value.encode());
-    } else if (value is VocabWordInput) {
+    }    else if (value is VocabWord) {
       buffer.putUint8(151);
       writeValue(buffer, value.encode());
-    } else if (value is StudyGoal) {
+    }    else if (value is WordAnswer) {
       buffer.putUint8(152);
       writeValue(buffer, value.encode());
-    } else if (value is StudyDay) {
+    }    else if (value is VocabWordInput) {
       buffer.putUint8(153);
       writeValue(buffer, value.encode());
-    } else if (value is ServiceStateChanged) {
+    }    else if (value is StudyGoal) {
       buffer.putUint8(154);
       writeValue(buffer, value.encode());
-    } else if (value is SettingsChanged) {
+    }    else if (value is StudyDay) {
       buffer.putUint8(155);
+      writeValue(buffer, value.encode());
+    }    else if (value is ServiceStateChanged) {
+      buffer.putUint8(156);
+      writeValue(buffer, value.encode());
+    }    else if (value is SettingsChanged) {
+      buffer.putUint8(157);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -1636,42 +1704,47 @@ class _PigeonCodec extends StandardMessageCodec {
         return value == null ? null : ContactOnlineResult.values[value];
       case 137:
         final value = readValue(buffer) as int?;
-        return value == null ? null : VocabSort.values[value];
+        return value == null ? null : BuiltInDownloadResult.values[value];
       case 138:
-        return GlossaryEntry.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : VocabSort.values[value];
       case 139:
-        return AppSettings.decode(readValue(buffer)!);
+        return GlossaryEntry.decode(readValue(buffer)!);
       case 140:
-        return AiModelStatus.decode(readValue(buffer)!);
+        return AppSettings.decode(readValue(buffer)!);
       case 141:
-        return AiModelDownloadInfo.decode(readValue(buffer)!);
+        return AiModelStatus.decode(readValue(buffer)!);
       case 142:
-        return ContactMail.decode(readValue(buffer)!);
+        return AiModelDownloadInfo.decode(readValue(buffer)!);
       case 143:
-        return OnlineInquiry.decode(readValue(buffer)!);
+        return ContactMail.decode(readValue(buffer)!);
       case 144:
-        return TranslationRecord.decode(readValue(buffer)!);
+        return OnlineInquiry.decode(readValue(buffer)!);
       case 145:
-        return Wordbook.decode(readValue(buffer)!);
+        return TranslationRecord.decode(readValue(buffer)!);
       case 146:
-        return WrongWord.decode(readValue(buffer)!);
+        return Wordbook.decode(readValue(buffer)!);
       case 147:
-        return WordMeaning.decode(readValue(buffer)!);
+        return BuiltInWordbook.decode(readValue(buffer)!);
       case 148:
-        return WordbookProgress.decode(readValue(buffer)!);
+        return WrongWord.decode(readValue(buffer)!);
       case 149:
-        return VocabWord.decode(readValue(buffer)!);
+        return WordMeaning.decode(readValue(buffer)!);
       case 150:
-        return WordAnswer.decode(readValue(buffer)!);
+        return WordbookProgress.decode(readValue(buffer)!);
       case 151:
-        return VocabWordInput.decode(readValue(buffer)!);
+        return VocabWord.decode(readValue(buffer)!);
       case 152:
-        return StudyGoal.decode(readValue(buffer)!);
+        return WordAnswer.decode(readValue(buffer)!);
       case 153:
-        return StudyDay.decode(readValue(buffer)!);
+        return VocabWordInput.decode(readValue(buffer)!);
       case 154:
-        return ServiceStateChanged.decode(readValue(buffer)!);
+        return StudyGoal.decode(readValue(buffer)!);
       case 155:
+        return StudyDay.decode(readValue(buffer)!);
+      case 156:
+        return ServiceStateChanged.decode(readValue(buffer)!);
+      case 157:
         return SettingsChanged.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -1679,50 +1752,45 @@ class _PigeonCodec extends StandardMessageCodec {
   }
 }
 
-const StandardMethodCodec pigeonMethodCodec = StandardMethodCodec(
-  _PigeonCodec(),
-);
+const StandardMethodCodec pigeonMethodCodec = StandardMethodCodec(_PigeonCodec());
 
 class SettingsHostApi {
   /// Constructor for [SettingsHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   SettingsHostApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) : pigeonVar_binaryMessenger = binaryMessenger,
-       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
-           ? '.$messageChannelSuffix'
-           : '';
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+
   Future<void> setTheme(ThemeSetting theme) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setTheme$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setTheme$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[theme],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[theme]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<AppSettings> getSettings() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.getSettings$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.getSettings$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -1732,217 +1800,197 @@ class SettingsHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return pigeonVar_replyValue! as AppSettings;
   }
 
   Future<void> setTargetLanguage(String languageCode) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setTargetLanguage$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setTargetLanguage$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[languageCode],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[languageCode]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<void> setCaptureMode(CaptureMode mode) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setCaptureMode$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setCaptureMode$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[mode],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[mode]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<void> setDisplayMode(DisplayMode mode) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setDisplayMode$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setDisplayMode$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[mode],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[mode]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<void> setQuickLanguages(List<String> languageCodes) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setQuickLanguages$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setQuickLanguages$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[languageCodes],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[languageCodes]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<void> setAutoTranslate(bool enabled) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setAutoTranslate$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setAutoTranslate$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[enabled],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[enabled]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<void> setAutoShowDelayMs(int ms) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setAutoShowDelayMs$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setAutoShowDelayMs$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[ms],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[ms]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<void> setHideAfterInteractionMs(int ms) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setHideAfterInteractionMs$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setHideAfterInteractionMs$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[ms],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[ms]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<void> setWifiOnlyModelDownload(bool enabled) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setWifiOnlyModelDownload$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setWifiOnlyModelDownload$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[enabled],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[enabled]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<void> setButtonSizeDp(int dp) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setButtonSizeDp$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setButtonSizeDp$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[dp],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[dp]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<void> setButtonOpacityPercent(int percent) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setButtonOpacityPercent$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setButtonOpacityPercent$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[percent],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[percent]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// 저장된 고정 영역을 지운다 (FL-08). 다음에 고정 영역 번역을 시작하면 영역을 새로 고른다.
   Future<void> resetFixedRegion() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.resetFixedRegion$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.resetFixedRegion$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -1952,117 +2000,107 @@ class SettingsHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<void> setOnboardingCompleted(bool completed) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setOnboardingCompleted$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setOnboardingCompleted$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[completed],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[completed]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<void> setAiTone(AiTone tone) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setAiTone$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setAiTone$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[tone],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[tone]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<void> setSourceLanguage(String languageCode) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setSourceLanguage$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setSourceLanguage$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[languageCode],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[languageCode]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<void> setSaveHistory(bool enabled) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setSaveHistory$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setSaveHistory$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[enabled],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[enabled]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// 온디바이스 번역 AI 켜기 · 끄기 (NA-27).
   Future<void> setAiTranslation(bool enabled) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setAiTranslation$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setAiTranslation$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[enabled],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[enabled]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// 앱 캐시 폴더 용량 (바이트).
   Future<int> getCacheBytes() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.getCacheBytes$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.getCacheBytes$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -2072,17 +2110,17 @@ class SettingsHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return pigeonVar_replyValue! as int;
   }
 
   /// 앱 캐시를 비운다. 기록 · 단어장 · 설정 · 받은 모델은 건드리지 않는다.
   Future<void> clearCache() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.clearCache$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.clearCache$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -2092,31 +2130,30 @@ class SettingsHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// 용어집 전체를 바꾼다 (FL-11). 네이티브가 빈 칸 · 중복 · 개수를 정리해 저장한다.
   Future<void> setGlossary(List<GlossaryEntry> entries) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setGlossary$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SettingsHostApi.setGlossary$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[entries],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[entries]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 }
 
@@ -2126,22 +2163,21 @@ class ModelHostApi {
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   ModelHostApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) : pigeonVar_binaryMessenger = binaryMessenger,
-       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
-           ? '.$messageChannelSuffix'
-           : '';
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+
   /// 기기에 받아 둔 언어 모델의 언어 코드들.
   Future<List<String>> getDownloadedLanguages() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.ModelHostApi.getDownloadedLanguages$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.ModelHostApi.getDownloadedLanguages$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -2151,53 +2187,50 @@ class ModelHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return (pigeonVar_replyValue! as List<Object?>).cast<String>();
   }
 
   /// 언어 모델을 받는다. 끝나면 돌아온다 (이미 있으면 바로). Wi-Fi 전용이라 조건이 안 맞으면 실패한다.
   /// ML Kit이 진행률을 알려 주지 않아 중간 값은 없다.
   Future<void> downloadLanguage(String languageCode, bool wifiOnly) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.ModelHostApi.downloadLanguage$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.ModelHostApi.downloadLanguage$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[languageCode, wifiOnly],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[languageCode, wifiOnly]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<void> deleteLanguage(String languageCode) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.ModelHostApi.deleteLanguage$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.ModelHostApi.deleteLanguage$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[languageCode],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[languageCode]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 }
 
@@ -2207,21 +2240,20 @@ class AiModelHostApi {
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   AiModelHostApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) : pigeonVar_binaryMessenger = binaryMessenger,
-       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
-           ? '.$messageChannelSuffix'
-           : '';
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+
   Future<AiModelStatus> getStatus() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.AiModelHostApi.getStatus$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.AiModelHostApi.getStatus$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -2231,17 +2263,17 @@ class AiModelHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return pigeonVar_replyValue! as AiModelStatus;
   }
 
   /// 받기 확인창용 정보(크기 · Wi-Fi · 남은 공간). manifest를 읽지 못하면 오류를 던진다.
   Future<AiModelDownloadInfo> getDownloadInfo() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.AiModelHostApi.getDownloadInfo$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.AiModelHostApi.getDownloadInfo$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -2251,38 +2283,36 @@ class AiModelHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return pigeonVar_replyValue! as AiModelDownloadInfo;
   }
 
   /// 받기를 시작하거나 이어받는다. 진행은 getStatus를 다시 불러 읽는다. Wi-Fi 전용인데 조건이 안 맞으면 failed(wifiRequired).
   Future<void> startDownload(bool wifiOnly) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.AiModelHostApi.startDownload$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.AiModelHostApi.startDownload$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[wifiOnly],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[wifiOnly]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// 받기를 멈춘다. 받은 부분은 남겨 둬서 다시 시작하면 이어받는다.
   Future<void> cancelDownload() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.AiModelHostApi.cancelDownload$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.AiModelHostApi.cancelDownload$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -2292,16 +2322,16 @@ class AiModelHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// 받은 모델과 받다 만 파일을 지운다.
   Future<void> deleteModel() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.AiModelHostApi.deleteModel$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.AiModelHostApi.deleteModel$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -2311,10 +2341,11 @@ class AiModelHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 }
 
@@ -2324,22 +2355,21 @@ class ContactHostApi {
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   ContactHostApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) : pigeonVar_binaryMessenger = binaryMessenger,
-       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
-           ? '.$messageChannelSuffix'
-           : '';
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+
   /// 이 빌드에 문의를 바로 보낼 주소가 들어 있다.
   Future<bool> canSendOnline() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.ContactHostApi.canSendOnline$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.ContactHostApi.canSendOnline$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -2349,76 +2379,71 @@ class ContactHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return pigeonVar_replyValue! as bool;
   }
 
   /// 사진을 줄여 문의 서버(Apps Script 웹 앱)로 보낸다. 하루 보내는 횟수를 넘으면 limited.
   Future<ContactOnlineResult> sendOnline(OnlineInquiry inquiry) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.ContactHostApi.sendOnline$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.ContactHostApi.sendOnline$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[inquiry],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[inquiry]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return pigeonVar_replyValue! as ContactOnlineResult;
   }
 
   /// 사용자가 고른 이미지를 앱 캐시에 복사해 경로를 돌려준다. 취소하면 빈 목록.
   Future<List<String>> pickScreenshots(int max) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.ContactHostApi.pickScreenshots$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.ContactHostApi.pickScreenshots$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[max],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[max]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return (pigeonVar_replyValue! as List<Object?>).cast<String>();
   }
 
   /// 메일 작성 화면을 연다. 메일 앱이 없으면 false.
   Future<bool> composeEmail(ContactMail mail) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.ContactHostApi.composeEmail$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.ContactHostApi.composeEmail$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[mail],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[mail]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return pigeonVar_replyValue! as bool;
   }
 }
@@ -2429,37 +2454,35 @@ class SpeechHostApi {
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   SpeechHostApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) : pigeonVar_binaryMessenger = binaryMessenger,
-       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
-           ? '.$messageChannelSuffix'
-           : '';
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+
   /// [languageTag]는 BCP-47 코드. 그 언어 음성이 없으면 기기 기본 음성으로 읽는다.
   Future<void> speak(String text, String languageTag) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.SpeechHostApi.speak$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.SpeechHostApi.speak$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[text, languageTag],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[text, languageTag]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 }
 
@@ -2468,21 +2491,20 @@ class ServiceHostApi {
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   ServiceHostApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) : pigeonVar_binaryMessenger = binaryMessenger,
-       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
-           ? '.$messageChannelSuffix'
-           : '';
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+
   Future<ServiceState> getServiceState() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.ServiceHostApi.getServiceState$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.ServiceHostApi.getServiceState$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -2492,18 +2514,18 @@ class ServiceHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return pigeonVar_replyValue! as ServiceState;
   }
 
   /// 화면 캡처 동의를 받고 번역 서비스를 시작한다 (NA-02, NA-04).
   /// 결과는 이벤트(ServiceStateChanged)로 온다: starting → running, 거부하면 stopped.
   Future<void> startService() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.ServiceHostApi.startService$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.ServiceHostApi.startService$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -2513,16 +2535,16 @@ class ServiceHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// 번역 서비스를 멈춘다. 알림의 "중지"와 같다.
   Future<void> stopService() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.ServiceHostApi.stopService$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.ServiceHostApi.stopService$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -2532,10 +2554,11 @@ class ServiceHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 }
 
@@ -2545,67 +2568,58 @@ class HistoryHostApi {
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   HistoryHostApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) : pigeonVar_binaryMessenger = binaryMessenger,
-       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
-           ? '.$messageChannelSuffix'
-           : '';
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+
   /// 최신순. [query]는 원문 · 번역에서 찾을 글자(빈 문자열 = 전부), [sinceMs] 이후(epoch ms, 0 = 전체)만.
-  Future<List<TranslationRecord>> getHistory(
-    String query,
-    int sinceMs,
-    int limit,
-  ) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.HistoryHostApi.getHistory$pigeonVar_messageChannelSuffix';
+  Future<List<TranslationRecord>> getHistory(String query, int sinceMs, int limit) async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.HistoryHostApi.getHistory$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[query, sinceMs, limit],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[query, sinceMs, limit]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return (pigeonVar_replyValue! as List<Object?>).cast<TranslationRecord>();
   }
 
   Future<void> deleteHistory(int id) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.HistoryHostApi.deleteHistory$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.HistoryHostApi.deleteHistory$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[id],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<void> clearHistory() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.HistoryHostApi.clearHistory$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.HistoryHostApi.clearHistory$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -2615,10 +2629,69 @@ class HistoryHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+}
+
+/// 기본 제공 단어장 (AD-24). 목록은 앱에 들어 있고 파일만 내려받는다.
+class BuiltInWordbookHostApi {
+  /// Constructor for [BuiltInWordbookHostApi]. The [binaryMessenger] named argument is
+  /// available for dependency injection. If it is left null, the default
+  /// BinaryMessenger will be used which routes to the host platform.
+  BuiltInWordbookHostApi({
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+
+  final BinaryMessenger? pigeonVar_binaryMessenger;
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  final String pigeonVar_messageChannelSuffix;
+
+
+  Future<List<BuiltInWordbook>> getBuiltInWordbooks() async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.BuiltInWordbookHostApi.getBuiltInWordbooks$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
-      isNullValid: true,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
     );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return (pigeonVar_replyValue! as List<Object?>).cast<BuiltInWordbook>();
+  }
+
+  /// 받아서 [name] 단어장으로 넣는다. 이미 받았으면 done.
+  Future<BuiltInDownloadResult> downloadBuiltInWordbook(String id, String name) async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.BuiltInWordbookHostApi.downloadBuiltInWordbook$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id, name]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as BuiltInDownloadResult;
   }
 }
 
@@ -2628,22 +2701,21 @@ class VocabularyHostApi {
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   VocabularyHostApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) : pigeonVar_binaryMessenger = binaryMessenger,
-       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
-           ? '.$messageChannelSuffix'
-           : '';
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+
   /// 만든 순서대로. 단어 수 · 외운 단어 수 포함.
   Future<List<Wordbook>> getWordbooks() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.getWordbooks$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.getWordbooks$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -2653,480 +2725,426 @@ class VocabularyHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return (pigeonVar_replyValue! as List<Object?>).cast<Wordbook>();
   }
 
   /// 같은 이름이 이미 있으면 그 단어장을 돌려준다. 이름이 비었으면 null.
   Future<Wordbook?> createWordbook(String name) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.createWordbook$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.createWordbook$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[name],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[name]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
     return pigeonVar_replyValue as Wordbook?;
   }
 
   /// 이름이 비었거나 다른 단어장과 겹치면 false.
   Future<bool> renameWordbook(int id, String name) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.renameWordbook$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.renameWordbook$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[id, name],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id, name]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return pigeonVar_replyValue! as bool;
   }
 
   /// 안의 단어도 함께 지운다.
   Future<void> deleteWordbook(int id) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.deleteWordbook$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.deleteWordbook$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[id],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// [query]는 단어 · 뜻에서 찾을 글자(빈 문자열 = 전부).
-  Future<List<VocabWord>> getWords(
-    int wordbookId,
-    String query,
-    VocabSort sort,
-  ) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.getWords$pigeonVar_messageChannelSuffix';
+  Future<List<VocabWord>> getWords(int wordbookId, String query, VocabSort sort) async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.getWords$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[wordbookId, query, sort],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[wordbookId, query, sort]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return (pigeonVar_replyValue! as List<Object?>).cast<VocabWord>();
   }
 
   /// 단어장을 모르는 상세 화면용: 들어 있는 첫 단어장 기준으로 돌려준다.
   Future<VocabWord?> getWord(int id) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.getWord$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.getWord$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[id],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
     return pigeonVar_replyValue as VocabWord?;
   }
 
   /// 단어가 들어 있는 단어장마다의 진도 (단어장 id 순).
   Future<List<WordbookProgress>> getWordProgress(int id) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.getWordProgress$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.getWordProgress$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[id],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return (pigeonVar_replyValue! as List<Object?>).cast<WordbookProgress>();
   }
 
   /// 같은 단어(글자 · 언어쌍)가 이미 저장돼 있으면 돌려준다. 저장 전에 "뜻을 더할까요?"를 물을 때 쓴다.
-  Future<VocabWord?> findSameWord(
-    String word,
-    String sourceLanguage,
-    String targetLanguage,
-  ) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.findSameWord$pigeonVar_messageChannelSuffix';
+  Future<VocabWord?> findSameWord(String word, String sourceLanguage, String targetLanguage) async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.findSameWord$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[word, sourceLanguage, targetLanguage],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[word, sourceLanguage, targetLanguage]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
     return pigeonVar_replyValue as VocabWord?;
   }
 
   /// 단어가 들어 있는 단어장 id (id 순). 한 단어가 여러 단어장에 들 수 있다.
   Future<List<int>> getWordWordbookIds(int id) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.getWordWordbookIds$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.getWordWordbookIds$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[id],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return (pigeonVar_replyValue! as List<Object?>).cast<int>();
   }
 
   /// [fromWordbookId]에서 [toWordbookId]로 옮긴다. 거기에 같은 단어가 있으면 합친다(옮기는 쪽에서만 뺀다).
   Future<void> moveWord(int id, int fromWordbookId, int toWordbookId) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.moveWord$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.moveWord$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[id, fromWordbookId, toWordbookId],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id, fromWordbookId, toWordbookId]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// 단어를 다른 단어장에도 넣는다. 이미 들어 있거나 그 단어장에 같은 글자의 단어가 있으면 false.
   Future<bool> addWordToWordbook(int id, int wordbookId) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.addWordToWordbook$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.addWordToWordbook$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[id, wordbookId],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id, wordbookId]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return pigeonVar_replyValue! as bool;
   }
 
   /// 한 단어장에서만 뺀다. 마지막 단어장이었으면 단어도 지운다.
   Future<void> removeWordFromWordbook(int id, int wordbookId) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.removeWordFromWordbook$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.removeWordFromWordbook$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[id, wordbookId],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id, wordbookId]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// 모든 단어장에서 지운다.
   Future<void> deleteWord(int id) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.deleteWord$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.deleteWord$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[id],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// [wordbookId] 단어장에서의 외움 표시.
   Future<void> setMemorized(int wordbookId, int id, bool memorized) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.setMemorized$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.setMemorized$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[wordbookId, id, memorized],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[wordbookId, id, memorized]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// 테스트 · 게임에서 푼 결과를 단어별 정답률에 쌓는다 (AD-18).
   Future<void> recordAnswers(List<WordAnswer> answers) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.recordAnswers$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.recordAnswers$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[answers],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[answers]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// 단어를 저장한다. 단어 · 뜻이 비어 있으면 null. 같은 단어가 이미 있으면 그 단어를 이 단어장에도 넣고,
   /// 새로운 뜻이면 뜻을 더한다. 저장한 단어의 id를 돌려준다.
   Future<int?> saveWord(int wordbookId, VocabWordInput input) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.saveWord$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.saveWord$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[wordbookId, input],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[wordbookId, input]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
     return pigeonVar_replyValue as int?;
   }
 
   /// 저장된 단어의 공통 부분(단어 · 발음 · 품사)과 대표 뜻(뜻 · 문맥 뜻 · 예문)을 고친다. 진도 · 저장 시각 · 언어는 유지한다.
   /// 단어 · 뜻이 비었거나 들어 있는 단어장의 다른 단어와 겹치거나 단어가 없으면 false.
   Future<bool> updateWord(int id, VocabWordInput input) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.updateWord$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.updateWord$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[id, input],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id, input]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return pigeonVar_replyValue! as bool;
   }
 
   /// 단어에 뜻을 더한다 (input의 뜻 · 문맥 뜻 · 예문만 쓴다). 비었거나 같은 뜻이 이미 있으면 false.
   Future<bool> addWordMeaning(int id, VocabWordInput input) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.addWordMeaning$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.addWordMeaning$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[id, input],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id, input]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return pigeonVar_replyValue! as bool;
   }
 
   /// 뜻 하나를 고친다 (뜻 · 문맥 뜻 · 예문). 비었거나 같은 단어의 다른 뜻과 겹치면 false.
   Future<bool> updateWordMeaning(int meaningId, VocabWordInput input) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.updateWordMeaning$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.updateWordMeaning$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[meaningId, input],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[meaningId, input]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return pigeonVar_replyValue! as bool;
   }
 
   /// 뜻 하나를 지운다. 마지막 뜻이면 false.
   Future<bool> deleteWordMeaning(int meaningId) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.deleteWordMeaning$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.deleteWordMeaning$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[meaningId],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[meaningId]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return pigeonVar_replyValue! as bool;
   }
 
   /// 단어장 색(0~5) · 아이콘 · 언어를 바꾼다 (AD-23).
-  Future<void> updateWordbookStyle(
-    int id,
-    int? color,
-    String? icon,
-    String? language,
-  ) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.updateWordbookStyle$pigeonVar_messageChannelSuffix';
+  Future<void> updateWordbookStyle(int id, int? color, String? icon, String? language) async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.updateWordbookStyle$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[id, color, icon, language],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id, color, icon, language]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// 최근 틀린 단어 (외운 단어 제외, 최근 순) (AD-23).
   Future<List<WrongWord>> getRecentWrongWords(int limit) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.getRecentWrongWords$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.VocabularyHostApi.getRecentWrongWords$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[limit],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[limit]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return (pigeonVar_replyValue! as List<Object?>).cast<WrongWord>();
   }
 }
@@ -3137,44 +3155,41 @@ class StudyHostApi {
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   StudyHostApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) : pigeonVar_binaryMessenger = binaryMessenger,
-       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
-           ? '.$messageChannelSuffix'
-           : '';
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+
   /// [date]에 적용되는 목표 (그 날의 매일 목표 + 그 날만의 목표).
   Future<List<StudyGoal>> getGoals(String date) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.getGoals$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.StudyHostApi.getGoals$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[date],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[date]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return (pigeonVar_replyValue! as List<Object?>).cast<StudyGoal>();
   }
 
   /// 지금 쓰는 매일 목표 (목표 설정 화면).
   Future<List<StudyGoal>> getDailyGoals() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.getDailyGoals$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.StudyHostApi.getDailyGoals$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -3184,188 +3199,172 @@ class StudyHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return (pigeonVar_replyValue! as List<Object?>).cast<StudyGoal>();
   }
 
   /// [from]~[to] 사이에 그 날만의 목표가 있는 날짜.
   Future<List<String>> getDayGoalDates(String from, String to) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.getDayGoalDates$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.StudyHostApi.getDayGoalDates$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[from, to],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[from, to]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return (pigeonVar_replyValue! as List<Object?>).cast<String>();
   }
 
   /// [date]에 체크한 직접 체크 목표 id.
   Future<List<int>> getCheckedGoalIds(String date) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.getCheckedGoalIds$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.StudyHostApi.getCheckedGoalIds$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[date],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[date]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return (pigeonVar_replyValue! as List<Object?>).cast<int>();
   }
 
   /// [from]~[to] 날짜별 요약 (기록이 없는 날은 0).
   Future<List<StudyDay>> getStudyDays(String from, String to) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.getStudyDays$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.StudyHostApi.getStudyDays$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[from, to],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[from, to]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return (pigeonVar_replyValue! as List<Object?>).cast<StudyDay>();
   }
 
   /// 자동 집계 매일 목표의 목표치 · 켜짐을 오늘부터 바꾼다.
   Future<void> setAutoGoal(String kind, int target, bool enabled) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.setAutoGoal$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.StudyHostApi.setAutoGoal$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[kind, target, enabled],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[kind, target, enabled]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// 직접 체크 목표를 더한다. [date]가 null이면 매일. 글이 비면 -1.
   Future<int> addCustomGoal(String title, String? date) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.addCustomGoal$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.StudyHostApi.addCustomGoal$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[title, date],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[title, date]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
     return pigeonVar_replyValue! as int;
   }
 
   /// 목표를 뺀다 (매일 목표는 어제까지로 닫아 지난 기록을 남긴다).
   Future<void> removeGoal(int id) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.removeGoal$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.StudyHostApi.removeGoal$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[id],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   Future<void> setGoalChecked(int goalId, String date, bool checked) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.setGoalChecked$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.StudyHostApi.setGoalChecked$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[goalId, date, checked],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[goalId, date, checked]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// 앱을 쓴 시간(초)을 오늘에 더한다.
   Future<void> addStudyTime(int seconds) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.addStudyTime$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.StudyHostApi.addStudyTime$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[seconds],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[seconds]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// 카드 · 테스트 · 게임을 하나 끝냈다.
   Future<void> addStudySession() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.translation_poc_app.StudyHostApi.addStudySession$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.translation_poc_app.StudyHostApi.addStudySession$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -3375,10 +3374,11 @@ class StudyHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 }
 
@@ -3388,15 +3388,14 @@ class StudyHostApi {
 /// not be called multiple times for the same `instanceName`. To deliver
 /// events to multiple listeners, call this method once and listen to the
 /// returned broadcast stream multiple times instead.
-Stream<TranslatorEvent> events({String instanceName = ''}) {
+Stream<TranslatorEvent> events( {String instanceName = ''}) {
   if (instanceName.isNotEmpty) {
     instanceName = '.$instanceName';
   }
-  final EventChannel eventsChannel = EventChannel(
-    'dev.flutter.pigeon.translation_poc_app.TranslatorEventApi.events$instanceName',
-    pigeonMethodCodec,
-  );
+  final EventChannel eventsChannel =
+      EventChannel('dev.flutter.pigeon.translation_poc_app.TranslatorEventApi.events$instanceName', pigeonMethodCodec);
   return eventsChannel.receiveBroadcastStream().map((dynamic event) {
     return event as TranslatorEvent;
   });
 }
+    

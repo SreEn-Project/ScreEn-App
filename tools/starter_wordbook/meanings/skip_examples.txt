@@ -1,0 +1,10 @@
+# 읽어 보고 뺀 예문의 단어: 적어 둔 뜻과 다른 쓰임 · 관용구 · 방언 · 옛글 · 어색한 문장. 형식 "언어: 단어, 단어"
+es: hoy, tipo, noche, paso, hacia, padre, seguro, libre, viaje, corte, cine, parte, medio, huevo, capital, cantidad, total, ojo, ciencia, maleta, cantante, gris, casar, sentar, sucio, mentira, flor, sacar, luz, puesto
+fr: côté, maison, genre, nécessaire, faible, nature, beurre, gare, robe, montagne, vent, coin, chaud, vache, chapeau, fourchette, poisson, impossible, homme, ciel, professeur, marcher, étranger
+de: oder, und, alle, schnell, Spiel, weit, Kopf, hoch, Gesellschaft, Alter, Bildung, Plan, legen, Bier, bauen, Tier, Dach, kalt, breit, Vogel, warm, müde, lecker, schneiden, Käse, billig, Saft, voll, unmöglich, Ohr, groß, Recht, nach, Morgen, nichts
+it: mai, già, bene, loro, tutto, tipo, lato, cane, zuppa, largo, giallo, dovere, maiale, uno, meno, stesso, chiave
+pt: um, eu, aqui, mal, conta, nome, noite, rio, mar, praia, dez, branco, meia, pegar, abaixo, lugar, chapéu, barato, impossível, vento, caneta, dedo, demais, terra, espelho, partir
+ru: счёт, молоко, соль, ничего
+vi: có, trong, người, đến, họ, cầu, cách, mới, quyền, giá, đâu, mất, trái, mặc, nhóm, lớp, máu, sai, đầy, bò, răng, bút, thế nào, bây giờ, tử tế, nguy hiểm, trẻ, tay, thường, tốt, tôi, chán, có lẽ
+id: juga, anak, atas, baru, tinggi, hidup, kanan, kiri, kentang, bodoh
+zh: 只有, 而且, 最大, 学习, 举办, 似乎, 男子, 中文, 物质, 东方, 民间, 至于, 空气, 出发, 相对, 说法, 礼物, 奶奶, 休息, 姑娘, 干嘛, 只好, 西北, 西南, 多年, 真是, 系列, 授予, 独立, 主席, 讲话, 曝光, 有权, 打击, 会见, 体制, 出口, 策略, 科技, 伙伴, 发言, 保险, 出售

@@ -31,7 +31,12 @@ class StudyRecordScreen extends ConsumerWidget {
     const side = EdgeInsets.symmetric(horizontal: AppTokens.pagePadding);
     final total = ref.watch(historyCountProvider).value;
 
-    Widget heading(String title, {String? note, Widget? trailing}) => Padding(
+    Widget heading(
+      String title, {
+      String? note,
+      Widget? trailing,
+      bool big = false,
+    }) => Padding(
       padding: side,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -40,7 +45,7 @@ class StudyRecordScreen extends ConsumerWidget {
           Text(
             title,
             style: theme.textTheme.titleLarge?.copyWith(
-              fontSize: AppType.featureTitle,
+              fontSize: big ? AppType.heading + 2 : AppType.appBar,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -74,16 +79,16 @@ class StudyRecordScreen extends ConsumerWidget {
         child: AppHeaderColumn(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const AppHeader.blank(),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.only(
-                  top: 18,
+                  top: 28,
                   bottom: AppTokens.bottomNavSpace + AppTokens.space16,
                 ),
                 children: [
                   heading(
                     l10n.recordStudy,
+                    big: true,
                     note: todayRatio == null
                         ? null
                         : l10n.recordTodayRatio((todayRatio * 100).round()),
@@ -112,21 +117,22 @@ class StudyRecordScreen extends ConsumerWidget {
                     child: AppAdSlot(),
                   ),
                   if (state != null && day != null)
-                    DecoratedBox(
+                    Container(
+                      margin: side,
+                      clipBehavior: Clip.antiAlias,
                       decoration: BoxDecoration(
-                        border: Border.symmetric(
-                          horizontal: BorderSide(color: colors.outline),
-                        ),
+                        color: colors.surfaceContainer,
+                        borderRadius: BorderRadius.circular(AppTokens.radiusL),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Padding(
                             padding: const EdgeInsets.fromLTRB(
-                              AppTokens.pagePadding,
-                              10,
-                              AppTokens.pagePadding,
-                              4,
+                              AppTokens.rowPaddingH,
+                              16,
+                              AppTokens.rowPaddingH,
+                              6,
                             ),
                             child: Row(
                               children: [
@@ -148,6 +154,7 @@ class StudyRecordScreen extends ConsumerWidget {
                                       ? l10n.goalSettings
                                       : '${l10n.goalDoneCount(day.doneCount, day.items.length)} · ${l10n.goalSettings}',
                                   onTap: openGoals,
+                                  color: colors.primary,
                                   weight: FontWeight.w700,
                                 ),
                               ],
@@ -156,7 +163,7 @@ class StudyRecordScreen extends ConsumerWidget {
                           if (day.items.isEmpty)
                             Padding(
                               padding: const EdgeInsets.all(
-                                AppTokens.pagePadding,
+                                AppTokens.rowPaddingH,
                               ),
                               child: Text(
                                 l10n.goalNone,
@@ -164,7 +171,7 @@ class StudyRecordScreen extends ConsumerWidget {
                               ),
                             ),
                           for (final item in day.items) ...[
-                            Container(height: 1, color: colors.outlineVariant),
+                            const _InsetLine(),
                             GoalProgressRow(
                               item: item,
                               onToggle: item.goal.isAuto
@@ -175,7 +182,7 @@ class StudyRecordScreen extends ConsumerWidget {
                                     ),
                             ),
                           ],
-                          Container(height: 1, color: colors.outlineVariant),
+                          const _InsetLine(),
                           GoalAddRow(
                             label: l10n.goalAddForDay,
                             onTap: () async {
@@ -198,9 +205,7 @@ class StudyRecordScreen extends ConsumerWidget {
                     ),
                     child: AppAdSlot(),
                   ),
-                  const SizedBox(height: AppTokens.sectionGap),
-                  Container(height: 8, color: colors.surfaceContainer),
-                  const SizedBox(height: AppTokens.pagePadding),
+                  const SizedBox(height: AppTokens.sectionGap + 4),
                   heading(
                     l10n.recordTranslations,
                     note: total == null || total == 0
@@ -208,6 +213,7 @@ class StudyRecordScreen extends ConsumerWidget {
                         : l10n.recordTotal(total),
                     trailing: AppMoreLink(
                       l10n.homeRecentSeeAll,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                       onTap: () => context.push(AppRoutes.translations),
                     ),
                   ),
@@ -243,4 +249,15 @@ class _RecentTranslations extends ConsumerWidget {
       children: [for (final e in entries.take(5)) HistoryCard(entry: e)],
     );
   }
+}
+
+/// 묶음 안 행 사이 선: 좌우 16 들여쓴 얇은 선 하나 (시안 `.gr`).
+class _InsetLine extends StatelessWidget {
+  const _InsetLine();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: AppTokens.rowPaddingH),
+    child: Container(height: 1, color: Theme.of(context).colorScheme.outline),
+  );
 }

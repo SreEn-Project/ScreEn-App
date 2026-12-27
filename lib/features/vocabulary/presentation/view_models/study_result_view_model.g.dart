@@ -37,7 +37,7 @@ final class StudyResultViewModelProvider
 }
 
 String _$studyResultViewModelHash() =>
-    r'0490322559a1642437e1395447899d452d38cfee';
+    r'99cc851a3263b530093b187dd6669a51374b50f2';
 
 /// 결과 화면의 "외움" 표시 (AD-15): 맞힌 단어를 하나씩 또는 한꺼번에 외움으로 바꾼다.
 

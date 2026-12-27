@@ -23,7 +23,8 @@ class StudyResultViewModel extends _$StudyResultViewModel {
   @override
   Future<StudyResultState> build() async {
     final words = await ref.read(getAllWordsProvider)(
-      const GetAllWordsParams(),
+      // 기본 제공 단어장으로 학습한 결과도 보여 준다.
+      const GetAllWordsParams(includeBuiltIn: true),
     );
     final streak = await ref.read(getStudyStreakProvider)();
     return StudyResultState(

@@ -175,7 +175,6 @@ class _LearningStartScreenState extends ConsumerState<LearningStartScreen> {
         for (final (i, book) in books.indexed)
           if (selection!.ids.contains(book.id)) (i, book),
       ];
-      final colors = theme.colorScheme;
       void pick() => _pick(books, selection!);
       body = ListView(
         padding: const EdgeInsets.only(top: AppTokens.space12),
@@ -185,36 +184,26 @@ class _LearningStartScreenState extends ConsumerState<LearningStartScreen> {
             words: selected?.wordCount ?? 0,
             onChange: pick,
           ),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              border: Border.symmetric(
-                horizontal: BorderSide(color: colors.outlineVariant),
-              ),
-            ),
-            child: Column(
-              children: [
-                if (selection.isWrongBook)
-                  WrongBookRow(
-                    count: wrongCount,
+          AppTileGroup(
+            children: [
+              if (selection.isWrongBook)
+                WrongBookRow(
+                  count: wrongCount,
+                  verticalPadding: 10,
+                  onTap: pick,
+                )
+              else
+                for (final (i, book) in picked)
+                  WordbookCard(
+                    book: book,
+                    pastel: wordbookPastel(book, i),
+                    samples: samples[book.id] ?? const [],
+                    swatchSize: 44,
+                    ringSize: 36,
                     verticalPadding: 10,
                     onTap: pick,
-                  )
-                else
-                  for (final (n, (i, book)) in picked.indexed) ...[
-                    if (n > 0)
-                      Container(height: 1, color: colors.outlineVariant),
-                    WordbookCard(
-                      book: book,
-                      pastel: wordbookPastel(book, i),
-                      samples: samples[book.id] ?? const [],
-                      swatchSize: 44,
-                      ringSize: 36,
-                      verticalPadding: 10,
-                      onTap: pick,
-                    ),
-                  ],
-              ],
-            ),
+                  ),
+            ],
           ),
         ],
       );
@@ -301,17 +290,17 @@ class _BooksHeader extends StatelessWidget {
     final theme = Theme.of(context);
     final style = theme.textTheme.bodySmall?.copyWith(
       fontSize: AppType.body,
-      color: theme.colorScheme.primary,
+      color: theme.colorScheme.onSurfaceVariant,
     );
     return Pressable(
       onTap: onChange,
       scale: 1,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
-          AppTokens.pagePadding,
+          AppTokens.pagePadding + AppTokens.space4,
           0,
-          AppTokens.pagePadding,
-          AppTokens.space12,
+          AppTokens.pagePadding + AppTokens.space4,
+          AppTokens.space8,
         ),
         child: Row(
           children: [
@@ -567,8 +556,8 @@ class _RangePicker extends StatelessWidget {
                 l10n.learnRange,
                 style: theme.textTheme.bodySmall?.copyWith(
                   fontSize: AppType.body,
-                  fontWeight: FontWeight.w700,
-                  color: colors.primary,
+                  fontWeight: FontWeight.w600,
+                  color: colors.onSurfaceVariant,
                 ),
               ),
             ),

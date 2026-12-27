@@ -5,6 +5,8 @@ import com.example.translation_poc_app.bridge.ContactHostApi
 import com.example.translation_poc_app.bridge.EventsStreamHandler
 import com.example.translation_poc_app.bridge.HistoryHostApi
 import com.example.translation_poc_app.bridge.HistoryHostApiImpl
+import com.example.translation_poc_app.bridge.BuiltInWordbookHostApi
+import com.example.translation_poc_app.bridge.BuiltInWordbookHostApiImpl
 import com.example.translation_poc_app.bridge.VocabularyHostApi
 import com.example.translation_poc_app.bridge.VocabularyHostApiImpl
 import com.example.translation_poc_app.bridge.AiModelHostApi
@@ -44,6 +46,7 @@ class MainActivity : FlutterActivity() {
         AiModelHostApi.setUp(messenger, AiModelHostApiImpl(AppGraph.hyMtModels(this)))
         HistoryHostApi.setUp(messenger, HistoryHostApiImpl(AppGraph.historyRepository(this)))
         VocabularyHostApi.setUp(messenger, VocabularyHostApiImpl(AppGraph.vocabularyRepository(this)))
+        BuiltInWordbookHostApi.setUp(messenger, BuiltInWordbookHostApiImpl(AppGraph.builtInWordbooks(this)))
         StudyHostApi.setUp(messenger, StudyHostApiImpl(AppGraph.studyRepository(this)))
         eventHandler = TranslatorEventHandler(settingsRepository).also {
             EventsStreamHandler.register(messenger, it)
@@ -69,6 +72,7 @@ class MainActivity : FlutterActivity() {
         AiModelHostApi.setUp(messenger, null)
         HistoryHostApi.setUp(messenger, null)
         VocabularyHostApi.setUp(messenger, null)
+        BuiltInWordbookHostApi.setUp(messenger, null)
         StudyHostApi.setUp(messenger, null)
         eventHandler?.dispose()
         eventHandler = null

@@ -1127,7 +1127,8 @@ class OverlayController(
         wordState = editing
         scope.launch {
             val books = try {
-                repository.wordbooks()
+                // 기본 제공 단어장은 저장할 곳으로 고르지 않는다 (AD-24).
+                repository.wordbooks().filter { it.builtInId == null }
             } catch (e: Exception) {
                 Log.w(TAG, "단어장 목록 읽기 실패", e)
                 emptyList()

@@ -172,7 +172,14 @@ class AppButton extends StatelessWidget {
       mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        if (leading != null) ...[leading!, const SizedBox(width: 10)],
+        if (leading != null) ...[
+          // 색을 정하지 않은 아이콘은 글자색을 따른다.
+          IconTheme.merge(
+            data: IconThemeData(color: foreground),
+            child: leading!,
+          ),
+          const SizedBox(width: 10),
+        ],
         Flexible(
           child: Text(
             label,

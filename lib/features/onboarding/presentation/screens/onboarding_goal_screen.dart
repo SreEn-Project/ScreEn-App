@@ -80,7 +80,7 @@ class _OnboardingGoalScreenState extends ConsumerState<OnboardingGoalScreen> {
         scale: 0.99,
         child: Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: AppTokens.space24,
+            horizontal: AppTokens.rowPaddingH,
             vertical: 14,
           ),
           child: Row(
@@ -154,7 +154,7 @@ class _OnboardingGoalScreenState extends ConsumerState<OnboardingGoalScreen> {
                           scale: 0.99,
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: AppTokens.space24,
+                              horizontal: AppTokens.rowPaddingH,
                               vertical: AppTokens.space16,
                             ),
                             child: Row(

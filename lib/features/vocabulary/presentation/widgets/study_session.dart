@@ -213,7 +213,7 @@ class StudyStat extends StatelessWidget {
   }
 }
 
-/// 문제 띠 (시안 `.qb`): 화면 끝까지 민트 면 + 초록 안내 12 + 문제 38.
+/// 문제 카드 (시안 `.qb`): 옅은 민트 면 · 모서리 24 + 초록 안내 12 + 문제 38.
 class StudyQuestionBand extends StatelessWidget {
   const StudyQuestionBand({
     super.key,
@@ -232,11 +232,15 @@ class StudyQuestionBand extends StatelessWidget {
     final mint = context.tokens.pastel(AppPastel.mint);
     return Container(
       width: double.infinity,
+      margin: const EdgeInsets.symmetric(horizontal: AppTokens.pagePadding),
       padding: EdgeInsets.symmetric(
         horizontal: AppTokens.pagePadding,
         vertical: verticalPadding,
       ),
-      decoration: BoxDecoration(gradient: mint.surface),
+      decoration: BoxDecoration(
+        color: mint.tile,
+        borderRadius: BorderRadius.circular(AppTokens.space24),
+      ),
       child: Column(
         children: [
           Text(
@@ -355,8 +359,7 @@ class _StudyResultViewState extends ConsumerState<StudyResultView> {
     final theme = Theme.of(context);
     final marks = ref.watch(studyResultViewModelProvider).value;
     final model = ref.read(studyResultViewModelProvider.notifier);
-    final butter = context.tokens.pastel(AppPastel.butter).surface;
-    final mint = context.tokens.pastel(AppPastel.mint).surface;
+    final butter = context.tokens.pastel(AppPastel.butter);
     final ratio = widget.total == 0 ? 0.0 : widget.score / widget.total;
     final headline = widget.wrong.isEmpty
         ? l10n.resultPerfect
@@ -462,17 +465,14 @@ class _StudyResultViewState extends ConsumerState<StudyResultView> {
                     padding: const EdgeInsets.only(bottom: AppTokens.space16),
                     children: [
                       Container(
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: AppTokens.pagePadding,
+                        ),
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [
-                              butter.colors.first,
-                              butter.colors.last,
-                              mint.colors.first,
-                            ],
-                            stops: const [0, 0.55, 1],
+                          color: butter.tile,
+                          borderRadius: BorderRadius.circular(
+                            AppTokens.space24,
                           ),
                         ),
                         child: Column(

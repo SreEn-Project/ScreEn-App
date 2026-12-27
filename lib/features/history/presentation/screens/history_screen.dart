@@ -87,15 +87,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             }),
             scale: 1,
             child: Container(
-              height: 56,
+              height: 44,
               padding: const EdgeInsets.symmetric(
-                horizontal: AppTokens.pagePadding,
-              ),
-              decoration: BoxDecoration(
-                color: colors.surfaceContainer,
-                border: Border.symmetric(
-                  horizontal: BorderSide(color: colors.outline),
-                ),
+                horizontal: AppTokens.pagePadding + AppTokens.space4,
               ),
               child: Row(
                 children: [
@@ -104,8 +98,8 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                       dayTitle(day),
                       style: theme.textTheme.labelMedium?.copyWith(
                         fontSize: AppType.body,
-                        fontWeight: FontWeight.w700,
-                        color: colors.primary,
+                        fontWeight: FontWeight.w600,
+                        color: colors.onSurfaceVariant,
                       ),
                     ),
                   ),
@@ -153,10 +147,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                       ),
                     ),
                   ),
-                  child: ColoredBox(
-                    color: colors.surface,
-                    child: HistoryCard(entry: e),
-                  ),
+                  child: HistoryCard(entry: e),
                 ),
             ],
           ),

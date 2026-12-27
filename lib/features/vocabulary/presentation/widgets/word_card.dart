@@ -9,7 +9,7 @@ import '../view_models/word_view_mode.dart';
 import '../../../../app/theme/app_type.dart';
 
 /// 단어장 상세의 단어 한 줄 (AD-05, 새 시안 "단어장 상세"): 단어(굵게) + 발음 · 뜻,
-/// 외운 단어는 연한 초록 면. 오른쪽 ⋮ 에서 상세 · 외움 · 수정 · 이동 · 넣기 · 빼기.
+/// 외운 단어는 줄을 칠하지 않고 단어 옆 작은 초록 체크 (2026-12-24 시안). 오른쪽 ⋮ 에서 상세 · 외움 · 수정 · 이동 · 넣기 · 빼기.
 /// [mode]가 단어만 / 뜻만이면 가린 쪽을 눌러서 확인한다. [AppTileGroup] 안에서 쓴다.
 class WordCard extends StatefulWidget {
   const WordCard({
@@ -62,13 +62,9 @@ class _WordCardState extends State<WordCard> {
       onTap: both ? widget.onTap : () => setState(() => _revealed = !_revealed),
       scale: 0.99,
       child: Container(
-        color: flipped
-            ? colors.surfaceContainerHigh
-            : word.memorized
-            ? colors.primaryContainer.withValues(alpha: 0.7)
-            : null,
+        color: flipped ? colors.surfaceContainerHigh : null,
         padding: EdgeInsets.fromLTRB(
-          AppTokens.pagePadding,
+          AppTokens.rowPaddingH,
           both ? 13 : 6,
           AppTokens.space8,
           both ? 13 : 6,
@@ -92,6 +88,10 @@ class _WordCardState extends State<WordCard> {
                             style: head,
                           ),
                         ),
+                        if (word.memorized && !flipped) ...[
+                          const SizedBox(width: 7),
+                          _MemorizedMark(label: l10n.vocabMemorizedLabel),
+                        ],
                         if (word.pronunciation?.isNotEmpty ?? false) ...[
                           const SizedBox(width: 6),
                           Flexible(
@@ -137,6 +137,30 @@ class _WordCardState extends State<WordCard> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// 외운 단어 표시: 단어 옆 작은 연한 초록 원 + 체크 (시안 `.mk`, 16).
+class _MemorizedMark extends StatelessWidget {
+  const _MemorizedMark({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Semantics(
+      label: label,
+      child: Container(
+        width: 16,
+        height: 16,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: colors.primaryContainer,
+        ),
+        child: Icon(LucideIcons.check, size: 10, color: colors.primary),
       ),
     );
   }

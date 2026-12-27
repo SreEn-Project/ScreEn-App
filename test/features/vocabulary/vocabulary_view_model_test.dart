@@ -149,6 +149,23 @@ void main() {
       );
     });
 
+    test('외운 표시와 빼기는 위쪽 외운 단어 수에도 바로 반영된다', () async {
+      container.listen(wordbooksViewModelProvider, (_, _) {});
+      await ready();
+      Wordbook book() => container
+          .read(wordbooksViewModelProvider)
+          .requireValue
+          .firstWhere((b) => b.id == 1);
+      await container.read(wordbooksViewModelProvider.future);
+      final memorized = book().memorizedCount;
+      final words = book().wordCount;
+      await model().setMemorized(1, memorized: true);
+      expect(book().memorizedCount, memorized + 1);
+      await model().delete(1);
+      expect(book().wordCount, words - 1);
+      expect(book().memorizedCount, memorized);
+    });
+
     test('삭제는 목록과 저장소에서 지운다', () async {
       await ready();
       await model().delete(3);

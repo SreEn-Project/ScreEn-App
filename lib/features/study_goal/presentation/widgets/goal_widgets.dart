@@ -100,23 +100,27 @@ class GoalCalendar extends StatelessWidget {
     final tokens = context.tokens;
     final mint = tokens.pastel(AppPastel.mint);
 
+    final legendFill = Color.alphaBlend(
+      colors.primary.withValues(alpha: 0.22),
+      mint.solid,
+    );
+
     Widget cell(DateTime date) {
       final ratio = (ratios[date] ?? 0).clamp(0.0, 1.0);
       final isSelected = date == selected || highlighted.contains(date);
       final on = enabled?.call(date) ?? true;
-      final fill = isSelected
-          ? Color.alphaBlend(
-              colors.tertiary.withValues(alpha: 0.22),
-              mint.solid,
-            )
-          : mint.solid;
+      // 시안 `.d.st` #b5e0c5 / `.d.on` #8fd0a8: 옅은 회색 칸을 달성률만큼 초록으로 채운다.
+      final fill = Color.alphaBlend(
+        colors.primary.withValues(alpha: isSelected ? 0.40 : 0.22),
+        mint.solid,
+      );
       return Container(
         width: 38,
         height: 42,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppTokens.radiusS),
-          color: ratio > 0 || isSelected ? colors.surfaceContainer : null,
+          color: ratio > 0 || isSelected ? colors.outline : null,
         ),
         foregroundDecoration: isSelected
             ? BoxDecoration(
@@ -186,14 +190,10 @@ class GoalCalendar extends StatelessWidget {
       monthEnabled: monthEnabled ?? _untilThisMonth,
       recordedMonths: recordedMonths,
       footer: Container(
-        margin: const EdgeInsets.only(top: 10),
-        padding: const EdgeInsets.only(top: 10),
-        decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: colors.outlineVariant)),
-        ),
+        margin: const EdgeInsets.only(top: 14),
         child: Row(
           children: [
-            legendDot(colors.surfaceContainerHigh),
+            legendDot(colors.outline),
             Text('0%', style: legend),
             const SizedBox(width: 6),
             Container(
@@ -201,13 +201,11 @@ class GoalCalendar extends StatelessWidget {
               height: 5,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(3),
-                gradient: LinearGradient(
-                  colors: [colors.surfaceContainerHigh, mint.solid],
-                ),
+                gradient: LinearGradient(colors: [colors.outline, legendFill]),
               ),
             ),
             const SizedBox(width: 6),
-            legendDot(mint.solid),
+            legendDot(legendFill),
             Text('100%', style: legend),
             const SizedBox(width: AppTokens.space8),
             Expanded(
@@ -372,7 +370,7 @@ class _CalendarCard extends StatelessWidget {
         width: 30,
         height: 30,
         decoration: BoxDecoration(
-          color: colors.surfaceContainer,
+          color: colors.surface,
           shape: BoxShape.circle,
         ),
         child: Icon(icon, size: 18, color: colors.onSurfaceVariant),
@@ -407,8 +405,12 @@ class _CalendarCard extends StatelessWidget {
       if (delta != 0) onMoveMonth(delta);
     }
 
-    return AppCard.elevated(
+    return Container(
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainer,
+        borderRadius: BorderRadius.circular(AppTokens.radiusL),
+      ),
       child: Column(
         children: [
           Row(
@@ -497,9 +499,9 @@ class GoalProgressRow extends StatelessWidget {
     final colors = theme.colorScheme;
     final goal = item.goal;
     const padding = EdgeInsets.fromLTRB(
-      AppTokens.pagePadding,
+      AppTokens.rowPaddingH,
       AppTokens.space12,
-      AppTokens.pagePadding,
+      AppTokens.rowPaddingH,
       14,
     );
     final name = theme.textTheme.titleMedium?.copyWith(
@@ -603,7 +605,7 @@ class GoalTitleRow extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 54),
       child: Padding(
         padding: const EdgeInsets.only(
-          left: AppTokens.pagePadding,
+          left: AppTokens.rowPaddingH,
           right: AppTokens.space8,
         ),
         child: Row(
@@ -650,7 +652,7 @@ class GoalAddRow extends StatelessWidget {
       child: Container(
         constraints: const BoxConstraints(minHeight: 54),
         padding: const EdgeInsets.symmetric(
-          horizontal: AppTokens.pagePadding,
+          horizontal: AppTokens.rowPaddingH,
           vertical: 14,
         ),
         child: Row(

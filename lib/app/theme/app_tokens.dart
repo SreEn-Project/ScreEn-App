@@ -48,7 +48,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
   /// 홈 요약 카드 면 (민트 파스텔).
   final Gradient heroGradient;
 
-  /// 흰 카드가 떠 보이는 짧은 그림자 (라이트만).
+  /// 눌러서 들어가는 카드 · 타일이 살짝 떠 보이는 옅은 그림자 (라이트만). 묶음 · 머리 · 입력 칸에는 쓰지 않는다.
   final List<BoxShadow> cardShadow;
 
   /// 팝업 · 확인창 · 토스트 그림자.
@@ -93,8 +93,8 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const floatingFill = AppColors.floatingFill;
   static const floatingInk = AppColors.floatingInk;
 
-  /// 입력 화면(단어장 · 단어 편집)의 칸 · 버튼 좌우 여백 (시안: 40).
-  static const double formInset = 40;
+  /// 입력 화면(단어장 · 단어 편집)의 칸 · 버튼 좌우 여백 (시안: 화면 좌우 20에 맞춤, 이름표 · 안내 글은 24).
+  static const double formInset = 20;
 
   /// 간격 토큰 (8 배수 기준, 4 보조). margin · gap · padding은 이 값만 쓴다.
   static const double space4 = 4;
@@ -112,8 +112,8 @@ class AppTokens extends ThemeExtension<AppTokens> {
   /// 설정 줄 최소 높이 (시안 `.st` 54).
   static const double rowHeight = 54;
 
-  /// 카드 안 목록 한 줄의 좌우 · 위아래 패딩, 카드 위아래 패딩, 구분선 들여쓰기.
-  static const double rowPaddingH = pagePadding;
+  /// 묶음 안 목록 한 줄의 좌우(16) · 위아래 패딩, 카드 위아래 패딩, 구분선 들여쓰기.
+  static const double rowPaddingH = space16;
   static const double rowPaddingV = 14;
   static const double cardListPaddingV = 6;
 
@@ -139,17 +139,17 @@ class AppTokens extends ThemeExtension<AppTokens> {
     warnBg: AppColors.lightWarnBg,
     toast: AppColors.lightToast,
     heroGradient: AppPastels.light[AppPastel.mint]!.surface,
+    // 눌러서 들어가는 카드 · 타일만 살짝 떠 보이게 (2026-12-24 시안).
     cardShadow: [
       BoxShadow(
-        color: AppColors.shadowInk.withValues(alpha: 0.14),
-        offset: const Offset(0, 2),
+        color: AppColors.shadowInk.withValues(alpha: 0.08),
+        offset: const Offset(0, 1),
         blurRadius: 3,
       ),
       BoxShadow(
-        color: AppColors.shadowInk.withValues(alpha: 0.20),
-        offset: const Offset(0, 8),
+        color: AppColors.shadowInk.withValues(alpha: 0.11),
+        offset: const Offset(0, 6),
         blurRadius: 18,
-        spreadRadius: -2,
       ),
     ],
     floatShadow: [
@@ -256,15 +256,9 @@ extension AppTokensContext on BuildContext {
   AppTokens get tokens => Theme.of(this).extension<AppTokens>()!;
 }
 
-/// 헤더 · 하단 탭바와 본문을 나누는 선 색 (시안 #dfe7e2 / 다크 구분선).
+/// 하단 탭바 위 선 색 (시안 #edf0ee / 다크 구분선). 머리에는 선을 그리지 않는다.
 Color barLineColor(ColorScheme colors) => colors.brightness == Brightness.light
-    ? const Color(0xFFDFE7E2)
-    : colors.outline;
-
-/// 입력칸 선 (시안 `.fld2` #cfdcd4).
-Color fieldLineColor(ColorScheme colors) =>
-    colors.brightness == Brightness.light
-    ? AppColors.lightFieldLine
+    ? const Color(0xFFEDF0EE)
     : colors.outline;
 
 /// 흰 면 버튼의 회녹색 선 (시안 `.dlg` 취소 #c9d6ce).
@@ -272,23 +266,6 @@ Color quietLineColor(ColorScheme colors) =>
     colors.brightness == Brightness.light
     ? AppColors.lightQuietLine
     : colors.outline;
-
-/// 입력칸이 살짝 떠 보이는 그림자 (시안 `.fld2`, 라이트만).
-List<BoxShadow> fieldShadow(ColorScheme colors) =>
-    colors.brightness == Brightness.light
-    ? [
-        BoxShadow(
-          color: AppColors.shadowGreen.withValues(alpha: 0.06),
-          offset: const Offset(0, 2),
-          blurRadius: 4,
-        ),
-        BoxShadow(
-          color: AppColors.shadowGreen.withValues(alpha: 0.12),
-          offset: const Offset(0, 6),
-          blurRadius: 16,
-        ),
-      ]
-    : const [];
 
 /// 예문 · 설명처럼 본문보다 한 단계 옅은 글자 (시안 #555).
 Color bodyInkColor(ColorScheme colors) => colors.brightness == Brightness.light

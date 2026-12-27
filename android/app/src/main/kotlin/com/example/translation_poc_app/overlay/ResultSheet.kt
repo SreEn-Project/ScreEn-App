@@ -292,8 +292,9 @@ private fun ColumnScope.ResultList(
     }
     BasicText(
         if (paragraph != null) stringResource(R.string.result_title) else stringResource(R.string.result_count, result.items.size),
-        style = OverlayTheme.caption.copy(color = colors.primary, fontWeight = FontWeight.Bold),
-        modifier = Modifier.fillMaxWidth().background(colors.surfaceMuted).padding(horizontal = 20.dp, vertical = 12.dp),
+        // 시안(2026-12-24): 띠를 깔지 않고 회색 글자만, 왼쪽은 구역 제목 위치(24).
+        style = OverlayTheme.caption.copy(color = colors.onSurfaceVariant, fontWeight = FontWeight.SemiBold),
+        modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 12.dp, bottom = 8.dp),
     )
 
     LazyColumn(modifier = Modifier.weight(1f, fill = false).fillMaxWidth()) {

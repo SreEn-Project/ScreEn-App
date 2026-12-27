@@ -7,7 +7,7 @@ import '../../app/theme/app_tokens.dart';
 import 'app_icon_button.dart';
 import '../../app/theme/app_type.dart';
 
-/// 화면 맨 위 바 (새 시안 `.abar`): 높이 64 · 흰 바탕 · 아래 가는 선 + 옅은 그림자.
+/// 화면 맨 위 바 (시안 `.abar`): 높이 64 · 흰 바탕 · 선 · 그림자 없음 (2026-12-24).
 /// 왼쪽에 뒤로가기(‹), 그 옆에 제목(17 · 굵게, 왼쪽 정렬), 오른쪽 끝에 [trailing].
 /// [showBack]이 true이고 [leading]이 없으면 돌아갈 곳이 있을 때 뒤로가기를 넣는다.
 /// 그림자가 본문 위에 보이도록 [AppHeaderColumn] 맨 위에 둔다.
@@ -22,15 +22,14 @@ class AppHeader extends StatelessWidget {
     this.large = false,
   }) : content = null;
 
-  /// 제목 없이 흰 바만 (시안 "홈" · "설정"의 맨 위).
-  const AppHeader.blank({super.key})
-    : title = '',
-      count = null,
+  /// 탭 화면의 큰 제목 (시안 "설정" `.ptt`: 22 · 800, 뒤로가기 없음).
+  const AppHeader.page({super.key, required this.title})
+    : count = null,
       leading = null,
       trailing = null,
       showBack = false,
-      large = false,
-      content = const SizedBox.shrink();
+      large = true,
+      content = null;
 
   /// 제목 대신 [content](예: 검색 칸)를 바 안에 넣는다 (시안 "단어장": 검색 칸이 바).
   const AppHeader.custom({super.key, required Widget this.content})
@@ -49,7 +48,7 @@ class AppHeader extends StatelessWidget {
   final Widget? trailing;
   final bool showBack;
 
-  /// 예전 큰 제목 헤더용. 새 시안은 모든 화면이 같은 바라서 모양에는 영향이 없다.
+  /// 탭 화면의 큰 제목(22 · 800). 일반 화면 바는 17.
   final bool large;
 
   final Widget? content;
@@ -57,7 +56,6 @@ class AppHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final canPop = GoRouter.maybeOf(context)?.canPop() ?? false;
     final start =
         leading ??
@@ -72,11 +70,7 @@ class AppHeader extends StatelessWidget {
             : null);
 
     return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surface,
-        border: Border(bottom: BorderSide(color: barLineColor(colors))),
-        boxShadow: context.tokens.barShadow,
-      ),
+      decoration: BoxDecoration(color: context.tokens.background),
       child: SizedBox(
         height: AppTokens.headerHeight,
         child: content != null
@@ -113,8 +107,10 @@ class AppHeader extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.titleLarge?.copyWith(
-                          fontSize: AppType.appBar,
-                          fontWeight: FontWeight.w700,
+                          fontSize: large
+                              ? AppType.heading + 2
+                              : AppType.appBar,
+                          fontWeight: large ? FontWeight.w800 : FontWeight.w700,
                         ),
                       ),
                     ),

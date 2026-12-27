@@ -1,0 +1,5603 @@
+the t 그, 저
+be v ~이다, 있다
+and c 그리고, ~와
+of p ~의, ~ 중에서
+to p ~로, ~에게
+a t 하나의, 어떤
+in p ~ 안에, ~에
+have v 가지다, 있다
+it r 그것
+you r 너, 당신
+he r 그, 그 남자
+for p ~을 위해, ~ 동안
+they r 그들, 그것들
+not d ~이 아니다, ~하지 않다
+that r 저것, 그것
+we r 우리
+on p ~ 위에, ~에
+with p ~와 함께, ~을 가지고
+this r 이것, 이 사람
+i r 나
+do v 하다
+as c ~처럼, ~할 때
+at p ~에, ~에서
+she r 그녀, 그 여자
+but c 하지만, 그러나
+from p ~부터, ~에서
+by p ~ 옆에, ~에 의해
+will x ~할 것이다
+or c 또는, 아니면
+say v 말하다
+go v 가다
+so d 그래서, 매우
+all t 모든, 전부
+if c 만약 ~라면, ~인지
+one m 하나, 1
+would x ~할 것이다, ~하곤 했다
+about p ~에 대해, 약
+can x ~할 수 있다
+which r 어느 것, 어떤
+there d 거기에, 그곳에
+know v 알다
+more d 더, 더 많이
+get v 얻다, 받다
+who r 누구
+like v 좋아하다
+when d 언제, ~할 때
+think v 생각하다
+make v 만들다
+time n 시간, 때
+see v 보다, 알다
+what r 무엇
+up d 위로, 위에
+some t 약간의, 어떤
+other a 다른, 그 밖의
+out d 밖으로, 밖에
+good a 좋은, 훌륭한
+people n 사람들
+year n 해, 년
+take v 가져가다, 잡다
+no t 없는, 아니
+well d 잘, 충분히
+because c ~ 때문에, 왜냐하면
+very d 매우, 아주
+just d 단지, 방금
+come v 오다
+could x ~할 수 있었다, ~일 수도 있다
+work v 일하다, 작동하다
+use v 사용하다, 쓰다
+than c ~보다
+now d 지금, 이제
+then d 그때, 그다음에
+also d 또한, ~도
+into p ~ 안으로
+only d 오직, 단지
+look v 보다, ~처럼 보이다
+want v 원하다
+give v 주다
+first a 첫 번째의, 처음의
+new a 새로운
+way n 길, 방법
+find v 찾다, 발견하다
+over p ~ 위로, ~을 넘어
+any t 어떤, 아무
+after p ~ 후에, ~ 뒤에
+day n 날, 하루
+where d 어디에, 어디로
+thing n 것, 물건
+most d 가장, 대부분의
+should x ~해야 한다
+need v 필요하다
+much d 많이, 훨씬
+right a 옳은, 오른쪽의
+how d 어떻게, 얼마나
+back d 뒤로, 되돌아
+mean v 의미하다
+even d 심지어, ~조차
+may x ~일지도 모른다, ~해도 된다
+here d 여기에
+many a 많은
+such t 그런, 그러한
+last a 마지막의, 지난
+child n 아이, 자식
+tell v 말하다, 알려 주다
+really d 정말로, 진짜
+call v 부르다, 전화하다
+before p ~ 전에
+company n 회사, 함께 있음
+through p ~을 통해, ~을 지나
+down d 아래로
+show v 보여 주다
+life n 삶, 생명
+man n 남자, 사람
+change v 바꾸다, 변하다
+place n 장소, 곳
+long a 긴, 오랜
+between p ~ 사이에
+feel v 느끼다
+too d 너무, ~도
+still d 아직도, 여전히
+problem n 문제
+write v 쓰다
+same a 같은, 똑같은
+lot n 많음, 다량
+great a 큰, 훌륭한
+try v 노력하다, 해 보다
+leave v 떠나다, 남기다
+number n 수, 번호
+both t 둘 다
+own a 자기 자신의
+part n 부분, 일부
+point n 요점, 점
+little a 작은, 어린
+help v 돕다
+ask v 묻다, 부탁하다
+meet v 만나다
+start v 시작하다
+talk v 이야기하다
+something r 어떤 것, 무언가
+put v 놓다, 두다
+another t 또 하나의, 다른
+become v ~이 되다
+interest n 관심, 흥미, 이자
+country n 나라, 시골
+old a 나이 든, 오래된
+each t 각각의
+school n 학교
+late a 늦은
+high a 높은
+different a 다른
+off d 떨어져, 꺼져
+next a 다음의
+end n 끝
+live v 살다
+why d 왜
+while c ~하는 동안, 반면에
+world n 세계, 세상
+week n 주, 일주일
+play v 놀다, 연주하다
+might x ~일지도 모른다
+must x ~해야 한다, ~임에 틀림없다
+home n 집, 가정
+never d 결코 ~ 않다
+include v 포함하다
+course n 강좌, 과정
+house n 집, 주택
+report n 보고서, 보도
+group n 무리, 집단
+case n 경우, 사건
+woman n 여자, 여성
+around p ~ 주위에, 약
+book n 책
+family n 가족
+seem v ~처럼 보이다, ~인 것 같다
+let v ~하게 하다, 허락하다
+again d 다시, 또
+kind n 종류
+keep v 유지하다, 계속하다
+hear v 듣다
+system n 체계, 시스템
+every t 모든, ~마다
+question n 질문, 문제
+during p ~ 동안
+always d 항상, 언제나
+big a 큰
+set v 놓다, 정하다
+small a 작은
+study v 공부하다, 연구하다
+follow v 따라가다, 따르다
+begin v 시작하다
+important a 중요한
+since c ~한 이래로, ~ 때문에
+run v 달리다, 운영하다
+under p ~ 아래에
+turn v 돌다, 돌리다
+few a 거의 없는, 약간의
+bring v 가져오다, 데려오다
+early a 이른, 초기의
+hand n 손
+state n 상태, 주, 국가
+move v 움직이다, 이사하다
+money n 돈
+fact n 사실
+however d 그러나, 하지만
+area n 지역, 분야
+provide v 제공하다
+name n 이름
+read v 읽다
+friend n 친구
+month n 달, 개월
+large a 큰, 넓은
+business n 사업, 일
+without p ~ 없이
+information n 정보
+open v 열다
+order n 주문, 순서, 명령
+government n 정부
+issue n 쟁점, 문제
+market n 시장
+pay v 지불하다
+build v 짓다, 건설하다
+hold v 잡고 있다, 개최하다
+service n 서비스, 봉사
+against p ~에 반대하여, ~에 기대어
+believe v 믿다
+second a 두 번째의
+though c 비록 ~이지만
+yes i 네, 응
+love v 사랑하다
+increase v 증가하다, 늘리다
+job n 일, 직업
+plan n 계획
+result n 결과
+away d 떨어져, 멀리
+example n 예, 본보기
+happen v 일어나다, 발생하다
+offer v 제안하다, 제공하다
+young a 젊은, 어린
+close v 닫다
+program n 프로그램, 계획
+lead v 이끌다, 안내하다
+buy v 사다
+understand v 이해하다
+thank v 감사하다
+far d 멀리
+today n 오늘
+hour n 시간, 한 시간
+student n 학생
+face n 얼굴
+hope v 바라다, 희망하다
+idea n 생각, 아이디어
+cost n 비용
+less d 더 적게, 덜
+room n 방, 공간
+until c ~할 때까지
+reason n 이유
+form n 형태, 양식
+spend v (돈·시간을) 쓰다
+head n 머리, 우두머리
+car n 자동차
+learn v 배우다
+level n 수준, 단계
+person n 사람, 개인
+experience n 경험
+once d 한 번, 일단 ~하면
+member n 구성원, 회원
+enough a 충분한
+bad a 나쁜
+city n 도시
+night n 밤
+able a ~할 수 있는, 유능한
+support v 지지하다, 지원하다
+whether c ~인지 아닌지
+line n 선, 줄
+present a 현재의, 참석한
+side n 쪽, 옆면
+quite d 꽤, 상당히
+although c 비록 ~이지만
+sure a 확신하는, 확실한
+term n 용어, 기간
+least d 가장 적게
+age n 나이, 시대
+low a 낮은
+speak v 말하다
+within p ~ 이내에, ~ 안에
+process n 과정, 절차
+public a 공공의, 대중의
+often d 자주, 종종
+train n 기차
+possible a 가능한
+actually d 실제로, 사실은
+rather d 오히려, 꽤
+view n 견해, 전망
+together d 함께, 같이
+consider v 고려하다, 여기다
+price n 가격
+parent n 부모
+hard a 단단한, 어려운
+party n 파티, 정당
+local a 지역의, 현지의
+control v 통제하다, 조절하다
+already d 이미, 벌써
+concern n 걱정, 관심사
+product n 제품, 생산물
+lose v 잃다, 지다
+story n 이야기
+almost d 거의
+continue v 계속하다
+stand v 서다, 참다
+whole a 전체의, 온전한
+yet d 아직, 벌써
+rate n 비율, 요금
+care n 돌봄, 주의
+expect v 기대하다, 예상하다
+effect n 효과, 영향
+sort n 종류
+ever d 언제든, 한 번이라도
+anything r 무엇이든, 아무것도
+cause v 일으키다, 원인이 되다
+fall v 떨어지다, 넘어지다
+deal n 거래, 합의
+water n 물
+send v 보내다
+allow v 허락하다
+soon d 곧
+watch v 지켜보다
+base n 기초, 바탕
+probably d 아마
+suggest v 제안하다, 시사하다
+past n 과거
+power n 힘, 권력
+test n 시험, 검사
+visit v 방문하다
+center n 중심, 센터
+grow v 자라다, 성장하다
+nothing r 아무것도 없음
+return v 돌아오다, 돌려주다
+mother n 어머니
+walk v 걷다
+matter n 문제, 물질
+mind n 마음, 정신
+value n 가치
+office n 사무실
+record n 기록
+stay v 머무르다
+force n 힘
+stop v 멈추다
+several a 몇몇의
+light n 빛, 불
+develop v 개발하다, 발달하다
+remember v 기억하다
+bit n 조금, 작은 조각
+share v 나누다, 공유하다
+real a 진짜의, 실제의
+answer n 대답, 답
+sit v 앉다
+figure n 수치, 인물, 도형
+letter n 편지, 글자
+decide v 결정하다
+language n 언어
+subject n 주제, 과목
+class n 수업, 학급
+development n 발달, 개발
+town n 소도시, 읍
+half n 절반
+minute n 분
+food n 음식
+break v 깨다, 부수다
+clear a 분명한, 맑은
+future n 미래
+either d (부정문에서) ~도 또한, 둘 중 하나
+ago d ~ 전에
+per p ~당, ~마다
+remain v 남다, 계속 ~이다
+top n 꼭대기, 맨 위
+among p ~ 사이에, ~ 중에
+win v 이기다, 얻다
+color n 색
+involve v 포함하다, 관련시키다
+reach v 도달하다, 닿다
+social a 사회의, 사교적인
+period n 기간, 시기
+across p ~을 가로질러, ~ 건너편에
+note n 메모, 쪽지
+history n 역사
+create v 창조하다, 만들다
+drive v 운전하다
+along p ~을 따라
+type n 유형, 종류
+sound n 소리
+eye n 눈
+music n 음악
+game n 게임, 경기
+political a 정치적인
+free a 자유로운, 무료의
+receive v 받다
+moment n 순간, 잠깐
+sale n 판매, 할인 판매
+policy n 정책, 방침
+further d 더 나아가, 더 멀리
+body n 몸, 시체
+require v 필요로 하다, 요구하다
+wait v 기다리다
+general a 일반적인
+appear v 나타나다, ~인 것 같다
+toward p ~ 쪽으로, ~을 향해
+team n 팀
+easy a 쉬운
+individual n 개인
+full a 가득 찬, 완전한
+black a 검은
+sense n 감각, 의미
+perhaps d 아마, 어쩌면
+add v 더하다, 추가하다
+rule n 규칙
+pass v 지나가다, 합격하다
+produce v 생산하다
+sell v 팔다
+short a 짧은, 키가 작은
+agree v 동의하다
+law n 법
+everything r 모든 것
+research n 연구, 조사
+cover v 덮다, 다루다
+paper n 종이, 논문
+position n 위치, 입장
+near p ~ 가까이에
+human n 인간, 사람
+computer n 컴퓨터
+situation n 상황
+staff n 직원
+activity n 활동
+film n 영화, 필름
+morning n 아침, 오전
+war n 전쟁
+account n 계좌, 설명
+shop n 가게
+major a 주요한, 중대한
+someone r 누군가, 어떤 사람
+above p ~보다 위에
+design n 디자인, 설계
+event n 사건, 행사
+special a 특별한
+sometimes d 때때로, 가끔
+condition n 상태, 조건
+carry v 나르다, 지니다
+choose v 고르다, 선택하다
+father n 아버지
+decision n 결정
+table n 탁자, 표
+certain a 확실한, 어떤
+forward d 앞으로
+main a 주된, 주요한
+die v 죽다
+bear v 참다, 견디다
+cut v 자르다, 베다
+describe v 묘사하다, 설명하다
+himself r 그 자신
+available a 이용할 수 있는, 시간이 있는
+especially d 특히
+strong a 강한, 튼튼한
+rise v 오르다, 일어나다
+girl n 소녀, 여자아이
+maybe d 아마, 어쩌면
+community n 공동체, 지역 사회
+else d 그 밖에, 다른
+particular a 특정한, 특별한
+role n 역할
+join v 가입하다, 함께하다
+difficult a 어려운
+please d 부디, 제발
+detail n 세부 사항
+difference n 차이
+action n 행동, 조치
+health n 건강
+eat v 먹다
+step n 걸음, 단계
+true a 사실인, 진짜의
+phone n 전화기
+themselves r 그들 자신
+draw v 그리다, 끌다
+white a 흰
+date n 날짜, 데이트
+practice n 연습, 실행
+model n 모형, 모델
+raise v 올리다, 기르다
+customer n 손님, 고객
+front n 앞, 앞면
+explain v 설명하다
+door n 문
+outside d 밖에, 바깥에
+behind p ~ 뒤에
+economic a 경제의
+site n 장소, 현장
+approach n 접근, 접근법
+teacher n 선생님, 교사
+land n 땅, 육지
+charge n 요금, 책임
+finally d 마침내, 마지막으로
+sign n 표지판, 신호
+claim v 주장하다, 요구하다
+relationship n 관계
+travel v 여행하다
+enjoy v 즐기다
+death n 죽음
+nice a 좋은, 친절한
+amount n 양, 액수
+improve v 개선하다, 나아지다
+picture n 그림, 사진
+boy n 소년, 남자아이
+regard v 여기다, 간주하다
+organization n 조직, 단체
+happy a 행복한
+couple n 부부, 한 쌍
+act v 행동하다
+range n 범위
+quality n 품질, 특성
+project n 프로젝트, 계획
+round a 둥근
+opportunity n 기회
+road n 길, 도로
+accord n 합의, 일치
+list n 목록
+wish v 바라다
+therefore d 그러므로, 따라서
+wear v 입다, 착용하다
+fund n 기금, 자금
+rest n 휴식, 나머지
+kid n 아이
+industry n 산업
+education n 교육
+measure v 재다, 측정하다
+kill v 죽이다
+serve v 제공하다, 봉사하다
+likely a ~할 것 같은
+certainly d 확실히, 물론
+national a 국가의, 전국적인
+itself r 그 자체
+teach v 가르치다
+field n 들판, 분야
+security n 보안, 안전
+air n 공기
+benefit n 이익, 혜택
+trade n 무역, 거래
+risk n 위험
+news n 소식, 뉴스
+standard n 기준, 표준
+vote v 투표하다
+percent n 퍼센트, 백분율
+focus v 집중하다
+stage n 단계, 무대
+space n 공간, 우주
+instead d 대신에
+realize v 깨닫다, 실현하다
+usually d 보통, 대개
+data n 자료, 데이터
+single a 단 하나의, 독신의
+address n 주소, 연설
+performance n 공연, 성과
+chance n 기회, 가능성
+accept v 받아들이다
+society n 사회, 협회
+technology n 기술
+mention v 언급하다
+choice n 선택
+save v 구하다, 저축하다
+common a 흔한, 공통의
+culture n 문화
+total a 전체의, 총
+demand n 수요, 요구
+material n 재료, 자료
+limit n 한계, 제한
+listen v 듣다, 귀 기울이다
+due a ~하기로 되어 있는, 지불해야 하는
+wrong a 틀린, 잘못된
+foot n 발, 피트
+effort n 노력
+attention n 주의, 관심
+check v 확인하다, 점검하다
+complete v 완료하다
+lie v 눕다, 거짓말하다
+pick v 고르다, 따다
+reduce v 줄이다
+personal a 개인의, 개인적인
+ground n 땅, 지면
+animal n 동물
+arrive v 도착하다
+patient n 환자
+current a 현재의
+century n 세기, 100년
+evidence n 증거
+exist v 존재하다
+similar a 비슷한
+fight v 싸우다
+leader n 지도자
+fine a 좋은, 괜찮은
+street n 거리, 도로
+former a 이전의
+contact n 연락, 접촉
+particularly d 특히
+wife n 아내
+sport n 스포츠, 운동
+prepare v 준비하다
+discuss v 논의하다
+response n 반응, 응답
+voice n 목소리
+piece n 조각, 한 개
+finish v 끝내다
+suppose v 추측하다, 가정하다
+apply v 지원하다, 적용하다
+president n 대통령, 회장
+fire n 불, 화재
+compare v 비교하다
+court n 법정, 코트
+police n 경찰
+store n 가게, 상점
+poor a 가난한, 형편없는
+knowledge n 지식
+laugh v 웃다
+arm n 팔
+heart n 심장, 마음
+source n 근원, 출처
+employee n 직원, 종업원
+manage v 관리하다, 해내다
+simply d 간단히, 그저
+bank n 은행
+firm n 회사
+cell n 세포, 감방
+article n 기사, 글
+fast a 빠른
+attack v 공격하다
+foreign a 외국의
+surprise n 놀라움, 뜻밖의 일
+feature n 특징
+factor n 요인, 요소
+pretty d 꽤, 아주
+recently d 최근에
+affect v 영향을 미치다
+drop v 떨어지다, 떨어뜨리다
+recent a 최근의
+relate v 관련시키다
+official a 공식적인
+financial a 금융의, 재정의
+miss v 놓치다, 그리워하다
+art n 예술, 미술
+campaign n 캠페인, 운동
+private a 사적인, 개인의
+pause v 잠시 멈추다
+everyone r 모든 사람
+forget v 잊다
+page n 쪽, 페이지
+worry v 걱정하다
+summer n 여름
+drink v 마시다
+opinion n 의견
+park n 공원
+represent v 대표하다, 나타내다
+key n 열쇠, 핵심
+inside p ~ 안에
+manager n 관리자, 경영자
+international a 국제적인
+contain v 포함하다, 담고 있다
+notice v 알아차리다
+wonder v 궁금해하다
+nature n 자연, 본성
+structure n 구조
+section n 부분, 구역
+myself r 나 자신
+exactly d 정확히
+plant n 식물, 공장
+paint v 칠하다, 그리다
+worker n 노동자, 근로자
+press v 누르다
+whatever r 무엇이든지
+necessary a 필요한
+region n 지역
+growth n 성장, 증가
+evening n 저녁
+influence n 영향
+respect n 존경, 존중
+various a 다양한
+catch v 잡다
+thus d 따라서, 이렇게
+skill n 기술, 솜씨
+attempt n 시도
+son n 아들
+simple a 간단한, 단순한
+medium a 중간의
+average n 평균
+stock n 재고, 주식
+management n 경영, 관리
+character n 성격, 등장인물
+bed n 침대
+hit v 치다, 때리다
+establish v 설립하다, 확립하다
+indeed d 정말로, 참으로
+final a 마지막의, 최종의
+economy n 경제
+fit v 맞다, 적합하다
+guy n 남자, 녀석
+function n 기능
+yesterday n 어제
+image n 이미지, 모습
+size n 크기
+behavior n 행동
+addition n 추가, 덧셈
+determine v 결정하다, 알아내다
+station n 역, 정거장
+population n 인구
+fail v 실패하다
+environment n 환경
+production n 생산
+contract n 계약, 계약서
+player n 선수, 연주자
+comment n 의견, 논평
+enter v 들어가다
+occur v 일어나다, 발생하다
+alone d 혼자, 홀로
+significant a 중요한, 상당한
+drug n 약, 마약
+wall n 벽
+series n 연속, 시리즈
+direct a 직접적인
+success n 성공
+tomorrow n 내일
+director n 감독, 이사
+clearly d 분명히, 또렷하게
+lack n 부족, 결핍
+review n 검토, 비평
+depend v 의존하다, ~에 달려 있다
+race n 경주, 인종
+recognize v 알아보다, 인정하다
+window n 창문
+purpose n 목적
+department n 부서, 학과
+gain v 얻다
+tree n 나무
+college n 대학
+argue v 논쟁하다, 주장하다
+board n 판자, 이사회
+holiday n 휴일, 휴가
+mark n 표시, 자국
+church n 교회
+machine n 기계
+achieve v 이루다, 달성하다
+item n 항목, 물품
+prove v 증명하다
+cent n 센트
+season n 계절, 시즌
+floor n 바닥, 층
+stuff n 물건, 것들
+wide a 넓은
+anyone r 누구든지, 아무도
+method n 방법
+analysis n 분석
+election n 선거
+military a 군사의
+hotel n 호텔
+club n 클럽, 동아리
+below p ~ 아래에
+movie n 영화
+doctor n 의사, 박사
+discussion n 토론, 논의
+sorry a 미안한, 유감스러운
+challenge n 도전, 어려운 과제
+nation n 국가, 국민
+nearly d 거의
+statement n 진술, 성명
+link n 연결, 관련
+despite p ~에도 불구하고
+introduce v 소개하다, 도입하다
+advantage n 장점, 유리한 점
+ready a 준비된
+marry v 결혼하다
+strike v 치다, 파업하다
+mile n 마일
+seek v 찾다, 구하다
+ability n 능력
+unit n 단위, 한 개
+card n 카드
+hospital n 병원
+quickly d 빨리, 신속히
+interview n 면접, 인터뷰
+agreement n 합의, 협정
+release v 풀어 주다, 발표하다
+tax n 세금
+solution n 해결책, 용액
+capital n 수도, 자본
+popular a 인기 있는, 대중적인
+specific a 구체적인, 특정한
+beautiful a 아름다운
+fear n 두려움, 공포
+aim n 목적, 목표
+television n 텔레비전
+serious a 심각한, 진지한
+target n 목표, 표적
+degree n 정도, 학위, 도
+pull v 당기다, 끌다
+red a 빨간
+husband n 남편
+access n 접근, 이용 권한
+movement n 움직임, 운동
+treat v 대하다, 치료하다
+identify v 확인하다, 식별하다
+loss n 손실, 상실
+shall x ~할 것이다, ~할까요
+modern a 현대의, 현대적인
+pressure n 압력, 압박
+bus n 버스
+treatment n 치료, 대우
+conference n 회의, 학회
+yourself r 너 자신, 당신 자신
+supply n 공급, 보급품
+village n 마을
+worth a ~의 가치가 있는
+natural a 자연의, 자연스러운
+express v 표현하다
+indicate v 나타내다, 가리키다
+attend v 참석하다, 다니다
+brother n 형제, 남자 형제
+investment n 투자
+score n 점수, 득점
+organize v 조직하다, 정리하다
+trip n 여행
+beyond p ~ 너머에, ~을 넘어서
+sleep v 자다
+fish n 물고기, 생선
+promise v 약속하다
+potential a 잠재적인
+energy n 에너지, 기운
+trouble n 문제, 곤란
+relation n 관계
+touch v 만지다, 닿다
+file n 파일, 서류철
+middle n 가운데, 중앙
+bar n 막대, 술집
+suffer v 고통받다, 겪다
+strategy n 전략
+deep a 깊은
+except p ~을 제외하고
+clean a 깨끗한
+tend v ~하는 경향이 있다
+advance n 발전, 진보
+fill v 채우다
+star n 별, 스타
+network n 망, 네트워크
+generally d 일반적으로, 대체로
+operation n 수술, 작업, 운영
+match n 경기, 성냥
+avoid v 피하다
+seat n 자리, 좌석
+throw v 던지다
+task n 일, 과제
+normal a 정상적인, 보통의
+goal n 목표, 골
+associate v 연관 짓다, 어울리다
+blue a 파란
+positive a 긍정적인
+option n 선택지, 선택권
+box n 상자
+huge a 거대한
+message n 메시지, 전갈
+instance n 사례, 경우
+style n 방식, 스타일
+refer v 참고하다, 언급하다
+cold a 추운, 차가운
+push v 밀다
+quarter n 4분의 1, 분기
+assume v 가정하다, 추정하다
+baby n 아기
+successful a 성공한, 성공적인
+sing v 노래하다
+doubt n 의심, 의문
+competition n 경쟁, 대회
+theory n 이론
+propose v 제안하다, 청혼하다
+reference n 참고, 언급
+argument n 논쟁, 주장
+adult n 어른, 성인
+fly v 날다, 비행하다
+document n 문서, 서류
+pattern n 무늬, 양식
+application n 신청, 적용
+hot a 뜨거운, 더운
+obviously d 분명히, 명백히
+unclear a 불분명한
+bill n 청구서, 법안
+search v 찾다, 검색하다
+separate a 분리된, 별개의
+central a 중심의, 중앙의
+career n 직업, 경력
+anyway d 어쨌든
+speech n 연설, 말
+dog n 개
+officer n 장교, 경찰관
+throughout p ~ 내내, ~ 전역에
+oil n 기름, 석유
+dress n 드레스, 옷
+profit n 이익, 수익
+guess v 추측하다
+fun n 재미, 즐거움
+protect v 보호하다
+resource n 자원
+science n 과학
+disease n 질병, 병
+balance n 균형, 잔액
+damage n 손상, 피해
+basis n 기초, 근거
+author n 작가, 저자
+basic a 기본적인, 기초의
+encourage v 격려하다, 권장하다
+hair n 머리카락, 털
+male a 남성의, 수컷의
+operate v 작동하다, 운영하다
+reflect v 반사하다, 반영하다
+exercise n 운동, 연습
+useful a 유용한, 쓸모 있는
+restaurant n 식당, 레스토랑
+income n 소득, 수입
+property n 재산, 부동산, 특성
+previous a 이전의
+dark a 어두운
+imagine v 상상하다
+earn v 벌다, 얻다
+daughter n 딸
+post n 우편, 게시물, 직책
+newspaper n 신문
+define v 정의하다
+conclusion n 결론
+clock n 시계
+everybody r 모든 사람
+weekend n 주말
+perform v 수행하다, 공연하다
+professional a 전문적인, 직업의
+mine r 나의 것
+debate n 토론, 논쟁
+memory n 기억, 기억력
+green a 녹색의
+song n 노래
+object n 물건, 대상
+maintain v 유지하다
+credit n 신용, 인정
+ring n 반지, 고리
+discover v 발견하다
+dead a 죽은
+afternoon n 오후
+prefer v 더 좋아하다
+extend v 연장하다, 확장하다
+possibility n 가능성
+direction n 방향, 지시
+facility n 시설
+variety n 다양성, 종류
+daily a 매일의, 일상적인
+clothes n 옷
+screen n 화면
+track n 길, 선로, 자취
+dance v 춤추다
+completely d 완전히
+female a 여성의, 암컷의
+responsibility n 책임
+original a 원래의, 독창적인
+sister n 자매, 여자 형제
+rock n 바위, 암석
+dream n 꿈
+nor c ~도 또한 아니다
+university n 대학교
+easily d 쉽게
+agency n 대행사, 기관
+dollar n 달러
+garden n 정원
+fix v 고치다, 고정하다
+ahead d 앞에, 앞으로
+cross v 건너다, 가로지르다
+yeah i 응, 그래
+candidate n 후보자, 지원자
+weight n 무게, 체중
+legal a 법률의, 합법적인
+proposal n 제안, 청혼
+version n 판, 버전
+conversation n 대화
+somebody r 누군가
+pound n 파운드
+magazine n 잡지
+shape n 모양, 형태
+sea n 바다
+immediately d 즉시
+welcome v 환영하다
+smile v 미소 짓다
+communication n 의사소통, 통신
+agent n 대리인, 요원
+traditional a 전통적인
+replace v 대체하다, 교체하다
+judge v 판단하다, 재판하다
+herself r 그녀 자신
+suddenly d 갑자기
+generation n 세대
+estimate v 추정하다, 견적을 내다
+difficulty n 어려움
+purchase v 구매하다
+shoot v 쏘다, 촬영하다
+announce v 발표하다, 알리다
+unless c ~하지 않는 한
+independent a 독립적인
+recommend v 추천하다
+survey n 설문 조사
+majority n 다수, 대다수
+stick v 붙이다, 달라붙다
+request n 요청
+rich a 부유한, 풍부한
+wind n 바람
+none r 아무도 ~ 않다, 하나도 ~ 않다
+exchange v 교환하다
+budget n 예산
+famous a 유명한
+blood n 피, 혈액
+appropriate a 적절한
+block v 막다, 차단하다
+warm a 따뜻한
+count v 세다, 중요하다
+scene n 장면, 현장
+writer n 작가
+content n 내용
+prevent v 막다, 예방하다
+safe a 안전한
+invite v 초대하다
+mix v 섞다
+element n 요소, 원소
+effective a 효과적인
+correct a 옳은, 정확한
+medical a 의학의, 의료의
+admit v 인정하다, 입장을 허락하다
+beat v 이기다, 두드리다
+telephone n 전화
+copy n 복사본, 한 부
+committee n 위원회
+aware a 알고 있는
+advice n 조언, 충고
+handle v 다루다, 처리하다
+glass n 유리, 유리잔
+trial n 재판, 시험
+stress n 스트레스, 강조
+radio n 라디오
+administration n 관리, 행정
+complex a 복잡한
+text n 글, 본문
+context n 문맥, 맥락
+ride v 타다
+directly d 직접, 곧장
+heavy a 무거운, 심한
+remove v 제거하다
+conduct v 수행하다, 지휘하다
+equipment n 장비
+otherwise d 그렇지 않으면, 다르게
+title n 제목, 직함
+extra a 추가의, 여분의
+executive n 임원, 경영진
+chair n 의자, 의장
+expensive a 비싼
+sample n 견본, 표본
+sex n 성별, 성
+deliver v 배달하다, (연설을) 하다
+video n 동영상, 비디오
+connection n 연결, 관련
+primary a 주된, 초등의
+weather n 날씨
+collect v 모으다, 수집하다
+inform v 알리다
+principle n 원칙, 원리
+straight d 똑바로, 곧장
+appeal v 호소하다, 관심을 끌다
+highly d 매우, 높이
+trust v 믿다, 신뢰하다
+wonderful a 멋진, 훌륭한
+flat a 평평한
+absolutely d 절대적으로, 완전히
+flow v 흐르다
+fair a 공정한, 상당한
+additional a 추가의
+responsible a 책임이 있는
+farm n 농장
+collection n 수집, 수집품
+hang v 걸다, 매달리다
+negative a 부정적인
+band n 악단, 띠
+relative n 친척
+tour n 여행, 견학
+alternative n 대안
+software n 소프트웨어
+pair n 한 쌍, 한 벌
+ship n 배, 선박
+attitude n 태도
+cheap a 싼
+double a 두 배의
+leg n 다리
+observe v 관찰하다, 준수하다
+sentence n 문장, 형벌
+print v 인쇄하다
+progress n 진전, 진행
+truth n 진실
+nobody r 아무도 ~ 않다
+examine v 조사하다, 검사하다
+lay v 놓다, (알을) 낳다
+speed n 속도
+politics n 정치
+reply v 대답하다, 답장하다
+display v 전시하다, 보여 주다
+transfer v 옮기다, 갈아타다
+perfect a 완벽한
+slightly d 약간, 조금
+overall a 전반적인, 전체의
+intend v 의도하다, ~할 작정이다
+user n 사용자
+respond v 대답하다, 반응하다
+dinner n 저녁 식사
+slow a 느린
+regular a 규칙적인, 정기적인
+physical a 신체의, 물리적인
+apart d 떨어져
+suit n 정장, 소송
+federal a 연방의
+reveal v 드러내다, 밝히다
+percentage n 백분율, 비율
+peace n 평화
+status n 지위, 상태
+crime n 범죄
+decline v 감소하다, 거절하다
+decade n 10년
+launch v 출시하다, 시작하다
+warn v 경고하다
+consumer n 소비자
+favor n 호의, 부탁
+dry a 마른, 건조한
+partner n 동반자, 동업자
+institution n 기관, 제도
+spot n 장소, 얼룩
+horse n 말
+eventually d 결국
+heat n 열, 더위
+excite v 흥분시키다, 신나게 하다
+reader n 독자
+importance n 중요성
+distance n 거리
+guide n 안내자, 안내서
+grant v 승인하다, 주다
+taxi n 택시
+feed v 먹이다, 먹이를 주다
+pain n 고통, 통증
+sector n 부문, 분야
+mistake n 실수
+ensure v 보장하다, 확실히 하다
+satisfy v 만족시키다
+chief a 주된, 최고의
+cool a 시원한, 멋진
+expert n 전문가
+wave n 파도, 물결
+south n 남쪽
+surface n 표면
+library n 도서관
+excellent a 훌륭한, 우수한
+edge n 가장자리, 모서리
+camp n 야영지, 캠프
+audience n 청중, 관객
+lift v 들어 올리다
+procedure n 절차
+email n 이메일
+global a 세계적인, 지구의
+struggle v 애쓰다, 고군분투하다
+advertise v 광고하다
+select v 선택하다, 고르다
+surround v 둘러싸다
+extent n 정도, 범위
+river n 강
+annual a 매년의, 연간의
+fully d 완전히, 충분히
+contrast n 대조, 차이
+roll v 구르다, 굴리다
+reality n 현실
+photograph n 사진
+artist n 예술가, 화가
+conflict n 갈등, 충돌
+entire a 전체의
+presence n 존재, 참석
+crowd n 군중, 무리
+corner n 모퉁이, 구석
+gas n 기체, 가스, 휘발유
+shift v 옮기다, 바뀌다
+net n 그물, 망
+category n 범주, 부문
+secretary n 비서, 장관
+defense n 방어, 수비
+quick a 빠른
+cook v 요리하다
+spread v 퍼지다, 펼치다
+nuclear a 핵의, 원자력의
+scale n 규모, 저울, 등급
+driver n 운전자, 기사
+ball n 공
+cry v 울다, 외치다
+introduction n 소개, 도입
+requirement n 필요조건, 요구 사항
+north n 북쪽
+confirm v 확인하다, 확정하다
+senior a 상급의, 연장자의
+photo n 사진
+refuse v 거절하다, 거부하다
+transport v 수송하다, 운반하다
+emerge v 나타나다, 드러나다
+map n 지도
+concept n 개념
+island n 섬
+reform n 개혁, 개선
+neither t 둘 중 어느 것도 ~ 아닌
+football n 축구, 미식축구
+survive v 살아남다, 생존하다
+flight n 비행, 항공편
+left a 왼쪽의
+solve v 해결하다, 풀다
+background n 배경
+technique n 기법, 기술
+traffic n 교통, 교통량
+improvement n 개선, 향상
+tool n 도구, 연장
+consequence n 결과, 영향
+circumstance n 상황, 환경
+smoke n 연기
+reaction n 반응
+rain n 비
+busy a 바쁜, 붐비는
+lesson n 수업, 교훈
+brain n 뇌, 두뇌
+mass n 덩어리, 질량, 대중
+funny a 웃긴, 재미있는
+contribute v 기여하다, 기부하다
+failure n 실패
+schedule n 일정, 시간표
+speaker n 연설가, 스피커
+bottom n 맨 아래, 바닥
+adopt v 채택하다, 입양하다
+combine v 결합하다
+mountain n 산
+waste v 낭비하다
+hide v 숨기다, 숨다
+marriage n 결혼
+ticket n 표, 입장권
+meal n 식사
+colleague n 동료
+bag n 가방, 봉지
+repeat v 반복하다
+equal a 같은, 평등한
+expression n 표현, 표정
+plus p ~을 더하여
+extremely d 극도로, 매우
+owner n 주인, 소유자
+plane n 비행기
+commercial a 상업의, 상업적인
+lady n 숙녀, 여성
+duty n 의무, 직무
+strength n 힘, 강점
+connect v 연결하다
+cultural a 문화의, 문화적인
+arrange v 정리하다, 마련하다
+scheme n 계획, 제도
+payment n 지불, 지급금
+unfortunately d 불행하게도, 유감스럽게도
+brief a 짧은, 간단한
+bird n 새
+demonstrate v 증명하다, 시범을 보이다
+contribution n 기여, 기부금
+appreciate v 고마워하다, 진가를 알다
+chapter n (책의) 장
+secret n 비밀
+apparently d 보아하니, 듣자 하니
+novel n 소설
+union n 조합, 연합
+burn v 타다, 태우다
+trend n 경향, 유행
+initial a 처음의, 초기의
+pleasure n 기쁨, 즐거움
+suggestion n 제안
+critical a 비판적인, 결정적인
+gather v 모이다, 모으다
+mostly d 주로, 대부분
+earth n 지구, 땅
+pop v 터지다, 불쑥 나타나다
+essential a 필수적인
+desire n 욕구, 바람
+promote v 승진시키다, 홍보하다
+currently d 현재, 지금
+employ v 고용하다
+path n 길, 경로
+topic n 주제, 화제
+beach n 해변
+attract v 끌다, 매혹하다
+engage v 참여하다, 관심을 끌다
+powerful a 강력한
+flower n 꽃
+crisis n 위기
+settle v 해결하다, 정착하다
+boat n 배, 보트
+aid n 도움, 원조
+fan n 팬, 선풍기
+kitchen n 부엌, 주방
+twice d 두 번, 두 배로
+fresh a 신선한
+delay v 미루다, 지연시키다
+safety n 안전
+engineer n 기술자, 공학자
+quiet a 조용한
+insurance n 보험
+nurse n 간호사
+divide v 나누다
+length n 길이
+investigation n 조사, 수사
+package n 소포, 포장물
+somewhere d 어딘가에
+expand v 확대하다, 팽창하다
+commit v 저지르다, 전념하다
+obvious a 분명한, 명백한
+jump v 뛰다, 뛰어오르다
+weapon n 무기
+relatively d 비교적, 상대적으로
+host n 주인, 진행자
+winter n 겨울
+district n 지구, 구역
+broad a 넓은, 폭넓은
+tire n 타이어
+spring n 봄, 용수철
+spirit n 정신, 영혼
+lunch n 점심 식사
+actual a 실제의
+pool n 수영장, 웅덩이
+battle n 전투, 싸움
+tradition n 전통
+cash n 현금
+hardly d 거의 ~ 않다
+award n 상
+coach n 코치, 감독
+experiment n 실험
+consideration n 고려, 배려
+strange a 이상한, 낯선
+code n 암호, 규범, 코드
+possibly d 아마, 어쩌면
+threat n 위협, 협박
+accident n 사고, 우연
+impossible a 불가능한
+revenue n 수익, 세입
+enable v 가능하게 하다
+afraid a 두려워하는
+active a 활동적인, 적극적인
+conclude v 결론을 내리다, 끝내다
+religious a 종교의, 독실한
+cancer n 암
+convince v 확신시키다, 설득하다
+vary v 다양하다, 달라지다
+environmental a 환경의
+sun n 태양, 해
+healthy a 건강한
+blow v 불다
+volume n 부피, 음량, 권
+location n 위치, 장소
+invest v 투자하다
+proceed v 나아가다, 진행하다
+wash v 씻다, 빨다
+actor n 배우
+glad a 기쁜
+tape n 테이프
+whereas c 반면에
+opposite a 반대의, 맞은편의
+stone n 돌
+sum n 합계, 금액
+murder n 살인
+monitor v 감시하다, 관찰하다
+soldier n 군인, 병사
+finance n 금융, 재정
+hate v 미워하다, 몹시 싫어하다
+egg n 달걀, 알
+concert n 연주회, 콘서트
+shock n 충격
+comfortable a 편안한
+usual a 보통의, 평소의
+carefully d 조심스럽게, 주의 깊게
+pack v 싸다, 포장하다
+recall v 기억해 내다, 회수하다
+wine n 포도주, 와인
+camera n 카메라
+swim v 수영하다
+manufacture v 제조하다
+theater n 극장
+cycle n 순환, 주기
+coffee n 커피
+totally d 완전히
+museum n 박물관
+visitor n 방문객
+freedom n 자유
+construction n 건설, 공사
+dear a 소중한, 친애하는
+objective n 목표, 목적
+moreover d 게다가, 더욱이
+onto p ~ 위로
+historical a 역사적인, 역사의
+oppose v 반대하다
+branch n 나뭇가지, 지점
+vehicle n 차량, 탈것
+scientist n 과학자
+route n 길, 노선
+bind v 묶다, 결속시키다
+belong v 속하다, ~의 것이다
+taste n 맛, 취향
+tonight d 오늘 밤에
+fashion n 패션, 유행
+danger n 위험
+bomb n 폭탄
+army n 군대, 육군
+dangerous a 위험한
+decrease v 줄다, 감소하다
+hurt v 다치게 하다, 아프다
+council n 의회, 협의회
+editor n 편집자
+normally d 보통, 정상적으로
+sight n 시력, 광경
+generate v 발생시키다, 만들어 내다
+gift n 선물, 재능
+delivery n 배달, 출산
+deny v 부인하다, 거부하다
+guest n 손님
+anybody r 누구든지, 아무도
+bedroom n 침실
+quote v 인용하다
+climb v 오르다
+basically d 기본적으로
+violence n 폭력
+minister n 장관, 목사
+mainly d 주로
+mouth n 입
+noise n 소음, 소리
+manner n 방식, 태도
+gun n 총
+square n 정사각형, 광장
+occasion n 경우, 행사
+familiar a 익숙한, 친숙한
+ignore v 무시하다
+destroy v 파괴하다
+affair n 일, 사건
+civil a 시민의, 민사의
+locate v 위치를 찾다, 위치하다
+citizen n 시민
+temperature n 온도, 기온
+gold n 금
+domestic a 국내의, 가정의
+load n 짐, 부담
+belief n 믿음, 신념
+troop n 군대, 무리
+technical a 기술적인, 전문적인
+remind v 상기시키다
+arrangement n 준비, 배열
+skin n 피부, 껍질
+prison n 감옥, 교도소
+switch v 바꾸다, 전환하다
+acquire v 얻다, 습득하다
+corporate a 기업의
+fairly d 꽤, 공정하게
+wood n 나무, 목재
+participate v 참여하다
+tough a 힘든, 강인한
+tear n 눈물
+representative n 대표자
+capacity n 용량, 능력
+border n 국경, 경계
+shake v 흔들다, 떨다
+assessment n 평가
+shoe n 신발
+ought x ~해야 한다
+ad n 광고
+fee n 요금, 수수료
+hall n 홀, 복도
+regulation n 규정, 규제
+escape v 탈출하다, 벗어나다
+studio n 작업실, 스튜디오
+proper a 적절한, 제대로 된
+relax v 쉬다, 긴장을 풀다
+tourist n 관광객
+component n 구성 요소, 부품
+afford v ~할 여유가 있다
+lawyer n 변호사
+suspect v 의심하다
+cup n 컵, 잔
+description n 묘사, 설명
+confidence n 자신감, 신뢰
+industrial a 산업의
+complain v 불평하다, 항의하다
+perspective n 관점, 시각
+error n 오류, 실수
+arrest v 체포하다
+assess v 평가하다
+register v 등록하다
+asset n 자산
+signal n 신호
+finger n 손가락
+relevant a 관련 있는
+explore v 탐험하다, 탐구하다
+leadership n 지도력, 리더십
+commitment n 헌신, 약속
+wake v 깨다, 깨우다
+necessarily d 반드시, 필연적으로
+bright a 밝은, 똑똑한
+frame n 틀, 액자
+slowly d 천천히
+bond n 유대, 채권
+hire v 고용하다, 빌리다
+hole n 구멍
+tie v 묶다, 매다
+internal a 내부의
+chain n 사슬, 체인
+literature n 문학
+victim n 피해자, 희생자
+threaten v 위협하다, 협박하다
+division n 분할, 부서, 나눗셈
+secure a 안전한, 안정된
+amaze v 놀라게 하다
+device n 장치, 기기
+birth n 탄생, 출생
+forest n 숲
+label n 라벨, 꼬리표
+root n 뿌리, 근원
+factory n 공장
+expense n 비용, 경비
+channel n 채널, 경로
+investigate v 조사하다, 수사하다
+recommendation n 추천, 권고
+rank n 계급, 순위
+typical a 전형적인
+west n 서쪽
+friendly a 친절한, 다정한
+resident n 거주자, 주민
+provision n 제공, 조항
+concentrate v 집중하다
+plenty r 많음, 충분한 양
+export v 수출하다
+entirely d 전적으로, 완전히
+strongly d 강하게
+bridge n 다리
+consist v 이루어져 있다
+graduate v 졸업하다
+brand n 상표, 브랜드
+moral a 도덕적인
+insist v 주장하다, 고집하다
+combination n 결합, 조합
+abuse n 남용, 학대
+ice n 얼음
+principal a 주요한
+master n 주인, 달인
+definitely d 분명히, 확실히
+session n 회의, 기간
+grade n 등급, 학년, 성적
+nevertheless d 그럼에도 불구하고
+predict v 예측하다
+previously d 이전에
+protection n 보호
+largely d 대체로, 주로
+wed v 결혼하다
+rent n 집세, 임대료
+shot n 발사, 촬영, 주사
+appearance n 외모, 출현
+reasonable a 합리적인, 적당한
+guarantee v 보장하다
+till c ~까지
+theme n 주제, 테마
+judgment n 판단, 판결
+odd a 이상한, 홀수의
+approve v 승인하다, 찬성하다
+loan n 대출, 융자
+definition n 정의
+elect v 선출하다
+atmosphere n 분위기, 대기
+farmer n 농부
+comparison n 비교
+characteristic n 특징, 특성
+license n 면허, 허가증
+rely v 의지하다, 믿다
+narrow a 좁은
+succeed v 성공하다, 뒤를 잇다
+identity n 신원, 정체성
+desk n 책상
+permit v 허용하다, 허락하다
+seriously d 심각하게, 진지하게
+wild a 야생의, 거친
+empty a 빈
+commission n 위원회, 수수료
+unique a 독특한, 유일한
+association n 협회, 연관
+instrument n 도구, 악기
+investor n 투자자
+practical a 실용적인, 현실적인
+tea n 차
+lovely a 사랑스러운, 아름다운
+soft a 부드러운
+row n 줄, 열
+youth n 젊음, 청년
+lock v 잠그다
+fuel n 연료
+expectation n 기대, 예상
+employment n 고용, 취업
+celebrate v 축하하다, 기념하다
+sexual a 성적인
+shoulder n 어깨
+breath n 숨, 호흡
+increasingly d 점점 더
+import v 수입하다
+bottle n 병
+ourselves r 우리 자신
+sheet n 시트, (종이) 한 장
+engine n 엔진, 기관
+cast v 던지다, 배역을 맡기다
+notion n 개념, 생각
+conservative a 보수적인
+journey n 여행, 여정
+opposition n 반대, 상대편
+relief n 안도, 완화, 구호
+debt n 빚, 부채
+honor n 명예, 영광
+outcome n 결과
+blame v 탓하다, 비난하다
+explanation n 설명
+arise v 생기다, 발생하다
+musical a 음악의
+recover v 회복하다, 되찾다
+dad n 아빠
+stretch v 늘이다, 뻗다
+declare v 선언하다, 신고하다
+retire v 은퇴하다
+tiny a 아주 작은
+careful a 조심스러운, 신중한
+suitable a 적합한, 알맞은
+native a 출생지의, 토박이의
+fruit n 과일, 열매
+analyze v 분석하다
+witness n 목격자, 증인
+mail n 우편, 우편물
+terrible a 끔찍한, 형편없는
+researcher n 연구원
+ordinary a 평범한, 보통의
+selection n 선택, 선발
+anywhere d 어디든지, 아무 데도
+mental a 정신의, 마음의
+participant n 참가자
+vision n 시력, 통찰력
+personality n 성격, 개성
+specifically d 특별히, 구체적으로
+fat n 지방
+entry n 입장, 참가, 항목
+fellow n 동료, 녀석
+chemical a 화학의
+capture v 붙잡다, 포착하다
+tip n 끝, 조언, 팁
+discount n 할인
+peak n 꼭대기, 절정
+chairman n 의장, 회장
+proportion n 비율, 부분
+ear n 귀
+disappear v 사라지다
+shout v 외치다, 소리치다
+yard n 마당, 야드
+constant a 끊임없는, 일정한
+significantly d 상당히, 의미 있게
+hill n 언덕
+considerable a 상당한
+instruction n 지시, 설명
+intelligence n 지능, 정보
+ideal a 이상적인
+folk n 사람들
+surely d 확실히, 분명히
+guard n 경비원, 보초
+cat n 고양이
+somewhat d 다소, 약간
+kiss v 키스하다
+presentation n 발표, 제시
+joint a 공동의
+compete v 경쟁하다
+poll n 여론 조사, 투표
+weak a 약한
+faith n 믿음, 신앙
+reduction n 감소, 할인
+reserve v 예약하다, 남겨 두다
+complaint n 불평, 항의
+bore v 지루하게 하다
+mission n 임무
+somehow d 어떻게든, 왠지
+tone n 어조, 음색
+neighborhood n 동네, 이웃
+passenger n 승객
+justice n 정의, 사법
+phase n 단계, 국면
+thin a 얇은, 마른
+rush v 서두르다, 돌진하다
+formal a 격식을 차린, 공식적인
+religion n 종교
+employer n 고용주
+reject v 거절하다, 거부하다
+latter a 후자의
+plate n 접시, 판
+ban v 금지하다
+steal v 훔치다
+protest v 항의하다
+index n 색인, 지수
+sad a 슬픈
+frequently d 자주, 빈번히
+circle n 원, 동그라미
+helpful a 도움이 되는
+command n 명령, 지휘
+attractive a 매력적인
+sick a 아픈, 병든
+impression n 인상, 느낌
+unable a ~할 수 없는
+joke n 농담
+sky n 하늘
+column n 기둥, 칼럼
+electronic a 전자의
+impose v 부과하다, 강요하다
+criminal n 범죄자
+besides d 게다가
+properly d 제대로, 적절히
+ancient a 고대의
+coast n 해안
+ill a 아픈, 병든
+kick v 차다
+closely d 밀접하게, 면밀히
+multiple a 다수의, 여러
+yield v 산출하다, 양보하다
+via p ~을 거쳐, ~을 통해
+legislation n 법률, 입법
+county n (행정 구역) 군
+unlike p ~와 달리
+mobile a 이동식의, 움직이기 쉬운
+assistant n 조수, 보조원
+implement v 시행하다, 실행하다
+chart n 도표, 차트
+attach v 붙이다, 첨부하다
+hell n 지옥
+everywhere d 어디에나, 모든 곳에
+advise v 조언하다, 충고하다
+household n 가정, 가구
+acknowledge v 인정하다
+reward n 보상
+east n 동쪽
+hat n 모자
+academic a 학문의, 학업의
+voter n 유권자, 투표자
+meanwhile d 그동안에, 한편
+furthermore d 게다가, 더욱이
+accuse v 고발하다, 비난하다
+scientific a 과학의, 과학적인
+wage n 임금
+absence n 부재, 결석
+construct v 건설하다, 구성하다
+remark n 말, 논평
+medicine n 약, 의학
+professor n 교수
+rare a 드문, 희귀한
+intention n 의도, 의향
+dozen n 12개, 다스
+settlement n 합의, 정착지
+gap n 틈, 격차
+widely d 널리, 폭넓게
+minimum a 최소의
+northern a 북쪽의
+estate n 재산, 사유지
+equally d 똑같이, 동등하게
+expose v 드러내다, 노출시키다
+alive a 살아 있는
+shut v 닫다
+victory n 승리
+resolve v 해결하다, 결심하다
+critic n 비평가, 평론가
+variable a 변하기 쉬운, 가변적인
+enormous a 거대한, 엄청난
+sweet a 달콤한, 상냥한
+permanent a 영구적인
+emotion n 감정
+pursue v 추구하다, 뒤쫓다
+tall a 키가 큰, 높은
+urge v 촉구하다, 권고하다
+enemy n 적
+appoint v 임명하다, 정하다
+milk n 우유
+talent n 재능
+smell v 냄새가 나다, 냄새를 맡다
+prior a 이전의, 사전의
+priority n 우선순위, 우선 사항
+online a 온라인의
+phrase n 구, 구절
+pilot n 조종사
+stable a 안정된
+merely d 단지, 그저
+resolution n 결의, 해결, 해상도
+communicate v 의사소통하다, 전달하다
+injury n 부상
+vast a 방대한, 광대한
+exhibition n 전시회
+producer n 제작자, 생산자
+regional a 지역의
+immediate a 즉각적인
+incident n 사건
+childhood n 어린 시절
+draft n 초안
+slip v 미끄러지다
+accompany v 동행하다, 동반하다
+politician n 정치인
+angry a 화난
+knock v 두드리다, 치다
+seed n 씨앗
+salary n 급여, 봉급
+illustrate v 설명하다, 삽화를 넣다
+imply v 암시하다, 함축하다
+breakfast n 아침 식사
+temporary a 일시적인, 임시의
+liberal a 진보적인, 자유주의의
+lake n 호수
+qualify v 자격을 얻다
+competitive a 경쟁적인, 경쟁력 있는
+truly d 진심으로, 정말로
+hi i 안녕
+yellow a 노란
+habit n 습관
+disk n 디스크, 원반
+core n 핵심, 중심부
+emotional a 감정적인, 정서적인
+aircraft n 항공기
+self n 자기, 자아
+metal n 금속
+existence n 존재
+bone n 뼈
+panel n 판, 토론단
+prime a 주요한, 최고의
+appointment n 약속, 임명
+emphasize v 강조하다
+maximum a 최대의
+effectively d 효과적으로
+bother v 귀찮게 하다, 신경 쓰다
+initiative n 주도권, 새로운 계획
+sharp a 날카로운, 급격한
+diet n 식단, 다이어트
+motion n 움직임, 동작
+gray a 회색의
+plastic n 플라스틱
+complicate v 복잡하게 하다
+discipline n 규율, 훈련, 학문 분야
+disappoint v 실망시키다
+boss n 상사, 사장
+assumption n 가정, 추정
+freeze v 얼다, 얼리다
+extreme a 극단적인, 극심한
+passage n 통로, 구절
+reputation n 평판, 명성
+negotiation n 협상
+mechanism n 기계 장치, 구조
+coat n 외투, 코트
+democracy n 민주주의
+pocket n 주머니
+lucky a 운 좋은
+crash v 충돌하다, 추락하다
+observation n 관찰
+meat n 고기
+concentration n 집중, 농도
+implication n 영향, 함축
+deserve v ~을 받을 만하다
+unusual a 특이한, 드문
+defend v 방어하다, 옹호하다
+classic a 고전적인, 전형적인
+king n 왕
+interaction n 상호 작용
+repair v 수리하다
+collapse v 무너지다, 쓰러지다
+borrow v 빌리다
+fundamental a 근본적인, 기본적인
+dish n 접시, 요리
+abroad d 해외에, 해외로
+soul n 영혼
+capable a ~할 수 있는, 유능한
+defeat v 패배시키다, 물리치다
+presidential a 대통령의
+perfectly d 완벽하게
+enhance v 향상시키다, 높이다
+proud a 자랑스러운
+emergency n 비상사태, 응급 상황
+educational a 교육의, 교육적인
+distinguish v 구별하다
+substantial a 상당한
+nearby a 가까운, 근처의
+manufacturer n 제조업체, 제조자
+slide v 미끄러지다
+valuable a 귀중한, 가치 있는
+personally d 개인적으로, 직접
+breast n 가슴, 유방
+cope v 대처하다
+approximately d 대략, 약
+accommodation n 숙소, 숙박 시설
+highlight v 강조하다
+reporter n 기자
+climate n 기후
+shirt n 셔츠
+exception n 예외
+corporation n 기업, 법인
+chip n 조각, 칩
+winner n 승자, 수상자
+encounter v 마주치다, 직면하다
+brown a 갈색의
+breathe v 숨 쉬다
+excuse n 변명, 이유
+partly d 부분적으로
+tennis n 테니스
+urban a 도시의
+confuse v 혼란스럽게 하다, 혼동하다
+southern a 남쪽의
+output n 생산량, 출력
+beauty n 아름다움, 미인
+massive a 거대한, 엄청난
+install v 설치하다
+calculate v 계산하다
+mouse n 쥐, 마우스
+mathematics n 수학
+upper a 위쪽의, 상위의
+creation n 창조, 창작물
+occupy v 차지하다, 점령하다
+outline n 개요, 윤곽
+sufficient a 충분한
+update v 최신 정보로 바꾸다, 갱신하다
+luck n 운, 행운
+preserve v 보존하다, 지키다
+split v 나누다, 쪼개다
+swing v 흔들리다, 흔들다
+illness n 병, 질환
+journalist n 기자, 언론인
+sudden a 갑작스러운
+advertisement n 광고
+consistent a 일관된
+originally d 원래, 본래
+aside d 한쪽으로, 따로
+comfort n 편안함, 위로
+secondly d 둘째로
+severe a 심각한, 극심한
+gene n 유전자
+prospect n 전망, 가능성
+snow n 눈
+plot n 줄거리, 음모
+neck n 목
+primarily d 주로
+integrate v 통합하다
+criticism n 비판, 비평
+convention n 관습, 대회
+bet v 내기하다, 장담하다
+retain v 유지하다, 보유하다
+sequence n 순서, 연속
+plain a 명백한, 평범한, 무늬 없는
+volunteer n 자원봉사자
+rural a 시골의
+calm a 침착한, 고요한
+abandon v 버리다, 포기하다
+examination n 시험, 조사
+silence n 침묵, 고요
+rapidly d 빠르게, 급속히
+efficient a 효율적인
+revolution n 혁명
+delight n 기쁨
+spell v 철자를 쓰다
+premise n 전제
+lean v 기대다, 기울다
+dramatic a 극적인
+differ v 다르다
+grateful a 고마워하는
+protein n 단백질
+bike n 자전거
+distribute v 나누어 주다, 유통하다
+intellectual a 지적인
+derive v 끌어내다, 유래하다
+crucial a 매우 중요한, 결정적인
+unemployment n 실업
+wheel n 바퀴
+crop n 농작물, 수확량
+minority n 소수, 소수 집단
+origin n 기원, 출신
+interpretation n 해석, 통역
+gentleman n 신사
+drama n 드라마, 연극
+landscape n 풍경
+educate v 교육하다
+toy n 장난감
+fault n 잘못, 결함
+exhibit v 전시하다, 보이다
+minor a 사소한, 작은
+hunt v 사냥하다
+storm n 폭풍
+thick a 두꺼운, 짙은
+achievement n 성취, 업적
+negotiate v 협상하다
+dominate v 지배하다
+supplier n 공급업체, 공급자
+prize n 상, 상품
+typically d 일반적으로, 전형적으로
+peer n 또래, 동료
+pension n 연금
+wing n 날개
+acquisition n 습득, 인수
+laughter n 웃음
+deeply d 깊이, 매우
+recognition n 인식, 인정
+electricity n 전기
+assistance n 도움, 지원
+roof n 지붕
+retirement n 은퇴
+respectively d 각각
+variation n 변화, 변형
+ultimately d 궁극적으로, 결국
+proof n 증거, 증명
+soil n 흙, 토양
+smart a 똑똑한
+layer n 층, 겹
+upset a 속상한
+tooth n 이, 치아
+representation n 표현, 대표
+preparation n 준비
+dispute n 분쟁, 논쟁
+agenda n 의제, 안건
+emphasis n 강조
+edition n (출판물의) 판
+silver n 은
+entertainment n 오락, 연예
+honest a 정직한, 솔직한
+undertake v 착수하다, 떠맡다
+retail n 소매
+wire n 철사, 전선
+unlikely a ~할 것 같지 않은
+gay a 동성애의
+publication n 출판, 출판물
+slight a 약간의, 경미한
+unknown a 알려지지 않은
+framework n 틀, 뼈대
+zone n 구역, 지대
+restrict v 제한하다
+trace v 추적하다
+inch n 인치
+equivalent a 동등한, 상당하는
+solid a 단단한, 고체의
+enterprise n 기업, 사업
+elderly a 나이 든, 연로한
+owe v 빚지다, 신세를 지다
+governor n 주지사, 총재
+uniform n 제복, 유니폼
+port n 항구
+pitch v 던지다
+arrival n 도착
+contemporary a 현대의, 동시대의
+gate n 문, 출입구
+ease v 완화하다, 덜어 주다
+beer n 맥주
+specialist n 전문가
+assure v 장담하다, 확신시키다
+profile n 옆모습, 개요
+mood n 기분, 분위기
+episode n 사건, (방송) 한 회
+crack v 금이 가다, 깨뜨리다
+numerous a 수많은
+submit v 제출하다
+symptom n 증상
+virtually d 사실상, 거의
+era n 시대
+coverage n 보도, 보장 범위
+tension n 긴장, 갈등
+cable n 케이블, 전선
+sensitive a 민감한, 섬세한
+nervous a 긴장한, 불안한
+input n 투입, 입력
+isolate v 고립시키다, 격리하다
+prisoner n 죄수, 포로
+eliminate v 없애다, 제거하다
+tight a 꽉 조이는, 빡빡한
+wet a 젖은
+secondary a 부차적인, 중등의
+welfare n 복지
+recruit v 모집하다
+exclude v 제외하다, 배제하다
+string n 줄, 끈
+cloud n 구름
+persuade v 설득하다
+inspire v 영감을 주다, 격려하다
+grand a 웅장한
+hence d 이런 이유로, 따라서
+crew n 승무원, 작업반
+phenomenon n 현상
+pupil n 학생, 눈동자
+false a 거짓의, 틀린
+assist v 돕다
+restore v 회복시키다, 복원하다
+formula n 공식, 제조법
+alter v 바꾸다, 변경하다
+perceive v 인지하다, 여기다
+routine n 일상, 정해진 순서
+sink v 가라앉다
+stare v 빤히 쳐다보다
+hero n 영웅, 주인공
+supporter n 지지자, 후원자
+convert v 전환하다, 바꾸다
+steady a 꾸준한, 안정된
+meter n 미터, 계량기
+truck n 트럭
+nose n 코
+beside p ~ 옆에
+sail v 항해하다
+disaster n 재난, 재해
+pace n 속도, 걸음
+heavily d 심하게, 많이
+devote v 바치다, 전념하다
+terrorist n 테러리스트
+justify v 정당화하다
+vital a 필수적인, 생명의
+fascinate v 매혹하다
+external a 외부의
+spare a 여분의, 예비의
+whenever c ~할 때마다, 언제든지
+depression n 우울증, 불경기
+guilty a 유죄의, 죄책감을 느끼는
+underlie v ~의 기초가 되다
+mom n 엄마
+distinction n 구별, 차이
+satisfaction n 만족
+incorporate v 포함하다, 통합하다
+pour v 붓다, 따르다
+sweep v 쓸다, 휩쓸다
+obligation n 의무
+sir n (남성을 부르는 말) 선생님
+evaluate v 평가하다
+anger n 화, 분노
+pub n 술집, 펍
+perception n 인식, 지각
+naturally d 자연스럽게, 당연히
+currency n 통화, 화폐
+database n 데이터베이스
+initially d 처음에
+territory n 영토, 지역
+stream n 개울, 흐름
+rarely d 드물게, 좀처럼 ~ 않다
+height n 높이, 키
+apparent a 분명한, 겉보기의
+western a 서쪽의, 서양의
+expansion n 확장, 팽창
+constantly d 끊임없이
+muscle n 근육
+scare v 겁주다
+badly d 나쁘게, 몹시
+everyday a 일상의, 매일의
+boundary n 경계, 한계
+ratio n 비율
+essay n 에세이, 짧은 글
+scream v 비명을 지르다
+withdraw v 철회하다, 인출하다
+pollution n 오염
+disorder n 무질서, 장애
+furniture n 가구
+symbol n 상징, 기호
+apartment n 아파트
+demonstration n 시위, 시연
+analyst n 분석가
+platform n 승강장, 연단, 플랫폼
+steel n 강철
+cake n 케이크
+transform v 변형시키다, 바꿔 놓다
+wound n 상처, 부상
+restriction n 제한, 규제
+foundation n 기초, 재단
+designer n 디자이너
+strain n 부담, 긴장
+innovation n 혁신
+album n 앨범, 음반
+singer n 가수
+trail n 오솔길, 흔적
+trap n 덫, 함정
+loose a 느슨한, 헐거운
+extension n 연장, 확장
+wealth n 부, 재산
+gradually d 점차, 서서히
+tank n 탱크, 저장통
+evil a 사악한
+remarkable a 놀라운, 주목할 만한
+tune n 곡조, 선율
+grass n 풀, 잔디
+invitation n 초대, 초대장
+transition n 전환, 변화
+frighten v 겁먹게 하다
+bid n 입찰, 시도
+breed v 기르다, 번식하다
+extraordinary a 비범한, 놀라운
+brilliant a 훌륭한, 눈부신
+adviser n 고문, 조언자
+stem n 줄기
+reverse v 뒤집다, 되돌리다
+mode n 방식, 모드
+mirror n 거울
+awful a 끔찍한, 지독한
+pose v (문제를) 제기하다, 자세를 취하다
+adjust v 조정하다, 적응하다
+creative a 창의적인
+nowadays d 요즘에는
+poem n 시
+agricultural a 농업의
+competitor n 경쟁자, 경쟁사
+alcohol n 술, 알코올
+festival n 축제
+vegetable n 채소
+van n 승합차, 밴
+confident a 자신 있는, 확신하는
+planet n 행성
+curve n 곡선, 커브
+knee n 무릎
+overcome v 극복하다
+web n 거미줄, 웹
+depth n 깊이
+entrance n 입구, 입장
+log n 통나무, 기록
+giant a 거대한
+god n 신
+portion n 부분, 1인분
+substance n 물질, 본질
+extensive a 광범위한, 대규모의
+interpret v 해석하다, 통역하다
+independence n 독립, 자립
+sugar n 설탕
+inner a 안쪽의, 내면의
+harm n 해, 피해
+consult v 상담하다, 참고하다
+pink a 분홍색의
+shadow n 그림자
+strip v 벗기다, 떼어 내다
+smooth a 매끄러운, 순조로운
+intervention n 개입, 간섭
+impress v 깊은 인상을 주다
+exam n 시험
+vice n 악덕, 범죄
+radical a 급진적인, 근본적인
+similarly d 비슷하게, 마찬가지로
+behave v 행동하다, 예의 바르게 굴다
+loud a 시끄러운, 큰 소리의
+dimension n 크기, 차원
+subsequent a 그다음의, 뒤이은
+infection n 감염
+jacket n 재킷, 웃옷
+efficiency n 효율, 능률
+dirty a 더러운
+statistic n 통계치
+regularly d 정기적으로, 규칙적으로
+resort n 휴양지, 의지
+iron n 철, 다리미
+broadcast v 방송하다
+membership n 회원 자격
+bread n 빵
+blind a 눈먼, 맹목적인
+pure a 순수한
+bloody a 피투성이의
+ally n 동맹국, 협력자
+quantity n 양, 수량
+bend v 구부리다, 굽히다
+mature a 성숙한
+briefly d 간단히, 잠시
+alarm n 경보, 자명종
+disturb v 방해하다
+sustain v 지속시키다, 지탱하다
+flood n 홍수
+poverty n 가난, 빈곤
+crazy a 미친, 열광하는
+cite v 인용하다, 예로 들다
+newly d 새로, 최근에
+parallel a 평행한, 유사한
+gender n 성별
+sponsor n 후원자
+boot n 장화, 부츠
+accurate a 정확한
+dealer n 중개인, 판매상
+button n 단추, 버튼
+burden n 부담, 짐
+desert n 사막
+mate n 친구, 짝
+occasionally d 가끔, 때때로
+shareholder n 주주
+bowl n 그릇, 사발
+discovery n 발견
+resistance n 저항, 반대
+bath n 목욕, 욕조
+frequency n 빈도, 주파수
+criticize v 비판하다
+tap v 가볍게 두드리다
+philosophy n 철학
+lip n 입술
+attribute v ~의 덕분으로 여기다
+apologize v 사과하다
+approval n 승인, 찬성
+grab v 움켜잡다
+entitle v 자격을 주다
+lend v 빌려주다
+involvement n 관여, 참여
+exposure n 노출, 폭로
+conventional a 관습적인, 전통적인
+digital a 디지털의
+translate v 번역하다
+edit v 편집하다
+formation n 형성, 대형
+deposit n 예금, 보증금
+pleasant a 즐거운, 쾌적한
+overseas d 해외에, 해외로
+advocate v 옹호하다, 지지하다
+establishment n 설립, 시설
+summary n 요약
+rough a 거친, 대강의
+pen n 펜
+recovery n 회복, 복구
+seal v 밀봉하다, 봉인하다
+tube n 관, 튜브
+tower n 탑
+characterize v 특징짓다
+specify v 명시하다
+exact a 정확한
+spin v 돌다, 회전하다
+operator n 조작자, 운영자
+infant n 유아, 아기
+dig v 파다
+drag v 끌다
+mount v 오르다, 증가하다
+wrap v 싸다, 포장하다
+anticipate v 예상하다, 기대하다
+dependent a 의존하는
+specialize v 전문으로 하다, 전공하다
+angle n 각도, 관점
+chicken n 닭, 닭고기
+anxiety n 불안, 걱정
+virus n 바이러스
+precisely d 정확히
+rival n 경쟁자
+offense n 위반, 범죄, 모욕
+detect v 감지하다, 발견하다
+teenager n 십 대
+admire v 존경하다, 감탄하다
+moderate a 적당한, 온건한
+surgery n 수술
+musician n 음악가
+significance n 중요성, 의미
+shower n 샤워, 소나기
+illegal a 불법의
+charity n 자선, 자선 단체
+universal a 보편적인
+cigarette n 담배
+constitute v 구성하다
+adequate a 충분한, 적절한
+consultant n 상담가, 자문 위원
+historian n 역사가
+cousin n 사촌
+visual a 시각의
+stupid a 어리석은, 멍청한
+keen a 열정적인, 예리한
+ethnic a 민족의
+twin n 쌍둥이
+clinical a 임상의
+eastern a 동쪽의
+forecast n 예측, 예보
+segment n 부분, 조각
+custom n 관습, 풍습
+adapt v 적응하다, 조정하다
+sand n 모래
+cap n 모자, 뚜껑
+prompt a 즉각적인, 신속한
+charm n 매력
+react v 반응하다
+lecture n 강의, 강연
+venture n 모험, 벤처 사업
+compound n 화합물, 복합체
+rescue v 구조하다
+mess n 엉망진창
+preference n 선호
+comprehensive a 포괄적인, 종합적인
+incentive n 동기, 장려책
+league n 리그, 연맹
+cream n 크림
+rapid a 빠른, 급속한
+cancel v 취소하다
+regret v 후회하다, 유감으로 여기다
+dismiss v 해고하다, 묵살하다
+margin n 차이, 여백, 이윤
+beneath p ~ 아래에
+opponent n 상대, 반대자
+resist v 저항하다, 견디다
+capability n 능력, 역량
+absolute a 절대적인, 완전한
+correspond v 일치하다, 서신을 주고받다
+stroke n 뇌졸중, 타격
+dare v 감히 ~하다
+barrier n 장벽, 장애물
+rid v 없애다, 제거하다
+divorce n 이혼
+ruin v 망치다
+bury v 묻다
+counsel n 조언, 변호인
+tendency n 경향
+frequent a 잦은, 빈번한
+motor n 전동기, 모터
+survival n 생존
+counter n 계산대, 판매대
+possess v 소유하다, 지니다
+permission n 허락, 허가
+valley n 골짜기, 계곡
+float v 뜨다, 떠다니다
+mad a 미친, 몹시 화난
+greatly d 크게, 대단히
+visible a 눈에 보이는
+electric a 전기의
+impressive a 인상적인
+evolution n 진화, 발전
+awareness n 인식, 의식
+violent a 폭력적인, 격렬한
+slave n 노예
+wealthy a 부유한
+architecture n 건축, 건축 양식
+acceptable a 받아들일 수 있는
+journal n 학술지, 일기
+coal n 석탄
+measurement n 측정, 치수
+random a 무작위의
+successfully d 성공적으로
+depress v 우울하게 하다
+illustration n 삽화, 실례
+burst v 터지다
+privilege n 특권
+buyer n 구매자
+mutual a 상호의, 서로의
+rail n 철도, 난간
+motivate v 동기를 부여하다
+laboratory n 실험실
+mortgage n 주택 담보 대출
+promotion n 승진, 홍보
+passion n 열정
+champion n 우승자, 챔피언
+fulfill v 이행하다, 실현하다
+dust n 먼지
+dedicate v 바치다, 헌신하다
+roughly d 대략, 거칠게
+skirt n 치마
+province n 지방, 주
+march v 행진하다
+evaluation n 평가
+compromise n 타협
+accomplish v 성취하다, 해내다
+weakness n 약점, 약함
+announcement n 발표, 공고
+salt n 소금
+glance v 흘낏 보다
+opera n 오페라
+contest n 대회, 시합
+brush n 붓, 솔
+embarrass v 당황하게 하다, 창피하게 하다
+gallery n 미술관, 화랑
+genetic a 유전의
+aggressive a 공격적인, 적극적인
+chest n 가슴, 상자
+format n 형식, 구성 방식
+literary a 문학의
+govern v 통치하다, 다스리다
+embrace v 받아들이다, 포옹하다
+praise v 칭찬하다
+silent a 조용한, 침묵하는
+pump n 펌프
+publisher n 출판사, 출판인
+celebration n 축하, 기념행사
+golf n 골프
+compensation n 보상, 보상금
+classical a 고전의, 클래식의
+weigh v 무게가 ~이다, 무게를 재다
+versus p ~ 대
+deficit n 적자, 부족
+modify v 수정하다, 변경하다
+flash v 번쩍이다
+friendship n 우정
+profession n 직업, 전문직
+literally d 글자 그대로
+equation n 방정식
+gesture n 몸짓, 제스처
+entertain v 즐겁게 하다, 대접하다
+fantastic a 환상적인, 굉장한
+assign v 배정하다, 맡기다
+inflation n 물가 상승
+historic a 역사적으로 중요한
+injure v 부상을 입히다
+remote a 외딴, 원격의
+therapy n 치료, 요법
+orange n 오렌지
+twist v 비틀다, 꼬다
+personnel n 직원들, 인사과
+imagination n 상상력
+disagree v 동의하지 않다
+throat n 목구멍
+insight n 통찰력
+tackle v (문제를) 다루다, 씨름하다
+forever d 영원히
+exceed v 초과하다, 넘다
+expenditure n 지출
+joy n 기쁨
+pregnant a 임신한
+reliable a 믿을 만한
+gear n 장비, 기어
+click v 클릭하다, 찰칵 소리를 내다
+poet n 시인
+fortune n 재산, 행운
+ceremony n 의식, 기념식
+pile n 더미, 무더기
+pig n 돼지
+mixture n 혼합물, 혼합
+automatically d 자동으로
+scholar n 학자
+psychological a 심리적인
+dramatically d 극적으로
+stake n 지분, 말뚝
+creature n 생물
+partnership n 동업, 제휴
+participation n 참여
+clause n (문법) 절, 조항
+penalty n 처벌, 벌금
+chamber n 방, 회의실
+fancy a 화려한, 고급의
+poetry n 시, 시가
+chat v 수다 떨다, 잡담하다
+clothing n 의류
+evolve v 진화하다, 발전하다
+sake n 목적, 위함
+shelf n 선반
+boost v 북돋우다, 증대시키다
+tail n 꼬리
+possession n 소유, 소유물
+abortion n 낙태
+curious a 호기심이 많은, 궁금한
+wooden a 나무로 된
+boom n 호황, 붐
+tale n 이야기
+democratic a 민주적인, 민주주의의
+maintenance n 유지, 정비
+consequently d 그 결과, 따라서
+pot n 냄비, 항아리
+cow n 암소, 젖소
+strengthen v 강화하다
+whilst c ~하는 동안, ~인 반면
+constraint n 제약, 제한
+fold v 접다
+bin n 쓰레기통, 통
+undergo v 겪다, 받다
+potentially d 잠재적으로, 어쩌면
+scope n 범위, 여지
+pretend v ~인 척하다
+diversity n 다양성
+allege v (증거 없이) 주장하다
+pride n 자부심, 자존심
+intense a 강렬한, 극심한
+inquiry n 문의, 조사
+resign v 사임하다
+craft n 공예, 기술
+strict a 엄격한
+concrete a 구체적인, 콘크리트로 된
+shell n 껍데기, 조개껍데기
+damn i 제기랄, 빌어먹을
+distinct a 뚜렷한, 별개의
+limitation n 한계, 제한
+indication n 조짐, 암시
+stability n 안정, 안정성
+wise a 현명한
+neglect v 방치하다, 소홀히 하다
+compose v 구성하다, 작곡하다
+jail n 감옥
+shelter n 피난처, 보호소
+mere a 단지 ~에 불과한
+carbon n 탄소
+regulate v 규제하다, 조절하다
+cheese n 치즈
+trigger v 촉발하다, 유발하다
+pipe n 관, 파이프
+destruction n 파괴
+guitar n 기타
+flag n 깃발
+piano n 피아노
+magic n 마법, 마술
+mystery n 수수께끼, 신비
+ski v 스키를 타다
+whisper v 속삭이다
+rear n 뒤쪽
+menu n 메뉴, 식단표
+species n (생물) 종
+moon n 달
+presumably d 아마, 추측건대
+bless v 축복하다
+airline n 항공사
+amendment n 개정, 수정안
+grandmother n 할머니
+jury n 배심원단
+cooperation n 협력
+civilian n 민간인
+composition n 구성, 작문, 작곡
+coin n 동전
+regardless d 상관없이, 개의치 않고
+scan v 훑어보다, 스캔하다
+bunch n 다발, 묶음
+racial a 인종의
+greet v 인사하다, 맞이하다
+hopefully d 바라건대
+sanction n 제재, 허가
+trick n 속임수, 요령
+paragraph n 단락
+maker n 만드는 사람, 제조업체
+chocolate n 초콜릿
+stimulate v 자극하다
+belt n 허리띠, 벨트
+potato n 감자
+narrative n 이야기, 서술
+tissue n (세포) 조직, 화장지
+barely d 간신히, 거의 ~ 않다
+invent v 발명하다
+tourism n 관광업
+pro n 프로 선수, 전문가
+stair n 계단
+hesitate v 망설이다, 주저하다
+shine v 빛나다
+motivation n 동기, 동기 부여
+romantic a 낭만적인
+firmly d 단호하게, 단단히
+interior n 내부
+stomach n 위, 배
+nowhere d 아무 데도 ~ 없다
+pray v 기도하다
+championship n 선수권 대회
+servant n 하인
+immigrant n 이민자
+excess n 초과, 과잉
+complexity n 복잡성
+liability n 법적 책임, 부채
+surprisingly d 놀랍게도
+extract v 추출하다, 뽑아내다
+implementation n 시행, 실행
+bias n 편견, 편향
+differently d 다르게
+continuous a 계속되는, 끊임없는
+golden a 금빛의, 금으로 된
+stamp n 우표, 도장
+guideline n 지침
+envelope n 봉투
+knife n 칼
+biological a 생물학의
+consume v 소비하다, 먹다
+luxury n 사치, 사치품
+weekly a 매주의, 주간의
+wherever c 어디든지
+bite v 물다
+printer n 프린터, 인쇄기
+firstly d 첫째로
+anxious a 불안한, 걱정하는
+adventure n 모험
+fence n 울타리
+exhaust v 지치게 하다, 다 써 버리다
+attraction n 매력, 명소
+ocean n 대양, 바다
+quietly d 조용히
+castle n 성
+veteran n 참전 용사, 베테랑
+reflection n 반사, 반영, 성찰
+nerve n 신경, 용기
+determination n 결심, 투지
+altogether d 완전히, 모두 합쳐
+fiction n 소설, 허구
+carpet n 카펫, 양탄자
+cluster n 무리, 송이
+confusion n 혼란, 혼동
+hurry v 서두르다
+logic n 논리
+controversial a 논란이 많은
+raw a 날것의, 가공하지 않은
+grammar n 문법
+revise v 수정하다, 개정하다
+hint n 힌트, 암시
+hook n 갈고리, 고리
+bell n 종, 벨
+liquid n 액체
+panic n 공포, 공황
+uncle n 삼촌, 아저씨
+rice n 쌀, 밥
+slope n 경사, 비탈
+happiness n 행복
+genuine a 진짜의, 진실한
+vessel n 선박, 용기, 혈관
+verb n 동사
+reckon v 생각하다, 여기다
+silly a 어리석은
+transportation n 교통, 수송
+harbor n 항구
+comedy n 희극, 코미디
+chase v 뒤쫓다, 추적하다
+storage n 저장, 보관
+universe n 우주
+horrible a 끔찍한, 무시무시한
+sheep n 양
+lover n 연인, 애호가
+rat n 쥐
+portrait n 초상화
+innocent a 무죄의, 순진한
+substitute n 대체물, 대리인
+supplement n 보충, 보충제
+adjustment n 조정, 적응
+reasonably d 상당히, 합리적으로
+filter n 필터, 여과기
+flexible a 유연한, 융통성 있는
+abstract a 추상적인
+tent n 텐트, 천막
+precise a 정확한, 정밀한
+distant a 먼
+stranger n 낯선 사람
+shade n 그늘
+grain n 곡물, 낟알
+situate v 위치시키다
+summarize v 요약하다
+leap v 뛰어오르다, 도약하다
+snap v 뚝 부러지다, 딱 소리를 내다
+probability n 확률, 가능성
+leather n 가죽
+uncertainty n 불확실성
+swear v 맹세하다, 욕하다
+refugee n 난민
+shore n 해안, 물가
+monthly a 매달의, 월간의
+comprise v 구성되다, 차지하다
+stir v 젓다, 휘젓다
+excitement n 흥분, 신남
+sigh v 한숨을 쉬다
+pregnancy n 임신
+experimental a 실험의, 실험적인
+institutional a 제도의, 기관의
+slice n 얇은 조각
+wander v 돌아다니다, 헤매다
+empire n 제국
+subsequently d 그 뒤에, 나중에
+gentle a 온화한, 부드러운
+attendance n 출석, 참석
+ownership n 소유권
+qualification n 자격, 자격증
+suspend v 중단하다, 매달다
+functional a 기능적인, 작동하는
+voluntary a 자발적인
+pale a 창백한, 옅은
+stain n 얼룩
+athlete n 운동선수
+organic a 유기농의, 유기적인
+tongue n 혀, 언어
+server n 서버, 종업원
+structural a 구조적인
+website n 웹사이트
+fool n 바보
+alongside p ~ 옆에, ~와 함께
+unite v 통합하다, 연합하다
+gently d 부드럽게, 살며시
+compute v 계산하다
+wipe v 닦다
+weird a 이상한, 기묘한
+gaze v 응시하다
+fade v 희미해지다, 바래다
+cough v 기침하다
+hypothesis n 가설
+royal a 왕실의
+theoretical a 이론적인
+curtain n 커튼
+mayor n 시장(市長)
+darkness n 어둠
+aunt n 이모, 고모, 숙모
+tournament n 토너먼트, 대회
+registration n 등록
+fragment n 조각, 파편
+listener n 듣는 사람, 청취자
+immigration n 이민, 출입국 관리
+tender a 부드러운, 다정한
+density n 밀도
+ugly a 못생긴, 추한
+module n 모듈, 구성 단위
+faithfully d 충실하게
+autumn n 가을
+cheek n 볼, 뺨
+attachment n 첨부 파일, 애착
+holder n 소지자, 받침대
+solar a 태양의
+grin v 활짝 웃다
+rose n 장미
+noun n 명사
+fortunate a 운 좋은
+alright i 좋아, 괜찮아
+lazy a 게으른
+hello i 안녕, 여보세요
+hunger n 배고픔, 굶주림
+insure v 보험에 들다
+ashamed a 부끄러워하는
+found v 설립하다
+blog n 블로그
+thirst n 갈증
+million m 100만
+seventy m 칠십, 70
+eleven m 열하나, 11
+eighty m 팔십, 80
+sixty m 육십, 60
+fifteen m 열다섯, 15
+twelve m 열둘, 12
+ninety m 구십, 90
+forty m 사십, 40
+nineteen m 열아홉, 19
+fifty m 오십, 50
+thousand m 천, 1000
+nine m 아홉, 9
+thirty m 삼십, 30
+seven m 일곱, 7
+ten m 열, 10
+eight m 여덟, 8
+twenty m 이십, 20
+six m 여섯, 6
+hundred m 백, 100
+four m 넷, 4
+five m 다섯, 5
+three m 셋, 3
+two m 둘, 2
+mister n ~ 씨, 선생님
+vacation n 휴가, 방학
+client n 고객, 의뢰인
+e-book n 전자책
+airport n 공항
+memo n 메모, 회람
+reservation n 예약
+logical a 논리적인
+fax n 팩스
+o'clock d ~시
+sincerely d 진심으로
+sometime d 언젠가
+supervisor n 감독관, 상사
+refund n 환불
+goods n 상품, 물품
+workshop n 워크숍, 작업장
+downtown d 시내에, 도심으로
+deadline n 마감 기한
+invoice n 송장, 청구서
+brochure n 안내 책자
+noon n 정오
+accountant n 회계사
+clerk n 점원, 사무원
+lobby n 로비
+publish v 출판하다, 발표하다
+enclose v 동봉하다, 둘러싸다
+applicant n 지원자, 신청자
+seminar n 세미나, 토론회
+technician n 기술자, 기사
+cloth n 천, 옷감
+fare n (교통) 요금
+receipt n 영수증
+caller n 전화 건 사람
+subway n 지하철
+luggage n 수하물, 짐
+shipment n 배송, 수송품
+infer v 추론하다
+waiter n 웨이터, 종업원
+rental n 임대, 대여
+warranty n 품질 보증서
+cafeteria n 구내식당
+chef n 요리사, 주방장
+elevator n 엘리베이터, 승강기
+reception n 접수처, 환영회
+correctly d 정확하게, 올바르게
+lease n 임대차 계약
+bicycle n 자전거
+notify v 알리다, 통지하다
+preview n 시사회, 미리 보기
+attendant n 안내원, 종업원
+subscription n 구독, 구독료
+convenient a 편리한
+manual n 설명서
+clue n 단서, 실마리
+garage n 차고, 정비소
+obtain v 얻다, 획득하다
+oval a 타원형의
+inventory n 재고, 재고 목록
+outdoor a 야외의
+suitcase n 여행 가방
+destination n 목적지
+occupation n 직업, 점령
+postpone v 연기하다, 미루다
+contradict v 반박하다, 모순되다
+umbrella n 우산
+inference n 추론
+cellphone n 휴대 전화
+compact a 소형의, 조밀한
+merchandise n 상품
+receptionist n 접수원
+dentist n 치과 의사
+identification n 신분증, 신원 확인
+coupon n 쿠폰, 할인권
+depart v 출발하다, 떠나다
+reschedule v 일정을 변경하다
+tactic n 전술, 전략
+renovation n 보수, 개조
+upgrade v 업그레이드하다, 개선하다
+precede v 앞서다, 먼저 일어나다
+replacement n 교체, 후임자
+dine v 식사하다
+passport n 여권
+coworker n 직장 동료
+upcoming a 다가오는, 곧 있을
+cabinet n 수납장, 내각
+appliance n 가전제품
+explanatory a 설명하는
+instructor n 강사
+keyboard n 키보드, 건반
+media n 매체, 대중 매체
+supermarket n 슈퍼마켓
+valid a 유효한, 타당한
+admission n 입장, 입학, 입장료
+laptop n 노트북 컴퓨터
+underline v 밑줄을 긋다, 강조하다
+electrical a 전기의
+airplane n 비행기
+assignment n 과제, 배정
+exit n 출구
+attendee n 참석자
+cruise n 유람선 여행
+birthday n 생일
+café n 카페
+comprehension n 이해, 이해력
+mall n 쇼핑몰
+medication n 약물, 약물 치료
+recycle v 재활용하다
+renew v 갱신하다, 재개하다
+tenant n 세입자
+sandwich n 샌드위치
+departure n 출발
+mini a 소형의
+fitness n 신체 단련, 건강
+inconvenience n 불편
+banquet n 연회
+closet n 벽장, 옷장
+unreal a 비현실적인
+expire v 만료되다
+folder n 폴더, 서류철
+photocopy v 복사하다
+renovate v 보수하다, 개조하다
+sunny a 화창한
+calendar n 달력
+donation n 기부, 기부금
+feedback n 의견, 피드백
+shortly d 곧, 얼마 안 되어
+snack n 간식
+warehouse n 창고
+copier n 복사기
+provider n 제공자, 공급업체
+beverage n 음료
+hungry a 배고픈
+inspection n 점검, 검사
+recipient n 받는 사람, 수령인
+aisle n 통로
+inspect v 점검하다, 검사하다
+mechanic n 정비사
+merger n 합병
+soccer n 축구
+sweater n 스웨터
+ingredient n 재료, 성분
+rewrite v 다시 쓰다
+itinerary n 여행 일정표
+workplace n 직장, 일터
+architect n 건축가
+convenience n 편리, 편의
+eligible a 자격이 있는
+indoor a 실내의
+baggage n 수하물, 짐
+dial v 전화를 걸다
+container n 용기, 컨테이너
+drawer n 서랍
+lab n 실험실
+submission n 제출, 제출물
+bulletin n 게시, 공고
+certificate n 증명서, 수료증
+gym n 체육관, 헬스장
+highway n 고속도로, 간선 도로
+respondent n 응답자
+overtime n 초과 근무
+battery n 배터리, 건전지
+donate v 기부하다
+outstanding a 뛰어난, 미지불된
+skim v 훑어보다
+briefcase n 서류 가방
+dessert n 디저트, 후식
+impact n 영향, 충격
+innovative a 혁신적인
+inquire v 문의하다, 묻다
+overnight d 하룻밤 사이에
+venue n 장소, 개최지
+commuter n 통근자
+logo n 로고, 상징
+newsletter n 소식지
+advisor n 고문, 조언자
+cartridge n 카트리지
+cloudy a 흐린
+photographer n 사진작가
+shopper n 쇼핑객
+tag n 꼬리표, 태그
+announcer n 아나운서
+aspect n 측면, 양상
+audit n 회계 감사
+contractor n 계약업자, 도급업자
+download v 내려받다
+password n 비밀번호
+prohibit v 금지하다
+stadium n 경기장
+terminal n 터미널, 단말기
+weekday n 평일
+bonus n 보너스, 상여금
+cart n 수레, 카트
+delicious a 맛있는
+ink n 잉크
+supervise v 감독하다
+waitress n (여성) 종업원
+cleaner n 청소부, 세제
+developer n 개발자, 개발업자
+headquarter v 본사를 두다
+shuttle n 셔틀, 왕복 버스
+stationery n 문구류
+subscribe v 구독하다
+alike a 비슷한
+flavor n 맛, 풍미
+picnic n 소풍
+recipe n 조리법
+refreshment n 다과, 간식
+administrative a 행정의, 관리의
+authorize v 권한을 주다, 허가하다
+commonly d 흔히, 보통
+distribution n 분배, 유통
+sofa n 소파
+accommodate v 수용하다, 숙박시키다
+affordable a 가격이 알맞은
+annoy v 짜증나게 하다
+commute v 통근하다
+coordinate v 조정하다, 조직화하다
+paperwork n 서류 작업
+quit v 그만두다
+authority n 권한, 당국
+flu n 독감
+captain n 선장, 기장, 주장
+installation n 설치
+trainer n 훈련시키는 사람, 트레이너
+availability n 이용 가능성
+bargain n 싸게 산 물건, 합의
+complimentary a 무료의, 칭찬하는
+hike v 하이킹하다
+midnight n 자정
+productivity n 생산성
+rainy a 비가 오는
+relocate v 이전하다, 이사하다
+trainee n 수습 직원, 훈련생
+transaction n 거래
+unhappy a 불행한, 불만스러운
+verify v 확인하다, 입증하다
+automobile n 자동차
+courier n 배달원, 택배 회사
+incomplete a 불완전한, 미완성의
+questionnaire n 설문지
+baseball n 야구
+dock n 부두, 선착장
+lamp n 등, 램프
+lately d 최근에, 요즘
+machinery n 기계류
+presenter n 발표자, 진행자
+seldom d 거의 ~ 않는, 드물게
+signature n 서명
+worldwide d 전 세계에
+carrier n 운송 회사, 항공사
+designate v 지정하다
+exclusive a 독점적인, 배타적인
+grocery n 식료품, 식료품점
+homework n 숙제
+memorandum n 메모, 회람
+photocopier n 복사기
+suite n 스위트룸, 한 벌
+thorough a 철저한
+bookstore n 서점
+cater v 음식을 공급하다, 요구에 맞추다
+dental a 치과의
+duration n 지속 기간
+lounge n 휴게실, 라운지
+painter n 화가, 페인트공
+patron n 고객, 후원자
+prescription n 처방전
+productive a 생산적인
+salad n 샐러드
+stack n 더미, 무더기
+delegate v 위임하다
+salesperson n 판매원
+calculator n 계산기
+completion n 완료, 완성
+defect n 결함
+garbage n 쓰레기
+omit v 생략하다, 빠뜨리다
+spite n 악의, 앙심
+bathroom n 욕실, 화장실
+cab n 택시
+correspondence n 서신, 일치
+ladder n 사다리
+photography n 사진 촬영
+sculpture n 조각품
+anniversary n 기념일
+buffet n 뷔페
+defective a 결함이 있는
+ice cream n 아이스크림
+leak v 새다, 누설하다
+occupancy n 점유, 사용률
+proficiency n 숙달, 능숙
+renewal n 갱신, 재개
+urgent a 긴급한
+annually d 매년
+basketball n 농구
+delete v 삭제하다
+illogical a 비논리적인
+pet n 반려동물
+textbook n 교과서
+accurately d 정확하게
+cabin n 오두막, 객실
+conductor n 지휘자, 승무원
+inspector n 검사관, 조사관
+intern n 인턴
+semester n 학기
+confirmation n 확인
+congratulation n 축하
+expertise n 전문 지식
+graph n 그래프
+taker n 받는 사람, 응하는 사람
+utility n (수도·전기 등) 공공요금, 유용성
+voucher n 상품권, 할인권
+banker n 은행가
+behalf n 이익, 대신함
+minimize v 최소화하다
+optional a 선택적인
+paycheck n 급여, 급료
+polite a 예의 바른, 공손한
+protective a 보호하는
+seller n 판매자
+sidewalk n 보도, 인도
+sightsee v 관광하다
+soup n 수프
+transit n 수송, 환승
+wallet n 지갑
+cashier n 계산원
+casual a 격식 없는, 평상시의
+drill n 훈련, 드릴
+fountain n 분수
+juice n 주스
+lane n 차선, 좁은 길
+popularity n 인기
+poster n 포스터
+promptly d 즉시, 정각에
+retailer n 소매업자
+vacancy n 빈방, 공석
+bench n 긴 의자, 벤치
+cumulative a 누적되는
+directory n 안내 책자, 목록
+disposal n 처리, 폐기
+housekeeper n 가사 도우미, 객실 청소부
+internship n 인턴십, 실습
+knowledgeable a 아는 것이 많은
+organizer n 주최자
+overdue a 기한이 지난
+prediction n 예측
+subscriber n 구독자
+booklet n 소책자
+conditioner n 린스, 컨디셔너
+enroll v 등록하다
+frustrate v 좌절시키다
+garment n 의복
+orientation n 예비 교육, 방향
+outlet n 할인점, 콘센트
+packet n 통, 봉지
+plumber n 배관공
+specification n 사양, 명세서
+auto n 자동차
+decorate v 장식하다
+deduction n 공제, 추론
+definite a 확실한, 분명한
+economical a 경제적인, 절약하는
+efficiently d 효율적으로
+flyer n 전단지
+franchise n 가맹점, 프랜차이즈
+generous a 관대한, 후한
+interrupt v 방해하다, 중단시키다
+oven n 오븐
+pant v 헐떡이다
+profitable a 수익성이 있는
+refrigerator n 냉장고
+reimburse v 변제하다, 환급하다
+showroom n 전시실
+vegetarian n 채식주의자
+administrator n 관리자, 행정관
+broker n 중개인
+cancellation n 취소
+confidential a 기밀의
+jet n 제트기
+realistic a 현실적인
+thoroughly d 철저히, 완전히
+trash n 쓰레기
+usage n 사용, 사용량
+windy a 바람 부는
+automate v 자동화하다
+ferry n 여객선, 나룻배
+finalize v 마무리 짓다, 확정하다
+incur v (비용을) 발생시키다, 초래하다
+instruct v 지시하다, 가르치다
+loyal a 충실한, 충성스러운
+luncheon n 오찬
+microphone n 마이크
+overview n 개요, 개관
+projector n 영사기, 프로젝터
+shortage n 부족
+spacious a 널찍한
+accomplishment n 업적, 성취
+accustom v 익숙하게 하다
+clinic n 진료소, 병원
+desktop n 탁상용 컴퓨터, 바탕 화면
+jog v 조깅하다
+leisure n 여가
+nap n 낮잠
+reinforce v 강화하다, 보강하다
+sender n 보내는 사람, 발신자
+vacuum n 진공, 진공청소기
+wireless a 무선의
+yearly a 매년의, 연간의
+appreciation n 감사, 감상
+cargo n 화물
+cooperate v 협력하다
+distract v 주의를 돌리다, 산만하게 하다
+dividend n 배당금
+exemption n 면제
+furnish v 가구를 비치하다, 제공하다
+hourly a 매시간의, 시간당의
+laundry n 세탁물, 세탁
+mandatory a 의무적인
+mechanical a 기계의, 기계적인
+pharmacy n 약국
+promotional a 홍보의
+quarterly a 분기별의
+residential a 주거의
+scholarship n 장학금
+seeker n 찾는 사람, 구하는 사람
+temporarily d 일시적으로, 임시로
+towel n 수건
+unattended a 방치된, 지켜보는 사람이 없는
+accessible a 접근하기 쉬운
+apology n 사과
+assemble v 조립하다, 모이다
+automatic a 자동의
+boardroom n 이사회실
+carpenter n 목수
+caterer n 출장 요리 업체
+classify v 분류하다
+consultation n 상담, 협의
+durable a 내구성 있는, 오래가는
+glove n 장갑
+hardware n 철물, 하드웨어
+malfunction n 고장, 오작동
+outdated a 구식의, 시대에 뒤진
+patience n 인내심
+postcard n 엽서
+prospective a 장래의, 예비의
+revision n 수정, 개정
+strictly d 엄격히
+tomato n 토마토
+tray n 쟁반
+vendor n 판매업체, 노점상
+withdrawal n 인출, 철회
+anytime d 언제든지
+badge n 배지, 신분증
+brake n 브레이크, 제동 장치
+calculation n 계산
+coordinator n 조정자, 진행 책임자
+costly a 비용이 많이 드는
+equip v 장비를 갖추다
+excursion n 소풍, 짧은 여행
+graphic a 그래픽의, 생생한
+inexperience n 경험 부족, 미숙
+lengthy a 긴, 장황한
+librarian n 사서
+meantime n 그동안
+merge v 합병하다, 합치다
+performer n 연기자, 연주자
+pharmacist n 약사
+pizza n 피자
+resignation n 사직, 사직서
+reviewer n 비평가, 검토자
+terminate v 끝내다, 종료하다
+translation n 번역
+unfamiliar a 익숙하지 않은, 낯선
+actress n 여배우
+adjacent a 인접한
+alternate v 번갈아 하다
+congratulate v 축하하다
+escort v 호위하다, 바래다주다
+inexpensive a 비싸지 않은
+mask n 마스크, 가면
+purchaser n 구매자
+purse n 지갑, 핸드백
+realtor n 부동산 중개인
+rearrange v 재배열하다, 다시 정하다
+reopen v 다시 열다
+soap n 비누
+spokesperson n 대변인
+superior a 우수한, 상급의
+airfare n 항공 요금
+bake v 굽다
+businessperson n 사업가
+considerably d 상당히, 많이
+faulty a 결함이 있는
+hobby n 취미
+informal a 비공식의, 격식 없는
+lawn n 잔디밭
+microscope n 현미경
+mislead v 오해하게 하다
+misplace v 제자리에 두지 않다, 둔 곳을 잊다
+newsstand n 신문 가판대
+overhead a 머리 위의, 간접비의
+portfolio n 작품집, 투자 목록
+rack n 선반, 걸이
+remodel v 개조하다
+statistics n 통계, 통계학
+tunnel n 터널, 굴
+unlimited a 무제한의
+vitamin n 비타민
+zoo n 동물원
+alert v 경고하다, 알리다
+auditorium n 강당
+celebrity n 유명 인사
+deduct v 공제하다, 빼다
+disruption n 중단, 방해
+electrician n 전기 기사
+enthusiastic a 열정적인
+graduation n 졸업, 졸업식
+icy a 얼음에 덮인, 몹시 찬
+irregular a 불규칙한
+login n 로그인
+managerial a 관리의, 경영의
+mineral n 광물, 무기질
+motorcycle n 오토바이
+necessity n 필요성, 필수품
+planner n 계획자, 일정 수첩
+programmer n 프로그래머
+proofread v 교정을 보다
+remainder n 나머지
+statue n 조각상, 동상
+steadily d 꾸준히
+stockholder n 주주
+vacant a 비어 있는
+accessory n 장신구, 부속품
+assembly n 조립, 집회
+basket n 바구니
+certification n 증명, 자격증
+closure n 폐쇄, 종료
+dislike v 싫어하다
+downstairs d 아래층에, 아래층으로
+expiration n 만료, 만기
+headache n 두통
+jam n 잼, 교통 체증
+nail n 손톱, 못
+optimistic a 낙관적인
+pedestrian n 보행자
+projection n 예상, 투사
+sleeve n 소매
+suburb n 교외
+takeover n 인수, 경영권 장악
+unsure a 확신이 없는
+upstairs d 위층에, 위층으로
+verbal a 구두의, 말의
+visa n 비자, 사증
+wildlife n 야생 동물
+workforce n 전 직원, 노동 인구
+absent a 결석한, 부재중인
+accumulate v 축적하다, 모으다
+appraisal n 평가, 감정
+apprentice n 견습생
+businessman n 사업가
+ceiling n 천장
+colorful a 다채로운
+compensate v 보상하다
+costume n 의상, 복장
+editorial n 사설
+effectiveness n 효과, 유효성
+facilitate v 용이하게 하다, 촉진하다
+firefighter n 소방관
+gasoline n 휘발유
+inappropriate a 부적절한
+internet n 인터넷
+landlord n 집주인, 임대인
+layout n 배치, 레이아웃
+lunchtime n 점심시간
+payroll n 급여 대장, 급여 총액
+pharmaceutical a 제약의
+plausible a 그럴듯한
+premium n 보험료, 할증료
+safely d 안전하게
+simplify v 단순화하다
+specialty n 전문 분야, 특산품
+tech n 기술, 첨단 기술
+unexpected a 예상치 못한
+unspecified a 명시되지 않은
+adhere v 고수하다, 들러붙다
+bankrupt a 파산한
+caution n 조심, 주의
+clip n 클립, 짧은 영상
+comply v 따르다, 준수하다
+diner n 식사하는 손님, 작은 식당
+duplicate v 복제하다, 복사하다
+eager a 열망하는, 열심인
+economist n 경제학자
+embassy n 대사관
+fasten v 매다, 고정시키다
+harmful a 해로운
+informative a 유익한
+institute n 연구소, 협회
+kit n 도구 세트
+locally d 현지에서, 지역적으로
+mentor n 멘토, 조언자
+nominate v 지명하다, 추천하다
+opt v 선택하다
+parade n 행진, 퍼레이드
+physician n 의사, 내과 의사
+polish v 닦다, 광내다
+postage n 우편 요금
+recreational a 여가의, 오락의
+rehearse v 예행연습을 하다
+removal n 제거
+satisfactory a 만족스러운
+seasonal a 계절적인
+separately d 따로따로, 별도로
+turnover n 매출액, 이직률
+unnecessary a 불필요한
+accordingly d 그에 맞춰, 따라서
+apple n 사과
+applicable a 해당되는, 적용되는
+auction n 경매
+balcony n 발코니
+basement n 지하층, 지하실
+beforehand d 사전에, 미리
+culinary a 요리의
+documentary n 다큐멘터리
+downturn n 침체, 하락
+earthquake n 지진
+elegant a 우아한
+excessive a 지나친, 과도한
+generic a 일반적인, 상표 없는
+jazz n 재즈
+lifetime n 일생, 평생
+massage n 마사지
+maximize v 극대화하다
+mild a 온화한, 가벼운
+ongoing a 진행 중인
+periodically d 주기적으로
+pie n 파이
+plug n 플러그, 마개
+recruitment n 채용, 모집
+referee n 심판, 추천인
+referral n 소개, 추천
+renown n 명성
+runner n 달리는 사람, 주자
+sock n 양말
+spam n 스팸 메일
+surf v 파도타기를 하다, 인터넷을 검색하다
+timetable n 시간표
+vase n 꽃병
+aboard d 탑승하여, 배에
+advancement n 발전, 승진
+advertiser n 광고주
+alternatively d 그 대신에, 또는
+amuse v 즐겁게 하다
+attorney n 변호사
+authorization n 허가, 승인
+campus n 교정, 캠퍼스
+candy n 사탕
+certify v 증명하다
+checkout n 계산대, 퇴실
+chemistry n 화학
+circulation n 순환, 발행 부수
+concierge n (호텔) 안내원
+consent n 동의
+consistently d 일관되게, 꾸준히
+cookie n 쿠키
+deck n 갑판, 카드 한 벌
+descriptive a 묘사하는, 서술적인
+detach v 떼어 내다, 분리하다
+documentation n 증빙 서류, 문서화
+entrepreneur n 기업가
+exceptional a 뛰어난, 예외적인
+familiarize v 익숙하게 하다
+hotline n 상담 전화, 직통 전화
+intonation n 억양
+invention n 발명, 발명품
+irritate v 짜증나게 하다, 자극하다
+locker n 사물함
+overlook v 간과하다, 내려다보다
+patent n 특허
+payable a 지불해야 하는
+preliminary a 예비의
+salesman n 판매원, 외판원
+sauna n 사우나
+smoothly d 순조롭게, 매끄럽게
+sunshine n 햇빛
+tow v 견인하다
+translator n 번역가
+tuition n 수업료, 수업
+unavailable a 이용할 수 없는, 만날 수 없는
+violation n 위반, 침해
+acceptance n 수락, 받아들임
+allocate v 할당하다
+ambitious a 야심 있는
+appendix n 부록, 맹장
+booth n 작은 칸, 부스
+clarify v 명확히 하다
+classmate n 반 친구
+compile v 편집하다, 모으다
+correction n 정정, 수정
+customize v 주문에 맞추어 만들다
+dedication n 헌신, 전념
+diagnose v 진단하다
+discontinue v 중단하다
+dishwasher n 식기세척기
+drought n 가뭄
+economize v 절약하다
+entrée n 주요리
+firework n 불꽃놀이, 폭죽
+freight n 화물, 화물 운송
+fry v 튀기다, 볶다
+gallon n 갤런
+gardener n 정원사
+ideally d 이상적으로
+inclusive a 포함하는, 포괄적인
+insufficient a 불충분한
+introductory a 입문의, 서론의
+junk n 쓸모없는 물건
+ma'am n (여성을 부르는 말) 부인
+mileage n 주행 거리, 연비
+noisy a 시끄러운
+pan n 프라이팬, 냄비
+parcel n 소포
+pasta n 파스타
+periodical n 정기 간행물
+pill n 알약
+portable a 휴대용의
+punctual a 시간을 지키는
+recreation n 오락, 여가 활동
+relieve v 덜어 주다, 완화하다
+reminder n 상기시키는 것, 독촉장
+rumor n 소문
+scarf n 목도리, 스카프
+seaside n 해변, 바닷가
+shorten v 짧게 하다, 줄이다
+specially d 특별히
+spill v 쏟다, 엎지르다
+spouse n 배우자
+subtract v 빼다
+tablet n 알약, 태블릿
+ton n 톤
+vend v 팔다
+yoga n 요가
+accent n 억양, 강세
+advisory a 자문의, 고문의
+asleep a 잠든
+authentic a 진짜의, 진품의
+bakery n 빵집
+carton n 종이 상자, 갑
+compartment n 칸, 객실
+compatible a 호환되는, 양립할 수 있는
+consumption n 소비, 소비량
+conveniently d 편리하게
+cosmetic n 화장품
+courtesy n 공손함, 호의
+creativity n 창의력
+disagreement n 의견 충돌, 불일치
+disappointment n 실망
+dissatisfy v 불만을 느끼게 하다
+enjoyable a 즐거운
+faculty n 교수진, 능력
+foreman n (공장·현장) 감독
+forum n 토론회, 포럼
+founder n 창립자, 설립자
+fundraise v 기금을 모으다
+graphics n 그래픽, 도안
+handy a 편리한, 유용한
+hazardous a 위험한
+humidity n 습도, 습기
+influential a 영향력 있는
+nationwide d 전국적으로
+pad n 패드, 메모지 묶음
+paraphrase v 바꾸어 말하다
+placement n 배치, 취업 알선
+postal a 우편의
+publicity n 홍보, 널리 알려짐
+renter n 세입자, 임차인
+repeatedly d 되풀이하여, 여러 차례
+restroom n 화장실
+silently d 조용히, 말없이
+spa n 온천, 스파
+spreadsheet n 스프레드시트
+stapler n 스테이플러
+streamline v 간소화하다
+substantially d 상당히
+teller n (은행) 창구 직원
+tidy a 깔끔한, 잘 정돈된
+toll n 통행료, 희생자 수
+toner n 토너
+urgently d 긴급하게
+walkway n 통로, 보도
+absorb v 흡수하다
+administer v 관리하다, 투여하다
+ample a 충분한, 넉넉한
+antique n 골동품
+bean n 콩
+browse v 둘러보다, 훑어보다
+bye i 안녕, 잘 가
+careless a 부주의한
+collector n 수집가, 징수원
+conform v 따르다, 순응하다
+congestion n 혼잡, 정체
+contradiction n 모순, 반박
+contrary a 반대의
+diploma n 졸업장, 수료증
+distributor n 유통업체, 배급업자
+dive v 뛰어들다, 잠수하다
+energetic a 활기찬, 정력적인
+environmentally d 환경적으로
+escalator n 에스컬레이터
+exotic a 이국적인
+fabric n 직물, 천
+generalization n 일반화
+guidance n 지도, 안내
+gum n 껌, 잇몸
+hesitant a 망설이는
+indicator n 지표, 표시기
+individually d 개별적으로
+junior a 하급의, 손아래의
+lifestyle n 생활 방식
+likewise d 마찬가지로
+morale n 사기, 의욕
+orchestra n 오케스트라, 관현악단
+organizational a 조직의
+outlook n 전망, 관점
+physics n 물리학
+pole n 막대기, 극
+puzzle n 퍼즐, 수수께끼
+reflexive a 반사적인, 재귀의
+snowy a 눈이 오는, 눈 덮인
+steak n 스테이크
+sticker n 스티커
+telecommunication n 전기 통신
+timely a 시기적절한
+uncomfortable a 불편한
+amenity n 편의 시설
+approximate a 대략의
+await v 기다리다
+barbecue n 바비큐
+beginner n 초보자
+biology n 생물학
+blanket n 담요
+chairperson n 의장
+charitable a 자선의
+checkup n 건강 검진, 점검
+cooler n 냉각기, 아이스박스
+crane n 기중기, 두루미
+dealership n 대리점
+dependable a 믿을 수 있는
+disconnect v 연결을 끊다
+dispose v 처리하다, 배치하다
+disrupt v 방해하다, 중단시키다
+dynamic a 역동적인
+enthusiastically d 열광적으로
+freelance a 프리랜서로 일하는
+grill v 석쇠에 굽다
+habitual a 습관적인
+internationally d 국제적으로
+invaluable a 매우 귀중한
+messenger n 전달자, 배달원
+paperback n 종이 표지 책
+rebate n 환급, 할인
+recur v 되풀이되다, 재발하다
+reproduce v 복제하다, 번식하다
+spray n 분무, 스프레이
+staple n 스테이플러 심, 주식(主食)
+strategic a 전략적인
+stripe n 줄무늬
+teen n 십 대
+tempt v 유혹하다
+timer n 타이머
+unload v 짐을 내리다
+unusually d 대단히, 평소와 달리
+vacate v 비우다
+whale n 고래
+wisely d 현명하게
+amateur n 아마추어, 비전문가
+ambassador n 대사
+anew d 새로, 다시
+architectural a 건축의
+attain v 이루다, 도달하다
+balloon n 풍선
+blueprint n 설계도, 청사진
+bug n 벌레, (프로그램) 오류
+cautious a 조심스러운, 신중한
+circuit n 회로, 순회
+clap v 박수를 치다
+commerce n 상업, 무역
+convey v 전달하다, 나르다
+cord n 끈, 코드
+counselor n 상담사
+debit n 차변, 인출
+delicate a 섬세한, 연약한
+dependence n 의존
+distraction n 주의 산만, 방해 요소
+downsize v (인원을) 줄이다, 축소하다
+elephant n 코끼리
+enthusiasm n 열정, 열광
+enthusiast n 열광적인 팬, 애호가
+evident a 분명한, 명백한
+flexibility n 유연성, 융통성
+fortunately d 다행히도
+freighter n 화물선, 화물기
+generator n 발전기
+hallway n 복도
+hamburger n 햄버거
+hazard n 위험, 위험 요소
+homeowner n 주택 소유자
+imperative a 반드시 해야 하는, 긴급한
+inflate v 부풀리다
+insert v 끼워 넣다, 삽입하다
+lecturer n 강사, 강연자
+meaningful a 의미 있는
+memorize v 암기하다
+merchant n 상인
+modification n 수정, 변경
+occupant n 입주자, 사용자
+overcharge v 바가지를 씌우다, 초과 청구하다
+oversee v 감독하다
+petition n 청원서, 탄원
+pillow n 베개
+popcorn n 팝콘
+pottery n 도자기
+professionally d 전문적으로, 직업적으로
+ray n 광선
+redecorate v 실내를 다시 꾸미다
+refinery n 정제 공장
+refresh v 상쾌하게 하다, 새로 고치다
+refundable a 환불 가능한
+reimbursement n 변제, 환급
+reliability n 신뢰성, 신뢰도
+reluctant a 꺼리는, 마지못한
+sewer n 하수관, 하수도
+skate v 스케이트를 타다
+skateboard n 스케이트보드
+sleepy a 졸린
+tailor n 재단사
+termination n 종료, 해지
+theft n 절도
+thunderstorm n 뇌우
+transmission n 전송, 전염, 변속기
+transmit v 전송하다, 전염시키다
+unused a 사용하지 않은
+waive v 포기하다, 면제하다
+yen n 엔 (일본 화폐)
+activate v 작동시키다, 활성화하다
+additionally d 추가로, 게다가
+affirmative a 긍정의, 동의하는
+baker n 제빵사
+brainstorm v 브레인스토밍하다, 아이디어를 짜내다
+cage n 새장, 우리
+cinema n 영화관, 영화
+collaboration n 공동 작업, 협력
+condominium n 분양 아파트, 콘도
+consecutive a 연속적인
+cordless a 무선의, 코드가 없는
+deluxe a 고급의, 호화로운
+desirable a 바람직한
+discrepancy n 차이, 불일치
+dispatch v 보내다, 파견하다
+drawback n 결점, 문제점
+dull a 지루한, 둔한, 흐릿한
+economically d 경제적으로
+evenly d 고르게, 균등하게
+excellence n 뛰어남, 우수함
+exclusively d 독점적으로, 오로지
+farewell n 작별
+fatigue n 피로
+fiscal a 재정의, 회계의
+fleet n 함대, (회사의) 전체 차량
+flour n 밀가루
+fog n 안개
+formally d 공식적으로, 정식으로
+gram n 그램
+handbook n 안내서, 편람
+headphone n 헤드폰
+heater n 난방기, 히터
+helmet n 헬멧, 안전모
+hiker n 도보 여행자, 등산객
+homeless a 집 없는, 노숙자의
+lighter n 라이터
+loudly d 큰 소리로
+loyalty n 충성심, 충실
+microwave n 전자레인지
+misidentify v 잘못 알아보다
+neat a 단정한, 깔끔한
+nomination n 지명, 추천
+officially d 공식적으로
+outfit n 옷차림, 의상
+pastry n 페이스트리, 반죽 과자
+personalize v 개인의 필요에 맞추다
+poorly d 형편없이
+prestigious a 명망 있는, 일류의
+purser n (배·비행기의) 사무장
+reassure v 안심시키다
+resume v 재개하다, 다시 시작하다
+reunion n 동창회, 재회
+revolutionize v 혁신을 일으키다
+seafood n 해산물
+signify v 의미하다, 나타내다
+slot n 구멍, 시간대
+steer v 조종하다, 이끌다
+sue v 고소하다
+superb a 최고의, 훌륭한
+traditionally d 전통적으로
+tremendous a 엄청난, 굉장한
+underway a 진행 중인
+unpleasant a 불쾌한
+violin n 바이올린
+ward n 병동
+worthwhile a 가치 있는, 보람 있는
+adapter n 어댑터
+advisable a 바람직한, 권할 만한
+archive n 기록 보관소, 기록 보관물
+artistic a 예술적인
+assurance n 확언, 보장, 자신감
+athletic a 운동의, 체격이 좋은
+attire n 복장, 의복
+auditor n 회계 감사관
+bankruptcy n 파산
+bulk n 대량, 대부분
+butter n 버터
+centimeter n 센티미터
+circulate v 순환하다, 유포되다
+comb n 빗
+comfortably d 편안하게
+compliance n 준수, 따름
+contraction n 수축, 축약형
+cookbook n 요리책
+cushion n 쿠션, 방석
+dose n (약의) 1회 복용량
+drum n 북, 드럼
+embed v 끼워 넣다, 박아 넣다
+evacuate v 대피시키다
+expedite v 신속히 처리하다
+extinguisher n 소화기
+familiarity n 친숙함, 잘 앎
+flaw n 결함, 흠
+fluctuate v 오르내리다, 변동하다
+fluent a 유창한
+honestly d 솔직히, 정직하게
+housekeep v 집안일을 하다
+hurricane n 허리케인
+hygiene n 위생
+integral a 필수적인, 없어서는 안 될
+interactive a 상호 작용하는, 쌍방향의
+interfere v 간섭하다, 방해하다
+kilogram n 킬로그램
+layoff n 정리 해고
+lightweight a 가벼운, 경량의
+merit n 장점, 가치
+necklace n 목걸이
+needy a 궁핍한, 어려운 처지의
+overpay v 초과 지불하다
+pamphlet n 소책자, 팸플릿
+partial a 부분적인, 편파적인
+penalize v 벌칙을 주다, 불리하게 하다
+pollute v 오염시키다
+prescribe v 처방하다, 규정하다
+probable a 있을 것 같은, 개연성 있는
+prominent a 유명한, 눈에 띄는
+rainfall n 강우량
+relocation n 이전, 재배치
+residence n 거주지, 저택
+retrieve v 되찾다, 회수하다
+rider n 타는 사람, 기수
+rubber n 고무
+rug n 깔개, 작은 양탄자
+sharply d 급격히, 날카롭게
+similarity n 유사점, 닮음
+someday d 언젠가
+spectator n 관중, 구경꾼
+stereo n 스테레오, 입체 음향
+storeroom n 창고, 저장실
+subsidize v 보조금을 주다
+suspicious a 의심스러운, 수상한
+tasty a 맛있는
+terrific a 아주 좋은, 훌륭한
+underground a 지하의
+unpaid a 미지급의, 무급의
+volleyball n 배구
+wheelchair n 휠체어
+whoever r 누구든지
+wool n 양모, 털실
+wrinkle n 주름
+accuracy n 정확성, 정확도
+anyhow d 어쨌든
+appetizer n 전채 요리
+arc n 호, 활 모양
+audition n 오디션
+backpack n 배낭
+ballroom n 무도회장, 연회장
+beneficial a 유익한, 이로운
+biography n 전기(傳記)
+bound a ~행의, 꼭 ~하게 되어 있는
+broom n 빗자루
+cheeseburger n 치즈버거
+chilly a 쌀쌀한
+circus n 서커스
+compliment n 칭찬
+consignment n 위탁, 탁송물
+continental a 대륙의
+copyright n 저작권
+countryside n 시골, 전원 지대
+demolish v 철거하다, 허물다
+departmental a 부서의
+desperate a 절망적인, 필사적인
+devastate v 황폐화하다, 큰 충격을 주다
+diagnostic a 진단의
+diagram n 도표, 도해
+diamond n 다이아몬드
+disable v 작동하지 않게 하다, 장애를 입히다
+disgust n 혐오감, 역겨움
+doorman n 문지기, 도어맨
+electronically d 전자적으로, 컴퓨터로
+elevate v 높이다, 승진시키다
+engagement n 약속, 약혼, 참여
+enrollment n 등록, 등록자 수
+euro n 유로
+forbid v 금지하다
+fork n 포크, 갈림길
+foster v 촉진하다, 육성하다
+getaway n 짧은 휴가, 휴가지
+gossip n 소문, 험담
+hacker n 해커
+hardworking a 근면한, 열심히 일하는
+impatient a 조급한, 참을성 없는
+indirect a 간접적인
+interpreter n 통역사
+intersection n 교차로
+irrelevant a 관련 없는
+jeans n 청바지
+journalism n 언론, 저널리즘
+letterhead n (회사명이 인쇄된) 편지지
+lifeguard n 인명 구조원
+modem n 모뎀
+monument n 기념비, 기념물
+mosquito n 모기
+obligate v 의무를 지우다
+oblige v 의무적으로 ~하게 하다, 돕다
+occurrence n 발생, 일어난 일
+operational a 운영상의, 가동할 준비가 된
+outage n 정전, 공급 정지
+overcrowd v 너무 많이 들어차게 하다
+paralegal n 법률 보조원
+partially d 부분적으로
+pepper n 후추, 고추
+permanently d 영구적으로
+query n 문의, 질문
+railway n 철도
+raincoat n 비옷
+reconsider v 재고하다
+redesign v 다시 디자인하다
+rehearsal n 예행연습, 리허설
+relaxation n 휴식, 완화
+repetition n 반복
+retreat v 후퇴하다, 물러나다
+salon n 미용실, 상점
+satellite n 위성, 인공위성
+scenery n 경치, 풍경
+serial a 연속적인, 순차적인
+sew v 바느질하다, 꿰매다
+sketch n 스케치, 밑그림
+smartphone n 스마트폰
+soar v 치솟다, 날아오르다
+stimulus n 자극, 자극제
+stockbroker n 증권 중개인
+tablecloth n 식탁보
+thirsty a 목마른
+thrill n 전율, 짜릿함
+tile n 타일
+toiletry n 세면도구
+trademark n 상표
+tropical a 열대의
+tuna n 참치
+unemployed a 실직한
+validate v 입증하다, 유효하게 하다
+vanilla n 바닐라
+willingness n 기꺼이 하려는 마음
+wristwatch n 손목시계
+abide v 따르다, 참다
+actively d 활발히, 적극적으로
+allergy n 알레르기
+apprehensive a 걱정되는, 불안한
+automotive a 자동차의
+bacteria n 세균, 박테리아
+broaden v 넓히다
+bulb n 전구, 알뿌리
+cheer v 환호하다, 응원하다
+complication n 문제, 합병증
+considerate a 사려 깊은, 배려하는
+daytime n 낮, 주간
+decoration n 장식
+discard v 버리다
+drastically d 급격하게, 과감하게
+erase v 지우다
+explorer n 탐험가
+factual a 사실에 기반을 둔
+fixture n (고정된) 설비, 붙박이 세간
+footwear n 신발류
+genre n 장르
+gymnasium n 체육관
+hereby d 이로써, 이에 의하여
+hesitation n 망설임, 주저
+homemade a 집에서 만든, 수제의
+hospitality n 환대, 접대
+incoming a 들어오는, 새로 취임하는
+induction n 취임, 유도, 귀납법
+inspiration n 영감
+intently d 열심히, 골똘히
+mower n 잔디 깎는 기계
+nutrition n 영양
+restatement n 재진술, 고쳐 말함
+sedan n 세단형 자동차
+sunscreen n 자외선 차단제
+wellness n 건강, 웰빙
+workbook n 문제집, 연습장
+bookcase n 책장
+cleanliness n 청결
+contestant n 참가자, 경쟁자
+ethics n 윤리, 윤리학
+healthful a 건강에 좋은
+inefficient a 비효율적인
+recession n 불황, 경기 침체
+timeline n 일정표, 연대표
+unreliable a 믿을 수 없는
+acclaim n 찬사, 호평
+chronic a 만성적인
+deteriorate v 악화되다
+resemble v 닮다
+unauthorized a 승인되지 않은
+violate v 위반하다, 침해하다
+unplug v 플러그를 뽑다
+equity n 공평, 자기 자본, 주식
+sponsorship n 후원, 협찬
+non n 비(非)~, ~이 아님
+hedge n 울타리, 위험 방지책
+maturity n 성숙, 만기
+marginal a 미미한, 한계의
+variance n 차이, 분산
+depreciation n 가치 하락, 감가상각
+anti a 반대하는
+entity n 독립체, 실체
+commodity n 상품, 원자재
+monetary a 통화의, 화폐의
+aggregate n 합계, 총액
+valuation n 가치 평가, 평가액
+default n 채무 불이행, 기본값
+subsidiary n 자회사
+mid a 중간의, 중반의
+allocation n 할당, 할당량
+volatility n 변동성
+deviation n 편차, 일탈
+receivable a 받을 수 있는, 미수의
+equilibrium n 균형, 평형
+pre p ~ 이전에, ~ 전에
+creditor n 채권자
+derivative n 파생 상품, 파생물
+sub v 대신하다, 교체하다
+surplus n 흑자, 잉여
+annuity n 연금
+disclosure n 공개, 폭로
+regime n 정권, 체제
+risky a 위험한
+leverage n 지렛대 효과, 차입금 이용
+parliament n 의회, 국회
+coalition n 연합, 연립 정부
+beta n 베타 (그리스 문자), 시험판
+lender n 대출 기관, 빌려주는 사람
+gross a 총, 전체의
+liquidity n 유동성, 환금성
+fraud n 사기
+regulator n 규제 기관, 조절기
+par n 동등, 액면가
+swap v 교환하다, 바꾸다
+regression n 퇴행, 회귀
+constitution n 헌법, 구성, 체질
+trader n 거래자, 상인
+monopoly n 독점
+correlation n 상관관계
+ex n 전 애인, 전 배우자
+breach n 위반, 파기
+subsidy n 보조금
+corruption n 부패, 비리
+issuer n 발행인, 발행 기관
+borrower n 빌리는 사람, 차용자
+insurer n 보험사
+profitability n 수익성
+scenario n 시나리오, 예상 상황
+terrorism n 테러, 테러 행위
+regulatory a 규제의, 단속하는
+coefficient n 계수
+optimal a 최적의
+nominal a 명목상의, 아주 적은
+infrastructure n 사회 기반 시설
+disclose v 공개하다, 밝히다
+offset v 상쇄하다
+conversion n 전환, 개조
+stakeholder n 이해관계자
+taxpayer n 납세자
+alliance n 동맹, 연합
+debtor n 채무자
+liable a 법적 책임이 있는, ~하기 쉬운
+parameter n 매개 변수, 한도
+integration n 통합
+scandal n 추문, 스캔들
+interval n 간격
+defer v 미루다, 연기하다
+ethical a 윤리적인
+publicly d 공개적으로
+governance n 통치, 관리
+marketer n 마케팅 담당자
+benchmark n 기준, 기준점
+rebel n 반역자, 반군
+statute n 법령, 법규
+restructure v 구조를 조정하다
+residual a 남은, 잔여의
+bubble n 거품, 비눗방울
+arbitrage n 차익 거래
+execute v 실행하다, 처형하다
+deem v 여기다, 간주하다
+defendant n 피고
+statistical a 통계의, 통계적인
+matrix n 행렬, 모체
+allowance n 용돈, 수당, 허용량
+enforce v 시행하다, 집행하다
+emission n 배출, 배기가스
+warrant n 영장, 보증서
+telecom n 전기 통신
+diversify v 다양화하다, 다각화하다
+exploit v 이용하다, 착취하다
+referendum n 국민 투표
+treaty n 조약
+sophisticate v 세련되게 하다, 정교하게 하다
+multi a 다수의, 여러
+taxation n 과세, 조세
+technological a 기술의, 과학 기술의
+multinational a 다국적의
+tariff n 관세
+shrink v 줄어들다, 오그라들다
+foreigner n 외국인
+consolidate v 통합하다, 강화하다
+taxable a 과세 대상인
+disadvantage n 불리한 점, 단점
+subordinate n 부하, 하급자
+inflow n 유입, 유입량
+pledge v 맹세하다, 서약하다
+collateral n 담보물
+modest a 겸손한, 그다지 크지 않은
+convertible a 전환 가능한
+thereby d 그것 때문에, 그렇게 함으로써
+ledger n 원장(元帳), 회계 장부
+linear a 직선의, 선형의
+summit n 정상, 정상 회담
+repay v 갚다, 상환하다
+ministry n (정부의) 부, 부처
+multiply v 곱하다, 증가시키다
+consensus n 합의, 의견 일치
+essentially d 본질적으로
+presidency n 대통령직, 회장직
+rational a 이성적인, 합리적인
+con n 사기, 반대 이유
+undermine v 약화시키다
+identical a 동일한, 똑같은
+surge n 급증, 급등
+predecessor n 전임자, 이전 것
+deputy n 부책임자, 대리
+sole a 유일한, 단 하나의
+outsource v 외부에 위탁하다
+chancellor n (독일 등의) 총리, 대학 총장
+lawsuit n 소송
+notably d 특히, 현저히
+fluctuation n 변동, 오르내림
+discrimination n 차별
+widespread a 널리 퍼진, 광범위한
+goodwill n 호의, 영업권
+diversification n 다양화, 다각화
+likelihood n 가능성
+orient v 지향하게 하다, 방향을 잡다
+metric n 측정 기준, 지표
+insider n 내부자
+minus p ~을 뺀, 영하의
+constitutional a 헌법의, 입헌의
+privatization n 민영화
+missile n 미사일
+remedy n 해결책, 치료법
+accordance n 일치, 따름
+parliamentary a 의회의
+vertical a 수직의, 세로의
+activist n 활동가, 운동가
+node n 교점, 마디
+consultancy n 자문 회사, 자문
+classification n 분류
+utilize v 활용하다
+methodology n 방법론
+upward a 위쪽을 향한, 상승하는
+charter n 헌장, 전세
+vulnerable a 취약한, 상처받기 쉬운
+dominant a 우세한, 지배적인
+citation n 인용, 인용문
+lessee n 임차인
+communist n 공산주의자
+bust v 부수다, 고장 내다
+execution n 실행, 처형
+sensitivity n 민감도, 세심함
+rally n 집회, 반등
+intangible a 무형의, 만질 수 없는
+successor n 후임자, 계승자
+exempt a 면제되는
+globalization n 세계화
+elasticity n 탄력성, 신축성
+weaken v 약화시키다, 약해지다
+accrue v 누적되다, 축적되다
+interim a 중간의, 잠정적인
+payout n 지급, 지급금
+suppress v 억누르다, 진압하다
+electoral a 선거의
+jurisdiction n 관할권, 사법권
+ambition n 야망, 포부
+systematic a 체계적인
+outsider n 외부인
+prevail v 만연하다, 이기다
+virtual a 가상의, 사실상의
+observer n 관찰자, 참관인
+algorithm n 알고리즘, 연산 방식
+horizon n 지평선, 수평선
+quantitative a 양적인
+counterpart n 상대방, 대응하는 것
+diminish v 줄어들다, 약해지다
+collective a 집단의, 공동의
+repayment n 상환, 상환금
+offshore a 앞바다의, 해외의
+marketplace n 시장, 장터
+comparable a 비슷한, 비교할 만한
+proxy n 대리인, 대리권
+politically d 정치적으로
+municipal a 시의, 지방 자치의
+hostile a 적대적인
+tonne n 톤 (1000킬로그램)
+periodic a 주기적인
+barrel n 통, 배럴
+accelerate v 가속하다, 촉진하다
+mandate n 권한, 명령
+donor n 기부자, 기증자
+gamble v 도박을 하다
+norm n 표준, 규범
+tighten v 조이다, 강화하다
+amend v 개정하다, 수정하다
+squeeze v 짜다, 꽉 쥐다
+ultimate a 궁극적인, 최후의
+neutral a 중립적인
+axis n 축
+scrap n 조각, 폐품
+petrol n (영국) 휘발유
+uncertain a 불확실한
+pipeline n 수송관, 송유관
+suicide n 자살
+terror n 공포, 테러
+quota n 할당량, 한도
+trustee n 수탁자, 이사
+domain n 영역, 분야, 도메인
+frontier n 국경, 개척지
+seize v 붙잡다, 압수하다
+beneficiary n 수혜자, 수령인
+comparative a 비교의, 상대적인
+capitalism n 자본주의
+readily d 손쉽게, 기꺼이
+fraction n 일부, 분수
+solely d 오로지, 단독으로
+capitalization n 자본화, 대문자 사용
+pioneer n 개척자, 선구자
+diplomat n 외교관
+endorse v 지지하다, 배서하다
+cheque n (영국) 수표
+intent n 의도, 의향
+lessor n 임대인
+affiliate n 계열사
+statutory a 법으로 정한, 법정의
+exporter n 수출업자, 수출국
+prosecutor n 검사, 검찰관
+slump n 폭락, 침체
+lag v 뒤처지다
+volatile a 변덕스러운, 불안정한
+enforcement n 시행, 집행
+sack n 자루, 해고
+initiate v 시작하다, 개시하다
+obstacle n 장애물
+render v ~이 되게 하다, 제공하다
+coup n 쿠데타
+bundle n 묶음, 꾸러미
+issuance n 발행, 발급
+capitalist n 자본주의자, 자본가
+capitalize v 자본화하다, 대문자로 쓰다
+contractual a 계약상의
+differential n 차이, 격차
+amortization n 분할 상환
+unfair a 불공평한
+inter v 매장하다, 묻다
+induce v 유도하다, 유발하다
+elite n 엘리트, 최상류층
+nationalist n 민족주의자
+simultaneously d 동시에
+broadly d 대체로, 넓게
+demographic a 인구 통계의
+conglomerate n 대기업, 복합 기업
+sustainable a 지속 가능한
+credibility n 신뢰성
+simulation n 모의실험, 시뮬레이션
+senator n 상원 의원
+adoption n 입양, 채택
+standardize v 표준화하다
+consolidation n 통합, 합병, 강화
+sensible a 분별 있는, 합리적인
+headline n (신문) 표제, 주요 뉴스
+deploy v 배치하다, 활용하다
+macroeconomic a 거시 경제의
+concession n 양보, 영업권
+contingent a ~에 달려 있는
+diverse a 다양한
+privately d 사적으로, 은밀히
+guerrilla n 게릴라, 유격대원
+repurchase v 다시 사다, 되사다
+denote v 나타내다, 의미하다
+inequality n 불평등
+plunge v 급락하다, 뛰어들다
+intensive a 집중적인
+nonetheless d 그렇더라도, 그럼에도 불구하고
+horizontal a 수평의, 가로의
+legally d 법적으로, 합법적으로
+installment n 할부, 1회분
+empirical a 경험적인, 실증적인
+revive v 되살리다, 회복하다
+inevitable a 피할 수 없는, 불가피한
+array n 배열, 다수
+ballot n 무기명 투표, 투표용지
+treasury n 재무부, 금고
+intermediary n 중개인, 중재자
+boast v 자랑하다
+militant a 투쟁적인, 전투적인
+discourage v 낙담시키다, 단념시키다
+hierarchy n 계층, 위계질서
+fate n 운명
+widen v 넓히다, 넓어지다
+transformation n 변화, 변형
+qualitative a 질적인
+gang n 폭력 조직, 패거리
+curb v 억제하다
+robust a 튼튼한, 탄탄한
+brokerage n 중개업, 중개 수수료
+tolerance n 관용, 내성
+devise v 고안하다
+speculation n 추측, 투기
+incremental a 점진적으로 증가하는
+fighter n 전투기, 투사
+grip v 꽉 잡다
+mathematical a 수학의, 수학적인
+assert v 단언하다, 주장하다
+underwrite v 비용을 부담하다, (증권을) 인수하다
+differentiate v 구별하다, 차별화하다
+correlate v 상관관계가 있다
+compel v 강요하다
+agriculture n 농업
+multiplier n 승수, 곱하는 수
+slowdown n 둔화, 감속
+adverse a 불리한, 부정적인
+suspicion n 의심, 혐의
+virtue n 미덕, 장점
+flee v 달아나다, 도망치다
+bureaucracy n 관료제, 관료주의
+threshold n 문턱, 한계점
+wholesale n 도매
+legitimate a 정당한, 합법적인
+privacy n 사생활
+behavioral a 행동의
+tangible a 유형의, 만질 수 있는
+dump v 버리다, 내려놓다
+discharge v 방출하다, 퇴원시키다
+explicit a 분명한, 명시적인
+breakdown n 고장, 붕괴, 명세
+span n 기간, 폭
+bail n 보석, 보석금
+incumbent n 재임자, 현직자
+outflow n 유출, 유출량
+albeit c 비록 ~일지라도
+tricky a 까다로운, 교묘한
+spokesman n 대변인
+contingency n 만일의 사태
+surrender v 항복하다, 포기하다
+judicial a 사법의, 재판의
+certainty n 확실성, 확신
+mainstream n 주류, 대세
+rebuild v 재건하다
+corrupt a 부패한, 타락한
+integrity n 진실성, 온전함
+proposition n 제안, 명제
+litigation n 소송
+amid p ~ 가운데에, ~ 중에
+bold a 대담한, 굵은
+straightforward a 간단한, 솔직한
+handful n 한 줌, 소수
+unchanged a 변하지 않은
+queue n (차례를 기다리는) 줄, 대기열
+bidder n 입찰자
+respective a 각각의
+deliverable n 납품물, 결과물
+depict v 묘사하다, 그리다
+odds n 가능성, 확률
+allegation n (증거 없는) 주장, 혐의
+redemption n 상환, 구원
+downward a 아래쪽으로 향한, 하강하는
+grid n 격자무늬, 전력망
+depreciate v 가치가 떨어지다
+interface n 인터페이스, 접점
+digit n 숫자, 자릿수
+hybrid n 잡종, 혼합형
+provoke v 유발하다, 화나게 하다
+inevitably d 필연적으로, 불가피하게
+dilemma n 진퇴양난, 딜레마
+info n 정보
+secular a 세속적인, 비종교적인
+cease v 중단되다, 그치다
+distress n 고통, 곤경
+withhold v 주지 않다, 보류하다
+sterling n 영국 화폐, 파운드화
+legacy n 유산
+thrive v 번창하다, 잘 자라다
+autonomy n 자율성, 자치권
+commander n 지휘관, 사령관
+accountability n 책임, 책무
+incorporation n 법인 설립, 통합
+batch n 한 회분, 묶음
+essence n 본질, 정수
+invasion n 침략, 침입
+bondholder n 채권 소유자
+unveil v 공개하다, 발표하다
+intrinsic a 본질적인, 고유한
+continent n 대륙
+computation n 계산
+diplomatic a 외교의, 외교적인
+formerly d 이전에, 예전에
+optimization n 최적화
+spectrum n 스펙트럼, 범위
+tuple n (컴퓨터) 튜플, 순서쌍
+magnitude n 규모, 크기
+validity n 유효성, 타당성
+interact v 상호 작용하다, 소통하다
+intervene v 개입하다, 끼어들다
+repertoire n 레퍼토리, 연주 목록
+halt v 멈추다, 중단시키다
+niche n 틈새, 적합한 자리
+shed v (잎·눈물을) 떨어뜨리다, 없애다
+motive n 동기, 이유
+whereby d 그것에 의하여, ~하는
+median n 중앙값
+wholly d 완전히, 전적으로
+supposedly d 추정상, 아마
+crude a 대충 만든, 가공하지 않은
+commissioner n 위원, 청장
+sufficiently d 충분히
+protocol n 규약, 외교 의례
+constrain v 제한하다, 강요하다
+blank a 빈, 백지의
+legislature n 입법부, 의회
+punish v 처벌하다
+predictable a 예측할 수 있는
+liquidation n 청산, 정리
+chaos n 혼돈, 혼란
+impairment n 장애, 손상
+harvest n 수확, 추수
+migrant n 이주자, 이주 노동자
+objection n 반대, 이의
+macroeconomics n 거시 경제학
+accrual n 누적, 발생액
+confront v 직면하다, 맞서다
+punishment n 처벌, 벌
+passive a 수동적인, 소극적인
+conditional a 조건부의
+scrutiny n 정밀 조사, 철저한 검토
+exile n 망명, 추방
+inherent a 내재하는, 고유의
+explicitly d 명쾌하게, 명시적으로
+clever a 영리한, 똑똑한
+payback n 자금 회수, 보복
+sacrifice n 희생, 제물
+semi n 준결승, 세미트레일러
+feasible a 실현 가능한
+conviction n 확신, 유죄 판결
+continuously d 계속해서, 끊임없이
+tier n 층, 단계
+transparency n 투명성
+inadequate a 불충분한, 부적절한
+acre n 에이커
+levy v (세금을) 부과하다
+freely d 자유롭게
+reliance n 의존, 의지
+covenant n 약속, 계약
+prosecute v 기소하다
+materially d 물질적으로, 실질적으로
+convict v 유죄를 선고하다
+procurement n 조달, 입수
+clash n 충돌, 격돌
+deter v 단념시키다, 막다
+prosecution n 기소, 검찰 측
+nasty a 불쾌한, 못된
+condemn v 규탄하다, 비난하다
+operative a 가동되는, 효력이 있는
+privatize v 민영화하다
+endure v 견디다, 참다
+doctrine n 교리, 원칙
+distort v 왜곡하다, 비틀다
+triple a 세 배의, 3중의
+textile n 직물, 섬유
+manipulate v 조종하다, 조작하다
+unity n 통합, 통일
+alpha n 알파 (그리스 문자)
+refine v 정제하다, 개선하다
+implicit a 암시적인, 내포된
+deflation n 물가 하락
+antitrust a 독점을 금지하는
+practitioner n (의사·변호사 등) 전문직 종사자
+prosperity n 번영, 번창
+riot n 폭동
+align v 나란히 맞추다, 일치시키다
+reinvest v 재투자하다
+provincial a 지방의, 주의
+concede v 인정하다, 양보하다
+controversy n 논란, 논쟁
+fierce a 사나운, 치열한
+veto n 거부권
+instant n 순간
+ceasefire n 휴전, 정전
+handset n 수화기, 단말기
+sentiment n 감정, 정서
+vest n 조끼
+beef n 소고기
+combat n 전투
+parity n 동등함
+centralize v 중앙 집권화하다, 집중시키다
+sovereign n 군주, 국왕
+estimation n 추정, 평가
+lucrative a 수익성이 좋은
+stabilize v 안정시키다
+molecule n 분자
+variability n 변동성, 가변성
+strive v 애쓰다, 노력하다
+cure n 치료법, 치료제
+bribe n 뇌물
+militia n 민병대
+wisdom n 지혜
+enact v (법을) 제정하다
+controller n 관리자, 조종 장치
+shield n 방패
+pact n 협정, 조약
+discretion n 재량, 신중함
+supervision n 감독, 관리
+dictate v 받아쓰게 하다, 지시하다
+purely d 순전히, 오직
+substitution n 대체, 교체
+pursuit n 추구, 추격
+minimal a 최소한의
+vector n 벡터, 매개체
+endowment n 기부금, 타고난 재능
+disability n 장애
+governmental a 정부의
+competence n 능력, 역량
+slash v 대폭 줄이다, 베다
+logistics n 물류, 세부 계획
+scarce a 부족한, 드문
+restraint n 규제, 자제
+follower n 추종자, 팔로워
+torture n 고문
+crunch n 위기 상황, 아삭거리는 소리
+receiver n 수신기, 받는 사람
+overlap v 겹치다
+encyclopedia n 백과사전
+lump n 덩어리, 혹
+momentum n 탄력, 기세
+probe v 조사하다, 탐사하다
+aversion n 혐오, 반감
+reconcile v 화해시키다, 조화시키다
+indirectly d 간접적으로
+yuan n 위안 (중국 화폐)
+namely d 즉, 다시 말해
+liberty n 자유
+decent a 괜찮은, 예의 바른
+appetite n 식욕, 욕구
+tobacco n 담배
+unpopular a 인기 없는
+confine v 국한하다, 가두다
+quantify v 수량화하다
+persist v 지속하다, 고집하다
+gauge v 측정하다, 판단하다
+corn n 옥수수
+skeptical a 회의적인
+legislative a 입법의
+independently d 독립적으로
+negligence n 부주의, 과실
+determinant n 결정 요인
+redeem v 상환하다, 만회하다
+tribunal n 재판소, 법정
+chunk n 덩어리
+proprietary a 전매의, 독점적인
+icon n 아이콘, 우상
+intermediate a 중간의, 중급의
+steep a 가파른, 급격한
+acid n 산(酸)
+safeguard v 보호하다
+loom v 어렴풋이 나타나다, 다가오다
+uranium n 우라늄
+deductible a 공제할 수 있는
+conceptual a 개념의
+assault n 폭행, 공격
+optimism n 낙관론, 낙관주의
+painful a 아픈, 고통스러운
+ruler n 통치자, 자
+faction n 파벌, 당파
+null a 무효의, 아무 가치 없는
+forge v 구축하다, 위조하다
+rig n (석유) 굴착 장치, 장비
+accountable a 책임이 있는
+super a 굉장히 좋은
+abolish v 폐지하다
+predetermine v 미리 결정하다
+inherit v 상속받다, 물려받다
+analytical a 분석적인
+congressional a 의회의, 국회의
+spy n 간첩, 스파이
+fiber n 섬유, 섬유질
+stall n 가판대, 좌판
+lure v 유혹하다, 꾀다
+populist n 대중 영합주의자
+contemplate v 고려하다, 심사숙고하다
+socially d 사회적으로
+raid n 습격, 급습
+diplomacy n 외교
+liquidate v 청산하다
+rocket n 로켓
+debenture n 회사채, 채권
+collar n 옷깃, 목걸이
+outperform v 능가하다
+optimize v 최적화하다
+broadband n 광대역 통신
+reactor n 원자로, 반응기
+equality n 평등
+entail v 수반하다
+attributable a ~에 기인하는
+revolutionary a 혁명적인
+carmaker n 자동차 제조업체
+discretionary a 재량에 의한
+reconciliation n 화해, 조정
+directive n 지시, 명령
+mutually d 서로, 상호 간에
+viable a 실행 가능한
+subprime a (대출이) 비우량의
+refusal n 거절, 거부
+geographic a 지리적인
+consortium n 컨소시엄, 협력단
+speculative a 추측에 근거한, 투기적인
+policeman n (남성) 경찰관
+historically d 역사적으로
+amortize v 분할 상환하다
+exploration n 탐험, 탐사
+deliberately d 의도적으로, 신중하게
+mill n 방앗간, 공장
+loser n 패자, 실패자
+subjective a 주관적인
+builder n 건축업자
+mainland n 본토
+peaceful a 평화로운
+importantly d 중요하게
+backward a 뒤쪽의, 뒤떨어진
+counterparty n 거래 상대방
+overwhelm v 압도하다
+consistency n 일관성, 농도
+unprecedented a 전례 없는
+declaration n 선언, 신고
+retention n 보유, 유지
+harsh a 가혹한, 혹독한
+contend v 주장하다, 다투다
+covariance n 공분산
+jointly d 공동으로
+exclusion n 제외, 배제
+bomber n 폭격기, 폭파범
+viewer n 시청자
+spur v 자극하다, 박차를 가하다
+prospectus n 사업 설명서, 투자 설명서
+conscious a 의식하는, 의식이 있는
+robot n 로봇
+buffer n 완충 장치, 완충제
+infect v 감염시키다
+formulate v 만들어 내다, 공식화하다
+socialist n 사회주의자
+browser n 브라우저
+cyclical a 순환하는, 주기적인
+exaggerate v 과장하다
+cartel n 카르텔, 기업 연합
+triumph n 승리, 대성공
+rationale n 이유, 근거
+processor n 처리 장치, 가공업자
+divert v 우회시키다, 전용하다
+delegation n 대표단, 위임
+arguably d 거의 틀림없이
+ordinate n 세로 좌표
+casualty n 사상자, 피해자
+verdict n 평결, 판정
+dot n 점
+distinctive a 독특한, 특징적인
+inflationary a 물가 상승의, 인플레이션을 일으키는
+tort n (민사상의) 불법 행위
+positively d 긍정적으로
+constituency n 선거구, 유권자
+explosion n 폭발
+liberalization n 자유화
+buyout n (기업) 인수
+separation n 분리, 별거
+dissolve v 녹다, 해산하다
+remarkably d 놀랍게도, 현저하게
+spark n 불꽃, 불똥
+migration n 이주, 이동
+dip v 살짝 담그다, 내려가다
+slogan n 구호, 슬로건
+competitiveness n 경쟁력
+inclusion n 포함
+copper n 구리
+poison n 독, 독약
+justification n 정당한 이유, 정당화
+outright a 완전한, 노골적인
+stance n 입장, 자세
+fringe n 가장자리, 주변부
+bitter a 쓴, 비통한
+wheat n 밀
+hostility n 적대감
+enlargement n 확대, 확장
+hub n 중심지, 중추
+trim v 다듬다, 줄이다
+lesser a 더 적은, 덜한
+republic n 공화국
+forthcoming a 다가오는, 곧 있을
+denounce v 맹렬히 비난하다
+artificial a 인공의, 인위적인
+trait n 특성, 특징
+protester n 시위자
+portray v 묘사하다, 그리다
+echo n 메아리, 울림
+haul v 끌다, 운반하다
+financially d 재정적으로
+maximization n 극대화
+bureaucrat n 관료
+competency n 능력, 역량
+dissolution n 해산, 용해
+distortion n 왜곡
+continually d 계속해서, 거듭
+coordination n 조정, 협응
+awkward a 어색한, 곤란한
+slack a 느슨한, 부진한
+drift v 떠가다, 표류하다
+vaccine n 백신
+particle n 입자, 조각
+emergence n 출현, 등장
+interference n 간섭, 방해
+indifference n 무관심
+geographical a 지리적인
+encompass v 포함하다, 아우르다
+proportional a 비례하는
+uncover v 알아내다, 덮개를 벗기다
+petty a 사소한, 옹졸한
+convergence n 수렴, 집합
+worsen v 악화되다, 악화시키다
+rejection n 거절, 거부
+reorganization n 재편성, 개편
+mitigate v 완화하다, 경감하다
+successive a 연속적인, 잇따른
+blend v 섞다, 혼합하다
+simplicity n 단순함, 간단함
+static a 고정된, 정적인
+deregulation n 규제 완화
+computerize v 전산화하다
+succession n 연속, 계승
+royalty n 왕족, 저작권 사용료
+classroom n 교실
+spectacular a 장관을 이루는, 극적인
+macro a 거시적인, 대규모의
+flourish v 번창하다
+insurgent n 반란자
+script n 대본, 원고
+relevance n 관련성, 적절함
+complement v 보완하다
+oral a 구두의, 입의
+setup n 구성, 설정
+notable a 주목할 만한, 유명한
+tranche n (자금의) 분할분
+numerical a 숫자의, 수치의
+policymaker n 정책 입안자
+technically d 엄밀히 말하면, 기술적으로
+organ n (신체) 기관, 장기
+cheat v 속이다, 부정행위를 하다
+utilization n 활용, 이용
+tumble v 굴러떨어지다, 폭락하다
+baseline n 기준선, 기준치
+template n 견본, 서식
+instability n 불안정
+obituary n 부고, 사망 기사
+peso n 페소 (화폐)
+denominate v (특정 화폐로) 액수를 매기다
+shortfall n 부족분, 부족액
+originate v 비롯되다, 유래하다
+bureaucratic a 관료적인
+stochastic a 확률적인
+kidnap v 납치하다, 유괴하다
+prevention n 예방, 방지
+redundancy n 불필요한 중복, 정리 해고
+dictator n 독재자
+dual a 이중의, 둘의
+brick n 벽돌
+internally d 내부적으로
+erode v 침식시키다, 약화시키다
+refinance v (대출을) 재융자받다
+tribal a 부족의
+empower v 권한을 주다
+oversight n 간과, 실수, 감독
+transparent a 투명한, 명백한
+predictor n 예측 변수, 예측하는 것
+dominance n 우세, 지배
+segmentation n 분할, 세분화
+hugely d 엄청나게, 크게
+arbitrary a 임의의, 독단적인
+seemingly d 겉보기에는
+wholesaler n 도매업자
+renewable a 재생 가능한
+bilateral a 양측의, 쌍방의
+cotton n 면, 목화
+intensity n 강도, 강렬함
+routinely d 일상적으로
+displace v 대신하다, 쫓아내다
+immune a 면역성이 있는
+obscure a 잘 알려지지 않은, 모호한
+mobility n 이동성
+dilute v 희석하다, 묽게 하다
+precedent n 선례, 전례
+elaborate a 정교한
+reprint v 재판을 찍다, 다시 인쇄하다
+bull n 황소
+clone n 복제 생물, 복제품
+extremist n 극단주의자
+peg n 못, 말뚝
+idle a 놀고 있는, 게으른
+allegedly d 전해진 바에 의하면
+annualize v 연간으로 환산하다
+turmoil n 혼란, 소란
+reinforcement n 강화, 보강
+wary a 경계하는, 조심하는
+credible a 믿을 만한
+woe n 고민, 비통
+capita n (per capita로) 1인당
+underestimate v 과소평가하다
+tolerate v 참다, 용인하다
+casino n 카지노
+downside n 불리한 면, 단점
+fragile a 깨지기 쉬운, 취약한
+invade v 침략하다, 침입하다
+steam n 증기, 김
+subtle a 미묘한
+hydrogen n 수소
+replicate v 복제하다, 그대로 되풀이하다
+crush v 눌러 부수다, 짓밟다
+thereafter d 그 후에
+breakthrough n 획기적인 발전, 돌파구
+rhetoric n 미사여구, 수사법
+delta n 삼각주, 델타
+marketable a 시장성이 있는
+conjunction n 결합, 접속사
+overhaul v 철저히 정비하다, 개편하다
+sensor n 감지기, 센서
+doubtful a 의심스러운, 불확실한
+ideological a 이념적인
+tribe n 부족, 종족
+grasp v 꽉 잡다, 파악하다
+injection n 주사, 투입
+bracket n 괄호, (소득 등의) 구간
+outrage n 격분, 분노
+hurdle n 장애물, 허들
+coincide v 동시에 일어나다, 일치하다
+commentator n 해설자, 논평가
+premier n 총리, 수상
+insurgency n 반란, 폭동
+incline v 기울다, 마음이 내키다
+averse a 싫어하는
+enlarge v 확대하다
+ethanol n 에탄올
+fairness n 공정성
+dependency n 의존, 종속
+prepayment n 선불, 선납
+externality n 외부 효과, 외부성
+helicopter n 헬리콥터
+perpetual a 끊임없는, 영구적인
+ration n 배급량
+mosque n 이슬람 사원
+inability n 무능력, ~할 수 없음
+discriminate v 차별하다, 식별하다
+analytic a 분석적인
+proliferation n 급증, 확산
+autonomous a 자율적인, 자치의
+prone a ~하기 쉬운, 엎드린
+inefficiency n 비효율
+downgrade v 격하시키다, 등급을 낮추다
+ideology n 이념, 이데올로기
+greenhouse n 온실
+plead v 애원하다, 변론하다
+openly d 공공연하게, 드러내 놓고
+elastic a 탄력 있는, 신축성 있는
+oust v 내쫓다, 축출하다
+entrant n 신규 진입자, 참가자
+underwriter n 보험업자, 증권 인수업자
+cattle n (집합적으로) 소
+newcomer n 새로 온 사람, 신입
+prolong v 연장하다
+salvage v 구조하다, 인양하다
+pursuant a ~에 따른, 준하는
+appropriately d 적절하게
+accusation n 비난, 고발
+entrepreneurial a 기업가의
+devaluation n 평가 절하
+outlay n 지출, 경비
+simulate v 모의실험하다, 흉내 내다
+precious a 귀중한, 소중한
+regain v 되찾다, 회복하다
+differentiation n 구별, 차별화
+restrictive a 제한하는
+deed n 행위, 증서
+competent a 유능한
+horror n 공포
+occasional a 가끔의
+globe n 지구본, 세계
+sovereignty n 주권, 통치권
+asylum n 망명, 보호 시설
+isolation n 고립, 격리
+overstate v 과장하다
+partition n 칸막이, 분할
+hypothetical a 가상의, 가설의
+deprive v 빼앗다, 박탈하다
+investigator n 조사관, 수사관
+explosive n 폭발물, 폭약
+tactical a 전술적인
+psychology n 심리학, 심리
+reap v 거두다, 수확하다
+disposable a 일회용의, 처분할 수 있는
+arbitration n 중재
+boycott v 불매 운동을 하다, 거부하다
+discrete a 별개의, 분리된
+gloomy a 우울한, 어두운
+unpredictable a 예측할 수 없는
+accumulation n 축적, 누적
+disastrous a 처참한, 재앙의
+dissident n 반체제 인사
+prototype n 원형, 시제품
+defensive a 방어적인, 수비의
+communism n 공산주의
+drain v 물을 빼다, 고갈시키다
+frustration n 좌절감, 불만
+fret v 초조해하다, 조바심치다
+undervalue v 과소평가하다
+diligence n 근면, 성실
+outweigh v ~보다 더 크다, ~보다 중요하다
+undoubtedly d 의심할 여지 없이
+composite a 합성의, 복합의
+micro a 아주 작은, 미시적인
+amongst p ~ 사이에, ~ 중에
+congressman n (미국) 하원 의원
+ratify v 비준하다
+eventual a 궁극적인, 최종적인
+vague a 모호한, 막연한
+correspondent n 특파원, 통신원
+doom n 파멸, 불운
+rage n 격노, 분노
+myth n 신화, 근거 없는 통념
+synthetic a 합성한, 인조의
+outbreak n 발생, 발발
+separatist n 분리주의자
+deficiency n 결핍, 결함
+imbalance n 불균형
+bolster v 강화하다, 북돋우다
+constructive a 건설적인
+laser n 레이저
+smuggle v 밀수하다
+loop n 고리, 순환
+proclaim v 선언하다, 선포하다
+audio n 음성, 오디오
+commence v 시작하다
+skeptic n 회의론자
+bounce v 튀다, 튀기다
+reformer n 개혁가
+endorsement n 지지, 승인, 배서
+unwilling a 꺼리는, 마지못해 하는
+cheaply d 싸게
+enrich v 풍부하게 하다
+prop n 버팀목, 소품
+depositor n 예금자
+clout n 영향력
+thumb n 엄지손가락
+decree n 법령, 칙령
+collectively d 집합적으로, 공동으로
+conspiracy n 음모, 공모
+dioxide n 이산화물
+enhancement n 향상, 강화
+decentralize v 분산시키다, 지방 분권화하다
+explode v 폭발하다
+pensioner n 연금 수급자
+unauthorize v 승인을 취소하다
+pin n 핀, 압정
+aluminum n 알루미늄
+presume v 추정하다, 간주하다
+prudent a 신중한, 현명한
+census n 인구 조사
+vow n 맹세, 서약
+ineffective a 효과 없는
+adequately d 충분히, 적절히
+prosper v 번영하다, 번창하다
+testimony n 증언, 증거
+manipulation n 조작, 조종
+cooperative a 협력하는, 협동의
+rigid a 엄격한, 뻣뻣한
+tenure n 재임 기간, 종신 재직권
+milestone n 이정표, 중요한 단계
+optimum a 최적의
+subsection n 소구분, 세부 항목
+formulation n 공식화, 정식화
+exert v (힘을) 행사하다, 가하다
+expectancy n 기대, 예상
+syndicate n 기업 연합, 조합
+proprietorship n 소유권, 자영업
+franc n 프랑 (화폐)
+policyholder n 보험 계약자
+sustainability n 지속 가능성
+supervisory a 감독의
+sheer a 순전한, 매우 가파른
+electorate n 유권자 전체
+realization n 깨달음, 실현
+reinvestment n 재투자
+scratch v 긁다, 할퀴다
+dissent n 반대, 이의
+pit n 구덩이
+intrigue v 흥미를 불러일으키다
+patch n 작은 조각, 헝겊 조각
+brave a 용감한
+pending a 미결의, 임박한
+scatter v 흩뿌리다, 흩어지다
+mar v 손상시키다, 망치다
+restrain v 억제하다, 제지하다
+configuration n 배열, 환경 설정
+reportedly d 보도에 따르면
+negotiator n 협상가
+offensive a 모욕적인, 공격적인
+rape n 강간, 성폭행
+embody v 구현하다, 상징하다
+deployment n 배치, 전개
+detection n 발견, 탐지
+bullet n 총알
+intelligent a 똑똑한, 지능이 높은
+conservation n 보존, 보호
+slim a 날씬한, 얇은
+synergy n 시너지, 동반 상승효과
+beam n 광선, 기둥
+disguise v 변장하다, 위장하다
+selective a 선택적인, 까다로운
+assertion n 주장, 단언
+dictatorship n 독재, 독재 국가
+fraudulent a 사기의, 부정한
+constituent n 유권자, 구성 성분
+fiduciary n 수탁자
+speculate v 추측하다, 투기하다
+citizenship n 시민권
+rebound v 다시 튀어 오르다, 반등하다
+scorecard n 득점표, 채점표
+ounce n 온스
+plague n 전염병, 역병
+killer n 살인자
+grave n 무덤
+contributor n 기여자, 기고자
+cognitive a 인지의
+negotiable a 협상의 여지가 있는
+reconstruction n 재건, 복원
+restate v 다시 말하다, 고쳐 말하다
+rightly d 마땅히, 올바르게
+converge v 모여들다, 수렴하다
+sadly d 슬프게도, 애석하게도
+paramilitary a 준군사적인
+incorrect a 부정확한, 틀린
+compulsory a 의무적인, 강제적인
+dismantle v 해체하다, 분해하다
+precision n 정밀함, 정확성
+duly d 적절한 절차에 따라, 예상대로
+reformist n 개혁주의자
+imminent a 임박한, 곧 닥칠
+sympathy n 동정, 공감
+forecaster n 예측하는 사람, 기상 예보관
+conceal v 숨기다, 감추다
+unrelated a 관련 없는
+clarity n 명료성, 선명함
+rigorous a 엄격한, 철저한
+flotation n 주식 상장, 부양
+atom n 원자
+hitherto d 지금까지
+maneuver n 책략, 기동 작전
+prosperous a 번영한, 부유한
+launder v (돈을) 세탁하다, 빨래하다
+statistically d 통계적으로
+specialization n 전문화
+globally d 전 세계적으로
+cleric n 성직자
+pronounce v 발음하다, 선언하다
+unify v 통일하다, 통합하다
+dash v 돌진하다, 서둘러 가다
+rein n 고삐
+dismissal n 해고, 묵살
+empowerment n 권한 부여
+revival n 부활, 회복
+nationalize v 국유화하다
+swiftly d 신속히, 빠르게
+nationalism n 민족주의, 국가주의
+void a 무효의, 텅 빈
+prejudice n 편견
+enforceable a 시행할 수 있는, 강제할 수 있는
+instinct n 본능
+dub v 별명을 붙이다, 더빙하다
+deliberate a 고의적인, 신중한
+approximation n 근사치, 비슷한 것
+unsecured a 무담보의
+quotation n 인용문, 견적
+mold n 틀, 곰팡이
+blast n 폭발, 돌풍
+alas i 아아, 슬프도다
+impair v 손상시키다, 악화시키다
+testify v 증언하다
+prod v 쿡 찌르다, 재촉하다
+liberalize v 자유화하다
+bully v 괴롭히다, 왕따시키다
+persistent a 끈질긴, 지속되는
+catastrophe n 큰 재앙, 참사
+endless a 끝없는
+revaluation n 재평가, 평가 절상
+swell v 붓다, 부풀다
+worthy a 가치 있는, 자격이 있는
+resale n 재판매, 전매
+progressive a 진보적인, 점진적인
+corrective a 바로잡는, 교정하는
+genocide n 집단 학살
+legitimacy n 합법성, 정당성
+speculator n 투기꾼
+inconsistent a 일관성 없는, 모순되는
+plainly d 분명히, 솔직하게
+equate v 동일시하다
+unexpectedly d 뜻밖에, 예상외로
+timber n 목재
+credential n 자격 증명, 자격증
+randomly d 무작위로
+colonial a 식민지의
+underpin v 뒷받침하다, 지지하다
+diary n 일기, 수첩
+heir n 상속인, 후계자
+genuinely d 진정으로, 순수하게
+severely d 심하게, 엄격하게
+grim a 암울한, 엄숙한
+relational a 관계의, 관계를 나타내는
+brutal a 잔혹한, 잔인한
+quasi a 준(準)~, 유사한
+monopolist n 독점 기업, 독점자
+physically d 신체적으로, 물리적으로
+disposition n 기질, 성향, 배치
+histogram n 막대그래프, 히스토그램
+misunderstand v 오해하다
+outgoing a 외향적인, 떠나는
+worksheet n 연습 문제지, 작업 계획표
+intercept v 가로채다, 가로막다
+dent n 움푹 들어간 곳, 감소
+absorption n 흡수, 몰두
+importer n 수입업자, 수입국
+peacekeeping n 평화 유지
+continuity n 지속성, 연속성
+geography n 지리학, 지리
+dismal a 음울한, 형편없는
+magnetic a 자석의, 자성의
+generalize v 일반화하다
+confrontation n 대립, 대결
+demise n 종말, 사망
+reversal n 반전, 전환
+tide n 조수, 흐름
+saver n 저축하는 사람, 절약하는 것
+tick v 째깍거리다, 체크 표시를 하다
+intensify v 강화하다, 심해지다
+reluctance n 마지못해 함, 꺼림
+aviation n 항공, 비행술
+defy v 반항하다, 거역하다
+confer v 상의하다, 수여하다
+surveillance n 감시
+decimal a 십진법의, 소수의
+realizable a 실현 가능한
+abdominal a 복부의
+acceleration n 가속, 가속도
+acidic a 산성의, 신맛이 나는
+acute a 급성의, 극심한, 예민한
+adaptation n 적응, 각색
+adaptive a 적응할 수 있는
+adolescent n 청소년
+aerosol n 분무기, 에어로졸
+aesthetic a 미적인, 심미적인
+affirm v 단언하다, 확인하다
+algebra n 대수학
+alien n 외계인, 외국인
+altitude n 고도
+amino a 아미노의
+amplitude n 진폭
+analogy n 비유, 유추
+ancestor n 조상, 선조
+anthropology n 인류학
+antibiotic n 항생제
+antibody n 항체
+antiquity n 고대, 유물
+applause n 박수갈채
+archaeology n 고고학
+arrow n 화살, 화살표
+articulate v 분명히 표현하다
+artifact n 인공물, 유물
+artwork n 예술 작품, 삽화
+atomic a 원자의, 원자력의
+axiom n 공리, 자명한 이치
+bacterial a 세균의
+bang n 쾅 하는 소리
+basin n 대야, 분지, 유역
+bat n 박쥐, 방망이
+bilingual a 두 언어를 쓰는
+binary a 이진법의, 둘로 이루어진
+biodiversity n 생물 다양성
+biologist n 생물학자
+bizarre a 기이한, 특이한
+bleed v 피를 흘리다
+bodily a 신체의, 육체의
+bucket n 양동이
+calcium n 칼슘
+calculus n 미적분학
+capillary n 모세 혈관
+censor v 검열하다
+characterization n 특징 묘사, 인물 묘사
+chemotherapy n 화학 요법, 항암 치료
+chess n 체스
+chloride n 염화물
+chromosome n 염색체
+civilization n 문명
+clay n 점토, 찰흙
+coherent a 일관성 있는, 논리 정연한
+colony n 식민지, 군집
+comma n 쉼표
+commentary n 해설, 논평
+communicative a 의사 전달의, 말하기 좋아하는
+composer n 작곡가
+conceive v 생각해 내다, 임신하다
+conception n 개념, 구상, 임신
+conduction n (열·전기의) 전도
+cone n 원뿔, 원뿔형 물체
+confound v 당황하게 하다, 혼동하다
+congruent a 일치하는, 합동인
+connector n 연결 장치, 연결어
+connotation n 함축, 숨은 뜻
+consciousness n 의식, 자각
+conserve v 보존하다, 아끼다
+consonant n 자음
+contour n 윤곽, 등고선
+contradictory a 모순되는
+coronary a 관상 동맥의
+corpus n 말뭉치, 전집
+cortex n (대뇌) 피질
+critically d 비판적으로, 결정적으로
+critique n 비평, 평론
+crystal n 수정, 결정체
+cue n 신호, 단서
+curriculum n 교육 과정
+cyclic a 순환하는, 주기적인
+cylinder n 원통, 원기둥
+damp a 축축한, 눅눅한
+decay v 썩다, 부패하다
+deceive v 속이다
+deflection n 굴절, 방향이 바뀜
+degrade v 비하하다, 저하시키다
+demonstrator n 시위자, 시연하는 사람
+denominator n 분모
+dense a 빽빽한, 밀집한
+descriptor n 서술어, 기술어
+developmental a 발달의, 개발의
+diagnosis n 진단
+dialect n 방언, 사투리
+diameter n 지름
+dictionary n 사전
+diffusion n 확산, 전파
+dimensional a 차원의, 치수의
+discourse n 담론, 담화
+displacement n 이동, 대체
+dissection n 해부, 분석
+dissertation n 학위 논문
+disturbance n 방해, 소란
+domination n 지배, 우세
+dye n 염료, 염색제
+ecological a 생태계의, 생태학의
+ecology n 생태학, 생태계
+electron n 전자(電子)
+elementary a 초급의, 기본적인
+elevation n 고도, 높이, 승진
+elimination n 제거, 탈락
+emit v 내뿜다, 방출하다
+emperor n 황제
+encode v 암호화하다, 부호화하다
+enormously d 엄청나게, 대단히
+enzyme n 효소
+epidemic n 유행병, 급속한 확산
+epidemiology n 역학, 전염병학
+equivalence n 동등함, 등가
+evolutionary a 진화의, 점진적인
+exponential a 기하급수적인, 지수의
+facet n 측면, 양상
+factorial n 계승 (n!)
+fertility n 비옥함, 번식력
+fetal a 태아의
+fever n 열, 열병
+fin n 지느러미
+finite a 유한한, 한정된
+flesh n 살, 고기, 과육
+flip v 뒤집다, 툭 던지다
+fluid n 유체, 액체
+flux n 끊임없는 변화, 흐름
+footnote n 각주
+fossil n 화석
+fracture n 골절, 균열
+friction n 마찰, 갈등
+fundamentally d 근본적으로
+fungus n 균류, 곰팡이
+fusion n 융합, 결합
+genetically d 유전적으로
+genetics n 유전학
+ghost n 유령, 귀신
+goat n 염소
+goodness n 선량함, 좋은 점
+gradient n 경사도, 기울기
+grammatical a 문법의, 문법에 맞는
+gravity n 중력, 심각성
+gut n 내장, 직감, 배짱
+habitat n 서식지
+halfway d 중간에, 절반쯤
+handout n 유인물, 지원금
+hawk n 매, 강경파
+headquarters n 본사, 본부
+helix n 나선, 나선형
+hepatitis n 간염
+herbicide n 제초제
+hip n 엉덩이, 골반 부위
+hormone n 호르몬
+illusion n 환상, 착각
+impulse n 충동, 자극
+incidence n 발생률, 발생 정도
+incredible a 믿을 수 없는, 놀라운
+incredibly d 믿을 수 없을 정도로
+indigenous a 토착의, 원산의
+industrialization n 산업화
+industrialize v 산업화하다
+infectious a 전염성의
+inferior a 열등한, 하급의
+infinite a 무한한
+infinity n 무한대, 무한
+inhibit v 억제하다, 저해하다
+inhibition n 억제, 거리낌
+initiation n 시작, 가입, 입문
+inject v 주사하다, 주입하다
+innate a 타고난, 선천적인
+insect n 곤충
+interestingly d 흥미롭게도
+interviewer n 면접관, 인터뷰 진행자
+inversion n 도치, 역전
+invert v 뒤집다, 거꾸로 하다
+ion n 이온
+irrigation n 관개, 물을 댐
+kidney n 신장, 콩팥
+lateral a 옆의, 측면의
+leaf n 잎, 나뭇잎
+legend n 전설, 전설적인 인물
+lever n 지렛대, 레버
+lexical a 어휘의
+limb n 팔다리, 큰 가지
+linguistic a 언어의, 언어학의
+linguistics n 언어학
+liver n 간
+locus n 중심지, 위치
+longitudinal a 세로의, 장기간에 걸친
+lung n 폐, 허파
+manuscript n 원고, 필사본
+marble n 대리석, 구슬
+marker n 표시, 매직펜
+marrow n 골수
+maternal a 어머니의, 모성의
+mediate v 중재하다, 조정하다
+membrane n 막, 세포막
+mercury n 수은
+metabolism n 신진대사
+metaphor n 은유, 비유
+migrate v 이주하다, 이동하다
+mole n 두더지, 점, 몰
+molecular a 분자의
+monkey n 원숭이
+morality n 도덕성, 도덕
+morphological a 형태의, 형태학의
+morphology n 형태학, 형태론
+mortality n 사망률, 죽음을 피할 수 없음
+motif n 주제, 모티프
+mutation n 돌연변이, 변화
+naked a 벌거벗은
+nest n 둥지
+neural a 신경의
+neuron n 신경 세포, 뉴런
+nicely d 잘, 멋지게
+nitrogen n 질소
+noble a 고귀한, 숭고한
+nonlinear a 비선형의
+notation n 표기법, 기호
+novice n 초보자
+nucleus n 핵, 원자핵, 세포핵
+nutrient n 영양소, 영양분
+offspring n 자식, 새끼
+onset n 시작, 발병
+onwards d 앞으로, ~부터 계속
+optical a 광학의, 시각적인
+organism n 유기체, 생물
+oscillation n 진동, 변동
+outer a 바깥쪽의, 외부의
+oxidize v 산화시키다, 산화하다
+oxygen n 산소
+paradigm n 전형적인 틀, 패러다임
+paradox n 역설, 모순
+pardon v 용서하다, 사면하다
+parental a 부모의
+parenthesis n 괄호, 삽입구
+pathway n 길, 경로
+peasant n 소작농, 농부
+peripheral a 주변적인, 지엽적인
+pest n 해충, 유해 동물
+pesticide n 살충제, 농약
+phenomenal a 경이적인, 놀라운
+philosopher n 철학자
+philosophical a 철학적인
+phonological a 음운의, 음운론의
+phosphate n 인산염
+photographic a 사진의
+physiological a 생리적인, 생리학의
+pi n 원주율, 파이
+plantation n 대규모 농장
+plural a 복수의
+polar a 극지방의, 양극의
+portrayal n 묘사
+postgraduate n 대학원생
+potassium n 칼륨
+powder n 가루, 분말
+pragmatic a 실용적인, 현실적인
+precipitate v 촉발하다, 재촉하다
+precipitation n 강수량, 침전
+predator n 포식자
+predominantly d 대부분, 주로
+prevalence n 널리 퍼짐, 유행
+prey n 먹이, 사냥감
+primer n 입문서, 밑칠 페인트
+primitive a 원시적인, 초기의
+problematic a 문제가 있는
+profound a 깊은, 심오한
+progression n 진행, 진전
+proton n 양성자
+psychiatric a 정신 의학의, 정신과의
+psychologist n 심리학자
+pulse n 맥박, 진동
+punch v 주먹으로 치다, 구멍을 뚫다
+quantum n 양자
+quiz n 퀴즈, 간단한 시험
+radar n 레이더
+radiation n 방사선, 복사
+radius n 반지름, 반경
+randomize v 무작위로 하다
+rationality n 합리성
+reactive a 반응하는, 반응성의
+realism n 현실주의, 사실주의
+realm n 영역, 왕국
+receptor n (신경) 수용기, 수용체
+reconstruct v 재건하다, 재구성하다
+rehabilitation n 재활, 갱생
+replication n 복제, 반복 실험
+reproduction n 번식, 복제
+reservoir n 저수지, 저장소
+residue n 잔여물, 찌꺼기
+resistant a 저항력 있는, ~에 잘 견디는
+respiratory a 호흡의, 호흡기의
+rhythm n 리듬, 율동
+ridiculous a 터무니없는, 우스꽝스러운
+ritual n 의식, 의례
+rope n 밧줄, 로프
+rotate v 회전하다, 교대하다
+rotation n 회전, 교대
+rub v 문지르다, 비비다
+scripture n 경전, 성서
+scroll n 두루마리
+secrete v 분비하다
+sediment n 침전물, 퇴적물
+semantic a 의미의, 의미론적인
+sensation n 감각, 느낌, 돌풍
+sensory a 감각의
+sexuality n 성, 성적 지향
+shallow a 얕은, 피상적인
+sin n (종교·도덕상의) 죄
+singular a 단수의, 뛰어난
+skip v 건너뛰다, 거르다
+slab n 평판, 두꺼운 조각
+slavery n 노예 제도, 노예 상태
+snake n 뱀
+sneeze v 재채기하다
+sniff v 킁킁거리다, 냄새를 맡다
+socialize v 어울리다, 사회화하다
+sodium n 나트륨
+soluble a 녹는, 용해되는
+solute n 용질
+solvent n 용매
+spatial a 공간의, 공간적인
+specimen n 표본, 견본
+sperm n 정자
+sphere n 구, 영역
+splice v 잇다, 이어 붙이다
+spontaneous a 자발적인, 즉흥적인
+stereotype n 고정 관념
+strand n 가닥, 줄
+subset n 부분 집합
+substrate n 기질, 기판
+surgeon n 외과 의사
+surgical a 외과의, 수술의
+susceptible a 영향받기 쉬운, 취약한
+sword n 검, 칼
+syllable n 음절
+syllabus n 강의 계획서
+symbolic a 상징적인
+syndrome n 증후군
+syntactic a 구문의, 통사적인
+syntax n 구문론, 통사론
+synthesis n 종합, 합성
+temporal a 시간의, 현세의
+tense a 긴장한, 팽팽한
+terminology n 전문 용어
+terribly d 몹시, 대단히
+theorem n 정리(定理)
+theorist n 이론가
+thermal a 열의, 보온성의
+thesis n 학위 논문, 논지
+thickness n 두께
+thread n 실, 가닥, 맥락
+toxic a 독성의, 유독한
+tract n (신체의) 관, 넓은 지역
+trajectory n 궤적, 궤도
+trans a 성전환자의, 트랜스젠더의
+transcribe v 글로 옮겨 적다, 베끼다
+transcription n 필사, 전사, 글로 옮긴 것
+transplant v 이식하다, 옮겨 심다
+trauma n 정신적 외상, 외상
+triangle n 삼각형
+trivial a 사소한, 하찮은
+tumor n 종양
+turbulent a 격변의, 난기류의
+tutor n 개인 지도 교사
+undergraduate n 학부생, 대학생
+underneath p ~의 바로 아래에
+unintelligible a 알아들을 수 없는
+unstable a 불안정한
+uplift v 희망을 주다, 들어 올리다
+urine n 소변
+utterance n 발화, 말
+valve n 밸브, 판막
+variant n 변종, 변형
+vegetation n 초목, 식물
+vein n 정맥, 혈관
+velocity n 속도
+vocabulary n 어휘, 단어
+volition n 의지, 자유 의사
+vowel n 모음
+watershed n 분수령, 중대한 전환점
+wavelength n 파장
+weave v 짜다, 엮다
+whichever r 어느 것이든지
+yeast n 효모, 이스트

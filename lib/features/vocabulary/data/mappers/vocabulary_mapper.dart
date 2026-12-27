@@ -18,6 +18,7 @@ extension WordbookMapper on pigeon.Wordbook {
     lastStudiedAt: lastStudiedAtMs == null
         ? null
         : DateTime.fromMillisecondsSinceEpoch(lastStudiedAtMs!),
+    builtInId: builtInId,
   );
 }
 
