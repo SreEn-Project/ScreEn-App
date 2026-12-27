@@ -432,17 +432,33 @@ class ScreenTextRecognizer(
                 val big = Bitmap.createScaledBitmap(crop, (crop.width * up).toInt().coerceAtLeast(1), (crop.height * up).toInt().coerceAtLeast(1), true)
                 if (crop !== big) crop.recycle()
                 try {
-                    val lines = recognizerFor(scriptOf(c.line)).process(InputImage.fromBitmap(big, 0)).await().toBlocks(1f).flatMap { it.lines }
-                    if (lines.isEmpty()) return@withPermit
-                    val text = lines.joinToString(" ") { it.text.trim() }.trim()
-                    val chars = lines.sumOf { l -> l.text.count { !it.isWhitespace() } }.coerceAtLeast(1)
-                    val conf = (lines.sumOf { l -> (l.text.count { !it.isWhitespace() } * l.confidence).toDouble() } / chars).toFloat()
-                    val reread = OcrLine(text, c.line.bounds, conf)
-                    if (OcrRescuePlan.accept(c.line, reread)) {
-                        val block = OcrBlock(text, c.line.bounds, listOf(reread), c.language)
+                    // 어두운 바탕의 밝은 이름표처럼 그대로는 못 읽는 줄이 있어, 못 살렸으면 색을 뒤집어 한 번 더 읽는다 (#256).
+                    suspend fun reread(bmp: Bitmap): OcrLine? {
+                        val lines = recognizerFor(scriptOf(c.line)).process(InputImage.fromBitmap(bmp, 0)).await().toBlocks(1f).flatMap { it.lines }
+                        if (lines.isEmpty()) return null
+                        val text = lines.joinToString(" ") { it.text.trim() }.trim()
+                        val chars = lines.sumOf { l -> l.text.count { !it.isWhitespace() } }.coerceAtLeast(1)
+                        val conf = (lines.sumOf { l -> (l.text.count { !it.isWhitespace() } * l.confidence).toDouble() } / chars).toFloat()
+                        return OcrLine(text, c.line.bounds, conf)
+                    }
+                    var again = reread(big)
+                    var flipped = false
+                    if (again == null || !OcrRescuePlan.accept(c.line, again)) {
+                        val flip = inverted(big)
+                        try {
+                            val second = reread(flip)
+                            if (second != null && (again == null || second.confidence > again.confidence)) { again = second; flipped = true }
+                        } finally {
+                            flip.recycle()
+                        }
+                    }
+                    val text = again?.text ?: ""
+                    val conf = again?.confidence ?: 0f
+                    if (again != null && OcrRescuePlan.accept(c.line, again)) {
+                        val block = OcrBlock(text, c.line.bounds, listOf(again), c.language)
                         out += block
                         synchronized(out) { onRescued?.invoke(block) }
-                        if (BuildConfig.DEBUG) Log.i(TAG, "구제: [신뢰도 ${"%.2f".format(c.line.confidence)}→${"%.2f".format(conf)} x${"%.1f".format(up)}] ${c.line.text.take(30)} → ${text.take(30)}")
+                        if (BuildConfig.DEBUG) Log.i(TAG, "구제: [신뢰도 ${"%.2f".format(c.line.confidence)}→${"%.2f".format(conf)} x${"%.1f".format(up)}${if (flipped) " 색 뒤집음" else ""}] ${c.line.text.take(30)} → ${text.take(30)}")
                     } else if (BuildConfig.DEBUG) {
                         Log.i(TAG, "구제 실패: [신뢰도 ${"%.2f".format(c.line.confidence)}→${"%.2f".format(conf)} x${"%.1f".format(up)}] ${c.line.text.take(30)} → ${text.take(30)}")
                     }

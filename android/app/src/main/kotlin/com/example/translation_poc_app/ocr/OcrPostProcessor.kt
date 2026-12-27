@@ -11,6 +11,8 @@ package com.example.translation_poc_app.ocr
 object OcrPostProcessor {
 
     private val TOKEN = Regex("[A-Za-z0-9|]+(?:['’][A-Za-z]+)?")
+    /** 문장 첫머리의 I가 「 · 『 · [로 읽힌 꼴: 바로 뒤에 영어 낱말이 오는 때만 (「just want to go home). */
+    private val LEADING_BRACKET_I = Regex("^[「『\\[]\\s?(?=(?:am|was|have|had|will|would|think|can|could|do|did|need|want|know|like|love|see|feel|hope|should|must|may|might|just|also|don't|didn't|can't)\\b)")
     private val CONTRACTION = Regex("^[l|I]['’](m|ll|ve|d)$")
 
     /** "l am" · "| think"처럼 I가 l이나 |로 읽힌 경우를 알아보는 뒤따르는 낱말. */
@@ -67,10 +69,14 @@ object OcrPostProcessor {
 
     /** 한 줄을 고친다. */
     fun fixLine(line: String): String {
-        val text = if (LIGATURES.keys.any { it in line }) {
+        val deligatured = if (LIGATURES.keys.any { it in line }) {
             buildString { for (c in line) append(LIGATURES[c] ?: c.toString()) }
         } else {
             line
+        }
+        // 한중일 닮은꼴 글자 · 영어 문장 첫머리의 「 → I (#256).
+        val text = OcrCjkFixes.fix(deligatured).let { fixed ->
+            if (LEADING_BRACKET_I.containsMatchIn(fixed)) LEADING_BRACKET_I.replaceFirst(fixed, "I ") else fixed
         }
         if (text.none { it in '0'..'9' || it == '|' || it == 'l' || it == 'I' }) return text
         // 사전은 줄 전체가 사전 문구이거나 낱말 하나일 때만 쓴다 (문장 속 낱말은 오탐 위험이 커서 제외).
