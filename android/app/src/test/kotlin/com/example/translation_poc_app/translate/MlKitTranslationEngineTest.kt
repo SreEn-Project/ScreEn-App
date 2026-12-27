@@ -60,6 +60,22 @@ class MlKitTranslationEngineTest {
     }
 
     @Test
+    fun `모델을 받기 시작할 때 받을 언어를 알린다`() {
+        var started: List<String>? = null
+        val engine = MlKitTranslationEngine(FakeBackend(mutableSetOf("ko")), onDownloadStart = { started = it })
+        assertTrue(run(engine, "ja") is EngineResult.Ok)
+        assertEquals(listOf("ja", "en"), started)
+    }
+
+    @Test
+    fun `모델이 이미 있으면 받는 중 안내를 하지 않는다`() {
+        var started = false
+        val engine = MlKitTranslationEngine(FakeBackend(mutableSetOf("ja", "ko", "en")), onDownloadStart = { started = true })
+        assertTrue(run(engine, "ja") is EngineResult.Ok)
+        assertTrue(!started)
+    }
+
+    @Test
     fun `내려받는 조건은 받을 때마다 설정에서 다시 얻는다`() {
         val backend = FakeBackend()
         var wifiOnly = false

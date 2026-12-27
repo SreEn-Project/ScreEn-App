@@ -960,3 +960,11 @@
 - 자동 모드: 화면이 안 바뀐 4분 + 90초 동안 OCR 추가 실행 0회. 서비스 프로세스 13분+ 유지, 앱 크래시 0 (`android.hardware` 쪽 SIGABRT는 에뮬레이터 시스템 HAL).
 - 발견: 터치 통과 창은 Android 12+가 불투명도를 0.8로 제한하는데 막 색도 0.9라 실제 0.72 → 원문이 번역 뒤로 비침. 막을 불투명(1.0)으로 두어 상한만 적용(0.8)하고 번역 글자에 약한 그림자를 둠. 창 상한 때문에 원문이 완전히 가려지지는 않음(남은 한계).
 - 변경: `overlay/OverlayResult.kt` (BoxColor, 글자 그림자). 설정 · 의존성 변경 없음.
+
+## ML Kit 번역 모델 미리 받기 (NA-12, #243)
+- 배경: 실측(Note20, Wi-Fi 2.4GHz) 모델 받기 ko→en 27~34초(약 40MB), ko→ja 45~67초(영어 중간 모델 포함 약 79MB). 첫 번역 때 받으면 막히고, 60초 제한을 일본어가 넘겨 "네트워크" 실패가 됐다.
+- (가) 언어를 정하면(원문 · 번역 언어 선택, 온보딩 시작) 그 쌍의 모델을 뒤에서 미리 받는다. `PrefetchModels` 유스케이스: 받은 언어는 건너뛰고, 영어가 끼지 않은 쌍은 영어도 받고, "Wi-Fi에서만 받기" 설정을 따르며, 실패해도 던지지 않는다.
+- (나) 모델이 없는 채 번역이 시작되면 "언어 모델을 받는 중" 토스트(`MlKitTranslationEngine.onDownloadStart` → `TranslatorService`).
+- (다) 받기 제한 60초 → 180초.
+- 확인: analyze 0 · flutter test 241개 통과(`prefetch_models_test` 추가) · `MlKitTranslationEngineTest` 통과(2개 추가) · `flutter build apk --debug` 성공. 기기 확인 항목: 모델을 지운 상태에서 언어를 바꾸면 뒤에서 받아지고, 받는 도중 번역하면 안내가 뜬다. pubspec · Gradle · Manifest · Pigeon 변경 없음, 문자열 `model_downloading_notice`(ko/en) 추가.
+- 참고: develop의 `GemmaModelManagerTest`가 `com.sun.net.httpserver`를 못 찾아 `:app:testDebugUnitTest` 전체 컴파일이 실패한다(이 작업과 무관, #241에서 Gemma가 제거되면 사라짐). 이번에는 그 파일만 잠시 빼고 `MlKitTranslationEngineTest`를 돌렸다.
