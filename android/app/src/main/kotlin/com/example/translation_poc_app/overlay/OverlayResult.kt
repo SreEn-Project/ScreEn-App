@@ -30,7 +30,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextMeasurer
@@ -74,8 +76,11 @@ internal fun overlapRatio(a: NormalizedRegion, b: NormalizedRegion): Float {
     return if (smaller <= 0f) 0f else w * h / smaller
 }
 
-/** 막 색: 반투명 검정 (NA-22). */
-private val BoxColor = Color.Black.copy(alpha = 0.9f)
+/**
+ * 막 색: 검정 (NA-22). 터치를 통과시키는 창은 Android 12+가 불투명도를 0.8로 제한하므로 막 자체는 불투명으로 두고 창 상한만 적용한다.
+ * 막까지 0.9로 두면 실제 0.72라 원문이 번역 뒤로 비친다 (#252).
+ */
+private val BoxColor = Color.Black
 private const val MAX_SP = 40
 private const val MIN_SP = 6
 
@@ -148,7 +153,11 @@ internal fun OverlayResult(
         for ((index, item) in items.withIndex()) {
             val region = item.bounds ?: continue
             val text = item.translated.orEmpty()
-            val style = OverlayTheme.translated.copy(color = if (refining) Color.White.copy(alpha = 0.75f) else Color.White)
+            // 막 뒤로 비치는 원문과 구분되게 약한 어두운 그림자를 둔다 (#252).
+            val style = OverlayTheme.translated.copy(
+                color = if (refining) Color.White.copy(alpha = 0.75f) else Color.White,
+                shadow = Shadow(Color.Black, Offset(0f, 1f), 3f),
+            )
             // 여백(pad)을 붙인 막이 아래 막과 겹치지 않게, 처음 높이부터 아래 막 위까지로 제한한다.
             // 원문 자체 높이보다는 줄이지 않는다 (#230).
             val resolved = allBoxes[index]

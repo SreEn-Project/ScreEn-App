@@ -952,3 +952,11 @@
 - 네이티브: `HyMtModelManager`(+`HyMtManifest`), `AiModelHostApiImpl`, `AppGraph.hyMtModels/hyMtRuntime`, `TranslatorService.engineFor`. 디버그 빌드는 localhost 평문 허용(adb reverse로 받기 시험).
 - 변경: `build.gradle.kts`(manifest 주소 BuildConfig), `android/.gitignore`(ai-model.properties), 디버그 Manifest · network_security_config, `app_shell.dart`(안내 시트 호스트로 감쌈). pubspec 변경 없음.
 - 확인: analyze 0 · flutter test 통과(위젯 · 뷰모델) · 네이티브 단위 테스트 통과 · 디버그 APK 빌드. 폰: 설정에 "AI 번역" 섹션 · "AI 모델 받기 약 1.1GB" 표시까지 확인(받기 → 켜기 → 번역 전체는 폰을 다른 작업과 같이 써서 아직 못 봄).
+
+## 에뮬레이터 검증 · 덮어쓰기 가독성 (#252, 이슈 #225~#231 확인)
+- 환경: Pixel_9 AVD를 새로 만듦(남은 `Pixel_9_2.avd/config.ini`를 복사, RAM 4GB, 다른 AVD는 그대로). 시험 화면은 PC에서 `python -m http.server` + `adb reverse tcp:8000` + Chrome으로 띄운 영어 교과서 모양 페이지(큰 글 · 작은 글 · 2단 칸 · 작은 3줄).
+- 측정(API 37 에뮬레이터, 덮어쓰기 모드): 첫 번역 24.6초(ML Kit 모델 첫 로드), 이후 5.1~6.3초(OCR 4.9~6.2초가 거의 전부). 3초 기준은 에뮬레이터(GPU 없는 x86)에서 못 맞춤 — 실기기에서 다시 볼 것.
+- 겹침: 라이트 · 다크 각 12막, `OverlayLayout` 로그로 막 사각형을 짝지어 검사 → 겹침 0건. 글자 잘림 없음(스크린샷). 목표 크기의 0.8배 밑으로 줄어든 막은 1개(아래 막에 가로막힌 작은 한 줄).
+- 자동 모드: 화면이 안 바뀐 4분 + 90초 동안 OCR 추가 실행 0회. 서비스 프로세스 13분+ 유지, 앱 크래시 0 (`android.hardware` 쪽 SIGABRT는 에뮬레이터 시스템 HAL).
+- 발견: 터치 통과 창은 Android 12+가 불투명도를 0.8로 제한하는데 막 색도 0.9라 실제 0.72 → 원문이 번역 뒤로 비침. 막을 불투명(1.0)으로 두어 상한만 적용(0.8)하고 번역 글자에 약한 그림자를 둠. 창 상한 때문에 원문이 완전히 가려지지는 않음(남은 한계).
+- 변경: `overlay/OverlayResult.kt` (BoxColor, 글자 그림자). 설정 · 의존성 변경 없음.
