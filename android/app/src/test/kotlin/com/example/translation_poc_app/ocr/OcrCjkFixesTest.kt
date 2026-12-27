@@ -20,6 +20,13 @@ class OcrCjkFixesTest {
         assertEquals("言語と入力", OcrCjkFixes.fix("言語と入カ"))
     }
 
+    @Test fun `히라가나 사이의 가타카나 ヘ ベ ペ는 히라가나로`() {
+        assertEquals("提出したすべての提案を", OcrCjkFixes.fix("提出したすベての提案を"))
+        assertEquals("ベッドヘ行く", OcrCjkFixes.fix("ベッドヘ行く"))
+        assertEquals("ベッド", OcrCjkFixes.fix("ベッド"))
+        assertEquals("ペンを買う", OcrCjkFixes.fix("ペンを買う"))
+    }
+
     @Test fun `정상 글은 그대로`() {
         assertEquals("バッテリー使用量", OcrCjkFixes.fix("バッテリー使用量"))
         assertEquals("一番好きな食べ物", OcrCjkFixes.fix("一番好きな食べ物"))
