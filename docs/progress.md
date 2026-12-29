@@ -2,6 +2,10 @@
 
 최신 항목을 위에 추가한다. 형식: 날짜 · 기능 ID · 한 일 · 남은 일.
 
+## fix/NA-26-auto-skip: 자동 번역이 화면 변화를 한 번 걸러 건너뜀 (NA-26, 2026-12-30)
+- `TranslationPipeline.run`의 `SupervisorJob`이 완료되지 않아 부른 작업이 끝나지 않았다. `supervisorScope`로 교체.
+- 확인: 에뮬레이터 회귀 시험(수정 전 실패 → 후 통과), Android 단위 시험 통과. 남은 일: 실제 오버레이 자동 번역 확인.
+
 ## chore/quality-baseline: 번역 품질 0단계 기준값 (NA-09 · NA-22, 2026-12-30)
 - 시험용 이음새(글자 맞춤 계산, AI 실행기), 품질 측정 시험 · 채점 도구(`tools/quality/`), 에뮬레이터 기준값([quality-baseline.md](quality-baseline.md)), 문제 목록([quality-issues.md](quality-issues.md)). 앱 동작 변경 없음.
 - 확인: analyze 0 · flutter test · Android 단위 시험 · 디버그 빌드 통과.

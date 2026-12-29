@@ -24,7 +24,7 @@
 | Q06 | 속도 | 자동 모드의 첫 인식이 한 · 중 · 일 화면에서 느리다 | 일 · 중 831ms, 언어 지정 시 376ms | 열림 | |
 | Q07 | AI | 한국어 원문만 AI를 쓰는데 결과에는 HYMT로 표시된다 | `HyMtTranslationEngine.SUPPORTED_SOURCES` | 열림 | |
 | Q08 | AI | 생성 중 취소가 네이티브에 전달되지 않는다 | JVM 시험으로 재현 (`HyMtJniRuntimeTest`) | 열림 (네이티브 수정은 폰 확인 필요) | |
-| Q09 | 자동 번역 | **화면이 바뀌어도 한 번 걸러 번역을 건너뛴다.** `pipeline.run`의 `earlyScope` `SupervisorJob(parent)`이 끝나지 않아 감시기가 앞 작업이 도는 중으로 본다 (`TranslationPipeline.kt`) | 에뮬레이터 시험(가짜 캡처 · 인식 + 실제 감시기): 화면 6번 중 1 · 3 · 5만 번역. 폰 · 오버레이에서는 미확인 | 열림 (가장 먼저 고침) | |
+| Q09 | 자동 번역 | **화면이 바뀌어도 한 번 걸러 번역을 건너뛴다.** `pipeline.run`의 `earlyScope` `SupervisorJob(parent)`이 끝나지 않아 감시기가 앞 작업이 도는 중으로 본다 (`TranslationPipeline.kt`) | 에뮬레이터 시험(가짜 캡처 · 인식 + 실제 감시기): 화면 6번 중 1 · 3 · 5만 번역. 폰 · 오버레이에서는 미확인 | 해결 | `supervisorScope`로 교체. `TranslationPipelineJobTest`가 수정 전 실패 → 후 통과 (에뮬레이터). 오버레이에서의 동작 · 폰은 미확인 |
 | Q13 | 인식 | 힌디어 · 마라티어는 자동 모드에서 한 글자도 읽지 못한다 | 59개 언어 점검 | 열림 | |
 | Q12 | 안정성 | ML Kit 번역기를 언어마다 만들고 해제하지 않는다 (`OnDeviceBackend.translators`) | 4GB 에뮬레이터에서 여러 언어를 돌린 뒤 메모리 부족으로 종료 (약 1.2~1.3GB) | 열림 | |
 | Q10 | 언어 판별 | 주소창 글("localhost…")이 카탈루냐어로 판별돼 쓸데없는 모델을 받을 수 있다 | 에뮬레이터 시험에서 관찰, 원인 확인 필요 | 열림 | |
