@@ -31,11 +31,16 @@ class HyMtException(message: String) : Exception(message)
  * 한 번에 하나만 돌린다. 취소되면 생성을 중간에 멈춘다.
  */
 class HyMtJniRuntime(
-    private val context: Context,
+    private val libDir: () -> String,
     private val modelFile: () -> File,
     private val threads: Int = DEFAULT_THREADS,
     private val idleUnloadMs: Long = IDLE_UNLOAD_MS,
+    /** 처음 쓸 때 꺼낸다: [HyMtNative]는 건드리는 순간 라이브러리를 읽어, 지원하지 않는 ABI에서는 오류가 난다. */
+    private val native: () -> HyMtNativeApi = { HyMtNative },
+    private val log: (String) -> Unit = { Log.i(TAG, it) },
 ) : HyMtRuntime {
+
+    constructor(context: Context, modelFile: () -> File) : this({ context.applicationInfo.nativeLibraryDir }, modelFile)
 
     private val lock = Mutex()
     private var loaded: File? = null
@@ -53,7 +58,7 @@ class HyMtJniRuntime(
                     val bytes = runCancellable(prompt, maxTokens) ?: throw HyMtException("생성 실패")
                     String(bytes, Charsets.UTF_8)
                 } catch (e: CancellationException) {
-                    HyMtNative.cancel()
+                    native().cancel()
                     throw e
                 }
             }
@@ -75,9 +80,9 @@ class HyMtJniRuntime(
     private suspend fun runCancellable(prompt: String, maxTokens: Int): ByteArray? =
         kotlinx.coroutines.suspendCancellableCoroutine { cont ->
             val job = cont.context[kotlinx.coroutines.Job]
-            val watcher = job?.invokeOnCompletion { if (job.isCancelled) HyMtNative.cancel() }
+            val watcher = job?.invokeOnCompletion { if (job.isCancelled) native().cancel() }
             try {
-                cont.resumeWith(Result.success(HyMtNative.generate(prompt, maxTokens)))
+                cont.resumeWith(Result.success(native().generate(prompt, maxTokens)))
             } catch (t: Throwable) {
                 cont.resumeWith(Result.failure(t))
             } finally {
@@ -90,25 +95,25 @@ class HyMtJniRuntime(
         if (loaded == file) return
         if (!file.isFile) throw HyMtException("모델 파일 없음")
         try {
-            HyMtNative.init(context.applicationInfo.nativeLibraryDir)
+            native().init(libDir())
         } catch (e: UnsatisfiedLinkError) {
             throw HyMtException("네이티브 라이브러리 없음: ${e.message}")
         }
         val t0 = System.nanoTime()
-        val code = HyMtNative.load(file.absolutePath, threads, CONTEXT_TOKENS)
+        val code = native().load(file.absolutePath, threads, CONTEXT_TOKENS)
         if (code != 0) throw HyMtException("모델 읽기 실패($code)")
-        Log.i(TAG, "model loaded in ${(System.nanoTime() - t0) / 1_000_000} ms")
+        log("model loaded in ${(System.nanoTime() - t0) / 1_000_000} ms")
         loaded = file
     }
 
     override fun unload() {
-        HyMtNative.cancel()
+        native().cancel()
         runBlocking { lock.withLock { unloadLocked() } }
     }
 
     private fun unloadLocked() {
         if (loaded != null) {
-            HyMtNative.free()
+            native().free()
             loaded = null
         }
     }
