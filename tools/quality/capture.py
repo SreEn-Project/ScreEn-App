@@ -19,6 +19,8 @@ from pathlib import Path
 from PIL import Image, ImageChops
 from websockets.sync.client import connect
 
+PORT = 8765  # 주소창 글자도 앱이 읽는다. 세트마다 같게 고정한다
+
 TRUTH_JS = """
 (() => { const out=[]; for (const e of document.querySelectorAll('[data-b]')) {
   const vertical=getComputedStyle(e).writingMode.startsWith('vertical'); const lines=[];
@@ -87,12 +89,6 @@ class Chrome:
         return Image.open(io.BytesIO(self.adb("exec-out", "screencap", "-p"))).convert("RGB")
 
 
-def hide_bars(image, top):
-    """시계 · 주소창 글자를 지운다. 찍을 때마다 달라지고, 엉뚱한 언어로 판별돼 번역 시간까지 흔든다."""
-    image.paste(image.getpixel((2, 2)), (0, 0, image.width, top))
-    return image
-
-
 def web_area(chrome):
     """웹 페이지가 화면의 어디에 그려지는지 (왼쪽, 위, 오른쪽, 아래 px)."""
     chrome.js("document.body.style.cssText='background:#f0f';document.body.innerHTML='';document.documentElement.style.background='#f0f'")
@@ -119,7 +115,7 @@ def main():
     if not a.serial.startswith("emulator-"):
         raise SystemExit("에뮬레이터에서만 찍는다")
     a.out.mkdir(parents=True, exist_ok=True)
-    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(a.html)))
+    server = ThreadingHTTPServer(("127.0.0.1", PORT), functools.partial(Quiet, directory=str(a.html)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     chrome = Chrome(a.serial, server.server_address[1])
     pages = [p for p in sorted(a.html.glob("*.html")) if a.only in p.stem]
@@ -130,7 +126,7 @@ def main():
     for page in pages:
         chrome.open(page.name)
         t = json.loads(chrome.js(TRUTH_JS))
-        hide_bars(chrome.shot(), top).save(a.out / f"{page.stem}.png", optimize=True)
+        chrome.shot().save(a.out / f"{page.stem}.png", optimize=True)
         d = t["dpr"]
         for b in t["blocks"]:
             for line in b["lines"]:
@@ -143,7 +139,7 @@ def main():
         t["partial"] = any(b["changed"] for b in t["blocks"])
         if t["partial"]:
             chrome.open(page.name + "?prev=1")
-            hide_bars(chrome.shot(), top).save(a.out / f"{page.stem}.prev.png", optimize=True)
+            chrome.shot().save(a.out / f"{page.stem}.prev.png", optimize=True)
         (a.out / f"{page.stem}.json").write_text(json.dumps(t, ensure_ascii=False), encoding="utf-8")
     urllib.request.urlopen(f"http://localhost:9333/json/close/{chrome.tab}").read()
     print(f"{len(pages)}장 저장. 화면을 넘친 페이지: {overflow or '없음'}")

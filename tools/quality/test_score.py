@@ -57,6 +57,7 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual(score.problems("At 18:30", "오후 6시 30분에", "en"), [])
         self.assertEqual(score.problems("Order 58213 before 1:00", "주문 58213은 1시 전에", "en"), [])
         self.assertEqual(score.problems("午後6時まで", "오후 4 시까지", "ja"), ["숫자 손실"])
+        self.assertEqual(score.problems("詳しくはhttps://example.com/helpをご覧ください", "자세한 내용은 https://example.com/help를 보세요", "ja"), [])
 
 
 if __name__ == "__main__":

@@ -1,9 +1,10 @@
 """ScreenQualityTest 결과(JSONL)를 정답(JSON)과 견줘 채점한다.
 
 사용:
-  python score.py score <결과.jsonl> <정답 폴더> [-o 점수.json]   표를 찍고, 원하면 점수를 저장한다
+  python score.py score <결과.jsonl>... <정답 폴더> [-o 점수.json]  표를 찍고, 원하면 점수를 저장한다. 파일이 여럿이면 이어지는 반복으로 센다
   python score.py compare <기준 점수.json> <새 점수.json>         기준보다 한도 넘게 나빠진 지표를 찾는다 (있으면 종료 코드 1)
   python score.py sentences <결과.jsonl>                          번역 점검 문장의 중대 오류와 시간
+  python score.py sweep <정답 폴더> <결과.jsonl>...               언어별 한 장 점검 표. 결과가 여러 파일로 나뉘어도 된다
 지표 정의는 README.md.
 """
 import argparse
@@ -66,7 +67,7 @@ def problems(source, translated, source_tag, target="ko"):
         found.append("원문 글자 잔류")
     if lost_numbers(source, translated):
         found.append("숫자 손실")
-    for url in re.findall(r"https?://[\w./-]+|[\w.]+@[\w.]+\w", source):
+    for url in re.findall(r"https?://[\w./-]+|[\w.]+@[\w.]+\w", source, re.ASCII):
         if url.rstrip(".") not in translated:
             found.append("URL 손실")
     if re.search(r"(.{2,}?)\1{3,}", re.sub(r"[\s.\-_=]", "", translated)):
@@ -211,13 +212,25 @@ def truths(folder):
     return out
 
 
+def load_runs(paths):
+    """프로세스를 나눠 돈 결과를 한 번에 반복한 것처럼 잇는다. 원인 가르기(mergeProbe)는 첫 반복 것만 쓴다."""
+    header, rows = load(paths[0])
+    for path in paths[1:]:
+        start = max(r["run"] for r in rows) + 1
+        for r in load(path)[1]:
+            r.pop("mergeProbe", None)
+            rows.append(dict(r, run=r["run"] + start))
+    return dict(header, runs=max(r["run"] for r in rows) + 1), rows
+
+
 def score(args):
-    header, rows = load(args.result)
+    header, rows = load_runs(args.results)
     truth = truths(args.truth)
     groups = collections.defaultdict(collections.Counter)  # (run, 조건, 언어) → 합계
     kinds = collections.defaultdict(lambda: [0, 0])
     pieces = collections.defaultdict(collections.Counter)
     times = collections.defaultdict(lambda: collections.defaultdict(list))
+    run_times = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(list)))  # 조건/언어 → 단계 → 반복
     paths = collections.Counter()
     for r in rows:
         counted, per_kind = score_screen(r, truth[r["screen"]])
@@ -226,6 +239,7 @@ def score(args):
             groups[r["run"], condition, tag].update(counted)
             for k, v in r["ms"].items():
                 times[condition, tag][k].append(v)
+                run_times[f"{condition}/{tag}"][k][r["run"]].append(v)
         if r["read"] == "partial":
             paths[r["path"]] += 1
         for k, (e, n) in per_kind.items():
@@ -240,7 +254,7 @@ def score(args):
             if p["actual"] > 1:
                 c["order" if p["alone"] == 1 else "shift" if p["flush"] == 1 else "rule"] += 1
     runs = sorted({k[0] for k in groups})
-    result = {"header": header, "metrics": {}, "noise": {}, "ms": {}}
+    result = {"header": header, "metrics": {}, "noise": {}, "ms": {}, "msNoise": {}}
     for condition in sorted({k[1] for k in groups}):
         for tag in sorted({k[2] for k in groups if k[1] == condition}):
             per_run = [metrics(groups[run, condition, tag]) for run in runs if (run, condition, tag) in groups]
@@ -248,6 +262,7 @@ def score(args):
             result["metrics"][key] = {m: (None if per_run[0][m] is None else statistics.mean(x[m] for x in per_run)) for m in per_run[0]}
             result["noise"][key] = {m: (0 if per_run[0][m] is None else max(x[m] for x in per_run) - min(x[m] for x in per_run)) for m in per_run[0]}
             result["ms"][key] = {k: [percentile(v, 0.5), percentile(v, 0.95)] for k, v in times[condition, tag].items()}
+            result["msNoise"][key] = {k: [max(q) - min(q) for q in ([percentile(v, p) for v in by_run.values()] for p in (0.5, 0.95))] for k, by_run in run_times[key].items()}
     result["kinds"] = {f"{c}/{k}": e / n for (c, k), (e, n) in kinds.items() if n}
     result["pieces"] = {k: dict(v) for k, v in pieces.items()}
     result["paths"] = dict(paths)
@@ -298,7 +313,7 @@ def show(result):
     print("\n흔들림 (전체):")
     for key, n in result["noise"].items():
         if key.endswith("/전체"):
-            print("  ", key, {k: round(v, 5) for k, v in n.items() if v})
+            print("  ", key, {k: round(v, 5) for k, v in n.items() if v}, "p50/p95 ms", {k: f"{a}/{b}" for k, (a, b) in result["msNoise"][key].items()})
     print("\n종류별 CER:", {k: pct(v) for k, v in sorted(result["kinds"].items())})
     print("\n문단 조각 (여러 조각이 된 문단 수):", json.dumps(result["pieces"], ensure_ascii=False))
     print("\n부분 읽기 경로:", result["paths"], "\n바뀐 글의 전체/부분 비교:", json.dumps(result["partialVsFull"], ensure_ascii=False))
@@ -306,7 +321,7 @@ def show(result):
 
 
 def compare(args):
-    """한도 = 적힌 값과 측정 오차(두 결과 중 큰 쪽)의 2배 중 큰 쪽."""
+    """한도 = 적힌 값과 측정 오차(두 결과 중 큰 쪽)의 2배 중 큰 쪽. 시간의 적힌 값은 기준의 10%."""
     old, new = (json.loads(Path(p).read_text(encoding="utf-8")) for p in (args.old, args.new))
     worse = 0
     for key, before in old["metrics"].items():
@@ -323,6 +338,13 @@ def compare(args):
             delta = (b - a) if name in LOWER_IS_BETTER else (a - b)
             if delta > limit:
                 print(f"나빠짐: {key} {name} {a:.4f} → {b:.4f} (한도 {limit:.4f})")
+                worse += 1
+        # 시간은 화면이 많은 "전체"만 본다. 언어별은 화면이 4~8장이라 흔들림이 크다
+        for name in ("first", "total") if key.endswith("/전체") and "msNoise" in old and "msNoise" in new else ():
+            a, b = old["ms"][key][name][0], new["ms"][key][name][0]
+            limit = max(a * 0.1, 2 * max(old["msNoise"][key][name][0], new["msNoise"][key][name][0]))
+            if b - a > limit:
+                print(f"느려짐: {key} {name} p50 {a} → {b}ms (한도 {limit:.0f}ms)")
                 worse += 1
     print(f"나빠진 지표 {worse}개")
     sys.exit(bool(worse))
@@ -345,11 +367,36 @@ def sentences(args):
             print(f"    {p} {r['text']} → {r['translated']} {r['error'] or ''}", file=sys.stderr)
 
 
+def sweep(args):
+    """언어마다 화면 1장: CER · 판별 언어(줄 수) · 번역 안 됨 · 중대 오류 · 막 이상(잘림/겹침/화면 밖). 칸은 자동 / 지정."""
+    truth = truths(args.truth)
+    found = {}
+    for path in args.results:
+        found.update({(r["tag"], r["mode"]): r for r in load(path)[1]})
+    print("| 언어 | CER | 판별 언어 | 번역 안 됨 | 중대 오류 | 막 이상 | 전체 ms |\n|" + "---|" * 7)
+    for tag in sorted(t["tag"] for t in truth.values()):
+        cells = []
+        for mode in ("auto", "set"):
+            r = found.get((tag, mode))
+            if r is None:
+                cells.append(["없음"] * 6)
+                continue
+            t = truth[r["screen"]]
+            c = score_screen(r, t)[0]
+            top = t["area"][1]
+            languages = collections.Counter(b["lang"] or "모름" for b in r["blocks"] for line in b["lines"] if line["box"] and line["box"][1] >= top)
+            cells.append([pct(c["errors"] / c["chars"]), " ".join(f"{k}{v}" for k, v in languages.most_common()) or "없음", f"{c['untranslated']}/{c['items']}",
+                          str(c["bad"]), str(c["clipped"] + c["overlapped"] + c["offscreen"]), str(r["ms"]["total"])])
+            if r["outcome"] != "Translated":
+                cells[-1][2] = r["outcome"]
+        print(f"| {tag} | " + " | ".join(a if a == b else f"{a} / {b}" for a, b in zip(*cells)) + " |")
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(required=True)
     a = sub.add_parser("score")
-    a.add_argument("result")
+    a.add_argument("results", nargs="+")
     a.add_argument("truth")
     a.add_argument("-o", "--output")
     a.set_defaults(run=score)
@@ -360,6 +407,10 @@ def main():
     a = sub.add_parser("sentences")
     a.add_argument("result")
     a.set_defaults(run=sentences)
+    a = sub.add_parser("sweep")
+    a.add_argument("truth")
+    a.add_argument("results", nargs="+")
+    a.set_defaults(run=sweep)
     args = ap.parse_args()
     args.run(args)
 

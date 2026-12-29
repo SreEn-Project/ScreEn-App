@@ -2,6 +2,11 @@
 
 최신 항목을 위에 추가한다. 형식: 날짜 · 기능 ID · 한 일 · 남은 일.
 
+## chore/quality-baseline: 번역 품질 0단계 기준값 (NA-09 · NA-22, 2026-12-30)
+- 시험용 이음새(글자 맞춤 계산, AI 실행기), 품질 측정 시험 · 채점 도구(`tools/quality/`), 에뮬레이터 기준값([quality-baseline.md](quality-baseline.md)), 문제 목록([quality-issues.md](quality-issues.md)). 앱 동작 변경 없음.
+- 확인: analyze 0 · flutter test · Android 단위 시험 · 디버그 빌드 통과.
+- 남은 일: 문제 목록을 Q09(자동 번역이 화면 변화를 건너뜀)부터 고친다. 폰 항목은 미확인.
+
 ## docs/agents-md: 디렉터리별 AGENTS.md (2026-12-29)
 - 루트 · lib · pigeons · test · android(네이티브 패키지) · docs · tools · dist에 `AGENTS.md` 19개. 코드 위치 안내용이고 작업 규칙은 CLAUDE.md가 우선. `ios/`와 작은 말단 폴더는 만들지 않음. 코드 · 설정 변경 없음.
 - 남은 일: 작성 중 확인된 규칙과 코드의 차이(색 하드코딩 3곳, Dart `shared_preferences` 사용, Hy-MT 출력 필터 · 말투 설정 미적용 등) 검토.
