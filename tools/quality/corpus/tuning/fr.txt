@@ -1,0 +1,29 @@
+== body light
+# Le jardin du phare
+c Pendant trente ans, personne n'a cru que quelque chose pourrait pousser sur ce rocher battu par le vent.
+2 *Puis Marta est arrivée avec quatre sacs de terre et une caisse de pommes de terre. Elle a bâti des murets et planté derrière. || Dès le deuxième été, il y avait des haricots, des oignons et un rosier têtu. On monte désormais les 212 marches pour le jardin.
+p Chaque soir à 18 h 30, la gardienne note la météo dans un cahier et ajoute une ligne sur les fleurs écloses.
+== list dark
+# Paramètres
+li Notifications | Choisir les applications autorisées à vous alerter
+li *Batterie | 64 % restants, environ 9 heures
+li Stockage | 48,2 Go utilisés sur 128 Go
+th Destination | Voie | Départ
+tr Nîmes | 4 | 09:15
+tr Orléans | 7 | 09:42
+tr Besançon | 2 | 10:05
+btn Acheter un billet | Actualiser
+== talk light
+# Week-end
+yo Tu as réussi à réserver le chalet pour vendredi ?
+me Oui, mais seulement deux nuits. La troisième était déjà prise.
+yo *Ce n'est pas grave, je travaille lundi. Je passe te chercher vers 16 h 30 pour éviter les bouchons.
+me Parfait, j'apporte la grande glacière !
+say Capitaine Orla | Le pont ne tiendra plus très longtemps. Prends la lanterne et traverse avant que la rivière ne monte.
+== small dark
+# Aujourd'hui
+card yellow Alerte pluie | Jusqu'à 40 mm attendus entre midi et 18 heures. Évitez les routes basses près de la rivière.
+card blue *Votre colis est en route | La commande 58213 arrivera demain avant 13 heures.
+s En continuant, vous acceptez les conditions d'utilisation et la politique de confidentialité.
+s Prix toutes taxes comprises. Livraison offerte dès 35 €.
+btn Réessayer | Hors connexion

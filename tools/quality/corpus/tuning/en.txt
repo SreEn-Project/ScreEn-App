@@ -1,0 +1,56 @@
+== body-a light
+# The Lighthouse Keeper's Garden
+p For thirty years nobody thought anything would grow on the rock. The wind came straight off the sea, and the soil was mostly crushed shell.
+2 *Then Marta arrived with four sacks of earth and a box of seed potatoes. She built low walls from loose stone and planted behind them. || By the second summer there were beans, onions and one stubborn rose. Visitors now climb the 212 steps for the garden, not the lamp.
+p The keeper still writes the weather in a notebook every evening at 18:30, and she adds one line about what is in flower.
+== body-b dark
+# A Short Note on Sleep
+c Most adults need between seven and nine hours of sleep, yet almost a third of us get less than six on a normal weeknight.
+c *Going to bed at the same time every day matters more than sleeping late on Sunday to make up for it.
+p If you wake up during the night, keep the lights low and leave your phone in another room. Reading a dull book for ten minutes works better than counting.
+== list-a light
+# Settings
+li Notifications | Choose which apps can send alerts
+li Display and brightness | Dark theme, text size, screen timeout
+li *Battery | 64% left, about 9 hours remaining
+li Storage | 48.2 GB of 128 GB used
+li Privacy | Permissions, camera and microphone access
+li Accounts | Sign in, sync and backup
+li About phone | Software version and legal information
+== list-b dark
+# Train Times
+th Destination | Platform | Departs
+tr Bristol | 4 | 09:15
+tr *Cardiff Central | 7 | 09:42
+tr Exeter | 2 | 10:05
+tr Penzance | 11 | 10:30
+li Seat reservations are required | Service 1A72 to Penzance
+btn Buy tickets | Refresh
+== talk-a light
+# Weekend trip
+yo Did you manage to book the cabin for Friday?
+me Yes, but only for two nights. The third one was already taken.
+yo That's fine. I have to be back at work on Monday anyway.
+me *Can you bring the big cooler? Mine has a broken lid and everything leaks.
+yo Sure. I'll pick you up around 4:30 so we miss the traffic.
+me Perfect, see you then!
+== talk-b dark
+say Captain Orla | *The bridge won't hold much longer. Take the lantern and get everyone across before the river rises.
+btn I'll go first | We should wait
+s Quest updated: Cross the Old Bridge
+s Reward: 350 gold, Iron Compass
+hint Tap to continue
+== small-a light
+# Today
+card yellow Heavy rain warning | Expect up to 40 mm of rain between noon and 6 p.m. Avoid low roads near the river.
+card blue *Your parcel is on its way | Order 58213 will arrive tomorrow before 1:00 p.m.
+card green Saved | All changes were saved to the cloud two minutes ago.
+s By continuing you agree to the terms of service and confirm that you have read the privacy policy.
+s Prices include tax. Delivery is free for orders over $35.
+== small-b dark
+# Now playing
+card purple Paper Boats | The Quiet Harbour, 2019
+card red *Playback stopped | Check your connection and try again. Error code 1042.
+s Recommended because you listened to acoustic folk this week.
+s Downloads are only available on Wi-Fi. Change this in settings.
+btn Try again | Go offline

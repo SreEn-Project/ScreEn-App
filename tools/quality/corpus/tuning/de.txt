@@ -1,0 +1,29 @@
+== body light
+# Der Garten am Leuchtturm
+c Dreißig Jahre lang glaubte niemand, dass auf diesem windigen Felsen jemals etwas wachsen könnte.
+2 *Dann kam Marta mit vier Säcken Erde und einer Kiste Kartoffeln. Sie baute niedrige Mauern und pflanzte dahinter. || Im zweiten Sommer gab es Bohnen, Zwiebeln und eine zähe Rose. Heute steigen Besucher die 212 Stufen wegen des Gartens hinauf.
+p Jeden Abend um 18:30 Uhr notiert die Wärterin das Wetter und fügt eine Zeile über die blühenden Pflanzen hinzu.
+== list dark
+# Einstellungen
+li Benachrichtigungen | Apps auswählen, die Hinweise senden dürfen
+li *Akku | Noch 64 %, etwa 9 Stunden
+li Speicher | 48,2 GB von 128 GB belegt
+th Ziel | Gleis | Abfahrt
+tr Köln | 4 | 09:15
+tr München | 7 | 09:42
+tr Göttingen | 2 | 10:05
+btn Fahrkarte kaufen | Aktualisieren
+== talk light
+# Wochenende
+yo Konntest du die Hütte für Freitag buchen?
+me Ja, aber nur für zwei Nächte. Die dritte war schon vergeben.
+yo *Macht nichts, am Montag muss ich arbeiten. Ich hole dich gegen halb fünf ab, dann vermeiden wir den Stau.
+me Super, ich bringe die große Kühlbox mit!
+say Kapitänin Orla | Die Brücke hält nicht mehr lange. Nimm die Laterne und geh hinüber, bevor der Fluss steigt.
+== small dark
+# Heute
+card yellow Warnung vor Starkregen | Zwischen Mittag und 18 Uhr fallen bis zu 40 mm Regen. Meiden Sie tief gelegene Straßen am Fluss.
+card blue *Ihr Paket ist unterwegs | Bestellung 58213 kommt morgen vor 13 Uhr an.
+s Wenn Sie fortfahren, stimmen Sie den Nutzungsbedingungen und der Datenschutzerklärung zu.
+s Preise inklusive Mehrwertsteuer. Kostenloser Versand ab 35 €.
+btn Erneut versuchen | Offline gehen

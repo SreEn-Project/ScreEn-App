@@ -1,0 +1,29 @@
+== body light
+# El jardín del faro
+c Durante treinta años nadie creyó que algo pudiera crecer en aquella roca batida por el viento.
+2 *Entonces llegó Marta con cuatro sacos de tierra y una caja de patatas. Levantó muros bajos y plantó detrás de ellos. || Al segundo verano ya había judías, cebollas y un rosal muy terco. Hoy la gente sube los 212 escalones por el jardín.
+p ¿Quién lo habría imaginado? La farera anota el tiempo cada tarde a las 18:30 y añade una línea sobre las flores.
+== list dark
+# Configuración
+li Notificaciones | Elige qué aplicaciones pueden enviar avisos
+li *Batería | Queda un 64 %, unas 9 horas
+li Almacenamiento | 48,2 GB de 128 GB en uso
+th Destino | Andén | Salida
+tr Sevilla | 4 | 09:15
+tr Málaga | 7 | 09:42
+tr Cádiz | 2 | 10:05
+btn Comprar billetes | Actualizar
+== talk light
+# Fin de semana
+yo ¿Pudiste reservar la cabaña para el viernes?
+me Sí, pero solo dos noches. La tercera ya estaba ocupada.
+yo *No pasa nada, el lunes tengo que trabajar. Te recojo a las cuatro y media para evitar el tráfico.
+me ¡Perfecto! Yo llevo la nevera grande.
+say Capitana Orla | El puente no aguantará mucho más. Coge el farol y cruza antes de que suba el río.
+== small dark
+# Hoy
+card yellow Aviso por lluvia | Se esperan hasta 40 mm entre el mediodía y las seis de la tarde. Evita los caminos junto al río.
+card blue *Tu paquete está en camino | El pedido 58213 llegará mañana antes de la una.
+s Al continuar aceptas las condiciones del servicio y la política de privacidad.
+s Los precios incluyen impuestos. Envío gratis a partir de 35 €.
+btn Reintentar | Sin conexión
