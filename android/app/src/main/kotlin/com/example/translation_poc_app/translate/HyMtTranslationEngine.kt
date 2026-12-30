@@ -11,7 +11,12 @@ class HyMtTranslationEngine(private val runtime: HyMtRuntime) : TranslationEngin
 
     override val id = EngineId.HYMT
 
+    // 온도 0이라 같은 글에는 늘 같은 답이 온다. 빈 답을 준 프롬프트를 다시 묻지 않는다 (모델이 바뀌면 다시 묻는다).
+    private val emptyReplies = BlockCache<String, Unit>()
+
     override fun supports(language: String) = language in LANGUAGE_NAMES
+
+    override fun supportsPair(source: String, target: String) = source in SUPPORTED_SOURCES && target in LANGUAGE_NAMES
 
     override suspend fun translate(request: TranslationRequest): EngineResult<TranslationResult> {
         if (request.text.isBlank() || request.source == request.target) {
@@ -28,9 +33,13 @@ class HyMtTranslationEngine(private val runtime: HyMtRuntime) : TranslationEngin
             return EngineResult.Err(TranslationError.UnsupportedLanguage(request.source))
         }
         if (!runtime.isModelReady()) return EngineResult.Err(TranslationError.ModelNotDownloaded(listOf(MODEL_LABEL)))
+        val prompt = buildPrompt(request.text, targetName)
+        val emptyKey = runtime.modelStamp() + prompt
+        if (emptyReplies[emptyKey] != null) return EngineResult.Err(TranslationError.Unknown("빈 응답"))
         return try {
-            val out = clean(runtime.generate(buildPrompt(request.text, targetName), maxTokensFor(request.text)))
+            val out = clean(runtime.generate(prompt, maxTokensFor(request.text)))
             if (out.isEmpty()) {
+                emptyReplies[emptyKey] = Unit
                 EngineResult.Err(TranslationError.Unknown("빈 응답"))
             } else {
                 EngineResult.Ok(TranslationResult(out, request.source, request.target, id))

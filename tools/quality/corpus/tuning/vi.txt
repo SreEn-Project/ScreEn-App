@@ -1,0 +1,29 @@
+== body light
+# Khu vườn bên ngọn hải đăng
+c Suốt ba mươi năm, không ai tin rằng có thứ gì có thể mọc được trên tảng đá đầy gió ấy.
+2 *Rồi chị Mai đến với bốn bao đất và một thùng khoai giống. Chị xếp những bức tường đá thấp và trồng cây phía sau. || Đến mùa hè thứ hai đã có đậu, hành và một cây hồng rất khỏe. Bây giờ khách leo 212 bậc thang để ngắm vườn.
+p Mỗi tối lúc 18:30, người gác đèn ghi lại thời tiết vào sổ và viết thêm một dòng về những bông hoa đang nở.
+== list dark
+# Cài đặt
+li Thông báo | Chọn ứng dụng được phép gửi thông báo
+li *Pin | Còn 64%, khoảng 9 giờ sử dụng
+li Bộ nhớ | Đã dùng 48,2 GB trên 128 GB
+th Điểm đến | Sân ga | Giờ đi
+tr Đà Nẵng | 4 | 09:15
+tr Huế | 7 | 09:42
+tr Hải Phòng | 2 | 10:05
+btn Mua vé | Làm mới
+== talk light
+# Cuối tuần
+yo Bạn đã đặt được nhà gỗ cho thứ Sáu chưa?
+me Rồi, nhưng chỉ được hai đêm. Đêm thứ ba có người đặt mất rồi.
+yo *Không sao, thứ Hai tôi phải đi làm. Khoảng bốn giờ rưỡi tôi sẽ đến đón bạn để tránh kẹt xe.
+me Tuyệt quá, tôi sẽ mang thùng đá lớn!
+say Thuyền trưởng Orla | Cây cầu không trụ được lâu nữa đâu. Hãy cầm đèn lồng và sang bờ bên kia trước khi nước sông dâng cao.
+== small dark
+# Hôm nay
+card yellow Cảnh báo mưa lớn | Dự kiến mưa tới 40 mm từ trưa đến 18 giờ. Tránh các con đường thấp gần sông.
+card blue *Gói hàng đang được giao | Đơn hàng 58213 sẽ đến trước 13 giờ ngày mai.
+s Khi tiếp tục, bạn đồng ý với điều khoản dịch vụ và chính sách quyền riêng tư.
+s Giá đã bao gồm thuế. Miễn phí giao hàng cho đơn từ 500.000 đồng.
+btn Thử lại | Ngoại tuyến

@@ -40,7 +40,7 @@ class HistoryRepository(
                     translated = translated,
                     sourceLanguage = item.sourceLanguage,
                     targetLanguage = outcome.targetLanguage,
-                    engine = outcome.engine.name,
+                    engine = (item.engine ?: outcome.engine).name,
                     createdAt = now,
                 )
             }

@@ -31,7 +31,9 @@ interface OnDeviceBackend : Closeable {
 class MlKitOnDeviceBackend : OnDeviceBackend {
 
     private val modelManager = RemoteModelManager.getInstance()
-    private val translators = HashMap<String, Translator>()
+
+    // 번역기는 언어쌍마다 모델을 메모리에 올린다. 닫지 않으면 언어가 늘 때마다 쌓인다 (Q12).
+    private val translators = LeasedCache<String, Translator>(MAX_TRANSLATORS)
     private var languageId: LanguageIdentifier? = null
 
     override fun supportedLanguages(): Set<String> = TranslateLanguage.getAllLanguages().toSet()
@@ -51,16 +53,22 @@ class MlKitOnDeviceBackend : OnDeviceBackend {
     override suspend fun identify(text: String): String? =
         languageIdClient().identifyLanguage(text).await().takeIf { it != LanguagePlan.UNDETERMINED }
 
-    override suspend fun translate(text: String, source: String, target: String): String =
-        translator(source, target).translate(text).await()
-
-    @Synchronized
-    private fun translator(source: String, target: String): Translator =
-        translators.getOrPut("$source>$target") {
+    override suspend fun translate(text: String, source: String, target: String): String {
+        val lease = translators.acquire("$source>$target") {
             Translation.getClient(
                 TranslatorOptions.Builder().setSourceLanguage(source).setTargetLanguage(target).build(),
             )
         }
+        val task = try {
+            lease.value.translate(text)
+        } catch (e: Exception) {
+            lease.release()
+            throw e
+        }
+        // 코루틴이 취소돼도 ML Kit 작업은 계속 돈다. 기다림이 아니라 작업이 끝날 때 돌려준다.
+        task.addOnCompleteListener { lease.release() }
+        return task.await()
+    }
 
     @Synchronized
     private fun languageIdClient(): LanguageIdentifier = languageId ?: LanguageIdentification.getClient(
@@ -69,8 +77,7 @@ class MlKitOnDeviceBackend : OnDeviceBackend {
 
     @Synchronized
     override fun close() {
-        translators.values.forEach { it.close() }
-        translators.clear()
+        translators.close()
         languageId?.close()
         languageId = null
     }
@@ -79,6 +86,9 @@ class MlKitOnDeviceBackend : OnDeviceBackend {
 
     private companion object {
         const val CONFIDENCE_THRESHOLD = 0.5f
+
+        /** 열어 둘 번역기(언어쌍) 수. 한 화면에 섞이는 언어는 보통 이보다 적다. */
+        const val MAX_TRANSLATORS = 4
     }
 }
 

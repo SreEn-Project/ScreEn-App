@@ -1,0 +1,295 @@
+== ko
+# 설정
+p 도서관은 아침 아홉 시에 문을 열고 저녁 여덟 시에 닫습니다. 빌린 책은 2주 안에 돌려주세요.
+li 알림 | 오늘 새 메시지가 3개 있습니다
+btn 저장 | 취소
+== en
+# Settings
+p The library opens at nine in the morning and closes at eight in the evening. Please return borrowed books within two weeks.
+li Notifications | You have 3 new messages today
+btn Save | Cancel
+== ja
+# 設定
+p 図書館は朝九時に開き、夜八時に閉まります。借りた本は二週間以内に返してください。
+li 通知 | 今日は新しいメッセージが3件あります
+btn 保存 | キャンセル
+== zh
+# 设置
+p 图书馆早上九点开门，晚上八点关门。请在两个星期之内归还借阅的图书。
+li 通知 | 您今天有3条新消息
+btn 保存 | 取消
+== af
+# Instellings
+p Die biblioteek maak nege-uur die oggend oop en sluit agtuur die aand. Bring asseblief geleende boeke binne twee weke terug.
+li Kennisgewings | Jy het vandag 3 nuwe boodskappe
+btn Stoor | Kanselleer
+== ar
+# الإعدادات
+p تفتح المكتبة أبوابها في التاسعة صباحا وتغلق في الثامنة مساء. يرجى إعادة الكتب المستعارة خلال أسبوعين.
+li الإشعارات | لديك 3 رسائل جديدة اليوم
+btn حفظ | إلغاء
+== be
+# Налады
+p Бібліятэка адчыняецца а дзявятай раніцы і зачыняецца а восьмай вечара. Калі ласка, вярніце кнігі на працягу двух тыдняў.
+li Апавяшчэнні | Сёння ў вас 3 новыя паведамленні
+btn Захаваць | Скасаваць
+== bg
+# Настройки
+p Библиотеката отваря в девет сутринта и затваря в осем вечерта. Моля, върнете заетите книги в срок от две седмици.
+li Известия | Днес имате 3 нови съобщения
+btn Запазване | Отказ
+== bn
+# সেটিংস
+p গ্রন্থাগার সকাল নয়টায় খোলে এবং রাত আটটায় বন্ধ হয়। অনুগ্রহ করে দুই সপ্তাহের মধ্যে বই ফেরত দিন।
+li বিজ্ঞপ্তি | আজ আপনার ৩টি নতুন বার্তা আছে
+btn সংরক্ষণ | বাতিল
+== ca
+# Configuració
+p La biblioteca obre a les nou del matí i tanca a les vuit del vespre. Torneu els llibres prestats abans de dues setmanes.
+li Notificacions | Avui tens 3 missatges nous
+btn Desa | Cancel·la
+== cs
+# Nastavení
+p Knihovna se otevírá v devět hodin ráno a zavírá v osm hodin večer. Vypůjčené knihy prosím vraťte do dvou týdnů.
+li Oznámení | Dnes máte 3 nové zprávy
+btn Uložit | Zrušit
+== cy
+# Gosodiadau
+p Mae'r llyfrgell yn agor am naw o'r gloch y bore ac yn cau am wyth o'r gloch yr hwyr. Dychwelwch lyfrau o fewn pythefnos.
+li Hysbysiadau | Mae gennych 3 neges newydd heddiw
+btn Cadw | Canslo
+== da
+# Indstillinger
+p Biblioteket åbner klokken ni om morgenen og lukker klokken otte om aftenen. Aflever venligst lånte bøger inden for to uger.
+li Notifikationer | Du har 3 nye beskeder i dag
+btn Gem | Annuller
+== de
+# Einstellungen
+p Die Bibliothek öffnet um neun Uhr morgens und schließt um acht Uhr abends. Bitte geben Sie geliehene Bücher innerhalb von zwei Wochen zurück.
+li Benachrichtigungen | Sie haben heute 3 neue Nachrichten
+btn Speichern | Abbrechen
+== el
+# Ρυθμίσεις
+p Η βιβλιοθήκη ανοίγει στις εννέα το πρωί και κλείνει στις οκτώ το βράδυ. Επιστρέψτε τα βιβλία μέσα σε δύο εβδομάδες.
+li Ειδοποιήσεις | Έχετε 3 νέα μηνύματα σήμερα
+btn Αποθήκευση | Ακύρωση
+== eo
+# Agordoj
+p La biblioteko malfermiĝas je la naŭa matene kaj fermiĝas je la oka vespere. Bonvolu redoni pruntitajn librojn ene de du semajnoj.
+li Sciigoj | Vi havas 3 novajn mesaĝojn hodiaŭ
+btn Konservi | Nuligi
+== es
+# Ajustes
+p La biblioteca abre a las nueve de la mañana y cierra a las ocho de la tarde. Devuelva los libros prestados en dos semanas.
+li Notificaciones | Hoy tienes 3 mensajes nuevos
+btn Guardar | Cancelar
+== et
+# Seaded
+p Raamatukogu avatakse kell üheksa hommikul ja suletakse kell kaheksa õhtul. Palun tagastage laenatud raamatud kahe nädala jooksul.
+li Teavitused | Teil on täna 3 uut sõnumit
+btn Salvesta | Tühista
+== fa
+# تنظیمات
+p کتابخانه ساعت نه صبح باز می‌شود و ساعت هشت شب بسته می‌شود. لطفا کتاب‌ها را ظرف دو هفته برگردانید.
+li اعلان‌ها | امروز ۳ پیام جدید دارید
+btn ذخیره | لغو
+== fi
+# Asetukset
+p Kirjasto avataan yhdeksältä aamulla ja suljetaan kahdeksalta illalla. Palauta lainatut kirjat kahden viikon kuluessa.
+li Ilmoitukset | Sinulla on tänään 3 uutta viestiä
+btn Tallenna | Peruuta
+== fr
+# Réglages
+p La bibliothèque ouvre à neuf heures du matin et ferme à huit heures du soir. Merci de rendre les livres empruntés sous deux semaines.
+li Notifications | Vous avez 3 nouveaux messages aujourd'hui
+btn Enregistrer | Annuler
+== ga
+# Socruithe
+p Osclaíonn an leabharlann ar a naoi ar maidin agus dúnann sí ar a hocht tráthnóna. Tabhair na leabhair ar ais laistigh de dhá sheachtain.
+li Fógraí | Tá 3 theachtaireacht nua agat inniu
+btn Sábháil | Cealaigh
+== gl
+# Axustes
+p A biblioteca abre ás nove da mañá e pecha ás oito da tarde. Devolva os libros prestados nun prazo de dúas semanas.
+li Notificacións | Hoxe tes 3 mensaxes novas
+btn Gardar | Cancelar
+== gu
+# સેટિંગ્સ
+p પુસ્તકાલય સવારે નવ વાગ્યે ખૂલે છે અને રાત્રે આઠ વાગ્યે બંધ થાય છે. કૃપા કરીને બે અઠવાડિયામાં પુસ્તકો પાછા આપો.
+li સૂચનાઓ | આજે તમારી પાસે 3 નવા સંદેશા છે
+btn સાચવો | રદ કરો
+== he
+# הגדרות
+p הספרייה נפתחת בתשע בבוקר ונסגרת בשמונה בערב. נא להחזיר ספרים מושאלים בתוך שבועיים.
+li התראות | יש לך היום 3 הודעות חדשות
+btn שמירה | ביטול
+== hi
+# सेटिंग
+p पुस्तकालय सुबह नौ बजे खुलता है और रात आठ बजे बंद होता है। कृपया उधार ली गई किताबें दो सप्ताह के भीतर लौटा दें।
+li सूचनाएं | आज आपके पास 3 नए संदेश हैं
+btn सहेजें | रद्द करें
+== hr
+# Postavke
+p Knjižnica se otvara u devet ujutro i zatvara u osam navečer. Molimo vratite posuđene knjige u roku od dva tjedna.
+li Obavijesti | Danas imate 3 nove poruke
+btn Spremi | Odustani
+== ht
+# Paramèt
+p Bibliyotèk la louvri a nevè nan maten epi li fèmen a uitè nan aswè. Tanpri remèt liv ou prete yo nan de semèn.
+li Notifikasyon | Ou gen 3 nouvo mesaj jodi a
+btn Anrejistre | Anile
+== hu
+# Beállítások
+p A könyvtár reggel kilenckor nyit és este nyolckor zár. Kérjük, a kölcsönzött könyveket két héten belül hozza vissza.
+li Értesítések | Ma 3 új üzenete van
+btn Mentés | Mégse
+== id
+# Setelan
+p Perpustakaan buka pukul sembilan pagi dan tutup pukul delapan malam. Harap kembalikan buku pinjaman dalam waktu dua minggu.
+li Notifikasi | Anda memiliki 3 pesan baru hari ini
+btn Simpan | Batal
+== is
+# Stillingar
+p Bókasafnið opnar klukkan níu á morgnana og lokar klukkan átta á kvöldin. Vinsamlegast skilið bókum innan tveggja vikna.
+li Tilkynningar | Þú ert með 3 ný skilaboð í dag
+btn Vista | Hætta við
+== it
+# Impostazioni
+p La biblioteca apre alle nove del mattino e chiude alle otto di sera. Si prega di restituire i libri entro due settimane.
+li Notifiche | Oggi hai 3 nuovi messaggi
+btn Salva | Annulla
+== ka
+# პარამეტრები
+p ბიბლიოთეკა იხსნება დილის ცხრა საათზე და იკეტება საღამოს რვა საათზე. გთხოვთ, დააბრუნოთ წიგნები ორ კვირაში.
+li შეტყობინებები | დღეს გაქვთ 3 ახალი შეტყობინება
+btn შენახვა | გაუქმება
+== kn
+# ಸೆಟ್ಟಿಂಗ್‌ಗಳು
+p ಗ್ರಂಥಾಲಯವು ಬೆಳಿಗ್ಗೆ ಒಂಬತ್ತು ಗಂಟೆಗೆ ತೆರೆಯುತ್ತದೆ ಮತ್ತು ರಾತ್ರಿ ಎಂಟು ಗಂಟೆಗೆ ಮುಚ್ಚುತ್ತದೆ. ಎರಡು ವಾರಗಳಲ್ಲಿ ಪುಸ್ತಕಗಳನ್ನು ಹಿಂತಿರುಗಿಸಿ.
+li ಅಧಿಸೂಚನೆಗಳು | ಇಂದು ನಿಮಗೆ 3 ಹೊಸ ಸಂದೇಶಗಳಿವೆ
+btn ಉಳಿಸಿ | ರದ್ದುಮಾಡಿ
+== lt
+# Nustatymai
+p Biblioteka atidaroma devintą valandą ryto ir uždaroma aštuntą valandą vakaro. Prašome grąžinti knygas per dvi savaites.
+li Pranešimai | Šiandien turite 3 naujas žinutes
+btn Išsaugoti | Atšaukti
+== lv
+# Iestatījumi
+p Bibliotēka tiek atvērta deviņos no rīta un slēgta astoņos vakarā. Lūdzu, atgrieziet aizņemtās grāmatas divu nedēļu laikā.
+li Paziņojumi | Šodien jums ir 3 jauni ziņojumi
+btn Saglabāt | Atcelt
+== mk
+# Поставки
+p Библиотеката се отвора во девет часот наутро и се затвора во осум часот навечер. Ве молиме вратете ги книгите во рок од две недели.
+li Известувања | Денес имате 3 нови пораки
+btn Зачувај | Откажи
+== mr
+# सेटिंग्ज
+p ग्रंथालय सकाळी नऊ वाजता उघडते आणि रात्री आठ वाजता बंद होते. कृपया घेतलेली पुस्तके दोन आठवड्यांत परत करा.
+li सूचना | आज तुमच्याकडे 3 नवीन संदेश आहेत
+btn जतन करा | रद्द करा
+== ms
+# Tetapan
+p Perpustakaan dibuka pada pukul sembilan pagi dan ditutup pada pukul lapan malam. Sila pulangkan buku yang dipinjam dalam masa dua minggu.
+li Pemberitahuan | Anda mempunyai 3 mesej baharu hari ini
+btn Simpan | Batal
+== mt
+# Settings tal-app
+p Il-librerija tiftaħ fid-disgħa ta' filgħodu u tagħlaq fit-tmienja ta' filgħaxija. Jekk jogħġbok irritorna l-kotba fi żmien ġimagħtejn.
+li Notifiki | Għandek 3 messaġġi ġodda llum
+btn Issejvja | Ikkanċella
+== nl
+# Instellingen
+p De bibliotheek gaat om negen uur 's ochtends open en sluit om acht uur 's avonds. Breng geleende boeken binnen twee weken terug.
+li Meldingen | Je hebt vandaag 3 nieuwe berichten
+btn Opslaan | Annuleren
+== no
+# Innstillinger
+p Biblioteket åpner klokken ni om morgenen og stenger klokken åtte om kvelden. Vennligst lever tilbake lånte bøker innen to uker.
+li Varsler | Du har 3 nye meldinger i dag
+btn Lagre | Avbryt
+== pl
+# Ustawienia
+p Biblioteka otwiera się o dziewiątej rano i zamyka o ósmej wieczorem. Prosimy o zwrot wypożyczonych książek w ciągu dwóch tygodni.
+li Powiadomienia | Masz dziś 3 nowe wiadomości
+btn Zapisz | Anuluj
+== pt
+# Configurações
+p A biblioteca abre às nove da manhã e fecha às oito da noite. Por favor, devolva os livros emprestados em até duas semanas.
+li Notificações | Você tem 3 mensagens novas hoje
+btn Salvar | Cancelar
+== ro
+# Setări
+p Biblioteca se deschide la ora nouă dimineața și se închide la ora opt seara. Vă rugăm să returnați cărțile în două săptămâni.
+li Notificări | Astăzi aveți 3 mesaje noi
+btn Salvați | Anulați
+== ru
+# Настройки
+p Библиотека открывается в девять утра и закрывается в восемь вечера. Пожалуйста, верните взятые книги в течение двух недель.
+li Уведомления | Сегодня у вас 3 новых сообщения
+btn Сохранить | Отмена
+== sk
+# Nastavenia
+p Knižnica sa otvára o deviatej ráno a zatvára o ôsmej večer. Požičané knihy prosím vráťte do dvoch týždňov.
+li Upozornenia | Dnes máte 3 nové správy
+btn Uložiť | Zrušiť
+== sl
+# Nastavitve
+p Knjižnica se odpre ob devetih zjutraj in zapre ob osmih zvečer. Prosimo, vrnite izposojene knjige v dveh tednih.
+li Obvestila | Danes imate 3 nova sporočila
+btn Shrani | Prekliči
+== sq
+# Cilësimet
+p Biblioteka hapet në orën nëntë të mëngjesit dhe mbyllet në orën tetë të mbrëmjes. Ju lutemi ktheni librat brenda dy javësh.
+li Njoftimet | Sot keni 3 mesazhe të reja
+btn Ruaj | Anulo
+== sv
+# Inställningar
+p Biblioteket öppnar klockan nio på morgonen och stänger klockan åtta på kvällen. Lämna tillbaka lånade böcker inom två veckor.
+li Aviseringar | Du har 3 nya meddelanden i dag
+btn Spara | Avbryt
+== sw
+# Mipangilio
+p Maktaba hufunguliwa saa tatu asubuhi na kufungwa saa mbili usiku. Tafadhali rudisha vitabu ulivyoazima ndani ya wiki mbili.
+li Arifa | Una ujumbe mpya 3 leo
+btn Hifadhi | Ghairi
+== ta
+# அமைப்புகள்
+p நூலகம் காலை ஒன்பது மணிக்குத் திறந்து இரவு எட்டு மணிக்கு மூடப்படும். இரண்டு வாரங்களுக்குள் புத்தகங்களைத் திருப்பித் தரவும்.
+li அறிவிப்புகள் | இன்று உங்களுக்கு 3 புதிய செய்திகள் உள்ளன
+btn சேமி | ரத்துசெய்
+== te
+# సెట్టింగ్‌లు
+p గ్రంథాలయం ఉదయం తొమ్మిది గంటలకు తెరుచుకుంటుంది మరియు రాత్రి ఎనిమిది గంటలకు మూసివేయబడుతుంది. రెండు వారాల్లో పుస్తకాలను తిరిగి ఇవ్వండి.
+li నోటిఫికేషన్‌లు | ఈరోజు మీకు 3 కొత్త సందేశాలు ఉన్నాయి
+btn సేవ్ చేయి | రద్దు చేయి
+== th
+# การตั้งค่า
+p ห้องสมุดเปิดเวลาเก้าโมงเช้าและปิดเวลาสองทุ่ม กรุณาคืนหนังสือที่ยืมภายในสองสัปดาห์
+li การแจ้งเตือน | วันนี้คุณมีข้อความใหม่ 3 ข้อความ
+btn บันทึก | ยกเลิก
+== tl
+# Mga Setting
+p Nagbubukas ang aklatan ng alas-nuwebe ng umaga at nagsasara ng alas-otso ng gabi. Pakibalik ang mga hiniram na libro sa loob ng dalawang linggo.
+li Mga Notipikasyon | Mayroon kang 3 bagong mensahe ngayon
+btn I-save | Kanselahin
+== tr
+# Ayarlar
+p Kütüphane sabah dokuzda açılır ve akşam sekizde kapanır. Lütfen ödünç aldığınız kitapları iki hafta içinde geri getirin.
+li Bildirimler | Bugün 3 yeni mesajınız var
+btn Kaydet | İptal
+== uk
+# Налаштування
+p Бібліотека відчиняється о дев'ятій ранку і зачиняється о восьмій вечора. Будь ласка, поверніть позичені книги протягом двох тижнів.
+li Сповіщення | Сьогодні у вас 3 нові повідомлення
+btn Зберегти | Скасувати
+== ur
+# ترتیبات
+p لائبریری صبح نو بجے کھلتی ہے اور رات آٹھ بجے بند ہوتی ہے۔ براہ کرم کتابیں دو ہفتوں کے اندر واپس کریں۔
+li اطلاعات | آج آپ کے پاس 3 نئے پیغامات ہیں
+btn محفوظ کریں | منسوخ کریں
+== vi
+# Cài đặt
+p Thư viện mở cửa lúc chín giờ sáng và đóng cửa lúc tám giờ tối. Vui lòng trả sách đã mượn trong vòng hai tuần.
+li Thông báo | Hôm nay bạn có 3 tin nhắn mới
+btn Lưu | Hủy

@@ -1,0 +1,29 @@
+== body light
+# Taman di Mercusuar
+c Selama tiga puluh tahun tidak ada yang percaya sesuatu bisa tumbuh di atas batu yang berangin itu.
+2 *Lalu Marta datang membawa empat karung tanah dan satu kotak kentang. Ia membangun tembok rendah dan menanam di baliknya. || Pada musim panas kedua sudah ada kacang, bawang, dan setangkai mawar. Kini orang menaiki 212 anak tangga demi taman itu.
+p Setiap malam pukul 18.30 penjaga mercusuar mencatat cuaca dan menambahkan satu baris tentang bunga yang mekar.
+== list dark
+# Pengaturan
+li Notifikasi | Pilih aplikasi yang boleh mengirim pemberitahuan
+li *Baterai | Sisa 64%, sekitar 9 jam lagi
+li Penyimpanan | 48,2 GB dari 128 GB terpakai
+th Tujuan | Peron | Berangkat
+tr Bandung | 4 | 09:15
+tr Surabaya | 7 | 09:42
+tr Yogyakarta | 2 | 10:05
+btn Beli tiket | Muat ulang
+== talk light
+# Akhir pekan
+yo Apakah kamu berhasil memesan pondok untuk hari Jumat?
+me Berhasil, tapi hanya dua malam. Malam ketiga sudah dipesan orang lain.
+yo *Tidak apa-apa, hari Senin aku harus bekerja. Aku jemput kamu sekitar setengah lima supaya tidak kena macet.
+me Bagus, aku akan membawa kotak es yang besar!
+say Kapten Orla | Jembatan ini tidak akan bertahan lama. Ambil lentera dan menyeberanglah sebelum air sungai naik.
+== small dark
+# Hari ini
+card yellow Peringatan hujan lebat | Hujan hingga 40 mm diperkirakan turun dari siang sampai pukul 18.00. Hindari jalan rendah di dekat sungai.
+card blue *Paket Anda sedang dikirim | Pesanan 58213 akan tiba besok sebelum pukul 13.00.
+s Dengan melanjutkan, Anda menyetujui ketentuan layanan dan kebijakan privasi.
+s Harga sudah termasuk pajak. Gratis ongkir untuk pesanan di atas Rp150.000.
+btn Coba lagi | Mode luring

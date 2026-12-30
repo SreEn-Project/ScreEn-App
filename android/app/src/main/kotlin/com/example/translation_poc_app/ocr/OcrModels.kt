@@ -20,6 +20,16 @@ data class OcrBlock(
     val language: String,
 )
 
+/**
+ * [kept] 줄만 남긴 블록. 글자와 상자를 남은 줄에 맞춘다. 상자를 그대로 두면 한 줄만 남은 블록도 원래 문단 전체를 차지해,
+ * 위아래 순서와 간격을 알 수 없게 된다 (Q21).
+ */
+fun OcrBlock.keeping(kept: List<OcrLine>): OcrBlock {
+    val rects = kept.mapNotNull { it.bounds }
+    val union = if (rects.isEmpty() || rects.size < kept.size) bounds else Rect(rects.minOf { it.left }, rects.minOf { it.top }, rects.maxOf { it.right }, rects.maxOf { it.bottom })
+    return copy(text = kept.joinToString("\n") { it.text }, bounds = union, lines = kept)
+}
+
 /** 인식기 하나로 읽은 결과. */
 data class OcrResult(
     val script: Script,

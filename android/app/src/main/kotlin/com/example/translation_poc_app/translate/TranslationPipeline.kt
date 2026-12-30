@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import com.example.translation_poc_app.data.settings.NormalizedRegion
 import com.example.translation_poc_app.data.settings.PixelRect
 import com.example.translation_poc_app.data.settings.Settings
+import com.example.translation_poc_app.ocr.Box
 import com.example.translation_poc_app.ocr.OcrBlock
 import com.example.translation_poc_app.ocr.OcrBlockMerger
 import com.example.translation_poc_app.ocr.OcrCleaner
@@ -14,11 +15,9 @@ import com.example.translation_poc_app.ocr.OcrScriptSplitter
 import com.example.translation_poc_app.ocr.OcrSpelling
 import com.example.translation_poc_app.ocr.OcrResult
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -41,14 +40,28 @@ data class TranslatedItem(
     val status: ItemStatus = ItemStatus.TRANSLATED,
     /** 원문이 화면에 있던 자리 (화면 대비 비율). '원문 위에 덮기'(NA-22)가 쓴다. 모르면 null. */
     val bounds: NormalizedRegion? = null,
-    /** 원문 줄 높이 (화면 높이 대비 비율). 덮어쓰기 글자 크기의 기준 (#21). 모르면 null. */
+    /** 원문 글자 크기 (화면 높이 대비 비율): 가로쓰기는 줄 높이, 세로쓰기는 열 너비. 덮어쓰기 글자 크기의 기준 (#21). 모르면 null. */
     val lineHeight: Float? = null,
-)
+    /** 화면에 보이던 원문 줄 수 (세로쓰기는 열 수). */
+    val lineCount: Int = 1,
+    /** 원문이 가운데 정렬된 여러 줄인가. */
+    val centered: Boolean = false,
+    /** 원문이 세로쓰기인가. */
+    val vertical: Boolean = false,
+) {
+    /**
+     * 실제로 번역한 엔진. 번역문이 없거나 모르면 null.
+     * 내용이 아니므로 비교(==)에서 뺀다: 자동 번역이 엔진만 바뀐 같은 화면을 다시 그리지 않는다.
+     */
+    var engine: EngineId? = null
+        internal set
+}
 
 /** 플로팅 버튼 한 번 누른 결과 (NA-18 → NA-19). */
 sealed interface TranslationOutcome {
     data class Translated(
         val items: List<TranslatedItem>,
+        /** 번역한 엔진. 섞였으면 요청한 엔진이고, 항목별 값은 [TranslatedItem.engine]. */
         val engine: EngineId,
         val targetLanguage: String,
         /** 이미 대상 언어라 건너뛴 블록 수. */
@@ -123,8 +136,7 @@ class TranslationPipeline(
     private val log: (String) -> Unit = {},
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
-    // 블록(원문 글자) 단위 캐시 (#35). 안 바뀐 글자는 감지 · 번역을 건너뛴다. 크기는 자동(LRU).
-    private val decisions = BlockCache<DecisionKey, BlockDecision>()
+    // 블록(원문 글자) 단위 캐시 (#35). 안 바뀐 글자는 번역을 건너뛴다. 크기는 자동(LRU).
     private val translations = BlockCache<TranslationKey, TranslationResult>()
 
     /**
@@ -166,15 +178,14 @@ class TranslationPipeline(
             val engine = engineFor(current)
             // 말투 · 용어집은 AI 엔진에만 쓴다 (FL-11). ML Kit에는 넣지 않아 캐시도 나뉘지 않는다.
             val style = if (engine.id != EngineId.ML_KIT) AiStyle(current.aiTone, current.glossary) else AiStyle.NONE
-            val lineHeight = { block: OcrBlock -> medianLineHeight(block)?.let { it.toFloat() / screenHeight } }
-            val bounds = { block: OcrBlock -> block.bounds?.let { regionOf(it, origin, screenWidth, screenHeight) } }
+            val lineHeight = { block: OcrBlock -> glyphSize(block)?.let { it.toFloat() / screenHeight } }
+            val bounds = { block: OcrBlock -> blockBounds(block)?.let { regionOf(it, origin, screenWidth, screenHeight) } }
             // 첫 읽기가 끝나면 구제(느림)와 별개로 그 결과부터 바로 판별 · 번역한다 (#222). 번역은 캐시에 쌓여, 구제까지 끝난 최종 결과는 바뀐 블록만 새로 번역한다.
-            val earlyScope = CoroutineScope(currentCoroutineContext() + SupervisorJob(currentCoroutineContext()[Job]))
             val earlyJobs = java.util.Collections.synchronizedList(mutableListOf<Job>())
             // 블록들을 바로 판별 · 번역해 로딩 표시와 부분 결과를 올린다. 번역은 캐시에 쌓인다.
-            suspend fun translateEarly(source: OcrResult, eb: List<OcrBlock>) {
+            suspend fun translateEarly(source: OcrResult, eb: List<OcrBlock>, context: List<OcrBlock> = emptyList()) {
                 if (eb.isEmpty()) return
-                val det = detectCached(source, eb, current.targetLanguage)
+                val det = detectIn(source, eb, current.targetLanguage, context)
                 // 언어가 맞지 않는(이미 목표 언어 등) 블록은 여기서 빠지고, 번역할 블록만 로딩 표시를 띄운다.
                 onPending(det.filter { it.decision.action == BlockAction.TRANSLATE }.mapNotNull { bounds(it.block) })
                 val reqs = TranslationAssembler.requests(det, current.targetLanguage, style)
@@ -182,43 +193,47 @@ class TranslationPipeline(
                     TranslationAssembler.assemblePartial(det, partial, engine.id, current.targetLanguage, lineHeight, bounds)?.let(onPartial)
                 }) { }
             }
-            var firstResult: OcrResult? = null
-            val ocr = try {
-                stats = runCatching { FrameStats.of(target.bitmap) }.getOrNull()
-                log(
-                    "캡처 ${screenWidth}x$screenHeight, 인식 대상 ${target.bitmap.width}x${target.bitmap.height}" +
-                        (origin?.let { " (영역 ${it.left},${it.top}-${it.right},${it.bottom})" } ?: " (전체)") +
-                        " ${stats ?: ""}",
-                )
-                recognize(target, incremental, { first ->
-                    firstResult = first
-                    earlyJobs += earlyScope.launch {
-                        try {
-                            translateEarly(first, OcrBlockMerger.merge(OcrScriptSplitter.split(OcrSpelling.process(OcrPostProcessor.process(OcrCleaner.clean(first.blocks))))))
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (e: Exception) {
-                            log("먼저 번역 실패: ${e.message}")
+            // supervisorScope는 먼저 시작한 번역이 끝나길 기다린 뒤 스스로 완료된다. 따로 만든 SupervisorJob은 완료되지 않아
+            // run()을 부른 작업이 계속 "진행 중"으로 남고, 자동 번역이 다음 화면 변화를 건너뛰었다 (NA-26).
+            val ocr = supervisorScope {
+                val earlyScope = this
+                var firstResult: OcrResult? = null
+                try {
+                    stats = runCatching { FrameStats.of(target.bitmap) }.getOrNull()
+                    log(
+                        "캡처 ${screenWidth}x$screenHeight, 인식 대상 ${target.bitmap.width}x${target.bitmap.height}" +
+                            (origin?.let { " (영역 ${it.left},${it.top}-${it.right},${it.bottom})" } ?: " (전체)") +
+                            " ${stats ?: ""}",
+                    )
+                    recognize(target, incremental, { first ->
+                        firstResult = first
+                        earlyJobs += earlyScope.launch {
+                            try {
+                                translateEarly(first, OcrBlockMerger.merge(OcrScriptSplitter.split(OcrSpelling.process(OcrPostProcessor.process(OcrCleaner.clean(first.blocks))))))
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (e: Exception) {
+                                log("먼저 번역 실패: ${e.message}")
+                            }
+                        }
+                    }, { text -> LanguagePlan.scriptLanguage(text) == current.targetLanguage }) { rescued ->
+                        // 구제로 살아난 줄도 바로 로딩 표시 → 번역을 띄운다 (#224).
+                        val source = firstResult ?: return@recognize
+                        earlyJobs += earlyScope.launch {
+                            try {
+                                translateEarly(source, OcrScriptSplitter.split(listOf(rescued)), context = source.blocks)
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (e: Exception) {
+                                log("구제 줄 번역 실패: ${e.message}")
+                            }
                         }
                     }
-                }, { text -> LanguagePlan.scriptLanguage(text) == current.targetLanguage }) { rescued ->
-                    // 구제로 살아난 줄도 바로 로딩 표시 → 번역을 띄운다 (#224).
-                    val source = firstResult ?: return@recognize
-                    earlyJobs += earlyScope.launch {
-                        try {
-                            translateEarly(source, OcrScriptSplitter.split(listOf(rescued)))
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (e: Exception) {
-                            log("구제 줄 번역 실패: ${e.message}")
-                        }
-                    }
+                } finally {
+                    target.bitmap.recycle()
+                    frame.bitmap.recycle()
                 }
-            } finally {
-                target.bitmap.recycle()
-                frame.bitmap.recycle()
             }
-            earlyJobs.toList().forEach { it.join() }
             val ocrMs = lap()
             // 잡음 줄을 빼고, 흔한 오인식(#45)과 사전에 없는 영어 낱말(#235)을 고치고, 쪼개진 문단은 이어 붙여 번역 문맥을 늘린다 (#19).
             val blocks = OcrBlockMerger.merge(OcrScriptSplitter.split(OcrSpelling.process(OcrPostProcessor.process(OcrCleaner.clean(ocr.blocks)))))
@@ -229,7 +244,7 @@ class TranslationPipeline(
             }
 
             var cached = 0
-            val detected = detectCached(ocr, blocks, current.targetLanguage)
+            val detected = detectIn(ocr, blocks, current.targetLanguage)
             log(
                 "언어 감지: " + detected.groupBy { it.decision.action }
                     .map { (action, list) -> "$action ${list.size}개(${list.map { it.decision.language }.distinct().joinToString(",")})" }
@@ -268,26 +283,16 @@ class TranslationPipeline(
     private fun noText(stats: FrameStats?, inRegion: Boolean): TranslationOutcome =
         noTextOutcome(stats, inRegion).also { log("글자 없음 → $it") }
 
-    /** 캐시에 없는 블록만 언어를 감지한다. 결과 순서는 [blocks] 그대로. */
-    internal suspend fun detectCached(
+    /**
+     * [blocks]의 언어를 정한다. 결과 순서는 [blocks] 그대로. 같은 화면의 다른 글([context])도 근거로 쓰므로
+     * 여기서 결정을 캐시하지 않는다. 글자별 판별 캐시는 [LanguageDetector]에 있다.
+     */
+    internal suspend fun detectIn(
         ocr: OcrResult,
         blocks: List<OcrBlock>,
         target: String,
-    ): List<DetectedBlock> {
-        val keys = blocks.map { DecisionKey(TranslationAssembler.detectionText(it), it.language, target) }
-        val known = keys.map { decisions[it] }
-        val missing = blocks.filterIndexed { i, _ -> known[i] == null }
-        val fresh = if (missing.isEmpty()) emptyList() else detect(ocr.copy(blocks = missing), target)
-        val freshIterator = fresh.iterator()
-        return blocks.mapIndexed { i, block ->
-            val cachedDecision = known[i]
-            if (cachedDecision != null) {
-                DetectedBlock(block, cachedDecision)
-            } else {
-                freshIterator.next().also { decisions[keys[i]] = it.decision }
-            }
-        }
-    }
+        context: List<OcrBlock> = emptyList(),
+    ): List<DetectedBlock> = detect(ocr.copy(blocks = context + blocks), target).takeLast(blocks.size)
 
     /**
      * AI 엔진 번역과 ML Kit 번역을 동시에 시작해, ML Kit이 먼저 끝나면 그 결과를 [onPreview]로 먼저 보여 준다.
@@ -321,9 +326,8 @@ class TranslationPipeline(
         onHit: () -> Unit,
     ): List<EngineResult<TranslationResult>> = coroutineScope {
         val done = arrayOfNulls<EngineResult<TranslationResult>>(requests.size)
-        val keys = requests.map { TranslationKey(engine.id, it.text, it.source, it.target, it.style) }
-        keys.forEachIndexed { i, key ->
-            translations[key]?.let {
+        requests.forEachIndexed { i, request ->
+            translations[keyOf(request, engine.engineFor(request.source, request.target))]?.let {
                 onHit()
                 done[i] = EngineResult.Ok(it)
             }
@@ -337,7 +341,7 @@ class TranslationPipeline(
                 val batch = engine.translateBatch(missing.map { requests[it] })
                 missing.forEachIndexed { n, i ->
                     val result = batch[n]
-                    if (result is EngineResult.Ok) translations[keys[i]] = result.value
+                    if (result is EngineResult.Ok) translations[keyOf(requests[i], result.value.engine)] = result.value
                     done[i] = result
                 }
             }
@@ -346,13 +350,19 @@ class TranslationPipeline(
         requests.mapIndexed { i, request ->
             async<EngineResult<TranslationResult>> {
                 done[i] ?: engine.translate(request).also {
-                    if (it is EngineResult.Ok) translations[keys[i]] = it.value
+                    if (it is EngineResult.Ok) translations[keyOf(request, it.value.engine)] = it.value
                     done[i] = it
                     if (done.any { r -> r == null }) onProgress(done.toList())
                 }
             }
         }.awaitAll()
     }
+
+    /** ML Kit은 말투 · 용어집을 쓰지 않으므로 키에서 뺀다. */
+    private fun keyOf(request: TranslationRequest, engine: EngineId) = TranslationKey(
+        engine, request.text, request.source, request.target,
+        if (engine == EngineId.ML_KIT) AiStyle.NONE else request.style,
+    )
 }
 
 /**
@@ -428,9 +438,10 @@ object TranslationAssembler {
     fun assemble(
         detected: List<DetectedBlock>,
         results: List<EngineResult<TranslationResult>>,
+        /** 요청한 엔진. 실제로 번역한 엔진은 [results]에서 온다. */
         engine: EngineId,
         targetLanguage: String,
-        /** 블록의 원문 줄 높이 (화면 높이 대비). 안 주면 모름. */
+        /** 블록의 원문 글자 크기 (화면 높이 대비). 안 주면 모름. */
         lineHeightOf: (OcrBlock) -> Float? = { null },
         /** 블록의 화면 위 자리 (비율). 안 주면 자리 정보 없음. */
         boundsOf: (OcrBlock) -> NormalizedRegion? = { null },
@@ -449,20 +460,24 @@ object TranslationAssembler {
 
         val next = results.iterator()
         val items = detected.mapNotNull { (block, decision) ->
-            val original = sourceText(block, decision.language)
+            fun item(translated: String?, status: ItemStatus): TranslatedItem {
+                val lines = placedLines(block)
+                val vertical = isVertical(lines)
+                val rows = visualLines(lines.map { it.first }, vertical)
+                return TranslatedItem(
+                    sourceText(block, decision.language), translated, decision.language, status, boundsOf(block), lineHeightOf(block),
+                    lineCount = rows.size.coerceAtLeast(1),
+                    centered = !vertical && isCentered(rows),
+                    vertical = vertical,
+                )
+            }
             when (decision.action) {
                 BlockAction.TRANSLATE -> when (val result = next.next()) {
-                    is EngineResult.Ok -> TranslatedItem(original, result.value.text, decision.language, bounds = boundsOf(block), lineHeight = lineHeightOf(block))
-                    is EngineResult.Err -> TranslatedItem(
-                        original,
-                        null,
-                        decision.language,
-                        if (result.error is TranslationError.UnsupportedLanguage) ItemStatus.UNSUPPORTED else ItemStatus.FAILED,
-                        boundsOf(block),
-                        lineHeightOf(block),
-                    )
+                    is EngineResult.Ok -> item(result.value.text, ItemStatus.TRANSLATED).apply { this.engine = result.value.engine }
+                    is EngineResult.Err ->
+                        item(null, if (result.error is TranslationError.UnsupportedLanguage) ItemStatus.UNSUPPORTED else ItemStatus.FAILED)
                 }
-                BlockAction.UNSUPPORTED -> TranslatedItem(original, null, decision.language, ItemStatus.UNSUPPORTED, boundsOf(block), lineHeightOf(block))
+                BlockAction.UNSUPPORTED -> item(null, ItemStatus.UNSUPPORTED)
                 BlockAction.SKIP_SAME_AS_TARGET, BlockAction.UNKNOWN -> null
             }
         }
@@ -470,7 +485,7 @@ object TranslationAssembler {
 
         return when {
             items.isNotEmpty() -> TranslationOutcome.Translated(
-                items, engine, targetLanguage, skipped,
+                items, items.mapNotNull { it.engine }.distinct().singleOrNull() ?: engine, targetLanguage, skipped,
                 obstacles = detected.filter { it.decision.action == BlockAction.SKIP_SAME_AS_TARGET || it.decision.action == BlockAction.UNKNOWN }
                     .mapNotNull { boundsOf(it.block) },
             )
@@ -480,8 +495,51 @@ object TranslationAssembler {
     }
 }
 
-/** 블록 안 줄 높이(px)의 중앙값. 줄 좌표가 없으면 null. */
-internal fun medianLineHeight(block: OcrBlock): Int? {
-    val heights = block.lines.mapNotNull { it.bounds?.height()?.takeIf { h -> h > 0 } }.sorted()
-    return heights.getOrNull(heights.size / 2)
+/** 자리를 아는 줄의 상자와 글자 수. */
+private fun placedLines(block: OcrBlock): List<Pair<Box, Int>> =
+    block.lines.mapNotNull { l -> l.bounds?.let { Box(it.left, it.top, it.right, it.bottom) to l.text.length } }
+
+/**
+ * 블록의 자리: 줄 상자를 모두 싼 영역. 한 블록을 줄 단위로 나눈 조각들은 나누기 전 영역을 그대로 들고 있어, 그 값을 쓰면
+ * 같은 자리의 중복으로 보여 덮어쓰기에서 하나만 남는다 (Q05). 줄 좌표가 없으면 블록의 값.
+ */
+private fun blockBounds(block: OcrBlock): android.graphics.Rect? {
+    val lines = placedLines(block).map { it.first }
+    if (lines.isEmpty()) return block.bounds
+    return android.graphics.Rect(lines.minOf { it.left }, lines.minOf { it.top }, lines.maxOf { it.right }, lines.maxOf { it.bottom })
+}
+
+/** 블록의 원문 글자 크기(px)의 중앙값: 가로쓰기는 줄 높이, 세로쓰기는 열 너비(열의 높이는 글 길이다). 줄 좌표가 없으면 null. */
+internal fun glyphSize(block: OcrBlock): Int? {
+    val lines = placedLines(block)
+    val vertical = isVertical(lines)
+    val sizes = lines.map { (box, _) -> if (vertical) box.width else box.height }.filter { it > 0 }.sorted()
+    return sizes.getOrNull(sizes.size / 2)
+}
+
+/** 세로쓰기인가: 세 글자 이상이면서 폭보다 훨씬 긴 줄이 과반. [lines]는 (상자, 글자 수). */
+internal fun isVertical(lines: List<Pair<Box, Int>>): Boolean =
+    lines.count { (box, length) -> length >= 3 && box.height > box.width * 1.5f } * 2 > lines.size
+
+/** 한 줄이 여러 조각으로 읽힌 것을 합친, 화면에 보이는 줄(세로쓰기는 열)의 상자. */
+internal fun visualLines(boxes: List<Box>, vertical: Boolean): List<Box> {
+    val rows = mutableListOf<Box>()
+    for (box in boxes.sortedBy { if (vertical) it.left else it.top }) {
+        val last = rows.lastOrNull()
+        val sameRow = last != null && if (vertical) (box.left + box.right) / 2 < last.right else (box.top + box.bottom) / 2 < last.bottom
+        if (sameRow) {
+            rows[rows.lastIndex] = Box(minOf(last.left, box.left), minOf(last.top, box.top), maxOf(last.right, box.right), maxOf(last.bottom, box.bottom))
+        } else {
+            rows += box
+        }
+    }
+    return rows
+}
+
+/** 여러 줄의 가운데가 맞고 왼쪽 끝은 어긋나는가. 길이가 모두 같으면 어느 쪽인지 알 수 없어 왼쪽 정렬로 본다. */
+internal fun isCentered(rows: List<Box>): Boolean {
+    if (rows.size < 2) return false
+    val tolerance = rows.sumOf { it.height } / rows.size * 0.5f
+    val middles = rows.map { (it.left + it.right) / 2f }
+    return middles.max() - middles.min() <= tolerance && rows.maxOf { it.left } - rows.minOf { it.left } > tolerance
 }

@@ -15,6 +15,12 @@ enum class BlockAction {
     UNKNOWN,
 }
 
+/** Language ID가 낸 후보 하나. [language]는 ML Kit 태그 그대로, [confidence]는 0~1. */
+data class LanguageCandidate(val language: String, val confidence: Float)
+
+/** 판별에 쓰는 블록 하나의 근거. 글자에서만 나오므로 화면이 바뀌어도 그대로 다시 쓸 수 있다. */
+data class LanguageEvidence(val text: String, val ocrHint: String?, val candidates: List<LanguageCandidate>)
+
 data class BlockDecision(val language: String, val action: BlockAction)
 
 /**
@@ -45,6 +51,93 @@ object LanguagePlan {
             else -> base
         }
     }
+
+    /**
+     * 화면의 블록들을 함께 보고 정한다 (NA-10). 짧은 글은 Language ID가 이웃 언어로 읽기 쉬워("Batterie" → it),
+     * 화면에서 가장 많이 쓰인 언어도 그 글의 유력한 후보면([MAX_ODDS]) 화면 언어를 따른다.
+     * 후보에 없거나 차이가 크면 글 자체의 판별을 둔다. 여러 언어가 섞인 화면을 한 언어로 몰지 않기 위해서다.
+     */
+    fun decideAll(blocks: List<LanguageEvidence>, target: String, supported: Set<String>): List<BlockDecision> {
+        // 대상 언어로는 몰지 않는다: 잘못 짚으면 번역할 글이 통째로 빠진다.
+        val screen = screenLanguage(blocks)?.takeIf { it != normalize(target) && it in supported }
+        return blocks.map { block ->
+            if (hasNoLanguage(block.text)) return@map BlockDecision(UNDETERMINED, BlockAction.UNKNOWN)
+            val own = decide(
+                block.best(CONFIDENT), block.ocrHint, target, supported, block.text,
+                relaxed = block.best(RELAXED),
+            )
+            if (screen != null && own.language != screen && scriptLanguage(block.text) == null && block.allows(screen)) {
+                BlockDecision(screen, BlockAction.TRANSLATE)
+            } else {
+                own
+            }
+        }
+    }
+
+    /** 화면 글자의 절반 이상을 차지하는 언어. 블록마다 (글자 수 × 신뢰도)를 더한다. 없으면 null. */
+    private fun screenLanguage(blocks: List<LanguageEvidence>): String? {
+        val mass = HashMap<String, Float>()
+        for (block in blocks) {
+            if (hasNoLanguage(block.text)) continue
+            val letters = block.text.count { it.isLetter() }
+            val script = scriptLanguage(block.text)
+            if (script != null) {
+                mass.merge(script, letters.toFloat(), Float::plus)
+            } else {
+                for (c in block.candidates) {
+                    val language = normalize(c.language)
+                    if (language != UNDETERMINED) mass.merge(language, letters * c.confidence, Float::plus)
+                }
+            }
+        }
+        val top = mass.maxByOrNull { it.value } ?: return null
+        return top.key.takeIf { top.value >= mass.values.sum() * SCREEN_SHARE }
+    }
+
+    private fun LanguageEvidence.best(threshold: Float): String =
+        candidates.maxByOrNull { it.confidence }?.takeIf { it.confidence >= threshold }?.language ?: UNDETERMINED
+
+    private fun LanguageEvidence.allows(language: String): Boolean {
+        val own = candidates.filter { normalize(it.language) == language }.sumOf { it.confidence.toDouble() }
+        return own > 0 && own * MAX_ODDS >= candidates.maxOf { it.confidence }
+    }
+
+    /**
+     * 언어를 물을 글이 아닌 것: 주소뿐인 글, 로마자 한 글자(상태 표시줄 아이콘을 잘못 읽은 것).
+     * 물으면 카탈루냐어 · 루마니아어 같은 엉뚱한 답이 나와 쓸데없는 번역 모델을 받는다.
+     */
+    fun hasNoLanguage(text: String): Boolean {
+        val letters = text.filter { it.isLetter() }
+        if (letters.isEmpty()) return false
+        if (letters.length == 1) return Character.UnicodeScript.of(letters[0].code) == Character.UnicodeScript.LATIN
+        if (!ADDRESS.containsMatchIn(text)) return false
+        val rest = ADDRESS.replace(text, " ")
+        if (!WORD.containsMatchIn(rest)) return true
+        // 인식기가 주소 가운데를 띄어 읽으면("host/de small.") 꼬리가 낱말처럼 남는다. 경로가 있는 주소가 글의 절반 이상이면 주소로 본다.
+        val left = rest.filter { it.isLetter() }
+        return PATH.containsMatchIn(text) && left.length * 2 <= letters.length &&
+            left.all { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.LATIN }
+    }
+
+    /** http(s):// · www. 로 시작하는 글, 포트와 경로가 붙은 주소("Score:1200"은 아니다), 소문자 도메인 · 파일 이름. */
+    private val ADDRESS = Regex(
+        """(?:https?://|www\.)[!-~]+""" +
+            """|[A-Za-z0-9.-]+:\d{2,5}/[A-Za-z][!-~]*""" +
+            """|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?::\d{2,5})?(?:/[!-~]*)?""",
+    )
+    private val PATH = Regex("""[A-Za-z0-9]/[!-~]""")
+    private val WORD = Regex("""\p{L}{2,}""")
+
+    /** 이 미만이면 모름. 짧은 글자를 엉뚱한 언어로 번역하는 것을 막는다. */
+    private const val CONFIDENT = 0.5f
+
+    /** 첫 기준으로 모르는 블록에만 쓰는 낮은 기준 (#21). */
+    private const val RELAXED = 0.2f
+
+    private const val SCREEN_SHARE = 0.5f
+
+    /** 1위 후보의 신뢰도가 화면 언어의 이 배수 이하일 때만 화면 언어를 따른다. 키우면 섞인 화면의 짧은 글이 틀리기 시작한다. */
+    private const val MAX_ODDS = 5
 
     /**
      * @param detected Language ID 결과 (없거나 모르면 null · "und")

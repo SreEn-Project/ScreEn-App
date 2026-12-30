@@ -1,0 +1,5 @@
+# 찍은 화면과 결과, 봉인한 확인용 자료는 저장소에 넣지 않는다. 확인용은 holdout/SHA256SUMS만 남긴다.
+/shots/
+/out/
+/holdout/holdout.zip
+__pycache__/

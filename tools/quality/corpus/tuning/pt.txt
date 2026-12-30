@@ -1,0 +1,29 @@
+== body light
+# O jardim do farol
+c Durante trinta anos ninguém acreditou que alguma coisa pudesse crescer naquela rocha cheia de vento.
+2 *Então Marta chegou com quatro sacos de terra e uma caixa de batatas. Ergueu muros baixos e plantou atrás deles. || No segundo verão já havia feijão, cebola e uma roseira teimosa. Hoje as pessoas sobem os 212 degraus por causa do jardim.
+p Todas as noites, às 18h30, a faroleira anota o tempo no caderno e acrescenta uma linha sobre as flores.
+== list dark
+# Configurações
+li Notificações | Escolha quais aplicativos podem enviar avisos
+li *Bateria | Restam 64%, cerca de 9 horas
+li Armazenamento | 48,2 GB de 128 GB em uso
+th Destino | Plataforma | Partida
+tr São Paulo | 4 | 09:15
+tr Brasília | 7 | 09:42
+tr Belém | 2 | 10:05
+btn Comprar passagem | Atualizar
+== talk light
+# Fim de semana
+yo Você conseguiu reservar a cabana para sexta?
+me Consegui, mas só duas noites. A terceira já estava ocupada.
+yo *Não tem problema, segunda eu trabalho. Passo para te buscar às quatro e meia para fugir do trânsito.
+me Perfeito, eu levo a caixa térmica grande!
+say Capitã Orla | A ponte não vai aguentar por muito tempo. Pegue a lanterna e atravesse antes que o rio suba.
+== small dark
+# Hoje
+card yellow Alerta de chuva forte | São esperados até 40 mm entre o meio-dia e as 18 horas. Evite as ruas baixas perto do rio.
+card blue *Sua encomenda está a caminho | O pedido 58213 chegará amanhã antes das 13 horas.
+s Ao continuar, você aceita os termos de serviço e a política de privacidade.
+s Os preços incluem impostos. Frete grátis acima de R$ 150.
+btn Tentar de novo | Ficar offline
