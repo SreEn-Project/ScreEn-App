@@ -26,7 +26,7 @@ class BlockCacheTest {
         assertEquals(2, cache.size)
     }
 
-    // ── 파이프라인: 안 바뀐 블록은 감지 · 번역을 건너뛴다 ─────────────────────
+    // ── 파이프라인: 안 바뀐 블록은 번역을 건너뛴다 ─────────────────────
 
     private class CountingEngine : TranslationEngine {
         override val id = EngineId.ML_KIT
@@ -67,24 +67,21 @@ class BlockCacheTest {
     private fun ocr(vararg texts: String) = OcrResult(Script.LATIN, texts.map(::block))
 
     @Test
-    fun `같은 글자는 두 번째부터 언어 감지를 건너뛴다`() = runTest {
+    fun `언어는 화면마다 다시 정해 앞 화면의 결정이 남지 않는다`() = runTest {
         val first = ocr("Hello", "World")
-        pipeline.detectCached(first, first.blocks, "ko")
-        assertEquals(listOf("Hello", "World"), detected)
-
-        // 스크롤해서 Hello는 남고 Again이 새로 나타났다.
+        pipeline.detectIn(first, first.blocks, "ko")
         val second = ocr("Hello", "Again")
-        val result = pipeline.detectCached(second, second.blocks, "ko")
-        assertEquals(listOf("Hello", "World", "Again"), detected) // Again만 새로 감지
-        assertEquals(listOf("Hello", "Again"), result.map { it.block.text }) // 순서 유지
+        val result = pipeline.detectIn(second, second.blocks, "ko")
+        assertEquals(listOf("Hello", "World", "Hello", "Again"), detected)
+        assertEquals(listOf("Hello", "Again"), result.map { it.block.text })
     }
 
     @Test
-    fun `대상 언어가 바뀌면 감지 캐시가 맞지 않는다`() = runTest {
-        val o = ocr("Hello")
-        pipeline.detectCached(o, o.blocks, "ko")
-        pipeline.detectCached(o, o.blocks, "ja")
-        assertEquals(listOf("Hello", "Hello"), detected)
+    fun `한 줄만 정할 때도 화면의 다른 글을 함께 보내고 그 줄의 결정만 받는다`() = runTest {
+        val screen = ocr("Hello", "World")
+        val result = pipeline.detectIn(screen, listOf(block("Again")), "ko", context = screen.blocks)
+        assertEquals(listOf("Hello", "World", "Again"), detected)
+        assertEquals(listOf("Again"), result.map { it.block.text })
     }
 
     @Test

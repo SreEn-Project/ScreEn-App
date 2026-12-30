@@ -121,8 +121,7 @@ class TranslationPipeline(
     private val log: (String) -> Unit = {},
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
-    // 블록(원문 글자) 단위 캐시 (#35). 안 바뀐 글자는 감지 · 번역을 건너뛴다. 크기는 자동(LRU).
-    private val decisions = BlockCache<DecisionKey, BlockDecision>()
+    // 블록(원문 글자) 단위 캐시 (#35). 안 바뀐 글자는 번역을 건너뛴다. 크기는 자동(LRU).
     private val translations = BlockCache<TranslationKey, TranslationResult>()
 
     /**
@@ -169,9 +168,9 @@ class TranslationPipeline(
             // 첫 읽기가 끝나면 구제(느림)와 별개로 그 결과부터 바로 판별 · 번역한다 (#222). 번역은 캐시에 쌓여, 구제까지 끝난 최종 결과는 바뀐 블록만 새로 번역한다.
             val earlyJobs = java.util.Collections.synchronizedList(mutableListOf<Job>())
             // 블록들을 바로 판별 · 번역해 로딩 표시와 부분 결과를 올린다. 번역은 캐시에 쌓인다.
-            suspend fun translateEarly(source: OcrResult, eb: List<OcrBlock>) {
+            suspend fun translateEarly(source: OcrResult, eb: List<OcrBlock>, context: List<OcrBlock> = emptyList()) {
                 if (eb.isEmpty()) return
-                val det = detectCached(source, eb, current.targetLanguage)
+                val det = detectIn(source, eb, current.targetLanguage, context)
                 // 언어가 맞지 않는(이미 목표 언어 등) 블록은 여기서 빠지고, 번역할 블록만 로딩 표시를 띄운다.
                 onPending(det.filter { it.decision.action == BlockAction.TRANSLATE }.mapNotNull { bounds(it.block) })
                 val reqs = TranslationAssembler.requests(det, current.targetLanguage, style)
@@ -207,7 +206,7 @@ class TranslationPipeline(
                         val source = firstResult ?: return@recognize
                         earlyJobs += earlyScope.launch {
                             try {
-                                translateEarly(source, OcrScriptSplitter.split(listOf(rescued)))
+                                translateEarly(source, OcrScriptSplitter.split(listOf(rescued)), context = source.blocks)
                             } catch (e: CancellationException) {
                                 throw e
                             } catch (e: Exception) {
@@ -230,7 +229,7 @@ class TranslationPipeline(
             }
 
             var cached = 0
-            val detected = detectCached(ocr, blocks, current.targetLanguage)
+            val detected = detectIn(ocr, blocks, current.targetLanguage)
             log(
                 "언어 감지: " + detected.groupBy { it.decision.action }
                     .map { (action, list) -> "$action ${list.size}개(${list.map { it.decision.language }.distinct().joinToString(",")})" }
@@ -269,26 +268,16 @@ class TranslationPipeline(
     private fun noText(stats: FrameStats?, inRegion: Boolean): TranslationOutcome =
         noTextOutcome(stats, inRegion).also { log("글자 없음 → $it") }
 
-    /** 캐시에 없는 블록만 언어를 감지한다. 결과 순서는 [blocks] 그대로. */
-    internal suspend fun detectCached(
+    /**
+     * [blocks]의 언어를 정한다. 결과 순서는 [blocks] 그대로. 같은 화면의 다른 글([context])도 근거로 쓰므로
+     * 여기서 결정을 캐시하지 않는다. 글자별 판별 캐시는 [LanguageDetector]에 있다.
+     */
+    internal suspend fun detectIn(
         ocr: OcrResult,
         blocks: List<OcrBlock>,
         target: String,
-    ): List<DetectedBlock> {
-        val keys = blocks.map { DecisionKey(TranslationAssembler.detectionText(it), it.language, target) }
-        val known = keys.map { decisions[it] }
-        val missing = blocks.filterIndexed { i, _ -> known[i] == null }
-        val fresh = if (missing.isEmpty()) emptyList() else detect(ocr.copy(blocks = missing), target)
-        val freshIterator = fresh.iterator()
-        return blocks.mapIndexed { i, block ->
-            val cachedDecision = known[i]
-            if (cachedDecision != null) {
-                DetectedBlock(block, cachedDecision)
-            } else {
-                freshIterator.next().also { decisions[keys[i]] = it.decision }
-            }
-        }
-    }
+        context: List<OcrBlock> = emptyList(),
+    ): List<DetectedBlock> = detect(ocr.copy(blocks = context + blocks), target).takeLast(blocks.size)
 
     /**
      * AI 엔진 번역과 ML Kit 번역을 동시에 시작해, ML Kit이 먼저 끝나면 그 결과를 [onPreview]로 먼저 보여 준다.
