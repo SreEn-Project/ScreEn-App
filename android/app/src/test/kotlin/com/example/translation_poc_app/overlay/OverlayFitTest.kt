@@ -1,24 +1,35 @@
 package com.example.translation_poc_app.overlay
 
+import com.example.translation_poc_app.data.settings.NormalizedRegion
+import com.example.translation_poc_app.translate.TranslatedItem
 import kotlin.math.ceil
+import kotlin.random.Random
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** 번역문 상자 · 글자 크기 맞추기 (NA-22). 기대값은 fitText에서 분리하기 전 계산으로 뽑아 고정했다. */
+/** 글자 하나가 정사각형이고 줄 높이가 1.1배인 가짜 측정. */
+private fun fakeSize(chars: Int, px: Float, width: Int): TextSize {
+    val perLine = (width / px).toInt().coerceAtLeast(1)
+    val lines = (chars + perLine - 1) / perLine
+    return TextSize(ceil(lines * px * 1.1f), lines)
+}
+
+/** 번역문 상자 · 글자 크기 맞추기 (NA-22). */
 class OverlayFitTest {
 
     private val box = PxBox(10f, 100f, 200f, 30f)
 
-    /** 글자 하나가 정사각형이고 줄 높이가 1.1배인 가짜 측정. */
-    private fun fit(chars: Int, growLimit: Float = 130f, growRight: Float = 210f) =
-        fitBox(box, target = 24f, growLimit, growRight, hPad = 6f, vPad = 3f) { px, width ->
-            val perLine = (width / px).toInt().coerceAtLeast(1)
-            ceil((chars + perLine - 1) / perLine * px * 1.1f)
+    private fun fit(chars: Int, growLimit: Float = 130f, growRight: Float = 210f, wideRight: Float = growRight, minPx: Float = 8f) =
+        fitBox(box, target = 24f, minPx, growRight, wideRight, { growLimit }, hPad = 6f, vPad = 3f) { px, width ->
+            fakeSize(chars, px, width).height
         }
 
     private fun check(expected: PxBox, fontPx: Float, actual: FittedBox) {
         assertEquals(expected, actual.box)
         assertEquals(fontPx, actual.fontPx, 0.001f)
+        assertFalse(actual.ellipsis)
     }
 
     @Test
@@ -38,5 +49,109 @@ class OverlayFitTest {
     fun `한계까지 늘려도 안 되면 글자를 더 줄인다`() = check(box.copy(height = 65f), 18.2f, fit(30, growLimit = 165f))
 
     @Test
-    fun `어떻게 해도 안 들어가면 55퍼센트에서 멈춘다`() = check(box.copy(height = 50f), 13.2f, fit(200, growLimit = 150f))
+    fun `아래도 단의 끝도 막혔으면 글자를 더 줄이기 전에 빈 오른쪽으로 넓힌다`() {
+        val fitted = fit(12, wideRight = 610f)
+        assertEquals(19.2f, fitted.fontPx, 0.001f)
+        assertEquals(12 * 19.2f + 6f, fitted.box.width, 3f)
+        assertEquals(box.height, fitted.box.height, 0f)
+    }
+
+    @Test
+    fun `55퍼센트로도 넘치면 자르지 않고 최소 크기까지 줄인다`() {
+        val fitted = fit(60, growLimit = 150f)
+        assertFalse(fitted.ellipsis)
+        assertTrue(fitted.fontPx < 13.2f && fitted.fontPx >= 8f)
+        assertTrue(fakeSize(60, fitted.fontPx, 194).height <= fitted.box.height - 3f)
+    }
+
+    @Test
+    fun `최소 크기로도 넘치면 말줄임표를 쓴다`() {
+        val fitted = fit(500, growLimit = 150f)
+        assertTrue(fitted.ellipsis)
+        assertEquals(8f, fitted.fontPx, 0.001f)
+    }
+}
+
+/** 화면 전체 막 배치 (NA-22). */
+class OverlayPlanTest {
+
+    private val width = 1000f
+    private val height = 2000f
+
+    private fun region(l: Float, t: Float, r: Float, b: Float) = NormalizedRegion(l / width, t / height, r / width, b / height)
+
+    private fun item(chars: Int, bounds: NormalizedRegion, glyph: Float = 40f, lines: Int = 1, centered: Boolean = false, vertical: Boolean = false) =
+        TranslatedItem("원문", "가".repeat(chars), "ja", bounds = bounds, lineHeight = glyph / height, lineCount = lines, centered = centered, vertical = vertical)
+
+    private fun plan(items: List<TranslatedItem>, obstacles: List<NormalizedRegion> = emptyList()) =
+        planOverlay(items, obstacles, width, height, pad = 8f, minPx = 16f, maxPx = 105f) { text, px, inner -> fakeSize(text.length, px, inner) }
+            .map { it!! }
+
+    @Test
+    fun `어떤 배치에서도 막은 다른 막과 번역 안 하는 글자를 덮지 않고 화면 안에 있다`() {
+        val random = Random(7)
+        repeat(300) {
+            // 서로 겹치지 않는 칸 안에 글을 무작위로 놓는다. 칸 사이 간격은 0~수십 px.
+            val cells = (0 until 40).map { n ->
+                val left = (n % 4) * 250f + random.nextInt(0, 60)
+                val top = (n / 4) * 200f + random.nextInt(0, 60)
+                region(left, top, left + random.nextInt(20, 190), top + random.nextInt(20, 140))
+            }.shuffled(random)
+            val items = cells.take(25).map { item(random.nextInt(1, 120), it, glyph = random.nextInt(16, 60).toFloat()) }
+            val obstacles = cells.drop(25)
+            val placed = plan(items, obstacles).map { it.box }
+            val all = placed.map { floatArrayOf(it.left, it.top, it.left + it.width, it.top + it.height) } +
+                obstacles.map { floatArrayOf(it.left * width, it.top * height, it.right * width, it.bottom * height) }
+            for (i in placed.indices) {
+                val a = all[i]
+                assertTrue(a[0] >= 0f && a[1] >= 0f && a[2] <= width + 0.01f && a[3] <= height + 0.01f)
+                for (j in all.indices) {
+                    if (i == j) continue
+                    val w = minOf(a[2], all[j][2]) - maxOf(a[0], all[j][0])
+                    val h = minOf(a[3], all[j][3]) - maxOf(a[1], all[j][1])
+                    assertTrue("$i ↔ $j", w <= 0.01f || h <= 0.01f)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `말줄임표가 아니면 글이 막 안에 다 들어간다`() {
+        val random = Random(3)
+        repeat(300) {
+            val items = (0 until 10).map { n -> item(random.nextInt(1, 80), region(50f, n * 180f, 50f + random.nextInt(40, 800), n * 180f + random.nextInt(24, 160)), glyph = random.nextInt(16, 60).toFloat()) }
+            for ((item, p) in items.zip(plan(items))) {
+                assertTrue(p.fontPx >= 16f)
+                val needed = fakeSize(item.translated!!.length, p.fontPx, (p.box.width - 16f).toInt()).height
+                assertTrue(p.ellipsis || needed <= p.box.height - 8f)
+            }
+        }
+    }
+
+    @Test
+    fun `세로쓰기 열은 열 너비를 글자 크기로 써서 이웃 열을 덮지 않고 다 들어간다`() {
+        // 자료 ja_body-b의 열 네 개: 너비 약 50, 높이 약 740, 사이 40.
+        val columns = listOf(651f, 559f, 468f, 377f).map { item(16, region(it, 330f, it + 50f, 1070f), glyph = 50f, vertical = true) }
+        for (p in plan(columns)) {
+            assertFalse(p.ellipsis)
+            assertTrue(p.fontPx >= p.targetPx * 0.8f)
+        }
+    }
+
+    @Test
+    fun `짧은 이름표는 같은 단이 모두 짧아도 빈 오른쪽을 쓴다`() {
+        // "隐私" → "개인 정보 보호", 바로 아래에 설명 줄이 있다.
+        val items = listOf(item(8, region(44f, 1130f, 124f, 1169f), 38f), item(10, region(44f, 1191f, 448f, 1223f), 32f), item(4, region(44f, 803f, 124f, 844f), 38f))
+        val label = plan(items).first()
+        assertTrue(label.fontPx >= label.targetPx * 0.8f)
+    }
+
+    @Test
+    fun `정렬은 원문을 따른다`() {
+        val paragraph = region(100f, 100f, 400f, 220f)
+        assertFalse(plan(listOf(item(20, paragraph, lines = 3))).single().centered)
+        assertTrue(plan(listOf(item(20, paragraph, lines = 3, centered = true))).single().centered)
+        assertTrue(plan(listOf(item(3, region(100f, 100f, 200f, 140f)))).single().centered)
+        assertFalse(plan(listOf(item(20, region(100f, 100f, 900f, 140f)))).single().centered)
+    }
 }

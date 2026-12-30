@@ -46,6 +46,25 @@ class OverlayResultTest {
     }
 
     @Test
+    fun `세로쓰기 열을 가로질러 잘못 읽은 글은 그리지 않는다`() {
+        fun at(text: String, l: Float, t: Float, r: Float, b: Float, vertical: Boolean) =
+            TranslatedItem(text, text, "ja", bounds = NormalizedRegion(l / 1080, t / 2424, r / 1080, b / 2424), vertical = vertical)
+        // 자료 ja_body-b에서 읽힌 자리
+        val columns = listOf(at("一", 559f, 326f, 609f, 1067f, true), at("二", 377f, 328f, 433f, 839f, true), at("三", 468f, 335f, 520f, 1038f, true))
+        val cross = at("熱い朝", 384f, 327f, 606f, 374f, false)
+        val below = at("本文", 103f, 1174f, 973f, 1275f, false)
+        assertEquals(columns + below, overlayItems(columns + cross + below))
+    }
+
+    @Test
+    fun `바탕색만 다르면 같은 항목이다`() {
+        // 자동 번역은 items가 같으면 다시 그리거나 기록하지 않는다 (OverlayController.autoTranslateOnce).
+        val a = TranslationOutcome.Translated(listOf(item("안녕", region)), EngineId.ML_KIT, "ko", 0, backgrounds = mapOf(region to 1))
+        val b = a.copy(backgrounds = mapOf(region to 2))
+        assertEquals(a.items, b.items)
+    }
+
+    @Test
     fun `조립 때 블록 자리를 항목에 붙인다`() {
         val block = OcrBlock("Hello", null, listOf(OcrLine("Hello", null, 1f)), "en")
         val outcome = TranslationAssembler.assemble(

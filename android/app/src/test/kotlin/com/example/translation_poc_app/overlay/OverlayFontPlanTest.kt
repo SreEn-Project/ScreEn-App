@@ -65,50 +65,39 @@ class OverlayGrowLimitsTest {
     }
 
     @org.junit.Test
-    fun `가로로 거의 안 겹치면 자르지 않는다`() {
+    fun `옆으로 살짝 겹치면 좌우로 나눠 덜 잃는다`() {
         val out = OverlayFontPlan.resolveOverlaps(listOf(box(0f, 0f, 100f, 50f), box(90f, 40f, 190f, 90f)))
-        org.junit.Assert.assertEquals(50f, out[0]!![3], 0.01f)
-        org.junit.Assert.assertEquals(40f, out[1]!![1], 0.01f)
+        org.junit.Assert.assertArrayEquals(box(0f, 0f, 95f, 50f), out[0], 0.01f)
+        org.junit.Assert.assertArrayEquals(box(95f, 40f, 190f, 90f), out[1], 0.01f)
     }
 
     @org.junit.Test
-    fun `이웃과 간격이 좁으면 위 아래 여백을 간격의 절반으로 줄인다`() {
-        val pads = OverlayFontPlan.verticalPads(listOf(box(0f, 0f, 100f, 40f), box(0f, 44f, 100f, 80f)), 0, 9f)
-        org.junit.Assert.assertEquals(9f, pads.first, 0.01f)
-        org.junit.Assert.assertEquals(2f, pads.second, 0.01f)
+    fun `번역하지 않는 글자는 자르지 않고 막만 비켜 간다`() {
+        // 두 줄짜리 막의 왼쪽 위에 번역하지 않는 조각이 걸쳤다: 아래를 버리지 않고 왼쪽만 내준다.
+        val obstacle = box(87f, 1445f, 115f, 1486f)
+        val out = OverlayFontPlan.resolveOverlaps(listOf(box(94f, 1445f, 903f, 1548f), obstacle), itemCount = 1)
+        org.junit.Assert.assertArrayEquals(box(115f, 1445f, 903f, 1548f), out[0], 0.01f)
+        org.junit.Assert.assertArrayEquals(obstacle, out[1], 0.01f)
     }
 
     @org.junit.Test
-    fun `오른쪽에 다른 막이 없으면 화면 끝까지 넓힐 수 있다`() {
-        val limits = OverlayFontPlan.growLimitsRight(listOf(box(0f, 0f, 100f, 40f), box(0f, 200f, 100f, 240f)), 1000f, 4f)
-        org.junit.Assert.assertEquals(1000f, limits[0], 0.01f)
+    fun `늘릴 수 있는 길이는 그 방향에서 가장 가까운 이웃까지`() {
+        val rect = box(100f, 100f, 200f, 140f)
+        val boxes = listOf(rect, box(300f, 120f, 400f, 160f), box(150f, 200f, 250f, 240f), box(0f, 0f, 90f, 90f))
+        org.junit.Assert.assertEquals(100f, OverlayFontPlan.freeSpace(boxes, 0, rect, Side.RIGHT, 1000f), 0.01f)
+        org.junit.Assert.assertEquals(60f, OverlayFontPlan.freeSpace(boxes, 0, rect, Side.BOTTOM, 1000f), 0.01f)
+        // 비스듬히 떨어진 이웃은 막지 않는다
+        org.junit.Assert.assertEquals(1000f, OverlayFontPlan.freeSpace(boxes, 0, rect, Side.LEFT, 1000f), 0.01f)
+        org.junit.Assert.assertEquals(30f, OverlayFontPlan.freeSpace(boxes, 0, rect, Side.BOTTOM, 1000f) { 0.5f }, 0.01f)
     }
 
     @org.junit.Test
-    fun `같은 줄 오른쪽에 막이 있으면 그 앞까지만 넓힌다`() {
-        val limits = OverlayFontPlan.growLimitsRight(listOf(box(0f, 0f, 100f, 40f), box(300f, 5f, 400f, 45f)), 1000f, 4f)
-        org.junit.Assert.assertEquals(296f, limits[0], 0.01f)
-        // 오른쪽 막은 더 오른쪽에 아무것도 없으니 끝까지
-        org.junit.Assert.assertEquals(1000f, limits[1], 0.01f)
-    }
-
-    @org.junit.Test
-    fun `세로로 거의 안 겹치는 막은 가로막지 않는다`() {
-        val limits = OverlayFontPlan.growLimitsRight(listOf(box(0f, 0f, 100f, 40f), box(300f, 38f, 400f, 78f)), 1000f, 4f)
-        org.junit.Assert.assertEquals(1000f, limits[0], 0.01f)
-    }
-
-    @org.junit.Test
-    fun `아래에 가로로 겹치는 막이 있으면 그 위까지만 늘린다`() {
-        val limits = OverlayFontPlan.growLimits(listOf(box(0f, 0f, 100f, 40f), box(10f, 60f, 90f, 100f)), 1000f, 4f)
-        org.junit.Assert.assertEquals(56f, limits[0], 0.01f)
-        org.junit.Assert.assertEquals(1000f, limits[1], 0.01f)
-    }
-
-    @org.junit.Test
-    fun `옆에 있는 막은 한계에 영향이 없다`() {
-        val limits = OverlayFontPlan.growLimits(listOf(box(0f, 0f, 100f, 40f), box(200f, 60f, 300f, 100f)), 1000f, 4f)
-        org.junit.Assert.assertEquals(1000f, limits[0], 0.01f)
+    fun `남는 높이는 줄 사이에 나누되 원문 줄 간격을 넘지 않는다`() {
+        val size = TextSize(height = 60f, lines = 3)
+        // 남는 8px을 두 틈에 4px씩
+        org.junit.Assert.assertEquals(1.3f, OverlayFontPlan.lineRatio(size, 20f, room = 68f, pitchPx = 40f), 0.001f)
+        org.junit.Assert.assertEquals(1.5f, OverlayFontPlan.lineRatio(size, 20f, room = 200f, pitchPx = 30f), 0.001f)
+        org.junit.Assert.assertEquals(1.1f, OverlayFontPlan.lineRatio(size, 20f, room = 50f, pitchPx = 30f), 0.001f)
     }
 }
 

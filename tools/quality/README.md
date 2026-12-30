@@ -72,4 +72,4 @@ python score.py sweep shots/sweep out/new-sweep-0.jsonl
 
 상태 표시줄 · 주소창 글은 채점하지 않지만 앱에는 그대로 들어간다. "나빠지지 않음"의 한도는 `score.py`의 `FLOOR`와 측정 오차 2배 중 큰 쪽이다. 시간은 "전체"의 p50만 보고, 적힌 값은 기준의 10%다.
 
-막 계산은 앱의 `fitBox`를 부르지만, 그 앞 상자 준비는 `OverlayResult` 안에 있어 `OverlayProbe.kt`에 옮겨 적었다. `OverlayResult`를 바꾸면 같이 고친다.
+막 계산은 앱의 `planOverlay`를 그대로 부른다(`OverlayProbe.kt`). 말줄임표로 줄인 막도 "잘림"으로 센다.

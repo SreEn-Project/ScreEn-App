@@ -38,75 +38,77 @@ object OverlayFontPlan {
         return raw.map { r -> (r ?: base).coerceIn(minPx, maxPx) }
     }
 
-    /** 막이 아래 막과 겹치는 지점을 지나 늘어날 때까지 더 줄여 볼 수 있는 한계 (목표 크기 대비, #215). */
+    /** 막을 더 늘릴 수 없을 때 먼저 줄여 볼 한계 (목표 크기 대비, #215). 그래도 넘치면 최소 크기까지 줄인다. */
     const val CONSTRAINED_FLOOR = 0.55f
 
     /**
-     * 가로로 많이 겹치는 두 영역이 세로로도 겹치면(기울어진 줄 · 인식 상자가 서로 파고듦) 겹친 구간의 가운데를 경계로 잘라
-     * 막끼리 덮지 않게 한다 (#230). 영역은 (left, top, right, bottom) 픽셀. 잘린 높이가 [MIN_SLICE_PX]보다 작아지면 그 쌍은 그대로 둔다.
+     * 서로 겹치는 두 영역(기울어진 줄 · 인식 상자가 서로 파고듦)을 겹친 구간의 가운데에서 잘라 막끼리 덮지 않게 한다 (#230).
+     * 위아래 · 좌우 중 덜 잃는 쪽으로 자른다. [itemCount]번부터는 번역하지 않는 글자라 자르지 않고 막 쪽만 비켜 간다.
+     * 영역은 (left, top, right, bottom) 픽셀. 어느 쪽으로 잘라도 [MIN_SLICE_PX]보다 얇아지면 그 쌍은 그대로 둔다.
      */
-    fun resolveOverlaps(boxes: List<FloatArray?>): List<FloatArray?> {
+    fun resolveOverlaps(boxes: List<FloatArray?>, itemCount: Int = boxes.size): List<FloatArray?> {
         val out = boxes.map { it?.copyOf() }
-        val order = out.indices.filter { out[it] != null }.sortedBy { out[it]!![1] }
-        for (x in order.indices) {
-            for (y in x + 1 until order.size) {
-                val a = out[order[x]]!!
-                val b = out[order[y]]!!
-                val overlapX = minOf(a[2], b[2]) - maxOf(a[0], b[0])
-                val narrower = minOf(a[2] - a[0], b[2] - b[0])
-                if (overlapX <= narrower * 0.3f) continue
-                val top = maxOf(a[1], b[1])
-                val bottom = minOf(a[3], b[3])
-                if (bottom <= top) continue
-                val mid = (top + bottom) / 2f
-                // a가 위쪽(top이 작음)이다. 위 막은 아래를, 아래 막은 위를 자른다.
-                if (mid - a[1] < MIN_SLICE_PX || b[3] - mid < MIN_SLICE_PX) continue
-                a[3] = minOf(a[3], mid)
-                b[1] = maxOf(b[1], mid)
+        for (i in 0 until itemCount) {
+            for (j in i + 1 until out.size) {
+                val a = out[i] ?: continue
+                val b = out[j] ?: continue
+                if (!overlaps(a, b)) continue
+                val cuts = if (j < itemCount) {
+                    listOf(0, 1).map { axis ->
+                        val mid = (maxOf(a[axis], b[axis]) + minOf(a[axis + 2], b[axis + 2])) / 2f
+                        val aFirst = a[axis] + a[axis + 2] <= b[axis] + b[axis + 2]
+                        val (first, second) = if (aFirst) a to b else b to a
+                        val cutFirst = first.copyOf().also { it[axis + 2] = mid }
+                        val cutSecond = second.copyOf().also { it[axis] = mid }
+                        if (aFirst) cutFirst to cutSecond else cutSecond to cutFirst
+                    }
+                } else {
+                    listOf(0, 1).flatMap { axis ->
+                        listOf(
+                            a.copyOf().also { it[axis] = b[axis + 2] } to b,
+                            a.copyOf().also { it[axis + 2] = b[axis] } to b,
+                        )
+                    }
+                }
+                val best = cuts
+                    .filter { (x, y) -> listOf(x, y).all { it[2] - it[0] >= MIN_SLICE_PX && it[3] - it[1] >= MIN_SLICE_PX } }
+                    .maxByOrNull { (x, y) -> areaOf(x) + areaOf(y) } ?: continue
+                best.first.copyInto(a)
+                best.second.copyInto(b)
             }
         }
         return out
     }
 
+    private fun overlaps(a: FloatArray, b: FloatArray) = a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]
+
+    private fun areaOf(a: FloatArray) = (a[2] - a[0]) * (a[3] - a[1])
+
     const val MIN_SLICE_PX = 6f
 
     /**
-     * [index]번 영역의 위 · 아래 여백(px). 가로로 겹치는 이웃과의 간격이 좁으면 간격의 절반까지만 붙여 서로 겹치지 않게 한다 (#230).
-     * 이웃이 없으면 [pad]. 영역은 (left, top, right, bottom) 픽셀.
+     * [rect]([index]번 영역)를 [side] 쪽으로 다른 영역에 닿지 않고 늘릴 수 있는 길이(px). [max]를 넘지 않는다.
+     * [share]는 그 이웃과의 간격 중 이 영역이 쓸 몫이다. 이미 겹친 영역이 있으면 더 덮지 않게 0.
      */
-    fun verticalPads(boxes: List<FloatArray?>, index: Int, pad: Float): Pair<Float, Float> {
-        val a = boxes[index] ?: return pad to pad
-        var top = pad
-        var bottom = pad
+    fun freeSpace(
+        boxes: List<FloatArray?>,
+        index: Int,
+        rect: FloatArray,
+        side: Side,
+        max: Float,
+        share: (Int) -> Float = { 1f },
+    ): Float {
+        val cross = 1 - side.axis
+        var free = max.coerceAtLeast(0f)
         for ((j, b) in boxes.withIndex()) {
             if (j == index || b == null) continue
-            if (minOf(a[2], b[2]) - maxOf(a[0], b[0]) <= 0f) continue
-            if (b[3] <= a[1] + (a[3] - a[1]) / 2f && b[1] < a[1]) {
-                top = minOf(top, (a[1] - b[3]).coerceAtLeast(0f) / 2f)
-            } else if (b[1] >= a[1] + (a[3] - a[1]) / 2f && b[3] > a[3]) {
-                bottom = minOf(bottom, (b[1] - a[3]).coerceAtLeast(0f) / 2f)
-            }
+            if (b[cross] >= rect[cross + 2] || b[cross + 2] <= rect[cross]) continue
+            val distance = if (side.forward) b[side.axis] - rect[side.axis + 2] else rect[side.axis] - b[side.axis + 2]
+            val behind = if (side.forward) b[side.axis + 2] <= rect[side.axis] else b[side.axis] >= rect[side.axis + 2]
+            if (!behind) free = minOf(free, distance.coerceAtLeast(0f) * share(j))
         }
-        return top to bottom
+        return free
     }
-
-    /**
-     * 막마다 아래로 늘릴 수 있는 한계(y, px). 가로로 겹치는 막 중 바로 아래(위쪽이 이 막 중간보다 아래)에 있는
-     * 가장 가까운 막의 위쪽 − [gapPx]. 없으면 [screenHeightPx]. 영역은 (left, top, right, bottom) 픽셀.
-     */
-    fun growLimits(boxes: List<FloatArray?>, screenHeightPx: Float, gapPx: Float): List<Float> =
-        boxes.mapIndexed { i, a ->
-            if (a == null) return@mapIndexed screenHeightPx
-            var limit = screenHeightPx
-            val mid = (a[1] + a[3]) / 2f
-            for ((j, b) in boxes.withIndex()) {
-                if (j == i || b == null) continue
-                val overlapX = minOf(a[2], b[2]) - maxOf(a[0], b[0])
-                if (overlapX <= 0f || b[1] <= mid) continue
-                limit = minOf(limit, maxOf(b[1] - gapPx, a[3]))
-            }
-            limit
-        }
 
     /** 막을 옆으로 넓혀도 원래 너비의 이 배수까지만. 인식 안 된 그림 · 단추 위로 넘어가지 않게 한다 (#230). */
     const val MAX_WIDEN_RATIO = 1.5f
@@ -129,24 +131,22 @@ object OverlayFontPlan {
         return maxOf(minOf(neighborLimit, column, widened), a[2])
     }
 
+    /** 달리 들어갈 방법이 없을 때 막을 넓힐 수 있는 한계 (원래 너비의 배수, Q05). */
+    const val MAX_RESCUE_WIDEN_RATIO = 3f
+
+    /** 번역문 줄 간격(글자 크기 대비). 한글은 자연히 영어보다 면적을 더 써서, 간격을 좁혀 글자를 더 크게 둔다 (#230). */
+    const val LINE_HEIGHT_RATIO = 1.1f
+    const val MAX_LINE_RATIO = 1.7f
+
     /**
-     * 막마다 오른쪽으로 늘릴 수 있는 한계(x, px) (#226). 세로로 이 막과 겹치는 막 중 오른쪽에 있는 가장 가까운 막의
-     * 왼쪽 − [gapPx]. 없으면 [screenWidthPx]. 영역은 (left, top, right, bottom) 픽셀. 한계는 막의 현재 오른쪽보다 작지 않다.
+     * 글자 크기를 정한 뒤([LINE_HEIGHT_RATIO]로 잰 [size]) 남는 높이([room] − 글 높이)를 줄 사이에 나눠 간격을 벌린다 (#230).
+     * 원문 줄 간격([pitchPx])과 [MAX_LINE_RATIO]배를 넘지 않는다.
      */
-    fun growLimitsRight(boxes: List<FloatArray?>, screenWidthPx: Float, gapPx: Float): List<Float> =
-        boxes.mapIndexed { i, a ->
-            if (a == null) return@mapIndexed screenWidthPx
-            var limit = screenWidthPx
-            val height = a[3] - a[1]
-            for ((j, b) in boxes.withIndex()) {
-                if (j == i || b == null) continue
-                val overlapY = minOf(a[3], b[3]) - maxOf(a[1], b[1])
-                // 세로로 충분히 겹치고(막 높이의 30% 이상) 오른쪽에 있는 막만 가로막는다.
-                if (overlapY < height * 0.3f || b[2] <= a[2] || b[0] < a[0]) continue
-                limit = minOf(limit, maxOf(b[0] - gapPx, a[2]))
-            }
-            maxOf(limit, a[2])
-        }
+    internal fun lineRatio(size: TextSize, fontPx: Float, room: Float, pitchPx: Float): Float {
+        if (size.lines < 2 || room <= size.height) return LINE_HEIGHT_RATIO
+        val spread = LINE_HEIGHT_RATIO + (room - size.height) / (size.lines - 1) / fontPx
+        return minOf(spread, pitchPx / fontPx, MAX_LINE_RATIO).coerceAtLeast(LINE_HEIGHT_RATIO)
+    }
 
     /** 영역 너비가 화면의 이 비율 이하인 한 줄은 라벨(버튼 · 앱 이름)로 보고 가운데 정렬한다 (#215). */
     const val LABEL_MAX_WIDTH_RATIO = 0.5f
@@ -154,4 +154,12 @@ object OverlayFontPlan {
     /** 번역문을 가운데 정렬할지. 여러 줄이거나 넓은 한 줄은 원문처럼 왼쪽 정렬이 자연스럽다. */
     fun centered(originalLines: Int, widthRatio: Float): Boolean =
         originalLines <= 1 && widthRatio <= LABEL_MAX_WIDTH_RATIO
+}
+
+/** 막을 늘리는 방향. [axis]는 0 가로 · 1 세로, [forward]면 오른쪽 · 아래. */
+enum class Side(val axis: Int, val forward: Boolean) {
+    LEFT(0, false),
+    TOP(1, false),
+    RIGHT(0, true),
+    BOTTOM(1, true),
 }

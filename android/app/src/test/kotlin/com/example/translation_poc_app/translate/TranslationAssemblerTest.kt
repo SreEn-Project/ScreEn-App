@@ -1,5 +1,6 @@
 package com.example.translation_poc_app.translate
 
+import com.example.translation_poc_app.ocr.Box
 import com.example.translation_poc_app.ocr.OcrBlock
 import com.example.translation_poc_app.ocr.OcrLine
 import org.junit.Assert.assertEquals
@@ -147,5 +148,30 @@ class TranslationAssemblerTest {
         val partial = TranslationAssembler.assemblePartial(blocks, listOf(null, ok("고마워", "ja")), EngineId.ML_KIT, "ko")!!
         assertEquals(listOf("ありがとう"), partial.items.map { it.original })
         assertEquals(1, partial.skipped)
+    }
+
+    @Test
+    fun `세로쓰기는 세 글자 이상이면서 긴 줄이 과반일 때`() {
+        assertEquals(true, isVertical(listOf(Box(651, 332, 697, 1064) to 15)))
+        // 한 글자 "l"은 폭보다 길어도 세로쓰기가 아니다
+        assertEquals(false, isVertical(listOf(Box(0, 0, 10, 40) to 1)))
+        assertEquals(false, isVertical(listOf(Box(103, 1174, 973, 1212) to 21)))
+        assertEquals(false, isVertical(emptyList()))
+    }
+
+    @Test
+    fun `한 줄이 두 조각으로 읽혀도 한 줄로 센다`() {
+        val rows = visualLines(listOf(Box(500, 102, 900, 140), Box(100, 100, 480, 141), Box(100, 163, 600, 200)), vertical = false)
+        assertEquals(listOf(Box(100, 100, 900, 141), Box(100, 163, 600, 200)), rows)
+        assertEquals(2, visualLines(listOf(Box(651, 332, 697, 1064), Box(559, 326, 609, 1067)), vertical = true).size)
+    }
+
+    @Test
+    fun `가운데 정렬은 가운데가 맞고 왼쪽이 어긋난 여러 줄`() {
+        // 자료 ja_body-b의 가운데 정렬 문단
+        assertEquals(true, isCentered(listOf(Box(103, 1174, 973, 1212), Box(148, 1237, 907, 1275))))
+        assertEquals(false, isCentered(listOf(Box(44, 1174, 973, 1212), Box(44, 1237, 500, 1275))))
+        assertEquals(false, isCentered(listOf(Box(44, 1174, 973, 1212), Box(44, 1237, 975, 1275))))
+        assertEquals(false, isCentered(listOf(Box(44, 1174, 973, 1212))))
     }
 }
