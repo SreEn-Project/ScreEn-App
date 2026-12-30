@@ -64,7 +64,7 @@ object OcrLineFusion {
                 when {
                     lines.isEmpty() -> null
                     lines.size == block.lines.size -> block
-                    else -> block.copy(text = lines.joinToString("\n") { it.text }, lines = lines)
+                    else -> block.keeping(lines)
                 }
             }
         }

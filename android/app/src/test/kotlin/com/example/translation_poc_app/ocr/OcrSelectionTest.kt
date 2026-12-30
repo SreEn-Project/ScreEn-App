@@ -134,6 +134,21 @@ class OcrSelectionTest {
     }
 
     @Test
+    fun `첫 읽기가 아주 느린 화면은 확실하게 읽었으면 확인하지 않는다`() {
+        val sure = read("Artemis crew returns safely to Earth" to 0.86f)
+        val slow = OcrSelection.SLOW_FIRST_READ_MS + 1
+        // 동영상이 도는 화면(첫 읽기 6.1초)에서는 확인에 36초가 걸렸다
+        assertFalse(OcrSelection.shouldConfirm(sure, Script.KOREAN, 6_100, fullRead = true))
+        // 글이 많은 정지 화면(4.3초)은 전처럼 확인한다
+        assertTrue(OcrSelection.shouldConfirm(sure, Script.KOREAN, 4_300, fullRead = true))
+        // 느려도 확실하지 않으면 확인한다
+        assertTrue(OcrSelection.shouldConfirm(read("设置已经保存到您的账户中" to 0.62f), Script.CHINESE, slow, fullRead = true))
+        assertTrue(OcrSelection.shouldConfirm(read("बैटरी सेटिंग बदलें और सहेजें" to 0.95f), Script.DEVANAGARI, slow, fullRead = true))
+        // 바뀐 곳만 읽을 때는 시간과 상관없이 확실하면 끝낸다
+        assertFalse(OcrSelection.shouldConfirm(sure, Script.KOREAN, 500, fullRead = false))
+    }
+
+    @Test
     fun `데바나가리로 먼저 읽은 화면은 언제나 나머지로 확인한다`() {
         assertFalse(OcrSelection.canStop(read("बैटरी सेटिंग बदलें और सहेजें" to 0.95f), Script.DEVANAGARI))
         assertFalse(OcrSelection.canStop(read("Battery settings and storage" to 0.95f), Script.DEVANAGARI))

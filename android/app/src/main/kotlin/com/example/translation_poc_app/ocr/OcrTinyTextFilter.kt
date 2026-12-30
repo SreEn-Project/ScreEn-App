@@ -37,7 +37,7 @@ object OcrTinyTextFilter {
         when {
             kept.isEmpty() -> null
             kept.size == block.lines.size -> block
-            else -> block.copy(text = kept.joinToString("\n") { it.text }, lines = kept)
+            else -> block.keeping(kept)
         }
     }
 

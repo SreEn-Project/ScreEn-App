@@ -46,19 +46,18 @@ object OcrBlockMerger {
     fun merge(raw: List<OcrBlock>): List<OcrBlock> {
         val input = splitLoose(raw.map(::orderVertical))
         if (input.size < 2) return input
-        val blocks = absorbContained(input)
-        if (blocks.size < 2) return blocks
+        val absorbed = absorbContained(input)
+        if (absorbed.size < 2) return absorbed
+        // 가른 조각과 줄을 뺀 블록은 원래 순서가 위아래 순서와 다를 수 있다.
+        val blocks = if (absorbed.any { it.bounds == null }) absorbed else absorbed.sortedBy { it.bounds!!.top }
         // 이 화면의 문단 줄 간격을 재서, 잴 수 있으면 넓은 간격의 한도를 거기에 맞춘다 (#223).
         val pitch = paragraphPitch(gapRatios(blocks))
         val wideLimit = pitch?.let { (it * PITCH_TOLERANCE).coerceIn(MAX_GAP_RATIO, MAX_WIDE_GAP_RATIO) } ?: MAX_WIDE_GAP_RATIO
         val result = mutableListOf<OcrBlock>()
         for (block in blocks) {
-            val last = result.lastOrNull()
-            if (last != null && continues(last, block, wideLimit)) {
-                result[result.lastIndex] = join(last, block)
-            } else {
-                result += block
-            }
+            // 옆 단이나 아이콘의 글이 사이에 낄 수 있어 바로 앞 블록만 보지 않고, 이어지는 것 중 가장 가까운 위 블록을 찾는다 (Q21).
+            val above = result.indices.filter { continues(result[it], block, wideLimit) }.maxByOrNull { result[it].bounds!!.bottom }
+            if (above != null) result[above] = join(result[above], block) else result += block
         }
         return result
     }
@@ -79,7 +78,7 @@ object OcrBlockMerger {
             val a = block.lines[i - 1]
             val b = block.lines[i]
             val label = i == 1 && a.bounds != null && b.bounds != null && labelAbove(a.bounds.toBox(), a.text, b.bounds.toBox())
-            if (menu || label || looseBetween(a, b)) pieces += mutableListOf(b) else pieces.last() += b
+            if (menu || label || isTime(a.text) || isTime(b.text) || looseBetween(a, b)) pieces += mutableListOf(b) else pieces.last() += b
         }
         if (pieces.size == 1) listOf(block) else pieces.map { lines ->
             val rects = lines.mapNotNull { it.bounds }
@@ -193,11 +192,13 @@ object OcrBlockMerger {
     ): Boolean {
         if (lineHeightA <= 0 || lineHeightB <= 0) return false
         // 대사 위의 화자 이름 · 본문 위의 짧은 제목은 따로 번역한다 (#256).
-        if (!textA.trim().contains('\n') && labelAbove(a, textA, b)) return false
+        if (!textA.trim().contains('\n') && labelAbove(a, textA, firstLineB)) return false
         // 단어 하나뿐인 줄끼리는 문단이 아니라 단어표 · 목록의 행이다 (영어 단어장 등). 각각 따로 번역한다 (#232).
         val lastA = textA.trimEnd().substringAfterLast('\n').trim()
         val firstB = textB.trimStart().substringBefore('\n').trim()
         if (isSingleLatinWord(lastA) && isSingleLatinWord(firstB)) return false
+        // 제목 아래의 "31分前"은 제목의 끝이 아니라 따로인 정보다 (Q20).
+        if (isTime(lastA) || isTime(firstB)) return false
         if (menuItems(textA, a, textB, b)) return false
         val avg = (lineHeightA + lineHeightB) / 2f
         val gap = b.top - a.bottom
@@ -208,7 +209,9 @@ object OcrBlockMerger {
         val sameSize = heightRatio >= SAME_SIZE_RATIO || sameSizeByShape(lastLineA.height, lastA, firstLineB.height, firstB)
         if (!sameSize && heightRatio < MIN_HEIGHT_RATIO) return false
         val centered = centered(lastLineA, firstLineB, avg)
-        if (!centered && kotlin.math.abs(a.left - b.left) > avg * MAX_LEFT_SHIFT_RATIO) return false
+        // 첫 줄에만 화살표 · 글머리표가 붙은 문단은 블록의 왼쪽이 아니라 마지막 줄의 왼쪽이 맞는다 (Q21).
+        val shift = minOf(kotlin.math.abs(a.left - b.left), kotlin.math.abs(lastLineA.left - firstLineB.left))
+        if (!centered && shift > avg * MAX_LEFT_SHIFT_RATIO) return false
         // 가로로 충분히 겹쳐야 같은 단(column)이다.
         val overlap = minOf(a.right, b.right) - maxOf(a.left, b.left)
         if (overlap < minOf(a.width, b.width) * 0.5f) return false
@@ -264,6 +267,11 @@ object OcrBlockMerger {
     private fun menuLine(line: String, box: Box): Boolean =
         line.firstOrNull()?.isUpperCase() == true && line.split(' ').size <= MAX_MENU_WORDS &&
             box.width < box.height * MIN_CENTERED_WIDTH_RATIO && OcrScriptSplitter.kindOf(line) == OcrScriptSplitter.Kind.LATIN
+
+    /** 줄 전체가 한중일 말로 쓴 지난 시각인가 ("31分前", "59 31分前 NEW", "6小时前", "3분 전"). 앞에 댓글 수가 붙어 있어도 된다. */
+    private fun isTime(line: String): Boolean = TIME_AGO.matches(line.trim())
+
+    private val TIME_AGO = Regex("(?:[コ口ロ□]?\\s?\\d+\\s+)?\\d+\\s?(?:秒|分|時間|日|週間|か月|ヶ月|年|秒钟|分钟|小时|个小时|天|周|个月|秒鐘|分鐘|小時|個小時|週|個月|초|분|시간|일|주|개월|년)\\s?(?:前|전)(?:に?更新)?(?:\\s*\\(?NEW\\)?)?")
 
     private fun isSingleLatinWord(line: String): Boolean =
         line.isNotEmpty() && line.none { it.isWhitespace() } && OcrScriptSplitter.kindOf(line) == OcrScriptSplitter.Kind.LATIN

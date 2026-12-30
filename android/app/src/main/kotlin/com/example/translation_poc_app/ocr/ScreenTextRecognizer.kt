@@ -296,11 +296,12 @@ class ScreenTextRecognizer(
         // 읽는 동안 다른 화면이 바꿔도 이 읽기 안에서는 같은 값을 쓴다.
         val lead = lastWinner
         val first = if (auto) setOf(lead) else OcrSelection.scriptsFor(sourceLanguage)
+        val firstFrom = android.os.SystemClock.elapsedRealtime()
         var results = readWith(image, first, factor, referenceHeight)
+        val firstMs = android.os.SystemClock.elapsedRealtime() - firstFrom
         var shown = false
-        // 먼저 보여 줄 수 있으면(화면 전체 읽기) 언제나 나머지 인식기로 확인한다: 아주 확실하게 읽은 인식기도 모르는 문자의 줄은 흔적 없이 빠뜨린다.
-        // 바뀐 곳만 읽을 때는 확인이 그대로 기다림이 되므로 아주 확실하면 끝낸다 (Q06).
-        if (auto && (onProvisional != null || !OcrSelection.canStop(results[0].raw, lead))) {
+        // 아주 확실하게 읽은 인식기도 모르는 문자의 줄은 흔적 없이 빠뜨리므로, 먼저 보여 주고 나머지 인식기로 확인한다 (Q06). 첫 읽기가 아주 느렸으면 하지 않는다 (Q17).
+        if (auto && OcrSelection.shouldConfirm(results[0].raw, lead, firstMs, fullRead = onProvisional != null)) {
             val trusted = OcrSelection.isTrusted(results[0].raw, lead)
             if (trusted && onProvisional != null && results[0].filtered.blocks.isNotEmpty()) {
                 onProvisional(results[0].filtered)
@@ -653,7 +654,7 @@ private fun Text.toBlocks(factor: Float): List<OcrBlock> = textBlocks.flatMap { 
     // 가로로 멀리 떨어진 낱말이 한 줄로 묶였으면 가른다 (#213). 가른 줄은 각각 별도 블록이다.
     val pieces = block.lines.map { line ->
         val words = line.elements.mapNotNull { e -> e.boundingBox?.let { OcrWord(e.text, Box(it.left, it.top, it.right, it.bottom)) } }
-        val groups = if (words.size == line.elements.size) OcrLineSplitter.split(words) else listOf(words)
+        val groups = if (words.size == line.elements.size) OcrLineSplitter.split(line.elements.flatMapIndexed { i, e -> numbersApart(e, words[i]) }) else listOf(words)
         if (groups.size < 2) {
             listOf(lineOf(line.text, line.boundingBox, line.confidence))
         } else {
@@ -668,6 +669,13 @@ private fun Text.toBlocks(factor: Float): List<OcrBlock> = textBlocks.flatMap { 
     } else {
         pieces.flatten().map { OcrBlock(it.text, it.bounds, listOf(it), language) }
     }
+}
+
+/** 숫자 둘이 한 낱말로 붙었으면 나눈다 (Q20). 글자마다의 상자가 없거나 나눌 곳이 없으면 [word] 그대로. */
+private fun numbersApart(element: Text.Element, word: OcrWord): List<OcrWord> {
+    val symbols = element.symbols.mapNotNull { s -> s.boundingBox?.let { OcrWord(s.text, Box(it.left, it.top, it.right, it.bottom)) } }
+    if (symbols.size != element.symbols.size || symbols.joinToString("") { it.text } != word.text) return listOf(word)
+    return OcrLineSplitter.splitNumbers(symbols).takeIf { it.size > 1 } ?: listOf(word)
 }
 
 private suspend fun <T> Task<T>.await(): T = suspendCancellableCoroutine { cont ->

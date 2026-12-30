@@ -7,7 +7,10 @@ package com.example.translation_poc_app.ocr
 object OcrCleaner {
 
     /** 글자(문자)가 하나도 없는 줄 — 기호 · 숫자뿐 — 은 번역할 게 없다. */
-    fun isNoiseLine(text: String): Boolean = text.none { Character.isLetter(it) }
+    fun isNoiseLine(text: String): Boolean = text.none { Character.isLetter(it) } || ICON_COUNT.matches(text.trim())
+
+    /** 말풍선 같은 아이콘을 글자로 읽은 댓글 수 ("コ181", Q20). */
+    private val ICON_COUNT = Regex("[コ口ロ□]\\s?\\d+")
 
     /** 줄 안의 반복 공백 · 제어 문자를 정리한다. */
     fun cleanText(text: String): String =
@@ -23,7 +26,7 @@ object OcrCleaner {
         when {
             kept.isEmpty() -> null
             kept.size == block.lines.size && kept.zip(block.lines).all { (k, o) -> k.text == o.text } -> block
-            else -> block.copy(text = kept.joinToString("\n") { it.text }, lines = kept)
+            else -> block.keeping(kept)
         }
     }
 }

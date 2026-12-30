@@ -10,7 +10,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  * - ML Kit은 영어를 중간 언어로 쓴다: 영어가 아닌 두 언어 사이는 영어 모델도 필요하다.
  * - 모델이 없을 때: [autoDownload]면 내려받고 번역, 아니면 [TranslationError.ModelNotDownloaded].
  */
-class MlKitTranslationEngine(
+class MlKitTranslationEngine internal constructor(
     private val backend: OnDeviceBackend = MlKitOnDeviceBackend(),
     private val autoDownload: Boolean = true,
     private val downloadPolicy: ModelDownloadPolicy = ModelDownloadPolicy(),
@@ -20,6 +20,8 @@ class MlKitTranslationEngine(
     private val downloadTimeoutMs: Long = DOWNLOAD_TIMEOUT_MS,
     /** 번역하다 모델을 받기 시작할 때 한 번 불린다 (받는 중 안내용). 받을 언어 코드 목록을 준다. */
     private val onDownloadStart: ((List<String>) -> Unit)? = null,
+    /** 앱에서는 늘 [PROCESS_GATE]다. 테스트만 바꾼다. */
+    private val loadGate: FirstRunGate = PROCESS_GATE,
 ) : TranslationEngine {
 
     override val id = EngineId.ML_KIT
@@ -58,7 +60,7 @@ class MlKitTranslationEngine(
             }
             if (downloaded == null) return@guard EngineResult.Err(TranslationError.Network)
         }
-        val translated = backend.translate(request.text, source, target)
+        val translated = loadGate.run { backend.translate(request.text, source, target) }
         EngineResult.Ok(TranslationResult(translated, source, target, id))
     }
 
@@ -98,6 +100,10 @@ class MlKitTranslationEngine(
 
     companion object {
         private const val PIVOT = "en"
+
+        /** ML Kit 네이티브는 프로세스에 하나라 엔진이 여럿이어도 함께 쓴다. */
+        private val PROCESS_GATE = FirstRunGate()
+
         // 실측(Wi-Fi 2.4GHz): ko→en 약 27~34초, ko→ja 약 45~67초(영어 중간 모델까지 약 79MB). 60초는 일본어에서 모자랐다.
         private const val DOWNLOAD_TIMEOUT_MS = 180_000L
 

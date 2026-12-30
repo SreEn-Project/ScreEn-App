@@ -167,6 +167,20 @@ object OcrSelection {
         script != Script.DEVANAGARI && isTrusted(raw, script) && Mix(raw).confidence >= MIN_TRUSTED_CONFIDENCE
 
     /**
+     * 첫 읽기가 이보다 오래 걸렸으면 기기가 바쁜 것이다(동영상 재생 등). 에뮬레이터 실측: 정지 화면은 글이 많아도 4.3초 이하,
+     * 배경 동영상이 도는 화면은 6.1초였고 나머지 인식기로 확인하는 데 36초가 걸렸다 (Q17).
+     */
+    const val SLOW_FIRST_READ_MS = 5_000L
+
+    /**
+     * 첫 결과 뒤에 나머지 인식기로 확인할지. 화면 전체 읽기([fullRead])는 먼저 보여 줄 수 있으므로 언제나 확인하되,
+     * 첫 읽기([firstMs])가 아주 느렸고 결과가 확실하면([canStop]) 다른 문자의 줄을 놓칠 수 있어도 거기서 끝낸다 (Q17).
+     * 바뀐 곳만 읽을 때는 확인이 그대로 기다림이 되므로 확실하면 끝낸다.
+     */
+    fun shouldConfirm(raw: List<OcrBlock>, script: Script, firstMs: Long, fullRead: Boolean): Boolean =
+        !canStop(raw, script) || (fullRead && firstMs <= SLOW_FIRST_READ_MS)
+
+    /**
      * 믿기 어려운 데바나가리 결과에서 제 문자를 제대로 읽은 줄만 남긴다. 다른 문자가 섞인 화면이면 힌디어 줄은 살리고,
      * 모르는 문자를 힌디어처럼 읽은 줄과 로마자 줄(다른 인식기가 더 정확하다)은 버린다 (Q13).
      */
@@ -175,7 +189,7 @@ object OcrSelection {
             val mix = Mix(listOf(block.copy(lines = listOf(line))))
             line.confidence >= MIN_INDIC_CONFIDENCE && mix.indic > 0 && mix.indic * 2 >= mix.letters
         }
-        if (lines.isEmpty()) null else block.copy(text = lines.joinToString("\n") { it.text }, lines = lines)
+        if (lines.isEmpty()) null else block.keeping(lines)
     }
 
     /** 한중일 인식기가 모두 제대로 읽지 못했으나 무언가 있기는 한가. 데바나가리 인식기까지 돌려 볼 때다 (Q13). */
@@ -191,7 +205,7 @@ object OcrSelection {
         when {
             kept.isEmpty() -> null
             kept.size == block.lines.size -> block
-            else -> block.copy(text = kept.joinToString("\n") { it.text }, lines = kept)
+            else -> block.keeping(kept)
         }
     }
 
