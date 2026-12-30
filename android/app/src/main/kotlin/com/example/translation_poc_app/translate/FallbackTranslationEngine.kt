@@ -17,6 +17,12 @@ class FallbackTranslationEngine(
 
     override fun supports(language: String) = primary.supports(language) || fallback.supports(language)
 
+    override fun supportsPair(source: String, target: String) =
+        primary.supportsPair(source, target) || fallback.supportsPair(source, target)
+
+    override fun engineFor(source: String, target: String): EngineId =
+        (if (primary.supportsPair(source, target)) primary else fallback).engineFor(source, target)
+
     override suspend fun translate(request: TranslationRequest): EngineResult<TranslationResult> {
         val first = primary.translate(request)
         if (first is EngineResult.Ok) return first

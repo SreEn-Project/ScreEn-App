@@ -11,10 +11,10 @@ Everything drawn over other apps: the floating button and its bubble menu, regio
 |------|-------------|
 | `OverlayController.kt` | One per service session: button gestures, settings subscription, translation jobs, result windows, auto-translate watcher, word flow |
 | `OverlayWindow.kt` | A single overlay window with its own lifecycle and saved-state owner; root view and button gesture detection |
-| `OverlayResult.kt` | Draws translations over the original text on masks |
+| `OverlayResult.kt` | Draws translations over the original text on black masks |
 | `OverlayFit.kt` | `planOverlay`: place and font size of every mask (pure) |
 | `OverlayFontPlan.kt` | Font size, overlap, free space and line spacing rules (pure) |
-| `OverlayMaskColors.kt` | Mask and text color from the sampled background, with the contrast check (pure, D-105) |
+| `OverlayWrap.kt` | `wrapWords`: breaks Korean lines at spaces (pure) |
 | `OverlayHint.kt` | Where the "tap to close" hint may go (pure) |
 | `ResultSheet.kt` | Bottom sheet for list / paragraph results and failure messages |
 | `RegionPicker.kt` | Full-screen drag or edit of the capture region |
@@ -33,8 +33,9 @@ Everything drawn over other apps: the floating button and its bubble menu, regio
 - Manipulate windows on the main thread only.
 - Hide our own windows before capture by setting window alpha to 0 (`OverlayWindow.setHidden`); making the root view invisible flashes a black box.
 - A pass-through result layer must stay at reduced window alpha, or the app behind stops receiving touches (Android 12+).
-- Mask colors over the original text follow the screen (`MaskColors`, D-105) and stay out of `TranslatedItem`: auto translate compares items to detect an unchanged screen.
-- Other colors come from `OverlayTheme.colors` (`res/values`, `res/values-night`); match [design.md](../../../../../../../../../docs/design.md). No Material components.
+- Masks over the original text are always black with white text; light masks let the original show through (D-106).
+- Android breaks Korean between any two syllables. Draw `OverlayPlacement.text`, which already has the line breaks, not the raw translation.
+- Colors come from `OverlayTheme.colors` (`res/values`, `res/values-night`); match [design.md](../../../../../../../../../docs/design.md). No Material components.
 - Icons come from a subset font; adding a `Symbol` requires rebuilding `res/font/material_symbols_rounded.ttf` (D-025).
 - User-visible strings go in `res/values` and `res/values-ko`.
 

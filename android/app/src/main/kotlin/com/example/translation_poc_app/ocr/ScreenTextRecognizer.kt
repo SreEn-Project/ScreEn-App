@@ -66,8 +66,8 @@ class ScreenTextRecognizer(
 
     /**
      * [sourceLanguage]에 맞는 인식기로 읽는다 (null = 자동, [OcrSelection.scriptsFor]).
-     * 자동 모드는 직전에 잘 읽은 인식기 하나로 먼저 읽고, 결과가 미덥지 않을 때만 나머지를 병렬로
-     * 돌려 가장 잘 읽은 걸 고른다. 신뢰도 낮은 줄은 뺀다.
+     * 자동 모드는 직전에 잘 읽은 인식기 하나로 먼저 읽는다. 아주 확실하지 않으면 나머지를 병렬로 돌려 줄마다 가장 잘 읽은 걸 고르고,
+     * 한중일이 아니면 데바나가리 인식기까지 돌린다. 신뢰도 낮은 줄은 뺀다.
      *
      * [incremental]이면(자동 번역) 직전에 읽은 화면과 견줘 바뀐 영역만 다시 읽고 나머지 블록은 이전 결과를 쓴다 (#43).
      * 비교할 수 없거나 너무 많이 바뀌었으면 통째로 읽는다.
@@ -210,7 +210,9 @@ class ScreenTextRecognizer(
             for (line in lines) {
                 ensureActive()
                 try {
-                    val (text, score) = reader.read(bitmap, line.bounds!!, line.text) ?: continue
+                    val box = line.bounds!!
+                    val column = OcrVertical.isColumn(Box(box.left, box.top, box.right, box.bottom), line.text)
+                    val (text, score) = (if (column) readColumn(reader, bitmap, box, line.text) else reader.read(bitmap, box, line.text)) ?: continue
                     val better = OcrSecondOpinion.choose(line, text, score) ?: continue
                     replaced[line] = better
                     if (BuildConfig.DEBUG) Log.i(TAG, "보조 인식: [${"%.2f".format(line.confidence)}→${"%.2f".format(score)}] ${line.text.take(30)} → ${better.text.take(30)}")
@@ -224,6 +226,35 @@ class ScreenTextRecognizer(
         }
         Log.i(TAG, "보조 인식 ${lines.size}줄 → 바꿈 ${replaced.size}줄, ${android.os.SystemClock.elapsedRealtime() - started}ms")
         return OcrSecondOpinion.apply(blocks, replaced)
+    }
+
+    /** 세로 열은 그대로 넣으면 한 줄로 눌려 못 읽는다. 글자마다 잘라 가로로 늘어놓은 그림으로 읽는다 (Q04). 나눌 수 없으면 null. */
+    private fun readColumn(reader: LineReader, bitmap: Bitmap, box: Rect, original: String): Pair<String, Float>? {
+        val pad = box.width() / 10
+        val area = Rect(box.left - pad, box.top - pad, box.right + pad, box.bottom + box.width() / 2)
+        if (!area.intersect(0, 0, bitmap.width, bitmap.height)) return null
+        val w = area.width()
+        val h = area.height()
+        if (w <= 0 || h <= 0) return null
+        val px = IntArray(w * h).also { bitmap.getPixels(it, 0, w, area.left, area.top, w, h) }
+        fun luma(p: Int) = FrameSignature.luma((p shr 16) and 0xFF, (p shr 8) and 0xFF, p and 0xFF)
+        val ground = IntArray(px.size) { luma(px[it]) }.also { it.sort() }[px.size / 2]
+        val ink = FloatArray(h) { y -> (0 until w).count { x -> kotlin.math.abs(luma(px[y * w + x]) - ground) > INK_DIFFERENCE } / w.toFloat() }
+        val cuts = OcrVertical.cells(ink, box.width()) ?: return null
+        val cell = cuts[1] - cuts[0]
+        val row = Bitmap.createBitmap(w * (cuts.size - 1), cell, Bitmap.Config.ARGB_8888)
+        try {
+            val canvas = Canvas(row)
+            canvas.drawColor(px.first { luma(it) == ground })
+            for (i in 0 until cuts.size - 1) {
+                val src = Rect(area.left, area.top + cuts[i], area.right, minOf(area.top + cuts[i + 1], area.bottom))
+                canvas.drawBitmap(bitmap, src, Rect(w * i, 0, w * (i + 1), src.height()), null)
+            }
+            val (text, score) = reader.read(row, Rect(0, 0, row.width, row.height), original) ?: return null
+            return OcrVertical.mergeColumn(original, text, cuts.size - 1)?.let { it to score }
+        } finally {
+            row.recycle()
+        }
     }
 
     /** [bitmap]을 격자 [ChangedRegions.COLS]×[ChangedRegions.ROWS]칸의 밝기로 줄인다 (칸마다 3×3 표본의 평균). */
@@ -262,11 +293,30 @@ class ScreenTextRecognizer(
         onProvisional: ((OcrResult) -> Unit)? = null,
     ): OcrResult {
         val auto = OcrSelection.scriptsFor(sourceLanguage).size > 1
-        val first = if (auto) setOf(lastWinner) else OcrSelection.scriptsFor(sourceLanguage)
+        // 읽는 동안 다른 화면이 바꿔도 이 읽기 안에서는 같은 값을 쓴다.
+        val lead = lastWinner
+        val first = if (auto) setOf(lead) else OcrSelection.scriptsFor(sourceLanguage)
         var results = readWith(image, first, factor, referenceHeight)
-        if (auto && !OcrSelection.isTrusted(results.flatMap { it.raw })) {
-            Log.i(TAG, "첫 인식기(${lastWinner}) 결과가 미덥지 않아 나머지도 읽는다")
-            results = results + readWith(image, OcrSelection.remainingAuto(lastWinner), factor, referenceHeight)
+        var shown = false
+        // 먼저 보여 줄 수 있으면(화면 전체 읽기) 언제나 나머지 인식기로 확인한다: 아주 확실하게 읽은 인식기도 모르는 문자의 줄은 흔적 없이 빠뜨린다.
+        // 바뀐 곳만 읽을 때는 확인이 그대로 기다림이 되므로 아주 확실하면 끝낸다 (Q06).
+        if (auto && (onProvisional != null || !OcrSelection.canStop(results[0].raw, lead))) {
+            val trusted = OcrSelection.isTrusted(results[0].raw, lead)
+            if (trusted && onProvisional != null && results[0].filtered.blocks.isNotEmpty()) {
+                onProvisional(results[0].filtered)
+                shown = true
+            }
+            Log.i(TAG, "첫 인식기($lead) 결과를 ${if (trusted) "먼저 보여 주고 나머지로 확인한다" else "믿기 어려워 나머지도 읽는다"}")
+            if (!trusted && lead == Script.DEVANAGARI) {
+                val raw = OcrSelection.indicLines(results[0].raw)
+                results = listOf(Read(raw, OcrResult(Script.DEVANAGARI, OcrTinyTextFilter.filter(raw, referenceHeight))))
+            }
+            results = results + readWith(image, OcrSelection.remainingAuto(lead), factor, referenceHeight)
+            if (lead != Script.DEVANAGARI && OcrSelection.needsDevanagari(results.map { it.raw })) {
+                // 이 인식기도 모르는 문자(구자라트 · 태국 문자 등)는 엉뚱한 힌디어로 읽으므로, 믿을 만할 때만 쓴다.
+                results = results + readWith(image, setOf(Script.DEVANAGARI), factor, referenceHeight)
+                    .filter { OcrSelection.isTrusted(it.raw, Script.DEVANAGARI) }
+            }
         }
         var best = OcrSelection.pickBest(results.map { it.filtered }) ?: OcrResult(Script.LATIN, emptyList())
         val primary = results.indexOfFirst { it.filtered === best }
@@ -280,7 +330,7 @@ class ScreenTextRecognizer(
             best = OcrResult(best.script, OcrTinyTextFilter.filter(OcrSelection.filterLowConfidence(raw), referenceHeight).inReadingOrder())
         }
         // 구제는 시간이 걸리니 먼저 지금 결과를 알려 로딩 표시를 띄우게 한다 (#221).
-        if (best.blocks.isNotEmpty()) onProvisional?.invoke(best)
+        if (!shown && best.blocks.isNotEmpty()) onProvisional?.invoke(best)
         if (primary >= 0) {
             // 살아난 줄을 바로 알리는 건 첫 읽기(onProvisional이 있는 읽기)만 — 다시 읽는 변형들이 같은 줄을 겹쳐 알리지 않게.
             val rescued = rescue({ scriptOf[it] ?: best.script }, image, raw, best.blocks, factor, if (onProvisional != null) rescuedSink else null)
@@ -306,7 +356,7 @@ class ScreenTextRecognizer(
     private suspend fun readWith(image: InputImage, scripts: Set<Script>, factor: Float, referenceHeight: Float): List<Read> = coroutineScope {
         scripts.map { script ->
             async {
-                val raw = recognizerFor(script).process(image).await().toBlocks(factor)
+                val raw = OcrVertical.dropCrossing(recognizerFor(script).process(image).await().toBlocks(factor))
                 val afterConfidence = OcrSelection.filterLowConfidence(raw)
                 val filteredBlocks = OcrTinyTextFilter.filter(afterConfidence, referenceHeight)
                 if (BuildConfig.DEBUG) logDropped(script, raw, afterConfidence, filteredBlocks)
@@ -535,6 +585,9 @@ class ScreenTextRecognizer(
 
         /** 구제로 다시 읽는 줄을 동시에 읽는 개수. */
         const val REREAD_PARALLEL = 4
+
+        /** 바탕과 밝기가 이만큼 다르면 글자의 잉크로 본다 (0~255). */
+        const val INK_DIFFERENCE = 60
 
         /** 흑백 대비 보정 배율 (128 기준으로 벌린다). */
         const val CONTRAST = 1.4f

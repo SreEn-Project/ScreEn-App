@@ -11,7 +11,8 @@ On-device text recognition from a captured bitmap (ML Kit, with a PaddleOCR seco
 |------|-------------|
 | `ScreenTextRecognizer.kt` | Orchestrator: scaling and upscaled retry, color inversion, script choice in auto mode, result cache, incremental re-read, rescue and second opinion; closes ML Kit clients |
 | `OcrModels.kt` | `Script`, `OcrLine`, `OcrBlock`, `OcrResult` |
-| `OcrSelection.kt` | Which recognizers to run, confidence filtering, choosing the best result |
+| `OcrSelection.kt` | Which recognizers to run, whether a read can be trusted, confidence filtering, choosing the best result |
+| `OcrVertical.kt` | Vertical text: drops lines read across columns, splits a column into characters for the second reader |
 | `OcrLineFusion.kt` | Per-position best line across several recognizers (mixed-language screens) |
 | `OcrLineSplitter.kt` | Splits a line at wide gaps or script changes |
 | `OcrTinyTextFilter.kt` | Drops very small low-confidence text |

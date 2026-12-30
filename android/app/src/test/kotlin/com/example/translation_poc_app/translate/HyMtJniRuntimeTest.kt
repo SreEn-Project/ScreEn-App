@@ -7,11 +7,12 @@ import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -24,9 +25,11 @@ class HyMtJniRuntimeTest {
         val started = CountDownLatch(1)
         val cancelled = CountDownLatch(1)
         private val unblock = CountDownLatch(1)
+        @Volatile var lostSignals = 0
+        var loadCode = 0
 
         override fun init(libDir: String) { events += "init $libDir" }
-        override fun load(path: String, threads: Int, ctx: Int): Int = 0.also { events += "load $threads $ctx" }
+        override fun load(path: String, threads: Int, ctx: Int): Int = loadCode.also { events += "load $threads $ctx" }
         override fun generate(prompt: String, maxTokens: Int): ByteArray? {
             events += "generate"
             started.countDown()
@@ -36,6 +39,7 @@ class HyMtJniRuntimeTest {
         }
         override fun cancel() {
             events += "cancel"
+            if (lostSignals-- > 0) return
             cancelled.countDown()
             unblock.countDown()
         }
@@ -45,10 +49,11 @@ class HyMtJniRuntimeTest {
         fun release() = unblock.countDown()
     }
 
+    private var now = 0L
     private val native = BlockingNative()
     private val logs = CopyOnWriteArrayList<String>()
     private val model = File.createTempFile("hymt", ".gguf")
-    private val runtime = HyMtJniRuntime(libDir = { "/lib" }, modelFile = { model }, native = { native }, log = { logs += it })
+    private val runtime = HyMtJniRuntime(libDir = { "/lib" }, modelFile = { model }, native = { native }, log = { logs += it }, clockMs = { now })
 
     @After
     fun tearDown() {
@@ -63,7 +68,7 @@ class HyMtJniRuntimeTest {
         assertEquals("번역", runtime.generate("p", 16))
         runtime.unload()
         assertEquals(
-            listOf("init /lib", "load ${HyMtJniRuntime.DEFAULT_THREADS} ${HyMtJniRuntime.CONTEXT_TOKENS}", "generate", "returned", "cancel", "free"),
+            listOf("init /lib", "load ${HyMtJniRuntime.DEFAULT_THREADS} ${HyMtJniRuntime.CONTEXT_TOKENS}", "generate", "returned", "free"),
             native.events.toList(),
         )
         assertTrue(logs.single().startsWith("model loaded in "))
@@ -76,28 +81,44 @@ class HyMtJniRuntimeTest {
         assertTrue("$e", e is HyMtException)
     }
 
-    /**
-     * F10 재현 (지금 동작의 기록이며, 바라는 동작이 아니다): 취소 신호를 invokeOnCompletion에 걸어 두어, 막힌 생성이
-     * 스스로 끝난 뒤에야 신호가 간다. 고치면 이 시험이 실패한다. 그때는 [BlockingNative.release] 없이
-     * 신호가 "returned"보다 먼저 오는 것으로 바꾼다.
-     */
     @Test
-    fun `F10 - 코루틴을 취소해도 생성이 끝나기 전에는 취소 신호가 가지 않는다`() = runBlocking {
+    fun `F10 - 코루틴을 취소하면 생성 도중에 취소 신호가 가고 생성이 끝난 뒤에 작업이 끝난다`() = runBlocking {
         val job = async(Dispatchers.Default) { runtime.generate("p", 16) }
         assertTrue(native.started.await(WAIT_S, TimeUnit.SECONDS))
 
         job.cancel()
-        assertFalse("취소 신호가 생성 도중에 도착함: F10이 고쳐졌다", native.cancelled.await(500, TimeUnit.MILLISECONDS))
-        assertFalse("취소한 작업이 막힌 생성에 묶여 있어야 한다", job.isCompleted)
-
-        native.release()
         val e = withTimeout(WAIT_S * 1000) { runCatching { job.await() }.exceptionOrNull() }
         withTimeout(WAIT_S * 1000) { job.join() }
         assertTrue("$e", e is CancellationException)
-        assertEquals(listOf("generate", "returned", "cancel"), native.events.drop(2))
+        val events = native.events.drop(2)
+        assertEquals(listOf("generate", "cancel"), events.take(2))
+        assertEquals("네이티브가 돌아온 뒤에야 작업이 끝나야 한다", "returned", events.last())
     }
 
-    /** 대조: 신호만 제때 가면 막힌 생성은 바로 풀린다. 위 시험의 막힘은 가짜 네이티브 탓이 아니다. */
+    /** 네이티브는 생성을 시작할 때 취소 표시를 지운다. 그 직전에 온 신호는 사라지므로 멈출 때까지 다시 보내야 한다. */
+    @Test
+    fun `첫 취소 신호가 사라져도 다시 보내 멈춘다`() = runBlocking {
+        native.lostSignals = 1
+        val job = async(Dispatchers.Default) { runtime.generate("p", 16) }
+        assertTrue(native.started.await(WAIT_S, TimeUnit.SECONDS))
+
+        withTimeout(WAIT_S * 1000 / 2) { job.cancelAndJoin() }
+        assertEquals("returned", native.events.last())
+        assertTrue(native.events.count { it == "cancel" } >= 2)
+    }
+
+    @Test
+    fun `취소한 뒤의 다음 번역은 취소 신호를 받지 않는다`() = runBlocking {
+        val job = async(Dispatchers.Default) { runtime.generate("p", 16) }
+        assertTrue(native.started.await(WAIT_S, TimeUnit.SECONDS))
+        withTimeout(WAIT_S * 1000 / 2) { job.cancelAndJoin() }
+
+        val before = native.events.size
+        runCatching { runtime.generate("q", 16) }
+        assertEquals(listOf("generate", "returned"), native.events.drop(before))
+    }
+
+    /** 대조: 신호만 제때 가면 막힌 생성은 바로 풀린다. 모델을 내릴 때도 신호가 먼저 간다. */
     @Test
     fun `내리기는 생성 도중에 취소 신호를 보내 막힌 생성을 푼다`() = runBlocking {
         val job = async(Dispatchers.Default) { runCatching { runtime.generate("p", 16) } }
@@ -107,6 +128,43 @@ class HyMtJniRuntimeTest {
         val result = withTimeout(WAIT_S * 1000) { job.await() }
         assertTrue("$result", result.exceptionOrNull() is HyMtException)
         assertEquals(listOf("generate", "cancel", "returned", "free"), native.events.drop(2))
+    }
+
+    @Test
+    fun `내리기도 첫 신호가 사라지면 다시 보낸다`() = runBlocking {
+        native.lostSignals = 1
+        val job = async(Dispatchers.Default) { runCatching { runtime.generate("p", 16) } }
+        assertTrue(native.started.await(WAIT_S, TimeUnit.SECONDS))
+
+        withTimeout(WAIT_S * 1000 / 2) { withContext(Dispatchers.IO) { runtime.unload() } }
+        withTimeout(WAIT_S * 1000) { job.await() }
+        assertTrue(native.events.count { it == "cancel" } >= 2)
+        assertEquals(listOf("returned", "free"), native.events.takeLast(2))
+    }
+
+    private fun loads() = native.events.count { it.startsWith("load") }
+
+    @Test
+    fun `읽지 못한 모델은 한동안 다시 읽지 않는다`() = runBlocking {
+        native.release()
+        native.loadCode = 1
+        repeat(5) { assertTrue(runCatching { runtime.generate("$it", 16) }.exceptionOrNull() is HyMtException) }
+        assertEquals(1, loads())
+
+        now += HyMtJniRuntime.LOAD_RETRY_MS
+        native.loadCode = 0
+        assertEquals("번역", runtime.generate("p", 16))
+        assertEquals(2, loads())
+    }
+
+    @Test
+    fun `모델 파일이 바뀌면 기다리지 않고 다시 읽는다`() = runBlocking {
+        native.release()
+        native.loadCode = 1
+        runCatching { runtime.generate("p", 16) }
+        native.loadCode = 0
+        model.writeText("새 모델")
+        assertEquals("번역", runtime.generate("p", 16))
     }
 
     private companion object {

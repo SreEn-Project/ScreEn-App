@@ -1,6 +1,5 @@
 package com.example.translation_poc_app.translate
 
-import com.example.translation_poc_app.capture.BackgroundSample
 import com.example.translation_poc_app.capture.CaptureResult
 import com.example.translation_poc_app.capture.FrameStats
 import android.graphics.Bitmap
@@ -49,12 +48,20 @@ data class TranslatedItem(
     val centered: Boolean = false,
     /** 원문이 세로쓰기인가. */
     val vertical: Boolean = false,
-)
+) {
+    /**
+     * 실제로 번역한 엔진. 번역문이 없거나 모르면 null.
+     * 내용이 아니므로 비교(==)에서 뺀다: 자동 번역이 엔진만 바뀐 같은 화면을 다시 그리지 않는다.
+     */
+    var engine: EngineId? = null
+        internal set
+}
 
 /** 플로팅 버튼 한 번 누른 결과 (NA-18 → NA-19). */
 sealed interface TranslationOutcome {
     data class Translated(
         val items: List<TranslatedItem>,
+        /** 번역한 엔진. 섞였으면 요청한 엔진이고, 항목별 값은 [TranslatedItem.engine]. */
         val engine: EngineId,
         val targetLanguage: String,
         /** 이미 대상 언어라 건너뛴 블록 수. */
@@ -63,11 +70,6 @@ sealed interface TranslationOutcome {
         val refining: Boolean = false,
         /** 번역하지 않고 화면에 그대로 남는 글자 블록의 자리(이미 대상 언어 등). 덮어쓰기 막이 늘어나도 이 글자를 가리지 않게 한다 (#226). */
         val obstacles: List<NormalizedRegion> = emptyList(),
-        /**
-         * 항목 자리([TranslatedItem.bounds])별 원문 둘레의 바탕색 (ARGB, D-105). 색이 고르지 않은 자리는 없다.
-         * 자동 번역은 [items]가 같으면 같은 화면으로 보므로, 조금씩 흔들릴 수 있는 색은 항목 밖에 둔다.
-         */
-        val backgrounds: Map<NormalizedRegion, Int> = emptyMap(),
     ) : TranslationOutcome
 
     /** 캡처가 전부 검다 → 보안 화면. */
@@ -178,12 +180,6 @@ class TranslationPipeline(
             val style = if (engine.id != EngineId.ML_KIT) AiStyle(current.aiTone, current.glossary) else AiStyle.NONE
             val lineHeight = { block: OcrBlock -> glyphSize(block)?.let { it.toFloat() / screenHeight } }
             val bounds = { block: OcrBlock -> blockBounds(block)?.let { regionOf(it, origin, screenWidth, screenHeight) } }
-            // 인식이 끝나면 비트맵이 해제되므로 막 색에 쓸 표본은 먼저 뽑는다.
-            val sample = runCatching { BackgroundSample.of(frame.bitmap) }.getOrNull()
-            fun TranslationOutcome.Translated.withBackgrounds() = copy(
-                backgrounds = items.mapNotNull { it.bounds }.distinct()
-                    .mapNotNull { r -> sample?.around(r)?.let { r to it } }.toMap(),
-            )
             // 첫 읽기가 끝나면 구제(느림)와 별개로 그 결과부터 바로 판별 · 번역한다 (#222). 번역은 캐시에 쌓여, 구제까지 끝난 최종 결과는 바뀐 블록만 새로 번역한다.
             val earlyJobs = java.util.Collections.synchronizedList(mutableListOf<Job>())
             // 블록들을 바로 판별 · 번역해 로딩 표시와 부분 결과를 올린다. 번역은 캐시에 쌓인다.
@@ -194,7 +190,7 @@ class TranslationPipeline(
                 onPending(det.filter { it.decision.action == BlockAction.TRANSLATE }.mapNotNull { bounds(it.block) })
                 val reqs = TranslationAssembler.requests(det, current.targetLanguage, style)
                 translateAll(engine, reqs, onProgress = { partial ->
-                    TranslationAssembler.assemblePartial(det, partial, engine.id, current.targetLanguage, lineHeight, bounds)?.let { onPartial(it.withBackgrounds()) }
+                    TranslationAssembler.assemblePartial(det, partial, engine.id, current.targetLanguage, lineHeight, bounds)?.let(onPartial)
                 }) { }
             }
             // supervisorScope는 먼저 시작한 번역이 끝나길 기다린 뒤 스스로 완료된다. 따로 만든 SupervisorJob은 완료되지 않아
@@ -262,12 +258,12 @@ class TranslationPipeline(
             val results = if (preview == null) {
                 translateAll(engine, requests, onProgress = { partial ->
                     TranslationAssembler.assemblePartial(detected, partial, engine.id, current.targetLanguage, lineHeight, bounds)
-                        ?.let { onPartial(it.withBackgrounds()) }
+                        ?.let(onPartial)
                 }) { cached++ }
             } else {
                 translateWithPreview(engine, preview, requests, onPreview = { quick ->
                     TranslationAssembler.assemblePartial(detected, quick, preview.id, current.targetLanguage, lineHeight, bounds)
-                        ?.let { onPartial(it.withBackgrounds().copy(refining = true)) }
+                        ?.let { onPartial(it.copy(refining = true)) }
                 }) { cached++ }
             }
             onTimings(PipelineTimings(captureMs, ocrMs, detectMs, lap(), blocks.size, requests.size, cached))
@@ -276,11 +272,7 @@ class TranslationPipeline(
                 lineHeightOf = lineHeight,
                 boundsOf = bounds,
             )
-            when (assembled) {
-                TranslationOutcome.NoText -> noText(stats, region != null)
-                is TranslationOutcome.Translated -> assembled.withBackgrounds()
-                else -> assembled
-            }
+            if (assembled == TranslationOutcome.NoText) noText(stats, region != null) else assembled
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -334,9 +326,8 @@ class TranslationPipeline(
         onHit: () -> Unit,
     ): List<EngineResult<TranslationResult>> = coroutineScope {
         val done = arrayOfNulls<EngineResult<TranslationResult>>(requests.size)
-        val keys = requests.map { TranslationKey(engine.id, it.text, it.source, it.target, it.style) }
-        keys.forEachIndexed { i, key ->
-            translations[key]?.let {
+        requests.forEachIndexed { i, request ->
+            translations[keyOf(request, engine.engineFor(request.source, request.target))]?.let {
                 onHit()
                 done[i] = EngineResult.Ok(it)
             }
@@ -350,7 +341,7 @@ class TranslationPipeline(
                 val batch = engine.translateBatch(missing.map { requests[it] })
                 missing.forEachIndexed { n, i ->
                     val result = batch[n]
-                    if (result is EngineResult.Ok) translations[keys[i]] = result.value
+                    if (result is EngineResult.Ok) translations[keyOf(requests[i], result.value.engine)] = result.value
                     done[i] = result
                 }
             }
@@ -359,13 +350,19 @@ class TranslationPipeline(
         requests.mapIndexed { i, request ->
             async<EngineResult<TranslationResult>> {
                 done[i] ?: engine.translate(request).also {
-                    if (it is EngineResult.Ok) translations[keys[i]] = it.value
+                    if (it is EngineResult.Ok) translations[keyOf(request, it.value.engine)] = it.value
                     done[i] = it
                     if (done.any { r -> r == null }) onProgress(done.toList())
                 }
             }
         }.awaitAll()
     }
+
+    /** ML Kit은 말투 · 용어집을 쓰지 않으므로 키에서 뺀다. */
+    private fun keyOf(request: TranslationRequest, engine: EngineId) = TranslationKey(
+        engine, request.text, request.source, request.target,
+        if (engine == EngineId.ML_KIT) AiStyle.NONE else request.style,
+    )
 }
 
 /**
@@ -441,6 +438,7 @@ object TranslationAssembler {
     fun assemble(
         detected: List<DetectedBlock>,
         results: List<EngineResult<TranslationResult>>,
+        /** 요청한 엔진. 실제로 번역한 엔진은 [results]에서 온다. */
         engine: EngineId,
         targetLanguage: String,
         /** 블록의 원문 글자 크기 (화면 높이 대비). 안 주면 모름. */
@@ -475,7 +473,7 @@ object TranslationAssembler {
             }
             when (decision.action) {
                 BlockAction.TRANSLATE -> when (val result = next.next()) {
-                    is EngineResult.Ok -> item(result.value.text, ItemStatus.TRANSLATED)
+                    is EngineResult.Ok -> item(result.value.text, ItemStatus.TRANSLATED).apply { this.engine = result.value.engine }
                     is EngineResult.Err ->
                         item(null, if (result.error is TranslationError.UnsupportedLanguage) ItemStatus.UNSUPPORTED else ItemStatus.FAILED)
                 }
@@ -487,7 +485,7 @@ object TranslationAssembler {
 
         return when {
             items.isNotEmpty() -> TranslationOutcome.Translated(
-                items, engine, targetLanguage, skipped,
+                items, items.mapNotNull { it.engine }.distinct().singleOrNull() ?: engine, targetLanguage, skipped,
                 obstacles = detected.filter { it.decision.action == BlockAction.SKIP_SAME_AS_TARGET || it.decision.action == BlockAction.UNKNOWN }
                     .mapNotNull { boundsOf(it.block) },
             )

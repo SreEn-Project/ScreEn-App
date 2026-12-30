@@ -9,8 +9,18 @@ internal data class FittedBox(val box: PxBox, val fontPx: Float, val ellipsis: B
 /** 줄바꿈해 잰 글의 높이(px)와 줄 수. */
 internal data class TextSize(val height: Float, val lines: Int)
 
-/** 막 하나를 그리는 데 필요한 값. [lineRatio]는 줄 간격(글자 크기 대비). */
+/** 글자 재기. Android 없이 시험하려고 나눴다. */
+internal interface OverlayMeasure {
+    /** [text]를 안쪽 폭 [innerWidth](px)에서 줄바꿈했을 때의 크기. */
+    fun size(text: String, fontPx: Float, innerWidth: Int): TextSize
+
+    /** 한 줄로 그렸을 때 글자마다의 시작 위치(px). 길이는 글 길이 + 1. */
+    fun positions(text: String, fontPx: Float): FloatArray
+}
+
+/** 막 하나를 그리는 데 필요한 값. [text]는 줄바꿈을 넣은 번역문, [lineRatio]는 줄 간격(글자 크기 대비). */
 internal data class OverlayPlacement(
+    val text: String,
     val box: PxBox,
     val fontPx: Float,
     val targetPx: Float,
@@ -20,9 +30,10 @@ internal data class OverlayPlacement(
 )
 
 /**
- * 화면의 모든 막의 자리 · 글자 크기를 정한다 (NA-22). 글자 재기는 [measure](글, 글자 크기 px, 안쪽 폭 px)로 주입받아 Android 없이 시험한다.
+ * 화면의 모든 막의 자리 · 글자 크기를 정한다 (NA-22). 글자 재기는 [measure]로 주입받는다.
  *
- * 우선순위: 번역 안 하는 글자([obstacles])와 다른 막을 덮지 않는다 → 글이 잘리지 않는다 → 최소 크기([minPx]) 이상 → 원문 크기에 가깝다.
+ * 우선순위: 번역 안 하는 글자([obstacles])와 다른 막을 덮지 않는다 → 글이 잘리지 않는다 → 최소 크기([minPx]) 이상
+ * → 낱말 중간에서 줄을 바꾸지 않는다(원문 크기의 [OverlayFontPlan.SHRINK_FLOOR]배까지만 양보) → 원문 크기에 가깝다.
  * 서로 겹치지 않는 원문 영역에서 시작해 막을 하나씩, 그때까지 정해진 다른 영역을 넘지 않는 만큼만 넓히므로 결과도 겹치지 않는다.
  * 자리를 모르는 항목은 null.
  */
@@ -35,7 +46,7 @@ internal fun planOverlay(
     pad: Float,
     minPx: Float,
     maxPx: Float,
-    measure: (text: String, fontPx: Float, innerWidth: Int) -> TextSize,
+    measure: OverlayMeasure,
 ): List<OverlayPlacement?> {
     // 글자는 막 가장자리에서 가로 pad, 세로 pad/2 떨어진다.
     val hPad = pad * 2
@@ -65,6 +76,11 @@ internal fun planOverlay(
     return items.mapIndexed { i, item ->
         val r = rects[i] ?: return@mapIndexed null
         val text = item.translated.orEmpty()
+        val positions = HashMap<Float, FloatArray>()
+        val sizes = HashMap<Triple<String, Float, Int>, TextSize>()
+        fun sizeOf(t: String, px: Float, inner: Int) = sizes.getOrPut(Triple(t, px, inner)) { measure.size(t, px, inner) }
+        // 그릴 때의 반올림으로 폭이 1px 줄어도 줄이 더 나뉘지 않게 한다.
+        fun wrapped(px: Float, inner: Int) = wrapWords(text, positions.getOrPut(px) { measure.positions(text, px) }, inner - 1f)
         val start = PxBox(r[0], r[1], (r[2] - r[0]).coerceAtLeast(1f), (r[3] - r[1]).coerceAtLeast(1f))
         val neighbor = r[2] + (OverlayFontPlan.freeSpace(rects, i, r, Side.RIGHT, widthPx - pad - r[2]) - gap).coerceAtLeast(0f)
         val fit = fitBox(
@@ -76,16 +92,26 @@ internal fun planOverlay(
                 r[3] + (OverlayFontPlan.freeSpace(rects, i, wide, Side.BOTTOM, heightPx - r[3]) - gap).coerceAtLeast(0f)
             },
             hPad, vPad,
-        ) { px, inner -> measure(text, px, inner).height }
+        ) { px, inner, wholeWords ->
+            if (!wholeWords) {
+                sizeOf(text, px, inner).height
+            } else {
+                val lines = wrapped(px, inner)
+                if (lines.splitsWord) Float.POSITIVE_INFINITY else sizeOf(lines.text, px, inner).height
+            }
+        }
         val box = fit.box
         r[2] = box.left + box.width
         r[3] = box.top + box.height
-        val size = measure(text, fit.fontPx, (box.width - hPad).coerceAtLeast(1f).toInt())
+        val inner = (box.width - hPad).coerceAtLeast(1f).toInt()
+        // 띄어쓰기에서 나눈 글이 막에 안 들어가면 글을 자르지 않게 원래 글을 쓴다.
+        val shown = wrapped(fit.fontPx, inner).text.takeIf { sizeOf(it, fit.fontPx, inner).height <= box.height - vPad + 0.5f } ?: text
+        val size = sizeOf(shown, fit.fontPx, inner)
         // 원문 줄(세로쓰기는 열) 하나가 차지하던 길이. 번역문 줄 간격이 이보다 벌어지지 않게 한다.
         val region = item.bounds!!
         val pitch = (if (item.vertical) (region.right - region.left) * widthPx else (region.bottom - region.top) * heightPx) / item.lineCount
         OverlayPlacement(
-            box, fit.fontPx, targets[i],
+            shown, box, fit.fontPx, targets[i],
             lineRatio = OverlayFontPlan.lineRatio(size, fit.fontPx, room = box.height - vPad, pitchPx = pitch),
             centered = item.centered || (!item.vertical && OverlayFontPlan.centered(item.lineCount, region.right - region.left)),
             ellipsis = fit.ellipsis,
@@ -99,6 +125,7 @@ internal fun planOverlay(
  * [target]px 글자가 상자에 들어가면 그대로, 안 들어가면 [OverlayFontPlan.SHRINK_FLOOR]까지만 줄여 본다. 그래도 안 들어가면
  * 아래로 늘려 보고, 그다음 단의 끝을 넘어 빈 오른쪽([wideRight])까지 넓혀 본다. 그래도 안 되면 [minPx]까지 줄이고,
  * 최소 크기로도 넘치면 말줄임표를 쓴다. 막끼리 겹치거나 글이 잘리는 것이 크기가 작은 것보다 나쁘다 (#215).
+ * 단계마다 낱말을 나누지 않는 줄바꿈을 먼저 해 보고, 그걸로 안 되면 낱말 중간에서도 나눈다 (Q16).
  */
 internal fun fitBox(
     box: PxBox,
@@ -113,23 +140,24 @@ internal fun fitBox(
     /** 막 안쪽 여백의 합(가로 · 세로, px). */
     hPad: Float,
     vPad: Float,
-    /** 글자 크기(px)와 안쪽 폭(px)으로 줄바꿈했을 때의 글 높이(px). */
-    textHeight: (fontPx: Float, innerWidth: Int) -> Float,
+    /** 글자 크기(px)와 안쪽 폭(px)으로 줄바꿈했을 때의 글 높이(px). wholeWords인데 폭보다 긴 낱말이 있으면 무한대. */
+    textHeight: (fontPx: Float, innerWidth: Int, wholeWords: Boolean) -> Float,
 ): FittedBox {
-    fun neededAt(px: Float, width: Float): Float = textHeight(px, (width - hPad).coerceAtLeast(1f).toInt())
+    fun neededAt(px: Float, width: Float, wholeWords: Boolean): Float =
+        textHeight(px, (width - hPad).coerceAtLeast(1f).toInt(), wholeWords)
     val steps = 6
     fun between(from: Float, to: Float, i: Int) = (from - (from - to) * i / steps).coerceAtLeast(minPx)
     val avail = (box.height - vPad).coerceAtLeast(1f)
 
     /** [px] 글자가 막 높이에 들어가는 가장 좁은 폭의 상자. [maxWidth]에서도 안 들어가면 null. */
-    fun widened(px: Float, maxWidth: Float): FittedBox? {
-        if (neededAt(px, box.width) <= avail) return FittedBox(box, px)
-        if (maxWidth <= box.width || neededAt(px, maxWidth) > avail) return null
+    fun widened(px: Float, maxWidth: Float, wholeWords: Boolean): FittedBox? {
+        if (neededAt(px, box.width, wholeWords) <= avail) return FittedBox(box, px)
+        if (maxWidth <= box.width || neededAt(px, maxWidth, wholeWords) > avail) return null
         var lo = box.width
         var hi = maxWidth
         repeat(8) {
             val mid = (lo + hi) / 2f
-            if (neededAt(px, mid) <= avail) hi = mid else lo = mid
+            if (neededAt(px, mid, wholeWords) <= avail) hi = mid else lo = mid
         }
         return FittedBox(box.copy(width = hi), px)
     }
@@ -137,22 +165,24 @@ internal fun fitBox(
     val maxWidth = (growRight - box.left).coerceAtLeast(box.width)
     val wideWidth = (wideRight - box.left).coerceAtLeast(maxWidth)
     val floorPx = (target * OverlayFontPlan.SHRINK_FLOOR).coerceAtLeast(minPx)
-    // 1) 같은 높이에서 글자 크기를 SHRINK_FLOOR까지 줄여 보되, 크기마다 먼저 오른쪽으로 넓혀 본다.
-    //    같은 크기로 더 적은 줄에 들어가는 게 글자를 줄이는 것보다 낫다 (#226).
-    for (i in 0..steps) widened(between(target, floorPx, i), maxWidth)?.let { return it }
-    // 2) SHRINK_FLOOR 크기로 아래로 필요한 만큼 늘린다.
     fun grown(width: Float) = box.copy(width = width, height = (growBottom(width) - box.top).coerceAtLeast(box.height))
     val column = grown(maxWidth)
-    val needed = neededAt(floorPx, maxWidth) + vPad
-    if (needed <= column.height) return FittedBox(column.copy(height = needed.coerceAtLeast(box.height)), floorPx)
+    for (wholeWords in listOf(true, false)) {
+        // 1) 같은 높이에서 글자 크기를 SHRINK_FLOOR까지 줄여 보되, 크기마다 먼저 오른쪽으로 넓혀 본다.
+        //    같은 크기로 더 적은 줄에 들어가는 게 글자를 줄이는 것보다 낫다 (#226).
+        for (i in 0..steps) widened(between(target, floorPx, i), maxWidth, wholeWords)?.let { return it }
+        // 2) SHRINK_FLOOR 크기로 아래로 필요한 만큼 늘린다.
+        val needed = neededAt(floorPx, maxWidth, wholeWords) + vPad
+        if (needed <= column.height) return FittedBox(column.copy(height = needed.coerceAtLeast(box.height)), floorPx)
+    }
     // 3) 단의 끝을 넘어 빈 오른쪽으로 넓힌다. 짧은 이름표("通知")는 같은 단이 모두 짧아 단의 끝이 빈자리보다 훨씬 왼쪽이다 (Q05).
-    widened(floorPx, wideWidth)?.let { return it }
-    // 4) 한계까지 늘린 상자에서 최소 크기까지 줄인다.
+    for (wholeWords in listOf(true, false)) widened(floorPx, wideWidth, wholeWords)?.let { return it }
+    // 4) 한계까지 늘린 상자에서 최소 크기까지 줄인다. 여기서는 글자 크기가 먼저라 낱말 중간에서도 나눈다.
     val candidates = listOf(column, grown(wideWidth))
     val tightPx = (target * OverlayFontPlan.CONSTRAINED_FLOOR).coerceAtLeast(minPx)
     for (px in (0..steps).map { between(floorPx, tightPx, it) } + (1..steps).map { between(tightPx, minPx, it) }) {
         for (c in candidates) {
-            if (neededAt(px, c.width) <= (c.height - vPad).coerceAtLeast(1f)) return FittedBox(c, px)
+            if (neededAt(px, c.width, wholeWords = false) <= (c.height - vPad).coerceAtLeast(1f)) return FittedBox(c, px)
         }
     }
     return FittedBox(candidates.maxBy { it.width * it.height }, minPx, ellipsis = true)

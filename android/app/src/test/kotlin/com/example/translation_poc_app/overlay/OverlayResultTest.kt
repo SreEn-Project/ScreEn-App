@@ -57,14 +57,6 @@ class OverlayResultTest {
     }
 
     @Test
-    fun `바탕색만 다르면 같은 항목이다`() {
-        // 자동 번역은 items가 같으면 다시 그리거나 기록하지 않는다 (OverlayController.autoTranslateOnce).
-        val a = TranslationOutcome.Translated(listOf(item("안녕", region)), EngineId.ML_KIT, "ko", 0, backgrounds = mapOf(region to 1))
-        val b = a.copy(backgrounds = mapOf(region to 2))
-        assertEquals(a.items, b.items)
-    }
-
-    @Test
     fun `조립 때 블록 자리를 항목에 붙인다`() {
         val block = OcrBlock("Hello", null, listOf(OcrLine("Hello", null, 1f)), "en")
         val outcome = TranslationAssembler.assemble(

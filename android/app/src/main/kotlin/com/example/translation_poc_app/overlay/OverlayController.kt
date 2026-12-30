@@ -221,7 +221,6 @@ class OverlayController(
     private var layerItems by mutableStateOf<List<TranslatedItem>>(emptyList())
     private var layerPending by mutableStateOf<List<NormalizedRegion>>(emptyList())
     private var layerObstacles by mutableStateOf<List<NormalizedRegion>>(emptyList())
-    private var layerBackgrounds by mutableStateOf<Map<NormalizedRegion, Int>>(emptyMap())
 
     /** 보이는 막이 ML Kit 미리 보기이고 AI 결과를 기다리는 중인가. */
     private var layerRefining by mutableStateOf(false)
@@ -381,11 +380,7 @@ class OverlayController(
                         pendingRegions = pendingRegions.filter { it !in done }
                         // 부분 결과가 여러 번 나뉘어 오면(먼저 읽은 것, 구제로 살린 것) 자리가 같은 건 새것으로 바꾸고 나머지는 더한다.
                         val merged = partialSoFar?.let { old -> old.items.filter { o -> o.bounds == null || o.bounds !in done } + partial.items } ?: partial.items
-                        val combined = partial.copy(
-                            items = merged,
-                            obstacles = ((partialSoFar?.obstacles ?: emptyList()) + partial.obstacles).distinct(),
-                            backgrounds = partialSoFar?.backgrounds.orEmpty() + partial.backgrounds,
-                        )
+                        val combined = partial.copy(items = merged, obstacles = ((partialSoFar?.obstacles ?: emptyList()) + partial.obstacles).distinct())
                         partialSoFar = combined
                         showSheet(combined, pendingRegions, final = false)
                     },
@@ -474,8 +469,7 @@ class OverlayController(
                 showSheet(outcome)
                 onTranslated(outcome)
             } else {
-                // 같은 결과가 다시 맞는다: 숨겼던 것을 다시 보인다. 바탕색만 바뀌었으면(다크 모드 전환 등) 막 색만 맞춘다.
-                layerBackgrounds = outcome.backgrounds
+                // 같은 결과가 다시 맞는다: 숨겼던 것을 다시 보인다.
                 staleHidden = false
                 sheet?.setHidden(false)
             }
@@ -935,7 +929,6 @@ class OverlayController(
         }
         val layerPendingNow = if (shownDisplay == ResultDisplay.OVERLAY) pending else emptyList()
         val obstaclesNow = (outcome as? TranslationOutcome.Translated)?.obstacles ?: emptyList()
-        val backgroundsNow = (outcome as? TranslationOutcome.Translated)?.backgrounds.orEmpty()
         val refiningNow = (outcome as? TranslationOutcome.Translated)?.refining == true
         val isLayer = overItems.isNotEmpty() || layerPendingNow.isNotEmpty()
         // 자동 번역 중이거나 닫힘 시간이 정해져 있으면 막이 터치를 통과시켜 아래 앱을 그대로 스크롤할 수 있게 한다
@@ -952,7 +945,6 @@ class OverlayController(
                 layerItems = overItems
                 layerPending = layerPendingNow
                 layerObstacles = obstaclesNow
-                layerBackgrounds = backgroundsNow
                 layerRefining = refiningNow
             } else {
                 sheetOutcome = outcome
@@ -971,7 +963,6 @@ class OverlayController(
         layerItems = overItems
         layerPending = layerPendingNow
         layerObstacles = obstaclesNow
-        layerBackgrounds = backgroundsNow
         layerRefining = refiningNow
         sheetOutcome = outcome
         val params = OverlayWindow.params(
@@ -991,7 +982,6 @@ class OverlayController(
                     layerItems,
                     layerPending,
                     obstacles = layerObstacles,
-                    backgrounds = layerBackgrounds,
                     refining = layerRefining,
                     onDismiss = { post(::closeByUser) },
                     onPickWord = if (vocabulary != null) ({ item -> post { openBlockWindow(item) } }) else null,

@@ -27,7 +27,7 @@ class BlockCache<K : Any, V : Any>(private val capacity: Int = DEFAULT_CAPACITY)
     }
 }
 
-/** 번역 캐시 키: 엔진 + 원문 + 원문 언어 + 대상 언어 + AI 옵션(말투 · 용어집, FL-11). 성공한 번역만 넣는다. */
+/** 번역 캐시 키: 실제로 번역한 엔진 + 원문 + 원문 언어 + 대상 언어 + AI 옵션(말투 · 용어집, FL-11). 성공한 번역만 넣는다. */
 data class TranslationKey(
     val engine: EngineId,
     val text: String,

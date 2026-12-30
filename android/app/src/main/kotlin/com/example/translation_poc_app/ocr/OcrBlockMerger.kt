@@ -66,16 +66,20 @@ object OcrBlockMerger {
     /**
      * ML Kit이 한 블록으로 묶었어도 줄 사이가 넓고 문단처럼 이어지지 않으면(표의 칸 · 목록 항목) 그 사이에서 가른다 (#256).
      * 문단 판단은 [continues]와 같다: 간격이 [MAX_GAP_RATIO]를 넘으면 글자 크기 · 왼쪽 맞춤 · 줄 길이가 맞아야 문단이다.
-     * 가른 조각 중 문단인 것은 [merge]가 다시 묶는다.
+     * 가른 조각 중 문단인 것은 [merge]가 다시 묶는다. 줄이 모두 짧은 메뉴 항목이면 간격이 좁아도 줄마다 가른다 (Q14).
      */
     fun splitLoose(blocks: List<OcrBlock>): List<OcrBlock> = blocks.flatMap { block ->
         if (block.lines.size < 2) return@flatMap listOf(block)
+        val menu = isMenu(
+            block.lines.map { it.text to it.bounds?.toBox() },
+            blocks.filter { it !== block }.flatMap { it.lines }.map { it.text to it.bounds?.toBox() },
+        )
         val pieces = mutableListOf(mutableListOf(block.lines.first()))
         for (i in 1 until block.lines.size) {
             val a = block.lines[i - 1]
             val b = block.lines[i]
             val label = i == 1 && a.bounds != null && b.bounds != null && labelAbove(a.bounds.toBox(), a.text, b.bounds.toBox())
-            if (label || looseBetween(a, b)) pieces += mutableListOf(b) else pieces.last() += b
+            if (menu || label || looseBetween(a, b)) pieces += mutableListOf(b) else pieces.last() += b
         }
         if (pieces.size == 1) listOf(block) else pieces.map { lines ->
             val rects = lines.mapNotNull { it.bounds }
@@ -194,6 +198,7 @@ object OcrBlockMerger {
         val lastA = textA.trimEnd().substringAfterLast('\n').trim()
         val firstB = textB.trimStart().substringBefore('\n').trim()
         if (isSingleLatinWord(lastA) && isSingleLatinWord(firstB)) return false
+        if (menuItems(textA, a, textB, b)) return false
         val avg = (lineHeightA + lineHeightB) / 2f
         val gap = b.top - a.bottom
         // 아래에 있어야 하고(겹치는 정도는 허용), 간격이 좁아야 한다.
@@ -215,6 +220,50 @@ object OcrBlockMerger {
         val endsSentence = textA.trimEnd().lastOrNull()?.let { it in SENTENCE_END } ?: false
         return !endsSentence
     }
+
+    /** 메뉴 항목으로 볼 한 줄의 낱말 수 상한. */
+    const val MAX_MENU_WORDS = 3
+
+    /**
+     * 위아래 두 줄이 이어지는 글이 아니라 따로인 짧은 메뉴 항목인가 ("Neues Spiel" / "Spiel laden", Q14).
+     * 로마자 줄이 모두 짧고 저마다 대문자로 시작할 때만 그렇게 본다. 앞 줄이 짧은 소문자 낱말이나 쉼표 · 붙임표로 끝나면("Der Garten am") 다음 줄로 이어지는 글이다.
+     */
+    private fun menuItems(textA: String, a: Box, textB: String, b: Box): Boolean {
+        val first = textA.trim()
+        val second = textB.trim()
+        if ('\n' in first || '\n' in second) return false
+        if (!menuLine(first, a) || !menuLine(second, b)) return false
+        val last = first.substringAfterLast(' ')
+        return first.last().isLetterOrDigit() && !(last.length <= 3 && last.first().isLowerCase())
+    }
+
+    /**
+     * 한 블록의 줄이 모두 메뉴 항목인가. 하나라도 이어지는 글이면 문단으로 두고 가르지 않는다.
+     * 두 줄만으로는 좁은 자리에서 줄이 바뀐 한 문장("I love New" / "York City Pizza")과 구별할 수 없으므로,
+     * 화면의 다른 줄([others]) 중에 같은 간격으로 줄을 맞춘 항목이 바로 위나 아래에 더 있을 때만 메뉴로 본다.
+     */
+    fun isMenu(lines: List<Pair<String, Box?>>, others: List<Pair<String, Box?>> = emptyList()): Boolean {
+        val items = lines.map { (text, box) -> text to (box ?: return false) }
+        if (items.size < 2 || !items.zipWithNext().all { (a, b) -> menuItems(a.first, a.second, b.first, b.second) }) return false
+        if (items.size > 2) return true
+        val (first, second) = items
+        return others.any { (text, box) ->
+            box != null && (menuItems(text, box, first.first, first.second) && evenRows(box, first.second, second.second) ||
+                menuItems(second.first, second.second, text, box) && evenRows(first.second, second.second, box))
+        }
+    }
+
+    /** 위에서 아래로 놓인 세 줄의 간격이 같고, 왼쪽이나 가운데가 맞는가. */
+    private fun evenRows(a: Box, b: Box, c: Box): Boolean {
+        val slack = b.height * 0.5f
+        val rows = listOf(a, b, c)
+        return b.top > a.top && kotlin.math.abs((b.top - a.top) - (c.top - b.top)) <= slack &&
+            (rows.maxOf { it.left } - rows.minOf { it.left } <= slack || rows.maxOf { it.left + it.right } - rows.minOf { it.left + it.right } <= slack * 2)
+    }
+
+    private fun menuLine(line: String, box: Box): Boolean =
+        line.firstOrNull()?.isUpperCase() == true && line.split(' ').size <= MAX_MENU_WORDS &&
+            box.width < box.height * MIN_CENTERED_WIDTH_RATIO && OcrScriptSplitter.kindOf(line) == OcrScriptSplitter.Kind.LATIN
 
     private fun isSingleLatinWord(line: String): Boolean =
         line.isNotEmpty() && line.none { it.isWhitespace() } && OcrScriptSplitter.kindOf(line) == OcrScriptSplitter.Kind.LATIN

@@ -103,10 +103,10 @@ class OcrCleanAndMergeTest {
 
     @Test
     fun `첫 인식기 결과가 짧거나 신뢰도 낮으면 믿지 않는다`() {
-        assertFalse(OcrSelection.isTrusted(emptyList()))
-        assertFalse(OcrSelection.isTrusted(listOf(block(line("짧음")))))
-        assertFalse(OcrSelection.isTrusted(listOf(block(line("this line is long enough but unsure", 0.6f)))))
-        assertTrue(OcrSelection.isTrusted(listOf(block(line("this line is long enough and sure", 0.95f)))))
+        assertFalse(OcrSelection.isTrusted(emptyList(), Script.KOREAN))
+        assertFalse(OcrSelection.isTrusted(listOf(block(line("짧음"))), Script.KOREAN))
+        assertFalse(OcrSelection.isTrusted(listOf(block(line("this line is long enough but unsure", 0.6f))), Script.KOREAN))
+        assertTrue(OcrSelection.isTrusted(listOf(block(line("this line is long enough and sure", 0.95f))), Script.KOREAN))
     }
 
     @Test
@@ -180,6 +180,37 @@ class OcrParagraphShapeTest {
         val lastLine = Box(44, 519, 500, 557)
         val link = Box(420, 582, 660, 620)
         assertFalse(OcrBlockMerger.continues(paragraph, 38, "a long paragraph that goes on and\nends here", link, 38, "Learn more", lastLineA = lastLine))
+    }
+
+    @Test
+    fun `간격이 좁아도 저마다 대문자로 시작하는 짧은 메뉴 항목은 묶지 않는다`() {
+        val top = Box(100, 100, 340, 140)
+        val below = Box(100, 155, 345, 195)
+        assertFalse(OcrBlockMerger.continues(top, 40, "Neues Spiel", below, 40, "Spiel laden"))
+        assertFalse(OcrBlockMerger.continues(top, 40, "Load Game", below, 40, "Settings"))
+        // 이어지는 글: 다음 줄이 소문자로 시작하거나, 앞 줄이 짧은 낱말 · 쉼표로 끝나거나, 줄이 길다
+        assertTrue(OcrBlockMerger.continues(top, 40, "Neues Spiel", below, 40, "starten"))
+        assertTrue(OcrBlockMerger.continues(top, 40, "Der Garten am", below, 40, "Leuchtturm"))
+        assertTrue(OcrBlockMerger.continues(top, 40, "Anna, Marta,", below, 40, "Peter"))
+        assertTrue(OcrBlockMerger.continues(Box(100, 100, 700, 140), 40, "Kartoffelsuppe Zwiebelkuchen", Box(100, 155, 690, 195), 40, "Apfelstrudel"))
+    }
+
+    @Test
+    fun `한 블록이어도 줄이 모두 메뉴 항목이면 메뉴로 본다`() {
+        fun lines(vararg text: String) = text.mapIndexed { i, t -> t to Box(90, 300 + i * 60, 90 + t.length * 20, 340 + i * 60) }
+        assertTrue(OcrBlockMerger.isMenu(lines("Neues Spiel", "Spiel laden", "Einstellungen")))
+        assertFalse(OcrBlockMerger.isMenu(lines("Der Garten am", "Leuchtturm im Sturm")))
+        assertFalse(OcrBlockMerger.isMenu(lines("Garten und sucht nach", "Kartoffeln für heute.")))
+        assertFalse(OcrBlockMerger.isMenu(lines("Anna Walked", "home")))
+        // 좁은 카드에서 줄이 바뀐 한 문장. 두 줄만으로는 메뉴와 구별할 수 없다
+        assertFalse(OcrBlockMerger.isMenu(lines("I love New", "York City Pizza")))
+        // 같은 간격의 항목이 바로 아래 · 위에 더 있으면 메뉴다
+        val menu = lines("Load Game", "Game Settings", "High Scores")
+        assertTrue(OcrBlockMerger.isMenu(menu.take(2), menu.drop(2)))
+        assertTrue(OcrBlockMerger.isMenu(menu.drop(1), menu.take(1)))
+        // 가게 이름처럼 떨어져 있거나 줄이 맞지 않는 글은 근거가 아니다
+        assertFalse(OcrBlockMerger.isMenu(lines("I love New", "York City Pizza"), listOf("Best Food" to Box(90, 480, 270, 520))))
+        assertFalse(OcrBlockMerger.isMenu(lines("I love New", "York City Pizza"), listOf("Best Food" to Box(500, 420, 680, 460))))
     }
 
     @Test

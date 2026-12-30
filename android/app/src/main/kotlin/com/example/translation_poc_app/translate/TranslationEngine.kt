@@ -80,6 +80,12 @@ interface TranslationEngine : Closeable {
     /** 엔진이 이 언어를 (원문 · 대상으로) 다룰 수 있는가. 순수 조회, 모델 유무와 무관. */
     fun supports(language: String): Boolean
 
+    /** 이 언어쌍을 스스로 번역할 수 있는가. 언어를 하나씩은 다뤄도 쌍으로는 안 되는 엔진이 바꿔 쓴다. */
+    fun supportsPair(source: String, target: String): Boolean = supports(source) && supports(target)
+
+    /** 이 언어쌍을 먼저 맡을 엔진. 캐시를 찾기 전에 정한다. 실패해 다른 엔진이 대신하면 [TranslationResult.engine]과 다르다. */
+    fun engineFor(source: String, target: String): EngineId = id
+
     suspend fun translate(request: TranslationRequest): EngineResult<TranslationResult>
 
     /** true면 여러 블록을 [translateBatch]로 한 번에 보내는 편이 낫다 (클라우드 AI: 요청 수 · 지연을 줄인다). */

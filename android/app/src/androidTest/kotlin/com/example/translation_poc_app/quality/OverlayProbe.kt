@@ -7,7 +7,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.translation_poc_app.overlay.MaskColors
 import com.example.translation_poc_app.overlay.overlayItems
 import com.example.translation_poc_app.overlay.overlayMeasure
 import com.example.translation_poc_app.overlay.planOverlay
@@ -33,15 +32,14 @@ internal class OverlayProbe(context: Context) {
         )
         return JSONArray(items.zip(placements).map { (item, placement) ->
             val box = placement!!.box
-            val text = item.translated.orEmpty()
             // 말줄임표로 줄인 막도 글 전체 높이로 재서 "잘림"에 잡힌다.
-            val needed = measure(text, placement.fontPx, (box.width - pad * 2).coerceAtLeast(1f).toInt()).height
+            val needed = measure.size(placement.text, placement.fontPx, (box.width - pad * 2).coerceAtLeast(1f).toInt()).height
             JSONObject()
                 .put("box", JSONArray(listOf(box.left, box.top, box.left + box.width, box.top + box.height).map { it.toDouble() }))
                 .put("font", placement.fontPx.toDouble()).put("target", placement.targetPx.toDouble())
-                .put("needed", needed.toDouble()).put("room", (box.height - pad).toDouble()).put("text", text)
+                .put("needed", needed.toDouble()).put("room", (box.height - pad).toDouble()).put("text", placement.text)
                 .put("ellipsis", placement.ellipsis).put("centered", placement.centered).put("lines", item.lineCount)
-                .put("vertical", item.vertical).put("colored", MaskColors.of(outcome.backgrounds[item.bounds]) != MaskColors.DEFAULT)
+                .put("vertical", item.vertical)
         })
     }
 }
