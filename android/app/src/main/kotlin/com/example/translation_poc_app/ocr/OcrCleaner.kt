@@ -7,10 +7,13 @@ package com.example.translation_poc_app.ocr
 object OcrCleaner {
 
     /** 글자(문자)가 하나도 없는 줄 — 기호 · 숫자뿐 — 은 번역할 게 없다. */
-    fun isNoiseLine(text: String): Boolean = text.none { Character.isLetter(it) } || ICON_COUNT.matches(text.trim())
+    fun isNoiseLine(text: String): Boolean = text.none { Character.isLetter(it) } || ICON_COUNT.matches(text.trim()) || COUNT_JOINED_TIME.matches(text.trim())
 
     /** 말풍선 같은 아이콘을 글자로 읽은 댓글 수 ("コ181", Q20). */
     private val ICON_COUNT = Regex("[コ口ロ□]\\s?\\d+")
+
+    /** 댓글 수와 시각이 붙어 천 분을 넘긴 시각 ("121" "3分前" → "コ1213分前に更新", Q20). 글자 상자로도 가를 수 없어, 틀린 시각 대신 원문을 둔다. */
+    private val COUNT_JOINED_TIME = Regex("\\D?\\d{4,}分前(?:に?更新)?[A-Z()\\s]*")
 
     /** 줄 안의 반복 공백 · 제어 문자를 정리한다. */
     fun cleanText(text: String): String =

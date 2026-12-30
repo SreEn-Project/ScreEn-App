@@ -113,7 +113,7 @@ internal fun planOverlay(
         OverlayPlacement(
             shown, box, fit.fontPx, targets[i],
             lineRatio = OverlayFontPlan.lineRatio(size, fit.fontPx, room = box.height - vPad, pitchPx = pitch),
-            centered = item.centered || (!item.vertical && OverlayFontPlan.centered(item.lineCount, region.right - region.left)),
+            centered = item.centered || (!item.vertical && OverlayFontPlan.centered(item.lineCount, region.left, region.right, (item.lineHeight ?: 0f) * heightPx)),
             ellipsis = fit.ellipsis,
         )
     }

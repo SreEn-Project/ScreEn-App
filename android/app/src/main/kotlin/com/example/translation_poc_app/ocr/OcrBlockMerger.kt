@@ -180,6 +180,7 @@ object OcrBlockMerger {
             boxB, lineHeight(b, boxB), b.text,
             wideLimit,
             a.lines.lastOrNull()?.bounds?.toBox() ?: boxA, b.lines.firstOrNull()?.bounds?.toBox() ?: boxB,
+            a.lines.mapNotNull { it.bounds?.toBox() },
         )
     }
 
@@ -188,7 +189,7 @@ object OcrBlockMerger {
         a: Box, lineHeightA: Int, textA: String,
         b: Box, lineHeightB: Int, textB: String,
         wideLimit: Float = MAX_WIDE_GAP_RATIO,
-        lastLineA: Box = a, firstLineB: Box = b,
+        lastLineA: Box = a, firstLineB: Box = b, linesA: List<Box> = emptyList(),
     ): Boolean {
         if (lineHeightA <= 0 || lineHeightB <= 0) return false
         // 대사 위의 화자 이름 · 본문 위의 짧은 제목은 따로 번역한다 (#256).
@@ -200,6 +201,8 @@ object OcrBlockMerger {
         // 제목 아래의 "31分前"은 제목의 끝이 아니라 따로인 정보다 (Q20).
         if (isTime(lastA) || isTime(firstB)) return false
         if (menuItems(textA, a, textB, b)) return false
+        if (endsSentence(textA)) return false
+        if (sameRhythm(linesA, lastA, firstLineB, firstB)) return true
         val avg = (lineHeightA + lineHeightB) / 2f
         val gap = b.top - a.bottom
         // 아래에 있어야 하고(겹치는 정도는 허용), 간격이 좁아야 한다.
@@ -207,7 +210,9 @@ object OcrBlockMerger {
         val wideGap = gap > avg * MAX_GAP_RATIO
         val heightRatio = heightRatio(lineHeightA.toFloat(), lineHeightB.toFloat())
         val sameSize = heightRatio >= SAME_SIZE_RATIO || sameSizeByShape(lastLineA.height, lastA, firstLineB.height, firstB)
-        if (!sameSize && heightRatio < MIN_HEIGHT_RATIO) return false
+        // 소문자로 시작하면 앞 줄을 잇는 글일 가능성이 커, 글자 모양을 감안한 높이로 견준다 (Q21).
+        val shaped = if (firstB.firstOrNull()?.isLowerCase() == true) shapedRatio(lastLineA.height, lastA, firstLineB.height, firstB) else 0f
+        if (!sameSize && maxOf(heightRatio, shaped) < MIN_HEIGHT_RATIO) return false
         val centered = centered(lastLineA, firstLineB, avg)
         // 첫 줄에만 화살표 · 글머리표가 붙은 문단은 블록의 왼쪽이 아니라 마지막 줄의 왼쪽이 맞는다 (Q21).
         val shift = minOf(kotlin.math.abs(a.left - b.left), kotlin.math.abs(lastLineA.left - firstLineB.left))
@@ -220,9 +225,35 @@ object OcrBlockMerger {
             if (shortCjk(lastA)) return false
             if (!sameSize || !(centered || flushLeft(a, b, avg))) return false
         }
-        val endsSentence = textA.trimEnd().lastOrNull()?.let { it in SENTENCE_END } ?: false
-        return !endsSentence
+        return true
     }
+
+    private fun endsSentence(text: String) = text.trimEnd().lastOrNull()?.let { it in SENTENCE_END } ?: false
+
+    /** 줄 사이가 앞 줄들의 사이와 이만큼(±) 안에서 같으면 같은 문단의 간격으로 본다. */
+    private const val RHYTHM_TOLERANCE = 0.2f
+
+    /** 간격이 같은 줄을 같은 글자 크기로 보는 높이 비 (글자 모양을 감안한 높이). */
+    private const val RHYTHM_SIZE_RATIO = 0.8f
+
+    /**
+     * [linesA](두 줄 이상)에 이어 [next]가 같은 간격으로 놓였는가. 짧은 마지막 줄은 내려오는 글자가 없어 상자가 낮고,
+     * 그만큼 빈 틈이 넓어 보여 문단에서 떨어졌다. 줄 위쪽 사이의 거리는 글자 모양에 덜 흔들린다 (Q21).
+     */
+    private fun sameRhythm(linesA: List<Box>, lastText: String, next: Box, nextText: String): Boolean {
+        if (linesA.size < 2) return false
+        val pitches = linesA.zipWithNext { a, b -> b.top - a.top }.sorted()
+        if (pitches.first() <= 0) return false
+        val pitch = pitches[pitches.size / 2].toFloat()
+        val last = linesA.last()
+        return kotlin.math.abs(next.top - last.top - pitch) <= pitch * RHYTHM_TOLERANCE &&
+            pitches.last() - pitches.first() <= pitch * RHYTHM_TOLERANCE * 2 &&
+            shapedRatio(last.height, lastText, next.height, nextText) >= RHYTHM_SIZE_RATIO &&
+            minOf(kotlin.math.abs(last.left - next.left), kotlin.math.abs(linesA.minOf { it.left } - next.left)) <= last.height * 0.5f &&
+            linesA.maxOf { it.right } >= next.right - last.height * 3
+    }
+
+    private fun shapedRatio(heightA: Int, textA: String, heightB: Int, textB: String) = heightRatio(heightA / extent(textA), heightB / extent(textB))
 
     /** 메뉴 항목으로 볼 한 줄의 낱말 수 상한. */
     const val MAX_MENU_WORDS = 3
@@ -268,10 +299,10 @@ object OcrBlockMerger {
         line.firstOrNull()?.isUpperCase() == true && line.split(' ').size <= MAX_MENU_WORDS &&
             box.width < box.height * MIN_CENTERED_WIDTH_RATIO && OcrScriptSplitter.kindOf(line) == OcrScriptSplitter.Kind.LATIN
 
-    /** 줄 전체가 한중일 말로 쓴 지난 시각인가 ("31分前", "59 31分前 NEW", "6小时前", "3분 전"). 앞에 댓글 수가 붙어 있어도 된다. */
+    /** 줄 전체가 한중일 말로 쓴 지난 시각인가 ("31分前", "59 31分前 NEW", "6小时前", "3분 전"). 앞에 댓글 수나 짧은 이름표가 붙어 있어도 된다("441+解説1時間前"). */
     private fun isTime(line: String): Boolean = TIME_AGO.matches(line.trim())
 
-    private val TIME_AGO = Regex("(?:[コ口ロ□]?\\s?\\d+\\s+)?\\d+\\s?(?:秒|分|時間|日|週間|か月|ヶ月|年|秒钟|分钟|小时|个小时|天|周|个月|秒鐘|分鐘|小時|個小時|週|個月|초|분|시간|일|주|개월|년)\\s?(?:前|전)(?:に?更新)?(?:\\s*\\(?NEW\\)?)?")
+    private val TIME_AGO = Regex("(?:[コ口ロ□]?\\s?\\d+(?:\\s+|\\D{1,6}))?\\d+\\s?(?:秒|分|時間|日|週間|か月|ヶ月|年|秒钟|分钟|小时|个小时|天|周|个月|秒鐘|分鐘|小時|個小時|週|個月|초|분|시간|일|주|개월|년)\\s?(?:前|전)(?:に?更新)?(?:\\s*\\(?NEW\\)?)?")
 
     private fun isSingleLatinWord(line: String): Boolean =
         line.isNotEmpty() && line.none { it.isWhitespace() } && OcrScriptSplitter.kindOf(line) == OcrScriptSplitter.Kind.LATIN

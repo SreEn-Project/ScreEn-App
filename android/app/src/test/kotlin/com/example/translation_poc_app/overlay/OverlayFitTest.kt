@@ -197,4 +197,13 @@ class OverlayPlanTest {
         assertTrue(plan(listOf(item(3, region(100f, 100f, 200f, 140f)))).single().centered)
         assertFalse(plan(listOf(item(20, region(100f, 100f, 900f, 140f)))).single().centered)
     }
+
+    @Test
+    fun `화면 가운데 놓인 큰 한 줄은 넓어도 가운데 정렬한다`() {
+        // 포스터 "KEEP" · "CALM" (Q24)
+        assertTrue(plan(listOf(item(2, region(238f, 1000f, 801f, 1150f), glyph = 150f))).single().centered)
+        // 왼쪽에 붙은 큰 제목, 화면 너비를 채운 큰 제목
+        assertFalse(plan(listOf(item(2, region(40f, 1000f, 640f, 1150f), glyph = 150f))).single().centered)
+        assertFalse(plan(listOf(item(2, region(40f, 1000f, 960f, 1150f), glyph = 150f))).single().centered)
+    }
 }

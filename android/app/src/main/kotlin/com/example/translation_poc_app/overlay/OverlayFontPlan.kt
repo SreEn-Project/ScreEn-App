@@ -151,9 +151,17 @@ object OverlayFontPlan {
     /** 영역 너비가 화면의 이 비율 이하인 한 줄은 라벨(버튼 · 앱 이름)로 보고 가운데 정렬한다 (#215). */
     const val LABEL_MAX_WIDTH_RATIO = 0.5f
 
-    /** 번역문을 가운데 정렬할지. 여러 줄이거나 넓은 한 줄은 원문처럼 왼쪽 정렬이 자연스럽다. */
-    fun centered(originalLines: Int, widthRatio: Float): Boolean =
-        originalLines <= 1 && widthRatio <= LABEL_MAX_WIDTH_RATIO
+    /** 넓은 한 줄이라도 줄 높이가 [TAPER_END_PX] 이상이고 양옆이 화면의 이 비율 이상 비었으며, 두 여백의 차이가 [CENTER_TOLERANCE] 이하면 가운데 놓인 큰 글로 본다 (Q24). */
+    const val CENTER_MIN_MARGIN = 0.1f
+    const val CENTER_TOLERANCE = 0.05f
+
+    /** 번역문을 가운데 정렬할지. [left] · [right]는 화면 너비 대비 비율. 여러 줄이거나 넓은 한 줄은 원문처럼 왼쪽 정렬이 자연스럽다. */
+    fun centered(originalLines: Int, left: Float, right: Float, lineHeightPx: Float): Boolean {
+        if (originalLines > 1) return false
+        if (right - left <= LABEL_MAX_WIDTH_RATIO) return true
+        val rightMargin = 1f - right
+        return lineHeightPx >= TAPER_END_PX && minOf(left, rightMargin) >= CENTER_MIN_MARGIN && kotlin.math.abs(left - rightMargin) <= CENTER_TOLERANCE
+    }
 }
 
 /** 막을 늘리는 방향. [axis]는 0 가로 · 1 세로, [forward]면 오른쪽 · 아래. */

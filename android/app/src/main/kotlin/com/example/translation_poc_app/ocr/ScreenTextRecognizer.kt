@@ -654,7 +654,7 @@ private fun Text.toBlocks(factor: Float): List<OcrBlock> = textBlocks.flatMap { 
     // 가로로 멀리 떨어진 낱말이 한 줄로 묶였으면 가른다 (#213). 가른 줄은 각각 별도 블록이다.
     val pieces = block.lines.map { line ->
         val words = line.elements.mapNotNull { e -> e.boundingBox?.let { OcrWord(e.text, Box(it.left, it.top, it.right, it.bottom)) } }
-        val groups = if (words.size == line.elements.size) OcrLineSplitter.split(line.elements.flatMapIndexed { i, e -> numbersApart(e, words[i]) }) else listOf(words)
+        val groups = if (words.size == line.elements.size) OcrLineSplitter.split(line.elements.flatMapIndexed { i, e -> itemsApart(e, words[i]) }) else listOf(words)
         if (groups.size < 2) {
             listOf(lineOf(line.text, line.boundingBox, line.confidence))
         } else {
@@ -671,11 +671,11 @@ private fun Text.toBlocks(factor: Float): List<OcrBlock> = textBlocks.flatMap { 
     }
 }
 
-/** 숫자 둘이 한 낱말로 붙었으면 나눈다 (Q20). 글자마다의 상자가 없거나 나눌 곳이 없으면 [word] 그대로. */
-private fun numbersApart(element: Text.Element, word: OcrWord): List<OcrWord> {
+/** 숫자 둘이나 나란한 탭이 한 낱말로 붙었으면 나눈다 (Q20). 글자마다의 상자가 없거나 나눌 곳이 없으면 [word] 그대로. */
+private fun itemsApart(element: Text.Element, word: OcrWord): List<OcrWord> {
     val symbols = element.symbols.mapNotNull { s -> s.boundingBox?.let { OcrWord(s.text, Box(it.left, it.top, it.right, it.bottom)) } }
     if (symbols.size != element.symbols.size || symbols.joinToString("") { it.text } != word.text) return listOf(word)
-    return OcrLineSplitter.splitNumbers(symbols).takeIf { it.size > 1 } ?: listOf(word)
+    return OcrLineSplitter.splitWord(symbols).takeIf { it.size > 1 } ?: listOf(word)
 }
 
 private suspend fun <T> Task<T>.await(): T = suspendCancellableCoroutine { cont ->

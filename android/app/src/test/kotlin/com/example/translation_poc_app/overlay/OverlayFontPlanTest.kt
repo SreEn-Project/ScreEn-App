@@ -104,8 +104,8 @@ class OverlayGrowLimitsTest {
 class OverlayAlignTest {
     @org.junit.Test
     fun `짧은 한 줄만 가운데 정렬`() {
-        org.junit.Assert.assertTrue(OverlayFontPlan.centered(1, 0.2f))
-        org.junit.Assert.assertTrue(!OverlayFontPlan.centered(1, 0.8f))
-        org.junit.Assert.assertTrue(!OverlayFontPlan.centered(3, 0.2f))
+        org.junit.Assert.assertTrue(OverlayFontPlan.centered(1, 0.1f, 0.3f, 40f))
+        org.junit.Assert.assertTrue(!OverlayFontPlan.centered(1, 0.1f, 0.9f, 40f))
+        org.junit.Assert.assertTrue(!OverlayFontPlan.centered(3, 0.1f, 0.3f, 40f))
     }
 }
