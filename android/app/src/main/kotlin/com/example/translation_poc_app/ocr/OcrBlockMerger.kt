@@ -33,6 +33,12 @@ object OcrBlockMerger {
     /** 줄 높이가 이 비율 이상 달라지면 다른 글자 크기(제목 ↔ 본문)로 본다. */
     const val MIN_HEIGHT_RATIO = 0.75f
 
+    /** 줄 간격이 넓을 때 같은 크기로 보는 높이 비. 글자 모양을 감안한 높이([sameSize])에도 쓴다. */
+    const val SAME_SIZE_RATIO = 0.9f
+
+    /** 가운데 정렬 문단으로 보려면 앞 줄이 적어도 이만큼 길어야 한다 (줄 높이 대비). 가운데 놓인 단추 · 메뉴를 묶지 않으려는 안전장치. */
+    const val MIN_CENTERED_WIDTH_RATIO = 12f
+
     /** 왼쪽 정렬 오차 상한 (줄 높이 대비). */
     const val MAX_LEFT_SHIFT_RATIO = 1.0f
 
@@ -91,20 +97,57 @@ object OcrBlockMerger {
     private fun looseBetween(a: OcrLine, b: OcrLine): Boolean {
         val ba = a.bounds?.toBox() ?: return false
         val bb = b.bounds?.toBox() ?: return false
-        return looseBetween(ba, a.text, bb)
+        return looseBetween(ba, a.text, bb, b.text)
     }
 
     /** 순수 판단. 위 줄 [ba]([textA])와 아래 줄 [bb] 사이가 한 문단 안이 아니라 따로 번역할 항목 경계인가. */
-    fun looseBetween(ba: Box, textA: String, bb: Box): Boolean {
+    fun looseBetween(ba: Box, textA: String, bb: Box, textB: String = ""): Boolean {
         if (ba.height <= 0 || bb.height <= 0) return false
         val avg = (ba.height + bb.height) / 2f
         val gap = bb.top - ba.bottom
         if (gap <= avg * MAX_GAP_RATIO) return false
         if (shortCjk(textA.trim())) return true
-        val heightRatio = minOf(ba.height, bb.height).toFloat() / maxOf(ba.height, bb.height)
-        val tight = heightRatio >= 0.9f && kotlin.math.abs(ba.left - bb.left) <= avg * 0.5f && ba.right >= bb.right - avg * 3f
-        return !tight
+        return !(sameSize(ba.height, textA, bb.height, textB) && (flushLeft(ba, bb, avg) || centered(ba, bb, avg)))
     }
+
+    /** 왼쪽이 거의 맞고 앞 줄이 다음 줄보다 많이 짧지 않은가 (왼쪽 정렬 본문이 이어지는 모양). */
+    private fun flushLeft(a: Box, b: Box, avg: Float) =
+        kotlin.math.abs(a.left - b.left) <= avg * 0.5f && a.right >= b.right - avg * 3f
+
+    /** 가운데가 맞고 앞 줄이 충분히 긴가 (가운데 정렬 본문이 이어지는 모양, Q02). */
+    private fun centered(a: Box, b: Box, avg: Float) =
+        kotlin.math.abs((a.left + a.right) - (b.left + b.right)) <= avg &&
+            a.width >= avg * MIN_CENTERED_WIDTH_RATIO && a.width >= b.width - avg * 3f
+
+    /**
+     * 두 줄의 글자 크기가 같은가. ML Kit 상자는 g · p처럼 아래로 내려오는 글자가 있는 줄에서만 그만큼 높다
+     * (같은 글이 28px와 37px로 나온다, Q01). 그대로 견주거나, 그 몫을 감안해 견주어 [SAME_SIZE_RATIO] 이상이면 같다.
+     */
+    private fun sameSize(heightA: Int, textA: String, heightB: Int, textB: String): Boolean =
+        heightRatio(heightA.toFloat(), heightB.toFloat()) >= SAME_SIZE_RATIO || sameSizeByShape(heightA, textA, heightB, textB)
+
+    /** 두 줄의 글자 모양이 달라 상자 높이가 다르게 나왔을 뿐 크기는 같은가. 모양이 같으면 감안할 것이 없어 false. */
+    private fun sameSizeByShape(heightA: Int, textA: String, heightB: Int, textB: String): Boolean {
+        val extentA = extent(textA)
+        val extentB = extent(textB)
+        return extentA != extentB && heightRatio(heightA / extentA, heightB / extentB) >= SAME_SIZE_RATIO
+    }
+
+    private fun heightRatio(a: Float, b: Float) = minOf(a, b) / maxOf(a, b)
+
+    /** 내려오는 글자까지 있는 줄의 높이를 1로 볼 때 [text] 줄의 상자 높이. 한중일 글자는 늘 꽉 찬다. */
+    private fun extent(text: String): Float {
+        if (text.any { it.code >= 0x2E80 }) return 1f
+        val decomposed = java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFD)
+        return when {
+            decomposed.any { it in DESCENDERS } -> 1f
+            decomposed.any { it in ",;()" } -> 0.88f
+            else -> 0.78f
+        }
+    }
+
+    /** 기준선 아래로 내려오는 글자. 뒤의 셋은 떼어 낸 아래 점 · 세디유 · 오고넥 (ạ · ç · ą). */
+    private const val DESCENDERS = "gjpqyQ\u0323\u0327\u0328"
 
     /** 짧은 이름 · 제목 줄이 훨씬 긴 본문 줄 위에 왼쪽을 맞춰 있는가 (게임 대사의 화자 이름 등). 순수 판단. */
     fun labelAbove(a: Box, textA: String, b: Box): Boolean {
@@ -133,14 +176,16 @@ object OcrBlockMerger {
             boxA, lineHeight(a, boxA), a.text,
             boxB, lineHeight(b, boxB), b.text,
             wideLimit,
+            a.lines.lastOrNull()?.bounds?.toBox() ?: boxA, b.lines.firstOrNull()?.bounds?.toBox() ?: boxB,
         )
     }
 
-    /** 순수 판단. [a]가 위, [b]가 아래에 있고 [b]가 [a]의 문단을 잇는가. */
+    /** 순수 판단. [a]가 위, [b]가 아래에 있고 [b]가 [a]의 문단을 잇는가. 글자 모양 · 가운데 정렬은 맞닿은 두 줄([lastLineA] · [firstLineB])로 본다. */
     fun continues(
         a: Box, lineHeightA: Int, textA: String,
         b: Box, lineHeightB: Int, textB: String,
         wideLimit: Float = MAX_WIDE_GAP_RATIO,
+        lastLineA: Box = a, firstLineB: Box = b,
     ): Boolean {
         if (lineHeightA <= 0 || lineHeightB <= 0) return false
         // 대사 위의 화자 이름 · 본문 위의 짧은 제목은 따로 번역한다 (#256).
@@ -154,19 +199,18 @@ object OcrBlockMerger {
         // 아래에 있어야 하고(겹치는 정도는 허용), 간격이 좁아야 한다.
         if (gap < -avg * 0.5f || gap > avg * wideLimit) return false
         val wideGap = gap > avg * MAX_GAP_RATIO
-        val heightRatio = minOf(lineHeightA, lineHeightB).toFloat() / maxOf(lineHeightA, lineHeightB)
-        if (heightRatio < MIN_HEIGHT_RATIO) return false
-        if (kotlin.math.abs(a.left - b.left) > avg * MAX_LEFT_SHIFT_RATIO) return false
+        val heightRatio = heightRatio(lineHeightA.toFloat(), lineHeightB.toFloat())
+        val sameSize = heightRatio >= SAME_SIZE_RATIO || sameSizeByShape(lastLineA.height, lastA, firstLineB.height, firstB)
+        if (!sameSize && heightRatio < MIN_HEIGHT_RATIO) return false
+        val centered = centered(lastLineA, firstLineB, avg)
+        if (!centered && kotlin.math.abs(a.left - b.left) > avg * MAX_LEFT_SHIFT_RATIO) return false
         // 가로로 충분히 겹쳐야 같은 단(column)이다.
         val overlap = minOf(a.right, b.right) - maxOf(a.left, b.left)
         if (overlap < minOf(a.width, b.width) * 0.5f) return false
         if (wideGap) {
             // 한 줄이 여덟 글자도 안 되는 한중일 줄은 문단의 줄이 아니라 표의 칸 · 목록 항목이다 (#256).
             if (shortCjk(lastA)) return false
-            val tight = heightRatio >= 0.9f &&
-                kotlin.math.abs(a.left - b.left) <= avg * 0.5f &&
-                a.right >= b.right - avg * 3f
-            if (!tight) return false
+            if (!sameSize || !(centered || flushLeft(a, b, avg))) return false
         }
         val endsSentence = textA.trimEnd().lastOrNull()?.let { it in SENTENCE_END } ?: false
         return !endsSentence
